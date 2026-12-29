@@ -1,0 +1,314 @@
+key|name|terms|refs
+c_wen|温|温 温子|LY.3 LY.8 LZ.19 LX.10
+d_chenshi1|胡|胡|
+d_qinshi2|覃|覃|
+d_tianshi|田|田|
+k_aiguo|艾|艾|LY.6
+k_aoguo|敖|敖|
+k_baguo|霸|霸国 霸侯 霸伯 灭霸 伐霸国|
+k_baguo1|巴|巴|LH.9 LZ.18
+k_baiguo|柏|柏国 道、柏|LX.5
+k_baoguo|暴|暴|
+k_baoguo1|褒|褒|
+k_beiguo|郥|郥|
+k_beitangguo|北唐|北唐|
+k_beiziguo|北|北国 北侯 北伯 灭北 伐北国|
+k_biguo|毕|毕|
+k_biguo1|裨|裨|
+k_bingguo|竝|竝|
+k_binguo|丙|丙国 丙侯 丙伯 灭丙 伐丙国|
+k_biyangguo|偪阳|偪阳|
+k_boguo|僰|僰|
+k_bugengguo|不羹|不羹|
+k_buguo|厃|厃|
+k_buguo1|补|补|
+k_caiguo|蔡|蔡|LY.4 LY.8 LY.10 LH.2 LH.5 LH.6 LH.14 LH.15 LH.16 LH.17 LZ.5 LZ.8 LZ.10 LZ.13 LZ.14 LZ.22 LX.3 LX.4 LX.14 LX.19 LX.21
+k_cangguo|仓|仓|
+k_caoguo|曹|曹|LH.5 LH.9 LH.10 LH.14 LH.16 LZ.12 LZ.14 LZ.23 LZ.24 LM.2 LX.1 LX.4 LX.5 LX.6 LX.7 LX.8 LX.9 LX.13 LX.15 LX.16 LX.18 LX.19 LX.21
+k_caozhongzhirong|草中之戎|草中之戎|
+k_ceguo|夨|夨|
+k_changguo|长|长国 长侯 长伯 灭长 伐长国|
+k_chaogao|巢|巢|
+k_chengguo|郕|郕|LY.5 LY.10 LZ.8
+k_chengguo1|程|程|
+k_chenguo|陈|陈|LY.4 LY.6 LY.7 LH.2 LH.5 LH.11 LH.12 LH.14 LH.15 LH.16 LZ.1 LZ.4 LZ.5 LZ.8 LZ.12 LZ.13 LZ.14 LZ.15 LZ.16 LZ.19 LZ.22 LZ.24 LZ.25 LZ.27 LZ.32 LM.2 LX.4 LX.5 LX.6 LX.12 LX.13 LX.15 LX.16 LX.19 LX.21 LX.23
+k_chongguo|崇|崇|
+k_chongguo1|充|充|
+k_chouguo|犨|犨|
+k_chouyouguo|仇犹|仇犹|
+k_chuguo|鉏|鉏|
+k_chuguo1|楚|楚|LH.6 LH.8 LH.9 LH.11 LH.12 LH.13 LZ.6 LZ.10 LZ.14 LZ.18 LZ.19 LZ.28 LZ.30 LX.1 LX.2 LX.3 LX.4 LX.5 LX.6 LX.9 LX.11 LX.12 LX.15 LX.18 LX.19 LX.20 LX.21 LX.22 LX.23 LX.24
+k_congguo|賨|賨|
+k_dahefangguo|禾|禾|
+k_daiguo|戴|戴|LY.10 LM.2 LX.4
+k_daiguo1|代|代国 代侯 代伯 灭代 伐代国|
+k_dairong|代戎|代戎|
+k_dalirong|大荔戎|大荔之戎 大荔戎|
+k_danguo|聃|聃国 聃侯 聃伯 灭聃 伐聃国|LX.2
+k_danren|蜑|蜑|
+k_daoguo|道|道国 道、柏|LX.5
+k_darong|大戎|大戎|LZ.28
+k_diaoguo|雕|雕|
+k_diguo1|軧|軧|
+k_dirong|翟戎|翟戎|
+k_dizu|翟柤|翟柤|
+k_dongguo|董|董|
+k_donglaiguo|东莱|东莱|
+k_duanguo|瑖|瑖|
+k_duguo|杜|杜|
+k_dunguo|攸|攸|
+k_dunguo1|顿|顿 城顿|LX.23
+k_duochen|铎辰氏|铎辰氏|
+k_erguo|贰|贰国 贰、轸|LH.11
+k_fangguo|房|房|
+k_fanguo|樊|樊皮 阳樊 樊伯|LZ.29 LZ.30
+k_fanguo1|凡|凡|LY.7 LH.2 LH.3 LZ.3 LZ.11 LZ.29 LX.1
+k_fanguo2|番|番|
+k_fanguo3|樊|南樊 樊国|
+k_feiguo|费|费国 费侯 费伯 灭费 伐费国|LY.1
+k_feiguo1|肥|肥|
+k_fengfuguo|封父|封父|
+k_fengguo|逄|逄|
+k_fengguo1|凤|凤|
+k_fengguo2|奉|奉国 奉侯 奉伯 灭奉 伐奉国|
+k_ganguo|甘|甘昭公 甘氏 甘邑|LX.24
+k_gaoguo|郜|郜|LY.10 LH.2 LX.20
+k_gaoluo|皋落氏|皋落氏 东山皋落|LM.2
+k_gaorong|皋戎|皋戎 泉、皋|LX.11
+k_geguo|鬲|鬲|
+k_geguo1|葛|葛|LH.15
+k_geguo2|戈|戈|
+k_genmouguo|根牟|根牟|
+k_gongguo|巩|巩|
+k_gongguo1|共|奔共 共伯 共城|LY.1 LH.10
+k_guaiguo|乖|乖|
+k_guangguo|光|光|
+k_guanguo|观|观侯 观伯 灭观|
+k_guguo|鼓|鼓国 鼓侯 鼓伯 灭鼓 伐鼓国|
+k_guguo1|贾|贾伯 娶于贾|LH.9 LZ.28
+k_guguo2|谷|谷|LH.7
+k_guirong|邽戎|邽戎 邽|
+k_guoguo|过|过国 过侯 过伯 灭过 伐过国|
+k_guoguo1|郭|郭公 郭国|LZ.24
+k_guzhuguo|孤竹|孤竹|
+k_hanguo|邗|邗国 邗沟 城邗|
+k_hanguo1|韩|韩侯 韩城|
+k_hanguo2|韩|韩原 战于韩 韩之战|LX.15
+k_heiguo|潶|潶|
+k_huaguo|华|华国 华侯 华伯 灭华 伐华国|
+k_huaguo1|滑|滑 滑人|LZ.16 LX.20 LX.24
+k_huangguo|黄|黄国 黄人|LX.2 LX.3 LX.4 LX.11 LX.12
+k_huanrong|豲戎|豲戎|
+k_huguo|胡|胡|
+k_hunrong|绲戎|绲戎|
+k_huoguo1|获|获国 获侯 获伯 灭获 伐获国|
+k_jiangguo|姜|姜|
+k_jiangguo1|江|江|LX.2 LX.3 LX.4
+k_jiangguo2|蒋|蒋国 蒋、邢|LX.24
+k_jiangshizhirong|姜戎|姜戎 姜氏之戎|
+k_jiaoguo|焦|焦|LX.23
+k_jiaoguo1|焦|焦|LX.23
+k_jiaoguo2|椒|椒|
+k_jiaoguo3|绞|绞 伐绞 绞之|LH.12
+k_jiashi|甲氏|甲氏|
+k_jieguo|介|介|
+k_jiguo1|极|极|LY.2
+k_jiguo2|祭|祭 祭仲 祭公|LY.1 LH.5 LH.8 LH.11 LH.15 LH.18
+k_jiguo3|鸡|鸡|
+k_jiguo4|蓟|蓟|
+k_jiguo5|冀|冀|
+k_jinguo|缙|缙|
+k_jinguo1|晋|晋|LY.6 LH.2 LZ.16 LZ.18 LZ.24 LZ.25 LZ.26 LZ.27 LZ.28 LM.1 LM.2 LX.2 LX.5 LX.6 LX.8 LX.9 LX.10 LX.11 LX.13 LX.14 LX.15 LX.16 LX.23 LX.24
+k_jirong|冀戎|冀戎 邽冀|
+k_jishuizhirong|济水之戎|济水之戎|
+k_juguo|莒|莒|LY.2 LY.4 LY.8 LH.12 LZ.8 LZ.10 LZ.19 LZ.20 LM.2 LX.1
+k_juguo1|平周|平周|
+k_jurong|拒戎|拒戎 扬、拒|LX.11
+k_kaiguo|楷|楷|
+k_kanguo|阚|阚|
+k_kongtongshi|空同氏|空同氏|
+k_kuangguo|匡|匡|
+k_kuiguo|夔|夔子 伐夔 灭夔|
+k_laiguo|莱|莱人 伐莱 莱子 莱国|
+k_laiguo1|赖|赖|LH.13
+k_languo|滥|滥|
+k_liaoguo|蓼|蓼国 州、蓼|LH.11
+k_liaoguo1|鄝|鄝|
+k_liguo|厉|厉国 厉人 厉侯 伐厉 取厉|LX.15 LX.16
+k_liguo1|黎|黎|
+k_liguo2|郦|郦|
+k_lingfuguo|霝父|霝父|
+k_linguo|林|林|
+k_lingzhiguo|令支|令支|
+k_lirong|骊戎|骊戎|LZ.28
+k_lituzhidi|丽土之狄|丽土之狄|
+k_liuguo|刘|刘|
+k_liuguo1|六|六国 六侯 六伯 灭六 伐六国|
+k_liuyushi|留吁氏|留吁氏|
+k_loufan|楼烦|楼烦|
+k_luguo|鲁|鲁|LH.17 LH.18 LZ.32
+k_luguo1|卢|卢国 卢戎|LH.13
+k_luguo2|庐|庐|
+k_luhunrong|陆浑戎|陆浑 陆浑之戎|LX.22
+k_lushirong|卢戎|卢戎|LH.13
+k_luzi|潞|潞|
+k_lvguo|吕|吕|
+k_mangguo|芒|芒|
+k_manshi|蛮氏|蛮氏|
+k_maoguo|茅|茅国 邢、茅|LX.24
+k_maoguo1|毛|毛伯 毛公|LX.24
+k_maorong|茅戎|茅戎|
+k_meiguo|梅|梅|
+k_mianzhurong|绵诸戎|绵诸戎|
+k_miguo|密|密|LY.2
+k_miguo1|弭|弭|
+k_miguo2|麋|麋|
+k_moguo|鄚|鄚|
+k_mouguo|牟|牟|LY.4 LH.15 LX.5
+k_naguo|纳|纳国 纳侯 纳伯 灭纳 伐纳国|
+k_naneguo|鄂|鄂国 鄂人 灭鄂|
+k_nanlvguo|南吕|南吕 吕|
+k_nanyanguo|南燕|南燕 燕师 燕人|LY.5 LH.12 LH.13 LZ.19
+k_nanzengguo|缯|缯|
+k_nieguo|聂|聂|
+k_nifang|屰|屰|
+k_niguo|小邾|郳 小邾 伐郳|LZ.15 LX.7
+k_nuren|奴|奴|
+k_pengguo|彭|彭|
+k_pengguo1|倗|倗|
+k_pengguo2|彭|彭|
+k_pengxirong|彭戏戎|彭戏戎|
+k_piguo|邳|邳|
+k_puguo|蒲|蒲|LX.4 LX.5 LX.24
+k_qiangjiuru|廧咎如氏|廧咎如 廧咎如氏|LX.23
+k_qiguo|齐|齐|LY.3 LY.6 LY.7 LY.8 LY.9 LY.10 LY.11 LH.2 LH.3 LH.5 LH.6 LH.7 LH.10 LH.11 LH.13 LH.14 LH.15 LH.16 LH.17 LH.18 LZ.1 LZ.2 LZ.3 LZ.4 LZ.5 LZ.6 LZ.7 LZ.8 LZ.9 LZ.10 LZ.11 LZ.13 LZ.14 LZ.15 LZ.16 LZ.17 LZ.19 LZ.20 LZ.22 LZ.23 LZ.26 LZ.27 LZ.28 LZ.30 LZ.31 LZ.32 LM.1 LM.2 LX.1 LX.2 LX.3 LX.4 LX.5 LX.6 LX.7 LX.8 LX.9 LX.10 LX.11 LX.12 LX.13 LX.15 LX.16 LX.17 LX.18 LX.19 LX.20 LX.21 LX.23 LX.24
+k_qiguo1|杞|杞 迁杞 缘陵|LY.4 LH.2 LH.3 LH.12 LZ.27 LX.5 LX.14 LX.23
+k_qiguo2|郪|郪|
+k_qinguo|秦（东）|东秦|
+k_qinguo1|秦|秦|LH.4 LH.10 LZ.9 LX.9 LX.10 LX.13 LX.15 LX.23 LX.24
+k_qingyiqiang|青衣羌|青衣羌|
+k_quanrong|泉戎|泉戎 泉、皋|LX.11
+k_quanrong1|犬戎|犬戎|LM.2
+k_quanshi|泉氏|泉氏|
+k_quefang|雀|雀|
+k_quguo|屈|屈 南屈 北屈|LX.4 LX.6
+k_qunman|群蛮|群蛮|
+k_rangren|獽|獽|
+k_ranmangqian|冉駹羌|冉駹羌|
+k_raoguo|饶|饶|
+k_renguo|任|任国 任、宿|LX.21
+k_rongguo|戎|戎|LY.9 LH.6 LZ.20 LZ.26 LZ.28 LX.2 LX.11
+k_rongguo1|荣|荣|
+k_ruanguo|阮|阮|
+k_ruguo|蓐|蓐|
+k_ruoguo|鄀|鄀|
+k_sanguo|散|散|
+k_shanguo|单|单|LZ.1 LZ.14
+k_shanrong|山戎|山戎|LZ.30 LX.9
+k_sheguo|涉|涉|
+k_shenguo|莘|莘|
+k_shenguo1|沈|沈|
+k_shenguo2|申|西申 申戎|
+k_shenguo3|沈|沈|
+k_shiguo|邿|邿|
+k_shubaoguo|舒鲍|舒鲍|
+k_shugongguo|舒龚|舒龚|
+k_shuguo|舒|取舒 舒子 舒人|LX.3
+k_shuguo1|儵|儵|
+k_shuguo2|蜀|蜀|
+k_shujiuguo|舒鸠|舒鸠|
+k_shuliaoguo|舒蓼|舒蓼|
+k_shulongguo|舒龙|舒龙|
+k_shuyongguo|舒庸|舒庸|
+k_siguo|姒|姒|
+k_songguo|宋|宋|LY.1 LY.3 LY.4 LY.5 LY.6 LY.8 LY.9 LY.10 LY.11 LH.2 LH.11 LH.12 LH.13 LH.14 LH.15 LH.16 LH.17 LZ.2 LZ.5 LZ.10 LZ.11 LZ.12 LZ.13 LZ.14 LZ.15 LZ.16 LZ.19 LZ.26 LZ.27 LZ.28 LZ.32 LX.1 LX.2 LX.3 LX.4 LX.5 LX.6 LX.7 LX.8 LX.9 LX.13 LX.15 LX.16 LX.17 LX.18 LX.19 LX.21 LX.22 LX.23 LX.24
+k_soumanguo|鄋瞒|鄋瞒|
+k_suguo|宿|宿|LY.1 LY.7 LY.8 LZ.10
+k_suguo1|苏|苏 苏子|LZ.19 LX.10
+k_suiguo1|随|随|LY.5 LH.6 LH.8 LZ.4 LX.20
+k_tangguo|唐|唐侯 唐人 唐国 唐子 服唐|
+k_tanguo1|郯|郯|
+k_tenguo|滕|滕|LY.7 LY.11 LH.2 LZ.16 LX.19 LX.22
+k_tiaorong|条戎|条戎|
+k_tongguo|彤|彤|
+k_tongguo1|同|同|
+k_tongguo2|桐|桐国 桐侯 桐伯 灭桐 伐桐国|
+k_wanguo|皖|皖|
+k_weiguo|卫|卫|LY.1 LY.2 LY.3 LY.4 LY.5 LY.8 LY.10 LY.11 LH.3 LH.5 LH.7 LH.10 LH.11 LH.12 LH.13 LH.14 LH.15 LH.16 LH.17 LZ.3 LZ.5 LZ.6 LZ.12 LZ.14 LZ.15 LZ.16 LZ.19 LZ.25 LZ.27 LZ.28 LM.2 LX.4 LX.5 LX.6 LX.8 LX.9 LX.10 LX.13 LX.15 LX.16 LX.18 LX.19 LX.20 LX.21 LX.22 LX.24
+k_wuguo|吴|吴|
+k_wuluoguo|武罗|武罗|
+k_wuzhi|乌氏|乌氏|
+k_wuzhongguo|无终|无终子 无终国 无终人|
+k_xiaguo|瑕|瑕|
+k_xiangguo|向|向|LY.2 LH.16
+k_xiangguo1|项|项|LX.17
+k_xianyu|鲜虞|鲜虞|
+k_xiaoguo|萧|萧|LZ.12
+k_xiaorong|小戎|小戎|LZ.28
+k_xiguo1|昔|昔|
+k_xiluoguirong|西落鬼戎|西落鬼戎|
+k_xingguo|邢|邢 夷仪|LY.5 LZ.32 LM.1 LM.2 LX.1 LX.16 LX.18 LX.19 LX.20 LX.24
+k_xueguo|薛|薛|LY.11 LZ.31
+k_xuguo|徐|徐|LZ.26 LX.3 LX.15 LX.16 LX.17
+k_xuguo1|许|许|LY.11 LZ.16 LZ.29 LX.4 LX.5 LX.6 LX.8 LX.9 LX.10 LX.13 LX.15 LX.16 LX.21 LX.22
+k_xujuguo|须句|须句 须朐|LX.21 LX.22
+k_xunguo|鄩|鄩|
+k_xunguo1|猗氏|猗氏|
+k_xunguo2|郇|郇 盟于郇|LX.24
+k_xuyanrong|朐衍戎|朐衍戎|
+k_yangguo|阳|阳|LM.2
+k_yangguo1|杨|杨|
+k_yangguo2|养|养|
+k_yangrong|扬戎|扬戎 扬、拒|LX.11
+k_yanguo|鄢|鄢|
+k_yanguo1|燕|北燕 救燕 燕伯 伐燕|
+k_yanguo2|奄|奄|
+k_yanjingrong|燕京戎|燕京戎|
+k_yeguo|邺|邺|
+k_yiguo|夷|夷|LY.1 LZ.16 LX.15
+k_yiguo1|宜|宜|
+k_yihu|夷虎|夷虎|
+k_yingguo|应|应国 应侯 晋、应、韩|LX.24
+k_yingguo1|英|英|LX.17
+k_yinguo|尹|尹氏 尹伯 尹公|LY.5 LY.11
+k_yinguo1|阴|阴|
+k_yinrong|阴戎|阴戎|
+k_yiqu|义渠|义渠|
+k_yongguo|雍|雍国 郜、雍|LX.24
+k_yongguo1|庸|庸|
+k_youguo|元|元|
+k_youguo1|鄾|鄾|
+k_yuanguo|苑|苑|
+k_yuanguo1|原|原伯 原叔 阳樊、原|LZ.21 LX.24
+k_yueguo|越|越国 越侯 越伯 灭越 伐越国|
+k_yuguo|鄅|鄅|
+k_yuguo2|邘|邘、晋 邗、晋|LX.24
+k_yuguo3|鱼|鱼|
+k_yunguo|郧|郧|LH.11
+k_yuwushi|余无氏|余无氏|
+k_yuyuqiuguo|於余丘|于余丘 于馀丘|LZ.2
+k_yuzhirong|郁郅戎|郁郅戎|
+k_zengguo|鄫|鄫|LX.14 LX.16 LX.19
+k_zengguo1|西缯|西缯|
+k_zhangguo|鄣|鄣|LZ.30
+k_zhanguo1|詹|詹父 詹伯 詹国|LH.10 LZ.19
+k_zhaoguo|召|召伯 召公 召子|LZ.27
+k_zhengguo|郑|郑|LY.1 LY.2 LY.3 LY.4 LY.5 LY.6 LY.7 LY.8 LY.9 LY.10 LY.11 LH.1 LH.2 LH.5 LH.6 LH.7 LH.10 LH.11 LH.12 LH.13 LH.14 LH.15 LH.16 LH.17 LH.18 LZ.3 LZ.4 LZ.14 LZ.15 LZ.16 LZ.18 LZ.20 LZ.21 LZ.27 LZ.28 LZ.29 LZ.30 LZ.32 LM.2 LX.1 LX.2 LX.3 LX.4 LX.5 LX.6 LX.7 LX.8 LX.9 LX.13 LX.14 LX.15 LX.16 LX.18 LX.19 LX.20 LX.21 LX.22 LX.24
+k_zhenguo|轸|轸 贰、轸|LH.11
+k_zhongliguo|锺离|锺离|
+k_zhongwuguo|锺吾|锺吾|
+k_zhouguo|州|州公 淳于|LH.5
+k_zhouguo1|周|岐周 周原|
+k_zhouguo2|周王畿|天王 周王 王室 襄王|LY.1 LY.3 LY.7 LY.11 LH.4 LH.5 LH.8 LH.15 LZ.20 LX.5 LX.7 LX.8 LX.11 LX.13 LX.24
+k_zhouguo3|周|丰镐 宗周|
+k_zhouguo4|州|州蓼 州、蓼|LH.11
+k_zhoulaiguo|州来|州来|
+k_zhuanguo|鄟|鄟|
+k_zhuanyuguo|颛臾|颛臾|LX.21
+k_zhuguo|祝|祝|
+k_zhuguo1|诸|诸国之君 诸邑 取诸及|
+k_zhuguo2|铸|铸|
+k_zhuguo3|邾|邾 邾娄|LY.1 LY.5 LY.7 LH.8 LH.15 LH.17 LZ.13 LZ.15 LZ.16 LZ.28 LX.1 LX.7 LX.18 LX.19 LX.21 LX.22
+k_zhuqiguo|祝其|祝其|
+k_zongguo|宗|宗国 宗侯 宗伯 灭宗 伐宗国|
+k_zuoguo|胙|胙国 胙、祭|LX.24

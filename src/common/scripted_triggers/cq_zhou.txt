@@ -2,8 +2,7 @@
 cq_zhou_master = {
     game_start_date = 3984.12.1
     has_title = title:e_zhoutianzi
-    has_global_variable = cq_world_phase
-    global_var:cq_world_phase = 0
+    cq_link_royal_phase = yes
     cq_world_king_present = yes
 }
 

@@ -1,6 +1,6 @@
 ﻿on_death = { on_actions = { cq_grant_party_lost } }
 cq_grant_party_lost = {
-    trigger = {
+    trigger = { game_start_date = 3984.12.1
         cq_grant_open = yes
         OR = {
             AND = { has_variable = cq_grant_party has_global_variable = cq_grant_pending }

@@ -13,3 +13,4 @@ cq_link_leader = { always = no }
 cq_link_overlord = { always = no }
 cq_link_active = { always = no }
 cq_link_guarantor = { always = no }
+cq_link_royal_phase = { always = no }

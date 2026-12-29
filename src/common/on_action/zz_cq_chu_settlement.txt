@@ -1,0 +1,132 @@
+﻿on_game_start_after_lobby = { on_actions = { cq_chu_settlement } }
+cq_chu_settlement = {
+    trigger = { game_start_date = 3984.12.1 current_date = 3984.12.1 }
+    effect = {
+        title:k_suiguo1.holder ?= {
+            if = {
+                limit = {
+                    primary_title = title:k_suiguo1
+                    is_independent_ruler = yes
+                    is_tributary = no
+                    title:k_chuguo1.holder ?= {
+                        primary_title = title:k_chuguo1
+                        is_independent_ruler = yes
+                    }
+                }
+                start_tributary = {
+                    contract_group = tributary_subjugated
+                    suzerain = title:k_chuguo1.holder
+                }
+                if = {
+                    limit = {
+                        is_tributary_of = title:k_chuguo1.holder
+                        has_subject_contract_group = tributary_subjugated
+                    }
+                    tributary_contract_set_obligation_level = { type = default_tributary_taxes level = 1 }
+                    tributary_contract_set_obligation_level = { type = default_tributary_prestige level = 0 }
+                }
+            }
+        }
+        title:k_xiaoguo.holder ?= {
+            if = {
+                limit = {
+                    primary_title = title:k_xiaoguo
+                    is_independent_ruler = yes
+                    is_tributary = no
+                    title:k_songguo.holder ?= {
+                        primary_title = title:k_songguo
+                        is_independent_ruler = yes
+                    }
+                }
+                start_tributary = {
+                    contract_group = tributary_subjugated
+                    suzerain = title:k_songguo.holder
+                }
+                if = {
+                    limit = {
+                        is_tributary_of = title:k_songguo.holder
+                        has_subject_contract_group = tributary_subjugated
+                    }
+                    tributary_contract_set_obligation_level = { type = default_tributary_taxes level = 1 }
+                    tributary_contract_set_obligation_level = { type = default_tributary_prestige level = 0 }
+                }
+            }
+        }
+        title:k_xujuguo.holder ?= {
+            if = {
+                limit = {
+                    primary_title = title:k_xujuguo
+                    is_independent_ruler = yes
+                    is_tributary = no
+                    title:k_luguo.holder ?= {
+                        primary_title = title:k_luguo
+                        is_independent_ruler = yes
+                    }
+                }
+                start_tributary = {
+                    contract_group = tributary_subjugated
+                    suzerain = title:k_luguo.holder
+                }
+                if = {
+                    limit = {
+                        is_tributary_of = title:k_luguo.holder
+                        has_subject_contract_group = tributary_subjugated
+                    }
+                    tributary_contract_set_obligation_level = { type = default_tributary_taxes level = 1 }
+                    tributary_contract_set_obligation_level = { type = default_tributary_prestige level = 0 }
+                }
+            }
+        }
+        title:k_zhuanyuguo.holder ?= {
+            if = {
+                limit = {
+                    primary_title = title:k_zhuanyuguo
+                    is_independent_ruler = yes
+                    is_tributary = no
+                    title:k_luguo.holder ?= {
+                        primary_title = title:k_luguo
+                        is_independent_ruler = yes
+                    }
+                }
+                start_tributary = {
+                    contract_group = tributary_subjugated
+                    suzerain = title:k_luguo.holder
+                }
+                if = {
+                    limit = {
+                        is_tributary_of = title:k_luguo.holder
+                        has_subject_contract_group = tributary_subjugated
+                    }
+                    tributary_contract_set_obligation_level = { type = default_tributary_taxes level = 1 }
+                    tributary_contract_set_obligation_level = { type = default_tributary_prestige level = 0 }
+                }
+            }
+        }
+        title:k_huaguo1.holder ?= {
+            if = {
+                limit = {
+                    primary_title = title:k_huaguo1
+                    is_independent_ruler = yes
+                    is_tributary = no
+                    title:k_weiguo.holder ?= {
+                        primary_title = title:k_weiguo
+                        is_independent_ruler = yes
+                    }
+                }
+                start_tributary = {
+                    contract_group = tributary_subjugated
+                    suzerain = title:k_weiguo.holder
+                }
+                if = {
+                    limit = {
+                        is_tributary_of = title:k_weiguo.holder
+                        has_subject_contract_group = tributary_subjugated
+                    }
+                    tributary_contract_set_obligation_level = { type = default_tributary_taxes level = 1 }
+                    tributary_contract_set_obligation_level = { type = default_tributary_prestige level = 0 }
+                }
+            }
+        }
+        title:b_1757_0 = { set_title_name = cq636_b_1757_0 }
+    }
+}

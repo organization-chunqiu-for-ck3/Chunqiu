@@ -53,15 +53,15 @@
     "common/on_action/GLM/DM_rank_actions.txt": "06e0578ab0065858f6d488e101261997758b69844cb6e6ad3cb315f43e5cec78",
     "common/on_action/army_on_actions.txt": "aa79130f480578367fade076210cc36ef3ffa8b6466a684cb8cecfa56576fb1d",
     "common/on_action/cq_636_ancestor_names.txt": "f7d09bd2efbfbcda6ea105f1fce966224b9cb9511466aabad15edabc0533ef5d",
-    "common/on_action/cq_grant.txt": "c16576357603256366ebf204cbf4aa9301ae64ae22ec207924e1f89c0033f770",
+    "common/on_action/cq_grant.txt": "dbf2a73ed583bd10202f5266607ad975c74729a80643e6c56fc8d529414ca510",
     "common/on_action/dm/DM_to_SG_years_action.txt": "e8f97ad6b194daa5facb435aefebca8029c3d1793d4e3242bfb8f86ea16e7b0f",
     "common/on_action/dm_builds_game_start.txt": "1195f20cad3a05191ca9057a0bafe9aae3c0395450f31a904d93a2453a01eec0",
     "common/on_action/dmqbz/dmqbz_siege_on_actions.txt": "c4511b14cde0ef8cac3b7ba0e881c205c4251c6ef752663622a7b6af28aec1c8",
     "common/on_action/zz_cq_august.txt": "def29006485c2f018f66c2e24a4147bc14a636a5517b5a030af6d58c260fbb0e",
     "common/on_action/zz_cq_checkpoint.txt": "dd40bda645e0af60b95937d70bc0f220d0a7c5f25ea40e09bfc7689cd5ab48ad",
     "common/on_action/zz_cq_checks.txt": "a24a543ffff07b555be1899965bd3197380b7be02bb487371592ff1f0ec79a87",
-    "common/on_action/zz_cq_local_heir.txt": "f77fbe7ce1497d6cac35726738ea3b1e147774d525b0713dedde482ba348d7b1",
-    "common/on_action/zz_cq_nanlv.txt": "d81b1abd07dec1700ead6a740669e3832a3624ff5c8bc7c5b160a6b550f275f7",
+    "common/on_action/zz_cq_chu_settlement.txt": "cf06f3f04e7dbd0c34a93131a5a2cc307cb028548f1def4f7229b16c73c7d077",
+    "common/on_action/zz_cq_local_heir.txt": "4d267f795bcfd4f798cfa50c6a2d08b08695b305d5abd5709ae2cc864329f865",
     "common/on_action/zz_cq_royal.txt": "dab04a2233bdd2a9740bcbf4204e823a8d4d235a47add3b0107d2ca84920ee38",
     "common/on_action/zz_cq_royal_levies.txt": "6f3bb1f3f37a1991fcad3bb5b74c8a35b204f8f083cbf5e38beeec334e2aeaeb",
     "common/religion/holy_site_types/DM_regional_holy_site_types.txt": "26607104ef7ca64aec461df5cc53d5c25e798f7cc731f7936068f8b97882160d",
@@ -96,14 +96,14 @@
     "common/scripted_triggers/cq_royal_protection.txt": "49b3f1959a6a5d6afc0fe54c271e61b19b6cc3523d0b45669316ee8ae816e996",
     "common/scripted_triggers/cq_royal_triggers.txt": "c3dd0224feab231178f286395848bb16525d3085f148d5e13cfccd391b67934f",
     "common/scripted_triggers/cq_test_controls.txt": "02047fc567eebb69db134c381be0d9cca2ec2c64b57ae769d06138b8dda0e196",
-    "common/scripted_triggers/cq_world.txt": "46f273c19be0a4728399823e163128eaa28618cbfbd2713c4b986b97b9b545cd",
-    "common/scripted_triggers/cq_zhou.txt": "fbc155d506088a01d71b8d0737700be02ded937e92313920dae103fa2db63a94",
+    "common/scripted_triggers/cq_world.txt": "c9a934680c434eef2bfdc0217f28dab720618f596ed738d49b6e18150af473ed",
+    "common/scripted_triggers/cq_zhou.txt": "6e5625409af97507bb7389900c26e896c02f9b7a0926ac5d9d9a533786ba26c9",
     "common/scripted_triggers/dm_release/surname/DM_WHSZ_su_blessing_triggers.txt": "ca65e044c5dfbd3b13e3fa19bdb44067d19f2365c4b472922fca642ab956f48b",
     "common/situation/situations/tgp_dynastic_cycle.txt": "7e274676dc4b8d9f8b5f64aa69aea6d92c462fef9fee6d84d728af062b40be53",
     "common/subject_contracts/contracts/cq_zhou.txt": "dbbe165eb521bf56d9585837f7b2036001f68a0bb1bbb3d5e4f4caf2bf70c386",
     "common/subject_contracts/groups/cq_zhou.txt": "8c5ce7548cd2be59822a0697f6ce327c7a01a5e662883fdab5d40395c9a12248",
     "common/trade/county_potential_trade_goods/county_potential_trade_goods.txt": "e3a2e00c9c455a1b0517750b37a26b901a82065cb54202c4629b577181fb4d39",
-    "descriptor.mod": "e0306fb2594ecc1d171fad388d2816ef881b2c4ac043cbb55fde91cad5a8a503",
+    "descriptor.mod": "58ea3a760944e1c433f8b40735a98da6ee7bcddf920d39febe86fe12c38a027d",
     "events/Rosa/DM_lizhi.txt": "e346d4ca85a900bb35826c5a6dbd004e90da2f28752f3cc31ce425bc93a12fe4",
     "events/cq_august_events.txt": "001c09b71d69da5d71b6382f137d5fae06e17b8d7849b88a177bed415181235f",
     "events/cq_east.txt": "d996ff52d8bd1ec5545acee990cbd67941703685ed3105535ef90c48696258af",
@@ -118,23 +118,23 @@
     "events/dm_release/historical_flavor/DM_FW_zhengren_chengliang_events.txt": "9a5bcb9631f867f24a32b407865395afc6a1af20fd51120c0f8b3a93e3702af1",
     "events/dm_release/rituals/DM_chaojian_events.txt": "a6e25d35f823c240981ef9fc1845c5caebd3e95318f9df5961ce330c06df5e43",
     "events/travel_events/travel_events_filippa.txt": "fc1a14b5ab8ab75856644b14e79bcc696a70472b3447e91a6984749b023342d8",
-    "gfx/interface/bookmarks/cq_636.dds": "71faf61238e213769970161ba51ed3418037d7cf255d38dabe75965a3e840b60",
-    "gfx/interface/bookmarks/cq_636_cq_bm_j8.dds": "37795f72a182bb7c5a7668fd295bad85a1b856b087d0161125379c8e5642133e",
-    "gfx/interface/bookmarks/cq_636_cq_bm_n6.dds": "1088baec901c11d65711d2134b30782597f050d64530db6ce7d7b46108841c8b",
-    "gfx/interface/bookmarks/cq_636_cq_bm_p4.dds": "d1994187ef0096d8b7d2bcecbdffea67ad252ed05b49a34925bde8c58331c9c5",
-    "gfx/interface/bookmarks/cq_636_cq_bm_z3.dds": "43680361be391b6fe278941dfdd643da5e75bfb58e7bd6b28d22023a7804881a",
+    "gfx/interface/bookmarks/cq_636.dds": "a780f70204013ce7657ca827c25537987dd5d137f12f6ddf9889779de6d6aa3c",
+    "gfx/interface/bookmarks/cq_636_cq_bm_j8.dds": "73c16b6ba323eb6b4e3a34d623c37185a7e60fde159a1f5bea43764280d5e2c1",
+    "gfx/interface/bookmarks/cq_636_cq_bm_n6.dds": "8d0d4a1d1fa273639b375961498e27d0a51610a8247afb6bea6b9f85df018774",
+    "gfx/interface/bookmarks/cq_636_cq_bm_p4.dds": "8610dfb1247ba52789fce79967de97e2f8e559176f34dd0d3b9b499d67b4b9b6",
+    "gfx/interface/bookmarks/cq_636_cq_bm_z3.dds": "d22ddd34160dd10665ddc43b24ff091d143bc012fedccfc6d85be297c90ce335",
     "gfx/interface/bookmarks/cq_636_cq_bm_z4.dds": "42766868aa8b8b8d85a8746ff3ea3a42d21ac47192ff1dc35d327003ff2fa1b6",
-    "gfx/interface/bookmarks/cq_636_east.dds": "f6d62702610ad3e0f5d93749fafc6aad1c7fcc8ec1f47c13790230a95a2d8046",
-    "gfx/interface/bookmarks/cq_636_east_cq_bm_l11.dds": "3882798321baf44f5b818939c4edab4b8b4e55aceb745e375edcb9ef0324a5d4",
-    "gfx/interface/bookmarks/cq_636_east_cq_bm_o2.dds": "5981a68c578666f8a5f3e67047d0a3f5195b3d20fccee74ca1d724684bf8b44e",
-    "gfx/interface/bookmarks/cq_636_east_cq_bm_q13.dds": "6ec598bc697a170d305629a6d3738d943c473d01b32c6d0b1adb158cee146b68",
-    "gfx/interface/bookmarks/cq_636_east_cq_bm_v4.dds": "86248827f394579fdb5c0ba573d46901a406ce981af0c8017b019ade535a1fa0",
-    "gfx/interface/bookmarks/cq_636_hong.dds": "cd1fc59f07b1b5d15a6f9266977a1d90eae3217d3cc222f846dc7f839864b7c0",
+    "gfx/interface/bookmarks/cq_636_east.dds": "fb48ab7cae3594db6138835f4c7bd261eacc5446a2a7676de3bd36576c058551",
+    "gfx/interface/bookmarks/cq_636_east_cq_bm_l11.dds": "6e0b13731b503d4407a6455ac6170961d1eaf161cdf91b4ef6abfa59e6fa10b6",
+    "gfx/interface/bookmarks/cq_636_east_cq_bm_o2.dds": "58735e819aa138f8472d0bc492483accc12160fe0aa1457aa001ae8d57da0da0",
+    "gfx/interface/bookmarks/cq_636_east_cq_bm_q13.dds": "2e01eac6d1187948bbaf3ae4393f8bfd3c7371c203a1f084e143639e067eb761",
+    "gfx/interface/bookmarks/cq_636_east_cq_bm_v4.dds": "a71552aa573812f7f1153b7634b2eaea002db9c989739f2a41affdf6fa7f58c9",
+    "gfx/interface/bookmarks/cq_636_hong.dds": "7393197e960c16d98c390b02af878bdde43b0348e3634e556f65c6ad9b3cea64",
     "gfx/interface/bookmarks/cq_636_hong_cq_bm_a3.dds": "9d373d5a92f3ac8c405c97807ef92be797e743ea695c38dd1c96ec8297652007",
     "gfx/interface/bookmarks/cq_636_hong_cq_bm_c3.dds": "f34d026f314733566d2ac36bf53a3799e238fbf352de5909dc62773b99b1a77d",
-    "gfx/interface/bookmarks/cq_636_hong_cq_bm_r3.dds": "e4e588d710e0fab3348dfea119ac33556fa96c81a3b13492ec1411b720caa10e",
-    "gfx/interface/bookmarks/cq_636_hong_cq_bm_s4.dds": "b84381959fa828fca7d73bc207ac4ec0787a1eedcb8099a581191d7b45727c78",
-    "gfx/interface/bookmarks/cq_636_houses.dds": "950475a62c6fcfcba8229e0b411424e8fe5e33179176ef37c63d131ebab324f0",
+    "gfx/interface/bookmarks/cq_636_hong_cq_bm_r3.dds": "65833ec9b876596fbbe39bec622ad705bde1a2e6a33948b333570d3460a17549",
+    "gfx/interface/bookmarks/cq_636_hong_cq_bm_s4.dds": "5047e27f732cab17939b2f495330dc559f4e5c0045fad03dfe1e9080759ee2f4",
+    "gfx/interface/bookmarks/cq_636_houses.dds": "b488a74a3d7e3e97855e1d41857782b3e6a618566a52b7b93379dd27f4860035",
     "gfx/interface/bookmarks/cq_636_houses_cq_bm_j35.dds": "0154d6e6e5de55990f7cb5ad864e169d43f162a5a613e444e2d2b81e5c779643",
     "gfx/interface/bookmarks/cq_636_houses_cq_bm_r9.dds": "0eedd1f112e3889d8d5f885ca58e3022f8a42447753fbdce8e32861fc4333fbb",
     "gfx/interface/bookmarks/start_buttons/cq_636.dds": "b7cc822a3c5fedd759a3941eca41ef0d702deb2775b7f3b321dc8762cf5c93b5",
@@ -150,7 +150,6 @@
     "gfx/interface/icons/bookmark_buttons/cq_636_hong.dds": "136e0d53ec45b9dc2534ef39eb38bb6093e8b2ded9920ac4de4d229ae9223310",
     "gfx/interface/icons/bookmark_buttons/cq_636_houses.dds": "d17ddd4e2aa7fb45a1e28ab0feccd3202329dae921b5b9d0628c28e1e19f9e00",
     "gui/frontend_bookmarks.gui": "f3caeeef98a80275f5b8e11e30b622141e7cc06df5fdfbc5ec4a8a522beb5e8c",
-    "gui/windows/DM_YP_YuTu.gui": "5b9a9cd27173d83ad4f5049566c6dc384a92bdc4d6c3b8502f8200a802e48d50",
     "history/characters/caiguo.txt": "08fe34c74eec269c7e31ff1446f8553bc9cd3ea65a1e90e7501b6d49d6bdf6e6",
     "history/characters/caoguo.txt": "d9f8e9d43bccd2a99bc1ad7b156fe982cb152fb58290a3677cb572986178a555",
     "history/characters/chenguo.txt": "4a3d5acbc2befe145af1e6d1e9af081244d7980015ec57a0c898067041a7d792",
@@ -226,21 +225,21 @@
     "history/provinces/00_k_zhuziguo_prov.txt": "30a2358c2a94f4a5993c175ee71a64755e8f0eec79ac6ddf7dbd489dd0545024",
     "history/provinces/00_k_zuoduguo_prov.txt": "30a2358c2a94f4a5993c175ee71a64755e8f0eec79ac6ddf7dbd489dd0545024",
     "history/provinces/dm_autofill_province_history.txt": "bf302d42645c7162b6ba7afb3f2881c4fe6643cc32bea8909e983b821b99e5b7",
-    "history/titles/aoguo_noble_family.txt": "57ba54c7b89be3e360b883ba2e08de87b7f957f5669e9742d35661e3720544a6",
+    "history/titles/aoguo_noble_family.txt": "7d5ba6c9cfdbec5141d0146e56acd3da808ae98d108699e5c72dc49aac917211",
     "history/titles/baguo1_noble_family.txt": "8cec6298ab9f40f1ad3a9c7b8fed22d3e90b73b7b8041bc1c682235eb251d43c",
     "history/titles/baguo_noble_family.txt": "201972f941f7d8bf5b08cb9d1805c0206ec9178240dd08b01e999d8e43cb0ad6",
     "history/titles/baiguo_noble_family.txt": "e036ec188a30c83f140a4c3d8fd94a4752f25b826a608db71072d8f2c729cbe8",
     "history/titles/baoguo1_noble_family.txt": "70b1f0549a1a5b8296715f417b5257fc837c00e1fea527117cd65dc873abc3cf",
     "history/titles/baoguo_noble_family.txt": "fa566bdb641977bc7bfa4773742997473d076e84fd5c329470f073a489c1847a",
     "history/titles/beiguo_noble_family.txt": "1d66fb252c4b1d44bd7f10e430a5f921601df5ed6edf7b8268bb7082105c8ceb",
-    "history/titles/beiziguo_noble_family.txt": "4ab335a84d125e1d584c58d086cfbfc2f0325450c825c5fd0dd8d51095b0a9b3",
+    "history/titles/beiziguo_noble_family.txt": "5ef4027509c52b7d6f158294aabd0fc0e50f43867eb1cada1d5ca75b7f5e1750",
     "history/titles/biguo1_noble_family.txt": "c248f7ffe257d156d2b20741bb3d205af998389a8548e493210ace1ad2446bb8",
-    "history/titles/biguo_noble_family.txt": "e3aa836049bc804b2bf4bc2b7abe2fd34f93eadaa9820731d551c0614502e601",
-    "history/titles/bingguo_noble_family.txt": "48c9847662debf5329a8ef118cc3d89f449b844fbcecda15f95fc67154769c42",
+    "history/titles/biguo_noble_family.txt": "dd8fa0cdc08c91b5e7b85545c673962858f0432e4b7ba87f2f6f4a4e76628a88",
+    "history/titles/bingguo_noble_family.txt": "2e2726c718056fa7e49616a94735226facef449ad4cf0673c8da983966edbc3b",
     "history/titles/binguo_noble_family.txt": "7007affaac7444cc52d93df9bd057529824730cde40720ef0841f140adcbbfa3",
     "history/titles/biyangguo_noble_family.txt": "e6e8edeb9924b741d0fe8af27c29b0ee17a053a13bde90262f730d196f893f8a",
     "history/titles/bugengguo_noble_family.txt": "0a76e977535ffa40941d7ada4e1ffb2ac3e98b56e2b4d0f9c7701af3bd0e4dd0",
-    "history/titles/buguo1_noble_family.txt": "39f9361641e3b51748441d33c0de193340b27889d17cc89269de5e9b187fef39",
+    "history/titles/buguo1_noble_family.txt": "ae4b6e60e23c8cf995ec26125715aabc33ac292196d67e33be454efa30bb050b",
     "history/titles/buguo_noble_family.txt": "859ce1a79fbed37808841ac74237bc74c1a55526597e1cd60b1f3071e113ea11",
     "history/titles/caiguo_noble_family.txt": "8816bcc5034a876dd344b20e4a35712db661e217665097475ba96d4bcbb2709b",
     "history/titles/cangguo_noble_family.txt": "168c4dc0b8c10723a6e46a3261f01f64b502ce66f935e052e7851a0de83f78cd",
@@ -256,7 +255,7 @@
     "history/titles/chuguo1_noble_family.txt": "19a37679afa8f4c5afba9b11e75179d16c9bcea6f7ed8cbd42eb8747393dc917",
     "history/titles/chuguo_noble_family.txt": "31e66008a81f77579eb8273b5abd18951dfad3ed9aa4bf903a4b1e4c9e5a5871",
     "history/titles/daiguo1_noble_family.txt": "f14d29e300e27bfda7a818ddd87db58ab9814b804faecd9a33d4552f65caccc1",
-    "history/titles/daiguo_noble_family.txt": "e734f1f3372a80b13f2c95681735988e15a1d01c630daa22e1036d4140b07bb4",
+    "history/titles/daiguo_noble_family.txt": "f5086de536417ff94e998d9d9e929b2e446e9de0c6567eb2f1b5d5a9474f797d",
     "history/titles/danguo_noble_family.txt": "0353a8046c869654b0f43bcc7bd4426ddae0672ca8356096de844b3490944b6f",
     "history/titles/daoguo_noble_family.txt": "7e5f358d44f6a6e8310da5672e630db1b7d5caf597f5441565db3e897f109dc9",
     "history/titles/dengguo_noble_family.txt": "2b5a87b91e9760cffaf8e6530dd82f70b83d2f610f85e77947fc2f1a09de7542",
@@ -264,14 +263,14 @@
     "history/titles/diguo1_noble_family.txt": "8617209748ba8ad2b871578a7b5ddc502bd37e12afdf33eb8938af97e1dd6578",
     "history/titles/dongguo_noble_family.txt": "3d1d35fa3042cdc0973dfbe1c2e62d669679a61d579e8faa24f064f2d87e0970",
     "history/titles/dongguoguo_noble_family.txt": "cee92593815548b1baa9ec273a29aadf23168d15aea44651aa3d5f92fe67d3f8",
-    "history/titles/donglaiguo_noble_family.txt": "29f384ce4ff63c560d764572d5fce236a4dfcaf42dbf28febf425f0ab094078b",
+    "history/titles/donglaiguo_noble_family.txt": "349925b9a5d7327cab23ca870609ecd86be9d759ed32cccd3b850d58e76fad7f",
     "history/titles/duanguo_noble_family.txt": "454ff4c9a796839ab674956367b6204893c0a576e9d79f40513f3a703a8b9923",
-    "history/titles/duguo_noble_family.txt": "9f6218c96f99a69ea3a7b8024e33d0b5000c31b638db6b26df11000f5124f99a",
+    "history/titles/duguo_noble_family.txt": "1394e5912bb0372244de4e09e30fe2c4a5fda2b63d1996752bf6993dc2e8aa79",
     "history/titles/dunguo1_noble_family.txt": "dcdaf37aa3821c9722320a47eac34f8720ce5f0244e8906816ff30fdd6073a3e",
     "history/titles/dunguo_noble_family.txt": "700a17dbd2357d8f9f7d4b152c935dd74f58b14f43cffcada3ac3290f0a77ce5",
     "history/titles/e_zhoutianzi.txt": "bb023c8c5700104c2449ea0976f05e0df763f3d45e779b779b97341dbf76340e",
     "history/titles/e_zhoutianzi1.txt": "12fa0c76731625ec40a6c8a2ec31e74d30be9620a5fa5752277e2f662398b6b8",
-    "history/titles/erguo_noble_family.txt": "bb337fe6c866128957f165a88a733c21b18e0c73fc29f170b9b2236936417983",
+    "history/titles/erguo_noble_family.txt": "e375cb813c0793c95e9db819e8dcebbdfbb07ced1d357b0b9cf3b169086f536f",
     "history/titles/fangguo_noble_family.txt": "61a609b644991729c239a988bf603b7856fc872adabd1596ec150f6cb5ef10d5",
     "history/titles/fanguo1_noble_family.txt": "391512cfb409533113c74d8462a1345757e9e3b878e8215b14c247c27a5f147c",
     "history/titles/fanguo2_noble_family.txt": "038c074eb665f622dccdbfe74d64bc4641efc05bc9de9058f1ca53f4c746aa1d",
@@ -291,7 +290,7 @@
     "history/titles/gongguo1_noble_family.txt": "4cf13c4447e09546514e0dafc644c37abfa68b429ae66acffa97bc67e042db1e",
     "history/titles/gongguo_noble_family.txt": "173f1c298d054ed204bc802d9706dd820a3f9a93d86bf05c4b07f484446a6c2f",
     "history/titles/guaiguo_noble_family.txt": "2ba3259cb831b3c5690711afac2546989ce902418c6224830637438bc6168f13",
-    "history/titles/guangguo_noble_family.txt": "f90b477faa35e5fc5a80ccd453b8759f4edc4f8dd6f6edbd3300a6ed269f3d6b",
+    "history/titles/guangguo_noble_family.txt": "cfc0d60910bdcf316da4450746847423a47c30ad09b32eebcfa2e7dd618b4ce9",
     "history/titles/guanguo_noble_family.txt": "7cb76a2cda8cc91d1db52747213d303081d06536c8df7963fd1ce4b44605b403",
     "history/titles/guguo1_noble_family.txt": "a79ca12fc823d644c9127321996b1ba378f4f98587327c8779dca94bfb42b995",
     "history/titles/guguo2_noble_family.txt": "440cf8914ae6dfeec72d4e0a524bb9329cd34f4fd22f08b14b0e4ec74e242ade",
@@ -299,7 +298,7 @@
     "history/titles/guoguo_noble_family.txt": "ae9ac3a7388043c83c9b7b236b6d7d5a7ecd46f636f22988211aba3ebc2ba5f4",
     "history/titles/guzhuguo_noble_family.txt": "732107baf1d3c88756c58318df0c7feb5fff1bfe17a479cea06271b9edc18045",
     "history/titles/hanguo1_noble_family.txt": "f25c714ae1f50f641c5b9dc7be70c48c52ea48200d0d5a78acaf27995b331294",
-    "history/titles/hanguo2_noble_family.txt": "076b3a8333024b95ad6107cc6701f771357dfe005c41b0eab03936abe0bc874c",
+    "history/titles/hanguo2_noble_family.txt": "8035d84d91da03105971a1679433b567ccec989c597aad4cb93dfe1fe50195bb",
     "history/titles/hanguo_noble_family.txt": "3024438ffff2e0aa3d08b3924624d317de3c6693032935f4d6a27a319bd785b9",
     "history/titles/heiguo_noble_family.txt": "51309c420d3b57a695dd95ee9cdf1df7e8107873ec69e4714f6657f528e66fed",
     "history/titles/huaguo1_noble_family.txt": "9508722b78b8cb85b2dfcc387d93ecd4344c0c3ec3272cc93aa52c51e3e048ed",
@@ -314,21 +313,21 @@
     "history/titles/jiangguo_noble_family.txt": "dc80268d65ca99d94452b03dd3c6c7de82b39e4466b52857a84f32300bf2dfdd",
     "history/titles/jiaoguo1_noble_family.txt": "3d22277a5756e31b9f795ce2b3b61766fb2bcfb8d8503f1de8c366fdc4d083e0",
     "history/titles/jiaoguo2_noble_family.txt": "e935413817984b0868afc610d7543e890ee8ee1a7981744e107bce0363bfa454",
-    "history/titles/jiaoguo3_noble_family.txt": "e94a494d944e715747985df65b772e9c40d894a6ca783cff2805c1310d41b695",
-    "history/titles/jiaoguo_noble_family.txt": "bbd31553ac7c51c3d00907ea057dde161ee21e6e43f31640413715c929b0b85d",
+    "history/titles/jiaoguo3_noble_family.txt": "911391ec8e9ce345c80ad2933a743704052db277f44d2955f9f619ecbddcf2e1",
+    "history/titles/jiaoguo_noble_family.txt": "eb80468b34ff4c054bd05fdf623ef548344e5500d6c91ea8e69d29b3ae40e701",
     "history/titles/jieguo_noble_family.txt": "13cb57e78c3264c294b12a8ca32d654d391717cfa0b2df588edfb5b444f6527a",
     "history/titles/jiguo1_noble_family.txt": "3d76cd444a8bf71bafc374e0674d5f4a4d16850ade1288cf692422f15f0ae841",
     "history/titles/jiguo2_noble_family.txt": "9997192c356b9a6d919321cdbf48f31400760fc90cb61d55bcf399b22a4518fc",
     "history/titles/jiguo3_noble_family.txt": "d26353dc08dcc404c35946564807db925c7db2bb5c1829fc05faeb5facd3e774",
-    "history/titles/jiguo4_noble_family.txt": "07eb0d67a2b9f9c3867177197d94ce983ec2bdaab277d8d053659cce0ebab8e2",
-    "history/titles/jiguo5_noble_family.txt": "1ec48fdb275309208075495539212cfff04b7cc93b27e3fe80511cd108920c92",
+    "history/titles/jiguo4_noble_family.txt": "602da5e55ce32a33ef5906342868cc91b750faeaea5b6c543ecff3b5a9bedadd",
+    "history/titles/jiguo5_noble_family.txt": "1399a992d84a155c81c356d8161c1a9e06275e06a9e6c98b157d6797576527ce",
     "history/titles/jinguo1_noble_family.txt": "324fb5f315e39dccd9da5b3079ff9363ce5a93106fbfc6f14041889a2259624b",
     "history/titles/jinguo_noble_family.txt": "c5c7eda12fbf7a6bcf3ef31bb3b23df86bd8f53887e0d2ed41b850e84f62da5d",
     "history/titles/juguo_noble_family.txt": "cf372cf2601870d04adc0bba38e36125d7b07b23f7558820fc2c84e8a21b4209",
     "history/titles/k_aboguo.txt": "30a2358c2a94f4a5993c175ee71a64755e8f0eec79ac6ddf7dbd489dd0545024",
     "history/titles/k_aibimai.txt": "30a2358c2a94f4a5993c175ee71a64755e8f0eec79ac6ddf7dbd489dd0545024",
     "history/titles/k_aiguo.txt": "aedaf99e7baa96bb6d4cd2de17fdbb8cc0c49c4da37700f2e9431181984a2b92",
-    "history/titles/k_aoguo.txt": "b384cbac47ec28784f6335a4ebfc455d6439c9764f0d9a412b3e173610785d1d",
+    "history/titles/k_aoguo.txt": "df63189ff003e25b302d11b7525422f476c4fa0827a0cfd8b7786ee32996da4b",
     "history/titles/k_aqiguo.txt": "30a2358c2a94f4a5993c175ee71a64755e8f0eec79ac6ddf7dbd489dd0545024",
     "history/titles/k_baguo.txt": "cb8423200571fb95a1c64a24d7935f013778e6285795b43079d194022965d658",
     "history/titles/k_baguo1.txt": "8771b6a062211e863f4291a2717459062574dfa1e7604497ad914917ef3e6856",
@@ -337,17 +336,17 @@
     "history/titles/k_baoguo1.txt": "b0de037e8d0731572df691aff59858e980e5afd08d908b022689135f1c414ebb",
     "history/titles/k_beiguo.txt": "5eb71eb8ee35c213e57aa8cf9ab963adf0e3b8c99a319cef69e30962a5fed7b2",
     "history/titles/k_beitangguo.txt": "0713197241ab6bc1328b1858c7dc4c6d4c2cc6703664af6fd7879cbabf3052da",
-    "history/titles/k_beiziguo.txt": "419bda82feba8ef68ece08d799e3ccaf050598bc8a5ded4a9f2f571926013aa8",
+    "history/titles/k_beiziguo.txt": "a226461974280f92243fa392b65d684f9b6b1f3b5fefca99a387bf5f4a800722",
     "history/titles/k_bianhan.txt": "30a2358c2a94f4a5993c175ee71a64755e8f0eec79ac6ddf7dbd489dd0545024",
-    "history/titles/k_biguo.txt": "9a7c98ced212949cb135bbc0bb2ff8c48f958fddae465c1dc624d347b23c117a",
+    "history/titles/k_biguo.txt": "9ea4b82e01d4a52034c4e416901c598cb6edd890669bc1d330d63b64998570ad",
     "history/titles/k_biguo1.txt": "119eeaf5305db90afa1e64df5c26ae4d75f33bf07767776d7f4636f8c03bb8c3",
-    "history/titles/k_bingguo.txt": "bebbf86d5661ee8f1d0839bbc186737ed53f7fc87f111fbbe3245559eed2d6d3",
+    "history/titles/k_bingguo.txt": "79f0994963d5f63fe8bbd54062e705fa9e5f99ea3d20bed8b992454678e0e194",
     "history/titles/k_binguo.txt": "8aa8b4220203016505cf05fcc893e9882d15f8d3c8022438e2506adb08c117df",
     "history/titles/k_biyangguo.txt": "302e410c9cf77897ed2f455dd9f9634441a88d7748e77652ea7dc29758b8570b",
     "history/titles/k_boguo.txt": "a3f028a9edc25f42cd1626cb23d9973c42546510a4fcda55ac9a809a5b71eb7c",
     "history/titles/k_bugengguo.txt": "e8517f0cf492adca90cfb58d64c708b1b7803228cdf828f7e96ce3332cac59f6",
     "history/titles/k_buguo.txt": "28a0397092f53480f7db8638590f546be0ffcf9ca5dc512b9af172c7e3e24e41",
-    "history/titles/k_buguo1.txt": "0aec55bf3c4ceabe4f22252a5c1f1c44ba57423f9f2bd855e2630b06310f727f",
+    "history/titles/k_buguo1.txt": "078960a42d34376b9e5f238886d7a6c70ec701025919809bdf653c3bc2acbb1c",
     "history/titles/k_caiguo.txt": "693eaa567aa55ef6fbe92be3f3923a129f82b6c11edf3de016ce1d23eac70fa9",
     "history/titles/k_cangguo.txt": "63b4d0dbad741138ae78c371490c00e6d9ae7abda9449863882946a2ff88f1e7",
     "history/titles/k_caoguo.txt": "5cb9413edc8351dfebf733d312ce66c109ccbc5ee3d1f4ee89364bb478346f82",
@@ -369,7 +368,7 @@
     "history/titles/k_chuyunguo.txt": "30a2358c2a94f4a5993c175ee71a64755e8f0eec79ac6ddf7dbd489dd0545024",
     "history/titles/k_congguo.txt": "5f9c1f7970f409ce36d0c5533ffd4dcb510d19be0cc9f4a159cf8f9b6cd84735",
     "history/titles/k_dahefangguo.txt": "815ece447807b387b4648666b5d472f1aedc8366071103cdc5f425795910a488",
-    "history/titles/k_daiguo.txt": "03cd3b03b4561a0a5cf984b101d9b5493ed1fa28bc05dda2c2173d761ab852f7",
+    "history/titles/k_daiguo.txt": "2afaf9ae378faeb09d624fdac27724c713e088c075b0711f18df7ddf5693b19a",
     "history/titles/k_daiguo1.txt": "0e67fad28b8664dda1983c4522375f1b24f1d0a160acc91623bd6067613d4b09",
     "history/titles/k_dairong.txt": "64d7858b609467b1089b949688710b61f2b160afd9b6c3f46bf0b5f5a4c76f82",
     "history/titles/k_dalirong.txt": "dcdcdcc576a1d17ad877808ab7abde7096d7cad5eb5a561d1e5ca68879290289",
@@ -389,14 +388,14 @@
     "history/titles/k_dongguo.txt": "e632edabd5888e135f5a8c07c54fd0be8a42044409a9b0fc50e4518588ef9a21",
     "history/titles/k_dongguoguo.txt": "77454c2a69aee61c6249c522f83b997388d7f6a281de1b4f57433b2e4fb7fb42",
     "history/titles/k_donghu.txt": "30a2358c2a94f4a5993c175ee71a64755e8f0eec79ac6ddf7dbd489dd0545024",
-    "history/titles/k_donglaiguo.txt": "293c43d4e61b65c3b08ed1693bef9f748b60387344797e4f4b5a6ca73480d92f",
+    "history/titles/k_donglaiguo.txt": "f8d80f0108890ed967c13a4d4d84c5ef84ff639ccf4b3617e0b7ab513188080a",
     "history/titles/k_duanguo.txt": "a1c18f223bc03b047403dc6e553c44997bd0e0b5bf4ead1edfaf60687ad0b552",
-    "history/titles/k_duguo.txt": "dfbcd686adfed118d8c083e2fb1c98b857237955ed93cc3113f8bc3601c380fc",
+    "history/titles/k_duguo.txt": "016ddd6448523fbd1618cd5a583871399e643edd8c5040592ee9205e7eb4205e",
     "history/titles/k_dunguo.txt": "3fa25aec6d8488490e53051a54dae9d13dd519227f2cd5accef3f40f3d59bc77",
     "history/titles/k_dunguo1.txt": "f6f3d18637cadc46070390441f2b14003a2c6d63f391d32604a5882b186adaa1",
     "history/titles/k_duochen.txt": "05416dbfc8b01393337c1dc16ba9c34c6072776adc1bdcfefb3083757f351d05",
     "history/titles/k_duomidao.txt": "30a2358c2a94f4a5993c175ee71a64755e8f0eec79ac6ddf7dbd489dd0545024",
-    "history/titles/k_erguo.txt": "13ed5b52329f50960c5ae0d25e074717d837d3b6f11e1bcd87f58b15bdb6ffeb",
+    "history/titles/k_erguo.txt": "227a4de98959a1893bcd11e7f481e8230dd317e024d65d02eca26539cc5809bd",
     "history/titles/k_fangguo.txt": "090f474a69ac7e29ccccd7975bedf28f29c78155ab0f299a67624de2735e2844",
     "history/titles/k_fanguo.txt": "0fe4c36cd8f4548688b049fc18fe932f683a03cf8acf2a8b90c9905380f07f8b",
     "history/titles/k_fanguo1.txt": "0a2bb0a79ad9d45d83aa03cda5394ed9352366a76ff2aafe9093eb5c76b936bd",
@@ -423,18 +422,18 @@
     "history/titles/k_gongguo.txt": "c317b29c8b72d3790384664d2a630e8b1de6990a38f7d544fd94f43fbe786936",
     "history/titles/k_gongguo1.txt": "9e5e6b4bd141aaaf2c9650d006c537e32726ca44e49eb3a66a20a354364a915b",
     "history/titles/k_guaiguo.txt": "7d90546761f5880da2a8e2309c2d27172e452bcb4c8ccea4e1628e96aaa89dc4",
-    "history/titles/k_guangguo.txt": "5bf6f93af67732934bf7d436fe2d764cf8a99b72105c646d304ef14d4f40ec7c",
+    "history/titles/k_guangguo.txt": "c93865fa560e5d70ccd90e4d8ec4b75821ff477a1cfeb8ef749d5b79fe11ae94",
     "history/titles/k_guanguo.txt": "6a0513a410e472db3410a156e4dc578f7fcc3e575fd5fb05b20539d993492056",
     "history/titles/k_guguo.txt": "f58156634af7f55613b586a75ed43721f655c7c3e3d1a71b27342eea0c660056",
     "history/titles/k_guguo1.txt": "dee7698f0ebe0c9e99a88b2cdcbb240ee8246c46b0bbdcd9028607b0e7e8e3a3",
     "history/titles/k_guguo2.txt": "6ea91d5d95d26bcafde8a75e41367404403b79329a460a558495d68917286a3d",
-    "history/titles/k_guirong.txt": "d23dfad6a4a8c1862e42ec9256ea1e40ff37a04db212965b902071704780f0da",
+    "history/titles/k_guirong.txt": "57ac1ddb59d1b475019f08af2f3c70a0c14d684178a0b674135600aa819723b5",
     "history/titles/k_guoguo.txt": "6e5d5aab8df9770e752c3595720aa0b85f22e26789c9718288e3ec6024ab93c6",
     "history/titles/k_guoguo1.txt": "73e176c1327e1e70e9bac0695861e4cfa622cdbd64d99f35a29cc923bed9c92a",
     "history/titles/k_guzhuguo.txt": "bea6f8f7071fc80c3ba247f7c187bb0e9e26d929474cd64953a1a2f8991cd5b8",
     "history/titles/k_hanguo.txt": "98922788097037e9d134ac210288142b8a88267272068d8177535ae8e3695452",
     "history/titles/k_hanguo1.txt": "0ebd0dbb8d6de7bc579e58d401760165c21b477ed30db11e29c5e42fe34f8a1d",
-    "history/titles/k_hanguo2.txt": "0104810d2f877cc8c373e64265171019e50f4a1b308a4b9e8e9569660e3b988e",
+    "history/titles/k_hanguo2.txt": "a0a42614da60acbb0f3d28a83b2e725c73f6e441ed1d2bb2ea40811b9cdb4a4a",
     "history/titles/k_heiguo.txt": "d07f042f51999ce28bf6d618cb79c41ef6b423b07906c9aad9931cd1abb45372",
     "history/titles/k_hezongshi.txt": "30a2358c2a94f4a5993c175ee71a64755e8f0eec79ac6ddf7dbd489dd0545024",
     "history/titles/k_huaguo.txt": "8dbf0f85acc3ab1a15971c9ddd8796d7cadecb941bd858bc08e3124db4c8e9eb",
@@ -453,10 +452,10 @@
     "history/titles/k_jiangguo2.txt": "1b8d40dd96429c663dd807f3e3901fd63ea6e28bf1607eb1d32c847f42733df3",
     "history/titles/k_jiangshizhirong.txt": "6c18d3b95f4a2a61140a43d2e7c54d08ba57691060fa1a2ecb383a6573afc576",
     "history/titles/k_jianyibie.txt": "30a2358c2a94f4a5993c175ee71a64755e8f0eec79ac6ddf7dbd489dd0545024",
-    "history/titles/k_jiaoguo.txt": "9caa94fbfc5db7a312129d775dbced7b3f7e50ecbb403c35a581ed6550c86771",
+    "history/titles/k_jiaoguo.txt": "13102e1ed647bb67f87464a5f013bfe3dbbc1300045ddb1c591962b969a8f73d",
     "history/titles/k_jiaoguo1.txt": "ed26e9e112af7aa1656f5812cd40f599d2fcb47835567819ccb6a72a7f0dd9c7",
     "history/titles/k_jiaoguo2.txt": "b870a0a84ac92f52369d3c72f5aef64ba6742437c02939c86cce07de12d8bdb3",
-    "history/titles/k_jiaoguo3.txt": "4bd4b171eeb5967a9509a268472dbabf06aaa891a410847523a699c6081faba1",
+    "history/titles/k_jiaoguo3.txt": "d3db1817db96034c160b4ecaf17e491484efbf736112a50e82e90f1ad658adc6",
     "history/titles/k_jiashi.txt": "11e431924133147b75ba8f6be53380044e161071506c1b51dede9571a7becb99",
     "history/titles/k_jibeiguo.txt": "30a2358c2a94f4a5993c175ee71a64755e8f0eec79ac6ddf7dbd489dd0545024",
     "history/titles/k_jieguo.txt": "7fe7a8f87cd420b6a84ce9cf544e3d677bf63fab2c943402fbeebc38ce234fa7",
@@ -464,26 +463,26 @@
     "history/titles/k_jiguo1.txt": "9d8445605fd48628ae1f342512c991a9a0f6b17b2a15804942f7edc3e8811b8a",
     "history/titles/k_jiguo2.txt": "edd909161a99f31e7c4e0d6c86283dcf99df3bae9416be333f0d1b044698d0f4",
     "history/titles/k_jiguo3.txt": "ca2e829380120e0417007bcf07c6358411bbfc322a9af9af5d4ab911d27a2eb7",
-    "history/titles/k_jiguo4.txt": "ee2cac93bea9a954deef8b77f612497d57206b7b9d3732c8c3bf8032c1765ca1",
-    "history/titles/k_jiguo5.txt": "8efb1e203da5ce6f51527e513f19c5cb817c969ce63007a2da4fd111c0839b2a",
+    "history/titles/k_jiguo4.txt": "6d4d4189a9079f4aa5340ded407dca3b96e011c47dcad08c2f01aee6f6496dd5",
+    "history/titles/k_jiguo5.txt": "16e641aabbb62832979cfa378fb54f4bc2dfe8e97e2a862626f95b5e5b6b3111",
     "history/titles/k_jinguo.txt": "56b1172abe4ba8ddfb8ea3a758402e80f334eccb3ba82004d7d210c3c01b1a7a",
     "history/titles/k_jinguo1.txt": "5bf4a557897f1ab48a60bec15446cf9e96e7f3c3a849f4f8a580957825216fa7",
-    "history/titles/k_jirong.txt": "1ac3694299717f4cde2474b9bc9a9b41fc1c8e5f5030a592aa133615b4727b54",
+    "history/titles/k_jirong.txt": "bf0db63b6ee16d25de5ee87f81fcd6a1aade7c7df27cbd8e87ccc15997bac04d",
     "history/titles/k_jishuizhirong.txt": "3b837a94fd8bfe24d16312a9943505faaf300b6b6319b258916f4460a0c07bea",
     "history/titles/k_juguo.txt": "00e7956e41cef1169b8b61d8cf1cf2c945b089eb7566fe483bc374386b58f36a",
     "history/titles/k_juguo1.txt": "03aa4fb4664953882f15f0a46ca5f02ef392c3aa2cde11bb466660b34e738e35",
     "history/titles/k_jurong.txt": "284a89936fb3ee662ee27f0a79b5a817faf3da42ddad5c4c096f76f69984a387",
     "history/titles/k_kaiguo.txt": "5ea90f1eb71fad6136c504dbc95ce692c684cb131482eda5f97bb835daa3e203",
-    "history/titles/k_kanguo.txt": "e823f4e3ba64626ca251ae43e7e64714f6a2a2eb505adcef6fa0a1ca1db16aad",
+    "history/titles/k_kanguo.txt": "cacbc849cc7fe5727b4b1b8a42e7c00fb05e0641c452d5a9d9cfdd45ef3d2985",
     "history/titles/k_kongtongshi.txt": "83388ade1faf0a813b70c5e9d5078c325f6911b579c7f79091902ba11d15090c",
     "history/titles/k_kuaiguo.txt": "77ea18f26d90b506dd8f4210109915c7fadc36e97cdd8b82406402d023325416",
-    "history/titles/k_kuangguo.txt": "dfc138d04251e2ed68d7cc82e4d4449da6479a7769f9da85526d9a6681824462",
+    "history/titles/k_kuangguo.txt": "d4a76ce81d925bc6123dc40afbd1461fde3d46962aee2b40030c3f2a2b4a7291",
     "history/titles/k_kuiguo.txt": "f58a19008819e8234aa7222cb8ec2a1f06bc65cb35e85a74df886d2fd14d0953",
     "history/titles/k_laiguo.txt": "d6cb9d476ad7e9588a02f8114247d0417e578567e40830f845597c5fb201b454",
     "history/titles/k_laiguo1.txt": "4d49caf8003635dccbdce9ed7456983843fb77435e176cc79319846e610a3215",
     "history/titles/k_languo.txt": "55120e17e6759aa401f3b37b42079e5a9022bbda8fffe39a73264f27ba7f1800",
     "history/titles/k_liangguo.txt": "5961be03ff30898b4149eef904d21c6aacf52898d69a8fd3101f76aa0afbeb83",
-    "history/titles/k_liaoguo.txt": "55378c2b24d11dfaaf3434e2324c46f01bdea2722461f9e736568cd5f18ce245",
+    "history/titles/k_liaoguo.txt": "0a3fa8abc0a6d3e777ec9eeac2a39c53329962573628bbf3e463dae9d1d7b869",
     "history/titles/k_liaoguo1.txt": "1ea8b41d16ea5af7638273f78bf2fa44728ba1c8ce507bc438c902568ab216ff",
     "history/titles/k_liguo.txt": "cb025ff73d230b3e0952c9f2f92900188c73b0ebbf215f284a4c3245ebeb4666",
     "history/titles/k_liguo1.txt": "4055411a5859e50e5022655ade1b7d7ca59b118535422f5ebc8b5fc2d183f9d0",
@@ -501,15 +500,15 @@
     "history/titles/k_loufan.txt": "ff252e54e8fd91eb1ac09bc8cb964bc3b7b9b048f261c27f2f9af91704cc5916",
     "history/titles/k_louzhongman.txt": "af9e25c4df9f4098ca206c371d2c62a73108e904ba81f91e22308807fa0d809e",
     "history/titles/k_luguo.txt": "eb0a4b95ca96a8c210a5a252e9c7b1ed5b8407089ccad10eaa6f5f2229f76e70",
-    "history/titles/k_luguo1.txt": "4f065a5749389da3eb52585e216637c7073705bf4eebe4653a2f820b3f4c677d",
+    "history/titles/k_luguo1.txt": "411337d949324e0acd197a910e031e597a2c4943df597d0e1e49a381e703e410",
     "history/titles/k_luguo2.txt": "33a6ae841e1d5021ef4f6cfda59543d160dd9f75217e9527ce6c24794d37c07a",
     "history/titles/k_luhunrong.txt": "8891ef1ee471a989a386ddfbfe1fbd551df00dccae19d5cbde06491810cacc7f",
-    "history/titles/k_luoguo.txt": "776e5c9856bd732f4d426b8baaa8e9b2779331d5e4050cde4f6baea6be004dd3",
+    "history/titles/k_luoguo.txt": "00a97f4b29b9e2d5671313d946d6e299a2068e2d8c5c81b5d62125e50854d19a",
     "history/titles/k_lushirong.txt": "440a1ab062bfae4ef3e4e45cc9cc445f5e05f930a861b4fbcc347744e7dac638",
     "history/titles/k_luzi.txt": "4db8b1d1a5f37a4ba29195c381a2a075c704fc7a2dc66fba07d576b4418aa51b",
     "history/titles/k_lvguo.txt": "fa9b75d8b4b0947c06ba772a4c575bd278b26615b5b66a0869dcfcaa911b10a7",
     "history/titles/k_mahanguo.txt": "30a2358c2a94f4a5993c175ee71a64755e8f0eec79ac6ddf7dbd489dd0545024",
-    "history/titles/k_mangguo.txt": "48c636adf2b1fa6cb68cf628d7bea3c08aef956fd02b4b4e666b8e0503ed8ffe",
+    "history/titles/k_mangguo.txt": "ca61a4601d94baad5366c50bde99b5704397d262fe24fda32726d48ae3d6190b",
     "history/titles/k_manshi.txt": "abc44e4d8187e8ddf58e633012f48da7b2068b6d71eed571e0fddd1d15f4d558",
     "history/titles/k_maoguo.txt": "a81a42471fdc4f7a92a42c3e041a4c071b4ea16424962881a93fd5fe2d648f85",
     "history/titles/k_maoguo1.txt": "328f9770da6ef175abe46e5b4d198100d0c6aa43fdb9a3ac1edd0a9c50ab3ab0",
@@ -524,8 +523,8 @@
     "history/titles/k_mouguo.txt": "64b282a60ee120f7d0c18e179dbd8d78df5d304f10ac5a40477d9cc8a4764238",
     "history/titles/k_muguo.txt": "30a2358c2a94f4a5993c175ee71a64755e8f0eec79ac6ddf7dbd489dd0545024",
     "history/titles/k_naguo.txt": "04d360dc4f29d1452870092ff2100760080621a8a79a4afd74333f5d30276b1e",
-    "history/titles/k_naneguo.txt": "b64ca4ae53a7bd32a67f043bbc3f3985d504673f16b3812cfb8eb78a1b323ee6",
-    "history/titles/k_nanlvguo.txt": "985f98c2d4aa0abb18a579898ad24c117198a8f3e5731314ca67da63970972d4",
+    "history/titles/k_naneguo.txt": "dffdfcc2a68e73012fc68df65eebf06f08c9c226d79479ca9ceac86888dff920",
+    "history/titles/k_nanlvguo.txt": "cd6a42c4649acd1f1abca08fa8b1b6824cbd49251908eb1d87f9613b9b2a5e28",
     "history/titles/k_nanshenguo.txt": "5f444c390f3aaa3bc6b096db8d6b4f3a6efb4dfb653f90ba604c72dc3ac18f77",
     "history/titles/k_nanyanguo.txt": "4d1de8d18b69c15594c60cb18c17181d1523e0ad341b4b13054a40999d00e591",
     "history/titles/k_nanzengguo.txt": "857a76db6851bd607879581628140f52faf8023506abfadcc4c5095626a25fb7",
@@ -533,12 +532,12 @@
     "history/titles/k_nifang.txt": "081feda82843376512d1cfbc7ee1b4ad5820aefa4f3ba0ae8e44695081526f79",
     "history/titles/k_niguo.txt": "ce16e2c9d4b84dd386b79d1ac882fc8b126bac40564a1f729787ed483c05b841",
     "history/titles/k_nuren.txt": "0d518aa7c839a16e167c748f54666d1ee7a83fc5f6f6cc2649858b6e747cb1f3",
-    "history/titles/k_pengguo.txt": "dfdf58d3e69aec39c9d63ba27316f65668a6029dc405d153189ddaf5ac9b7516",
+    "history/titles/k_pengguo.txt": "b1f62bb5c071b04f52bf4fe2cfc6ca7df791f00bc74e83ae83ffd6f5af608a39",
     "history/titles/k_pengguo1.txt": "7e0fe7efed533a1576c6baebcfb45205838a07f7d43334c4bcf3e88f7ba3cecf",
     "history/titles/k_pengguo2.txt": "0ffe4d360524db438615160382e9e8bb9391a08f4241e5a0e423e255bdba0e81",
     "history/titles/k_pengxirong.txt": "ae31ca024f5bc9eae1e617961f5fbe8271ca3c0276a4f8def42f92ef9b060d63",
     "history/titles/k_piguo.txt": "74d7e7e06c07ada930db90ab7acf09f6f98802fa6c4621cb6b926c35af344b9c",
-    "history/titles/k_puguo.txt": "08096ea5d49c4d158b380bc25ba688ee66d519cecb8dd70b63b4fed767a9cda9",
+    "history/titles/k_puguo.txt": "7f50dae41461354f8bed531ad1b42144586c0145471c5372000ec4de9cf360b9",
     "history/titles/k_qiangjiuru.txt": "a2214c13ec7fb2f9c3814cbe1e74b9622fd9b8b28b59ca4472a0c4358086cb25",
     "history/titles/k_qiguo.txt": "d156b4df30d590d81d6d19c601539cc22be761e0dbcde0b38e5d65348eeb72ce",
     "history/titles/k_qiguo1.txt": "3585db810cd386c2d641deddfc0108eccf2069c8ccc6e7b266e897ebeea8e2d1",
@@ -552,7 +551,7 @@
     "history/titles/k_quanrong1.txt": "863ff1222b6986b214fd2ebff747e3965e5d14d8b0f620dd0c76e244ea5f7d2a",
     "history/titles/k_quanshi.txt": "d94799dde8a49dfcb91a9ed7f7669fe2f854d052f8e12bc0670744a48707b36a",
     "history/titles/k_quefang.txt": "856b0b3350b573eea621e89e2ec0c3f442ed0bd12434ed024492b12f57db6021",
-    "history/titles/k_quguo.txt": "9696d172c095baedfbb7855b8c436b37315bc1cc0b5bfff4abfa6c61738bc541",
+    "history/titles/k_quguo.txt": "67f6efc25e21c41960090ef4a0755812b3bad637a32591cac009b8f55bfd340a",
     "history/titles/k_qunman.txt": "ccbba82511186d018c94fc204fa699370106fc3b35e7664d1b1acd81e66ad72f",
     "history/titles/k_qusou.txt": "30a2358c2a94f4a5993c175ee71a64755e8f0eec79ac6ddf7dbd489dd0545024",
     "history/titles/k_rangren.txt": "270180d03c13d20bc019b04dbb2e6a409d65f590e756a72d740d4f754734ea9a",
@@ -560,11 +559,11 @@
     "history/titles/k_raoguo.txt": "b26041228a3771a152c54ff75449d8d355bae575fb6d31253798b1c318b01a0d",
     "history/titles/k_renguo.txt": "a680b9998b2b5d560c3d47e58c93e25d4d7a1ce2d17ae3d0ddd645a7eb8b6ef8",
     "history/titles/k_rongguo.txt": "af3fa8a881c4edb62bbf7a658664eb715bc4e282a950976b6661dab771263834",
-    "history/titles/k_rongguo1.txt": "ae9a7cdb3b72c2f50ce4b58b48752867e76722e80d985177a4a208cfe42b2951",
+    "history/titles/k_rongguo1.txt": "668a4a695c9995535dbb3271c3f702a8805bf094c4edf615c166c40b04f8e45e",
     "history/titles/k_ruanguo.txt": "9d30e2ab1f4e3fb767447053a491205fd3c0efd9ccc9eb6462259ee19e64ebfa",
     "history/titles/k_ruguo.txt": "7d0ccd9137616f84583c9cd2095b2fce02f6f1b61d1d39769a34c176ba559f6a",
     "history/titles/k_ruiguo.txt": "80e93b05a3eff33731ec0aecd9095e07513b71649ecb1a200e9447814a8d98d3",
-    "history/titles/k_ruoguo.txt": "e19e9139ae715c99cf9ad27a0daa5fed1b7e68b047fa45ddf61b2b8b3601513d",
+    "history/titles/k_ruoguo.txt": "fa37e661411917c50e1bc8f4f2ccecc9187b4a1a9d8cf1f4ba68a53ceaf70a14",
     "history/titles/k_sanguo.txt": "a653ee6744bb4f11e61d374333308886da6656be154ebf04c85e10aa51e70cf1",
     "history/titles/k_shanguo.txt": "f99ec738784777f79b754db2914b683e3e583bfa8d60411054b455454aeef4d2",
     "history/titles/k_shanrong.txt": "2467b3e2d86dc29cd13e91d832478adca3f6e337d4dce75fa566562b1e40459d",
@@ -583,11 +582,11 @@
     "history/titles/k_shuliaoguo.txt": "5f8ddf47d95f1c58abb6279704db66adf2a95ec1735b1b99d78af15b90759f72",
     "history/titles/k_shulongguo.txt": "21036c6e182ad08e8255c3ddaf37e5e95a9fed5ad0a6332e1d517398e38f19ef",
     "history/titles/k_shuyongguo.txt": "b44442b80d6a329091aee0c29c72e0c23436b8219b498e2419ad9d1027823665",
-    "history/titles/k_siguo.txt": "cf31fccba4c2fc96506da88e58da1c1e71ed4c4575a62f940e3e49fd04ff333c",
+    "history/titles/k_siguo.txt": "98018b0108ff80e3059accaa8ad884086a97df5178f1c8c56f3822b75e115370",
     "history/titles/k_songguo.txt": "0d0a38a1b33e1c592e9b2b112d22d547c37392a950fbfec2c9db4fd68b3cd237",
     "history/titles/k_soumanguo.txt": "1b789dbcb87769c07132f00ca66388f82f092b79134b1b2a59035579e1064c70",
     "history/titles/k_suguo.txt": "523ede4c8a8f0b0300d11d69152717bc69712b5e3b907074906ffc10ed15efef",
-    "history/titles/k_suguo1.txt": "62dc71c4ef3b68f47c80bf9fecd4a32d4ca5eb65614f1ade7b6bdfa0d5ac01f4",
+    "history/titles/k_suguo1.txt": "2b6e7c4c9039fabea9dace21eb4c9ed09e20669ce300d62ae63122471c112083",
     "history/titles/k_suiguo.txt": "b9c57b4fa344dc4b292f41ff7027ec07f18a7d0cd99e824c1d1cca67be342dc4",
     "history/titles/k_suiguo1.txt": "0f0e484f61568377e877d2f2cfcba8fedd7bc2bbded99f7183f945302e9db4ea",
     "history/titles/k_tangguo.txt": "93963624886cc86dfb591d19d4ffe9b9cca98caaf9d51ec8f35d849b261e2e8e",
@@ -595,7 +594,7 @@
     "history/titles/k_tanguo1.txt": "741f9a516014b6e726c5f0bafec7d1d9698cb9c75393f985059226dc8c1eece0",
     "history/titles/k_tenguo.txt": "4748c3974199608de772c291137d2db24bd35f7d4a75e1f9a19503cbb6a7bdeb",
     "history/titles/k_tiaorong.txt": "68762de7ddc88ca361592d1139af5cd8518780551d81b12c2be0012e6c89578b",
-    "history/titles/k_tongguo.txt": "1a462df95961bb708b89ecae144630681fa1ba75ea6c353bb12a2ec8677a7d1c",
+    "history/titles/k_tongguo.txt": "a4b0e9d97990ec1a1924f526cc9a77febcbfb2415fb81337a2f728350a630efe",
     "history/titles/k_tongguo1.txt": "be3ed72a13457492834cf8f836fe823dd390c534bf950b9c90233a0350f575af",
     "history/titles/k_tongguo2.txt": "e6f85b93c1d661bed05ef441c3dc583bab2278a657855fa48d53fa32d3f21307",
     "history/titles/k_tuheguo.txt": "30a2358c2a94f4a5993c175ee71a64755e8f0eec79ac6ddf7dbd489dd0545024",
@@ -610,8 +609,8 @@
     "history/titles/k_wuzhi.txt": "c1c8990ff8e5198d942605dd531f32400d910eb5dde420ffa1bc9f1a98b4a67c",
     "history/titles/k_wuzhongguo.txt": "bb4406eb31593b7689348d012ec7682a3be5e108d053606d21b953c1c5044140",
     "history/titles/k_xiaguo.txt": "5b4c6609c3915a9993f2b0f34c6056eec986abcfd038f0055fc1f341c1afb747",
-    "history/titles/k_xiangguo.txt": "246bd225e7c359c507fa347caa108a8ebcb469ee13e3593f6dae825b9689bdd1",
-    "history/titles/k_xiangguo1.txt": "50e66a6f2bd4f4de3407a5ec2d2c246950d3d3967f2adffb6baf5fb6215f0d8d",
+    "history/titles/k_xiangguo.txt": "559bc1e3057712224cbc6666c5aff12104e9b026eea6881d69a3254ac5172e23",
+    "history/titles/k_xiangguo1.txt": "cf19137a0d5f6333a92103a469b838ab720e7d0d3c5f572682e990576537b1fc",
     "history/titles/k_xianguo.txt": "60bb3cda7f0cc84deb611a330e3f5254307e222218ce49a49508b9614aa8b0c2",
     "history/titles/k_xianyu.txt": "059aee26ab6540fa5cee3927858b7a574c47d78d2036a6b486bb6479e706cb9a",
     "history/titles/k_xiaoguo.txt": "ee4d3e8a8495fc598d2a0dd0efc2c2e30dc604949a6b241feb5e26548b294b59",
@@ -632,15 +631,15 @@
     "history/titles/k_xuguo1.txt": "f7e11be7b49eaf27d598943d7a0265a6affdf0f45da8624284792ddca1721151",
     "history/titles/k_xujuguo.txt": "cbf9c504c76a8dd863e869f73303fb0331ca7a889c70b2a548ead0f6bde74add",
     "history/titles/k_xunguo.txt": "489e3b331f817a8133c47401f4024bc4f58929673b5e14a6d5d5f94118ca0409",
-    "history/titles/k_xunguo1.txt": "c8caae8178112979a2bbb9d70056042d3c1cfe1f22e3083aec062d87b1741839",
-    "history/titles/k_xunguo2.txt": "dff856b0f9958613021ff73a3e08c2a59c148b7235baa04725010be7ea65f8d9",
+    "history/titles/k_xunguo1.txt": "de90f9ce7065cd17d968d0353ed369f3470b6094b24e3c441e8a4e0d78e3569f",
+    "history/titles/k_xunguo2.txt": "0a6b6ef13344cae310121bdc56c59636dd27d7332884fb0a59a1b3b14a2d6d54",
     "history/titles/k_xunguo_noble_family.txt": "7eece841c7122db30435bcbaa7c6facb9325750f8aab0ae2da81e9959199d6fe",
     "history/titles/k_xuyanrong.txt": "a332dec9b094ebf812d835f8fa2a53a58b9d720a2aa81336c7a254ccb6a4e765",
     "history/titles/k_yangguo.txt": "9db2f87673dc8338fd477b64428206fb2eb760a6cc4638d316af534740279f97",
-    "history/titles/k_yangguo1.txt": "892c157e04884e0a8320463407a1028778266cad27225717e894d56bda5b8f35",
+    "history/titles/k_yangguo1.txt": "8c0654e289a016337d220303b7a5d5b5932e6cdd16bfe6979d4e65e6bc51575e",
     "history/titles/k_yangguo2.txt": "7e9daef11ae3a9d480661e0fdfade1336e6d0036234dae4eebddf803b0b6f66c",
     "history/titles/k_yangrong.txt": "c452319454c90870626ce5bd6e7157e94f2647cd2d51c7ae9b0a354bfddf50ad",
-    "history/titles/k_yanguo.txt": "c113b786ce49025a29cf276d8dfb58cc666d06547175df7490e40aa9c24737ee",
+    "history/titles/k_yanguo.txt": "ca3031e036b391003dc81ff3c502bcf5a1bee029caab2846af9a4c8cdcec7c02",
     "history/titles/k_yanguo1.txt": "c6702c8f8cf251a7b729288a1125c8a7b10110c3f2bdbaf35e7a6690a256a005",
     "history/titles/k_yanguo2.txt": "3688417df187cdf15200507c2987eb1be380faccae61b42fbfea6e896aa4b4e6",
     "history/titles/k_yanjingrong.txt": "fe4260bf121bbabb50f7fa24794e6d1a2addcfb3fe00d8b9882aa11a018ad0a4",
@@ -649,7 +648,7 @@
     "history/titles/k_yiguo1.txt": "8d0d0e46cd18fcdcb3221d96418756910184241b56bdb31f8789525e825590e7",
     "history/titles/k_yihu.txt": "3bb5b85517c4e43fe2864cf389f531ae5a6f2a3592058b8b7214712c237fbc77",
     "history/titles/k_yilv.txt": "30a2358c2a94f4a5993c175ee71a64755e8f0eec79ac6ddf7dbd489dd0545024",
-    "history/titles/k_yingguo.txt": "0124d850c6c2e999244bfdf8e52cc5db38280585cd7b1bfff90a7f219c96d48a",
+    "history/titles/k_yingguo.txt": "96862d5db9d97fbc7a435a3280fb7bb83c2f40a149af38dfa276f5b83f34cbdf",
     "history/titles/k_yingguo1.txt": "9f0875db8e4e3ed7ececb5258bc9a99c43c0c8b808bfab211578fe988ed01102",
     "history/titles/k_yinguo.txt": "0bee1e505952eaedf440d625ad02130057941d54b8bc4e59c7981a48f49ba551",
     "history/titles/k_yinguo1.txt": "5e3ca9f8a187e456d447668d1fd3ff4b65839191500cbe5d446797ff913502bd",
@@ -660,7 +659,7 @@
     "history/titles/k_yongguo.txt": "5a3655fbcfbaf43fb10b09fc8662cc2630953dcc1250aa9c0587e64d9b57a98e",
     "history/titles/k_yongguo1.txt": "a6d21893814366b793f8e86b2fbe89b6d578405c3b176399f1f6a2638a0677db",
     "history/titles/k_youguo.txt": "30c7191b24f75cbf75e262c87467e19abfff5f4d3b5886bb11c00998546d38e4",
-    "history/titles/k_youguo1.txt": "c73c7551f3c6fc799c1d31542c6203c9480a68deefc2bb1a2384b0bb023fe3a1",
+    "history/titles/k_youguo1.txt": "895f81afaf459dec7d5052f8f738a66887d688e43035eef37b597b1bd29394e2",
     "history/titles/k_yuanguo.txt": "2fdb528dff5db2db8de4517826934374df429231f3731439192c72edce29000e",
     "history/titles/k_yuanguo1.txt": "988d199e0f079b0f516c42de2e8ba7dc29345210282b402095175550c84254cf",
     "history/titles/k_yueguo.txt": "810a0d27079b9a204af55f8f0f6ccaec4860e8257a229c55cb1e9faa2799c97d",
@@ -668,7 +667,7 @@
     "history/titles/k_yuguo1.txt": "e47305d9dd7ed53052693250c3915db594c56bc745f9d9a55f4d85b6317ad50e",
     "history/titles/k_yuguo2.txt": "16cdce0b290df3076f127a9a0b5cbea58063049e6feb19bd3e105bcf21350f08",
     "history/titles/k_yuguo3.txt": "c0b79e0c0e55be22593b2cd2fa8e108420eada832d4aac7235960818deed43c0",
-    "history/titles/k_yunguo.txt": "12b2d6eb413a52a5707d8d8daa5cafb04700b32c7e84283d01dc90e5d4ef6897",
+    "history/titles/k_yunguo.txt": "3575e848c62916d4c8b051dbb3b77868182fb9f613192501d560b2b25d33d32b",
     "history/titles/k_yuren.txt": "30a2358c2a94f4a5993c175ee71a64755e8f0eec79ac6ddf7dbd489dd0545024",
     "history/titles/k_yushanguo.txt": "30a2358c2a94f4a5993c175ee71a64755e8f0eec79ac6ddf7dbd489dd0545024",
     "history/titles/k_yushi.txt": "30a2358c2a94f4a5993c175ee71a64755e8f0eec79ac6ddf7dbd489dd0545024",
@@ -678,28 +677,28 @@
     "history/titles/k_zanqiguo.txt": "30a2358c2a94f4a5993c175ee71a64755e8f0eec79ac6ddf7dbd489dd0545024",
     "history/titles/k_zengguo.txt": "1924c454f0b531027bbe529b0dc396d3e227b9387a2583c8e06f023ba1f4864d",
     "history/titles/k_zengguo1.txt": "0f43df5c9a50bc75b87195bdefe7f0278c52ebcc827a0697638274b9aaeef300",
-    "history/titles/k_zhangguo.txt": "716185cf77f6879d75d5780139345b016a785781d4c3b20bfba5077815a5ef47",
+    "history/titles/k_zhangguo.txt": "439b05964087aa8afa57a9636e2dd423f134fdf5bcf3b103f4052c01230d3661",
     "history/titles/k_zhanguo1.txt": "896dcb65af7c2ae196b136a4de30f7edcfc154c4327bf1b9fca30345396a58ce",
-    "history/titles/k_zhaoguo.txt": "c11e505cfaabf75be97f050f20cff4ff3b8280b26db449900f60c5b07d77ae12",
+    "history/titles/k_zhaoguo.txt": "03226e9a385fd5fc2b7273a07a5a30bf1906756790c3d88e9c03a9ad5e6abe1d",
     "history/titles/k_zhenfanguo.txt": "30a2358c2a94f4a5993c175ee71a64755e8f0eec79ac6ddf7dbd489dd0545024",
     "history/titles/k_zhengguo.txt": "36590da01754b779c0b4328bb32ef62c72a6c20708723d161d93f6c28b0c843f",
-    "history/titles/k_zhenguo.txt": "b02be55cd31b1d33318d009a6ae2ab3b55173d97c1ec4e2f28d49a2af1e29172",
+    "history/titles/k_zhenguo.txt": "a55d4273887c1273a65fa00b7c734ae2135a19b505c4fe576489efe0d845b17b",
     "history/titles/k_zhenjianguo.txt": "30a2358c2a94f4a5993c175ee71a64755e8f0eec79ac6ddf7dbd489dd0545024",
     "history/titles/k_zhongliguo.txt": "2336a3c62b9b038297a83679e2b5671c91489e893ddc108633f52ce4c5619b57",
     "history/titles/k_zhongwuguo.txt": "1ba53f71cdf46ee4fd1c81b8e3b1c27b61a2617e42c55c203c1706178bb077f0",
     "history/titles/k_zhoufangguo.txt": "30a2358c2a94f4a5993c175ee71a64755e8f0eec79ac6ddf7dbd489dd0545024",
-    "history/titles/k_zhouguo.txt": "8c6e70de19a908400f3973c824e30df615a0beabf3bcb0fba1a2d88f28fb69bd",
-    "history/titles/k_zhouguo1.txt": "01bd393f7a14134acfee003fbd9722c908ef939f8970c8b86f1a96dbdbd79b75",
+    "history/titles/k_zhouguo.txt": "0d1afcc6e14e5b90156a7e15a553cbbcd3ca398ab765280aa13cef9eea16f72e",
+    "history/titles/k_zhouguo1.txt": "fbdee5d65840fd6a6f6da5cac7a9c28cbbcc1eb8a071ff6686da48f2a40e73a2",
     "history/titles/k_zhouguo2.txt": "11eb0707e2e25d2d7dae3396243a10a45ea96d3c522cf82c1d057b60b1680cb6",
-    "history/titles/k_zhouguo3.txt": "961bc98b50bccfad80afebf17cf1f02f71d07e28345ee9a05c1b12739973f9a4",
-    "history/titles/k_zhouguo4.txt": "5862555795e22c0063d4756aa60a0519a3446f1cfdcc5a59086713edd4810c47",
+    "history/titles/k_zhouguo3.txt": "8c9ade38c9dacd04df3a4b189e5abb1d79c045a0a32b6a7b4d34ea2d1ee04eb8",
+    "history/titles/k_zhouguo4.txt": "dbe7e216726ef5ccf135f5a632390bef30f31105d9a41ce34d583603f5b01ab3",
     "history/titles/k_zhouhuguo.txt": "30a2358c2a94f4a5993c175ee71a64755e8f0eec79ac6ddf7dbd489dd0545024",
     "history/titles/k_zhoulaiguo.txt": "1462d764b85fd29b150bace0ebfd0fb4e1fd74bb354702397c49c9ce28aca9d5",
     "history/titles/k_zhoutou.txt": "30a2358c2a94f4a5993c175ee71a64755e8f0eec79ac6ddf7dbd489dd0545024",
     "history/titles/k_zhuanguo.txt": "a8d9089675c4428baa627dbd2b3588b234bc51008faf7a3e6b7afaca1c465a45",
     "history/titles/k_zhuanyuguo.txt": "f8d1f73258a3e6efc246b9639bd6c7daab780768028c79c384c77557419a9b48",
     "history/titles/k_zhuguo.txt": "1047d93a3bb3c0dc3682117183a8d607301bcc64acd33e9c4d4f0ec3c87b5f5e",
-    "history/titles/k_zhuguo1.txt": "938f1e9b566762d9f09af588eabf2e4890359b4c6c3d9bf54a6761f5e7add685",
+    "history/titles/k_zhuguo1.txt": "fda967d2381221a201a95ed974d4cf38955aca55c67894a4caed4e681a9cab8f",
     "history/titles/k_zhuguo2.txt": "ab3b34212c870993de21f6c9e58e917cd93c16178d13c1e6fcf53d9c232ec6f6",
     "history/titles/k_zhuguo3.txt": "6d36d8cf2332d477a80fb6b0d3466c0fc3943876cee8de785ab9b8e0b29b998c",
     "history/titles/k_zhuqiguo.txt": "1e0dc889658e7d0d7357c9d4a740085f5f1be5de25635595b69e8cfc7407e09e",
@@ -709,7 +708,7 @@
     "history/titles/k_zuoduguo.txt": "30a2358c2a94f4a5993c175ee71a64755e8f0eec79ac6ddf7dbd489dd0545024",
     "history/titles/k_zuoguo.txt": "f0bd7b4e84662d799cba03da41c41ec6a91ff7f67767ae1aa6ee0a396baf8cb2",
     "history/titles/kaiguo_noble_family.txt": "f274527ba94b74bc561d873402c9e05fd85a3afb9317051e22523f3d4f985d71",
-    "history/titles/kanguo_noble_family.txt": "c49d174f8196df921990eae04ae6bb2fd4f341478c8efbeec5f3dcc0f1539a6e",
+    "history/titles/kanguo_noble_family.txt": "0e693badc85624cb8854daf9af394c1fc30a977bd93811d3850d29801e059938",
     "history/titles/kuaiguo_noble_family.txt": "aa4ed33eae538c9eaf490ffce2fa4945d33f209409793a409c38e0d86e75528b",
     "history/titles/kuangguo_noble_family.txt": "34e04724807ebffed15d0d9e1d4b34c021faee98788ef092118e6c774ad47bdf",
     "history/titles/kuiguo_noble_family.txt": "e4b87d386e8dae0ccbaa8472d71e964cdee9891f0be06bd6edbfb84f0eb41fcd",
@@ -718,7 +717,7 @@
     "history/titles/languo_noble_family.txt": "0cc7fa15d167af422c6609921ce2c4ebb25ff26b90948240cb77d4706b4ca8d5",
     "history/titles/liangguo_noble_family.txt": "0f95afa059fb8d980d7b93bea4efb65af74ca9d1e336c95682152f73a0e1b064",
     "history/titles/liaoguo1_noble_family.txt": "4d59e9d144388f32463e035a291d2d26efba6079d960fbc3fce08c1c61198a57",
-    "history/titles/liaoguo_noble_family.txt": "16a061baa3bad12d3aba9a75b8c74f917f86eac7355061adb55ccf6b0da53aaa",
+    "history/titles/liaoguo_noble_family.txt": "7df49365455bb615bf8292c92cf4640d2c7fe5ec21980dfffb4854487bf32887",
     "history/titles/liguo1_noble_family.txt": "31bf3368d202fecaa3290adce439ba9be3cc51f55cf9a526efd9439cf187dfd7",
     "history/titles/liguo2_noble_family.txt": "839791938ade5c58c63ca7bd968fdf9a57f543811c934cb1090d3f16875729bd",
     "history/titles/liguo_noble_family.txt": "25f1c2781bafb4fdd2df96a20bc5f10e89d02013bc8b4b0a143bc851dd9defb3",
@@ -726,12 +725,12 @@
     "history/titles/linguo_noble_family.txt": "389e33c3013e02a8afd2af97f1f820342340bcf392c94e4de5cebbda9f8c3109",
     "history/titles/liuguo1_noble_family.txt": "ebcdea02f9a1804f6f23fcd5643dfb63adae2d3753f2638209e2b7d4477aba82",
     "history/titles/liuguo_noble_family.txt": "0d1672ad902a8b349ca635d313add5ea0e4afb1c92318a341e766781756fd76d",
-    "history/titles/luguo1_noble_family.txt": "e7aae49a71be4195c9e0ab38f6de329c48924107056f80803dd1111f471bac76",
+    "history/titles/luguo1_noble_family.txt": "7eb1e652090868be0f9c3044ba688743087be1c90ffca3d19042f0b8f95503f0",
     "history/titles/luguo2_noble_family.txt": "25385e6757f6893c05b0afb4d05ab5b77dfdc02a79c0fe2914e7b1ec8c2df8b9",
     "history/titles/luguo_noble_family.txt": "eda1d9308f9daace113560423acaf0b242c1d6735c9cb4ef82190020787bfa4d",
-    "history/titles/luoguo_noble_family.txt": "0db7053d28b9dcb20bc006ca8c7a78b912d3fb00524523c135e24a9594cee2a5",
+    "history/titles/luoguo_noble_family.txt": "58b51966b78b980e3bbb5f21bccff645da1e65aaca9042e4e25b9904d28e8527",
     "history/titles/lvguo_noble_family.txt": "8c99c45557c43889d89b47a0096184019b4cf9a4bced6cf2ebf3fe561c1f6aa6",
-    "history/titles/mangguo_noble_family.txt": "53092d2b5ab5ee00b86cf71cbfd0e34567562a8797fade90fceaad4bb6adc553",
+    "history/titles/mangguo_noble_family.txt": "a0b1b534c5c89964c62126ed3c2b15ea3a3de7f911990d91d1fceacc9ad62588",
     "history/titles/maoguo1_noble_family.txt": "4723496423487b0c447fd51403e2843814356321752c918ef814b19580d4cac1",
     "history/titles/maoguo_noble_family.txt": "3a45c1ae5a266e82c49d8f4c44747cc5925eac6fdf9c36cb677471e47b5c1fd6",
     "history/titles/meiguo_noble_family.txt": "77387b544bd9f840ce7553d07de51f615607164834cb814e9dd3bf54ec18a4e7",
@@ -740,8 +739,8 @@
     "history/titles/miguo_noble_family.txt": "c79d26313c0ef737d5237eec82e1127521f8d9e0dc1be566905ed246c3812fa6",
     "history/titles/moguo_noble_family.txt": "d5c3114c2b9392584c57334c3a34c311172781d25310621d459022b2dce83d25",
     "history/titles/mouguo_noble_family.txt": "5df41f56f8beb6a81f32cf4e6d811f2c37ef89f155d6e6580bee94f9b08718f1",
-    "history/titles/naneguo_noble_family.txt": "e0cd13782637cd6ed8f43db8ed0ab79299fba22acf1550f6dca5f47bc8b7612f",
-    "history/titles/nanlvguo_noble_family.txt": "230e0667bc8c16a005490ba3a93f5a9dd6e8d7ad67d886bc069511c528be4caa",
+    "history/titles/naneguo_noble_family.txt": "630142ee6eabe38bbb9f3a923ad0ec8f3d46e52b6d0bf1ded47175ceee91369c",
+    "history/titles/nanlvguo_noble_family.txt": "48716fde6682231e4419648a128e622c3287b997600feba723abde7f39e7b4ae",
     "history/titles/nanshenguo_noble_family.txt": "9b9b5ba332224651c1f6708acc4696f14749d7f08186401fb52e7fdbef8a0866",
     "history/titles/nanyanguo_noble_family.txt": "911919968f16ca2698ce6802cf80425e83ec8584ae9e2b590004b56f082553c2",
     "history/titles/nanzengguo_noble_family.txt": "7ad38db8e06d9af5a6ac0843a4175fc2365a0e7b7fe5364bbe1e9d20c2c54ce6",
@@ -750,14 +749,14 @@
     "history/titles/niguo_noble_family.txt": "d00a171b599123dd61f2588aaad0e5b13c5cc4e0963ece004c48eb4386654096",
     "history/titles/pengguo1_noble_family.txt": "29cba95111f1f0c437dbeb83471a5329eff3f55c8765e7a580e48075ebc54904",
     "history/titles/pengguo2_noble_family.txt": "14836f403367cb6f8baaa85a1eb26d0fad5ba7e2e4a8c3084c66492ef6d1dd81",
-    "history/titles/pengguo_noble_family.txt": "b329b75bc096777a863eddc02c474cc1fef327c45973785b61b968b648c5f698",
+    "history/titles/pengguo_noble_family.txt": "6c4d5b5d2afac180c62b253e277c114ecec052e02fd1d834f8699e61420579b2",
     "history/titles/piguo_noble_family.txt": "c747ab394cad6b9706e5df41f8d39fd6353f5c8f7c9f7bc4f26bc44709f90ca5",
     "history/titles/qiguo1_noble_family.txt": "20204d3a4b548b7ddee55431309baa0434c91881dd03f8e644ab2fa8aad75935",
     "history/titles/qiguo_noble_family.txt": "cb600f246651e1a8409937a607128d9d3aab687505b000a970c27d8010f1ac81",
     "history/titles/qinguo1_noble_family.txt": "17572a4a01f3dd395eee2b3e834d12b46f52745b0321ffb08085de102cf24d62",
     "history/titles/qinguo_noble_family.txt": "46be4ade061b186862277cd97f4c40ed39f3e5eecbaf7776ab9972ebf77baad7",
     "history/titles/quanguo_noble_family.txt": "0dd2d1bd9dec68f15a42c99ac820a1c5e81f928bf13da85c03b0f11ad7bf0882",
-    "history/titles/quguo_noble_family.txt": "943ed167f0e60b11aaa67e3a63f4115556fdf9a5ed2f2f2b46023814fef6765e",
+    "history/titles/quguo_noble_family.txt": "40741e058e626bec9d7e4e3c0f1a4d7bc4193120f000c495a6480c847589f1ad",
     "history/titles/raoguo_noble_family.txt": "5e4ff4541ef51cd0d84559d9f60f4ba388a055deba98dc0a375822b7cffc5fd5",
     "history/titles/renguo_noble_family.txt": "befbc6e197857317cce02de97876741b86032012f451b41987b05f253226ae50",
     "history/titles/rongguo1_noble_family.txt": "1e9872e27c643c82abfc2e9e7982d943b06e794337a815e202e8a7734f5110c2",
@@ -782,9 +781,9 @@
     "history/titles/shuliaoguo_noble_family.txt": "240a2e5239a8d4fafd1b340c523148e0e280836248d3cc7cc15b288af7823991",
     "history/titles/shulongguo_noble_family.txt": "f420f722a56cd1d1a9c6d148a4e9e61da82c2bb32eba2bc816b49f21ef82527c",
     "history/titles/shuyongguo_noble_family.txt": "eae307af7edea115f3b2083fd13726ff5c3daf9b25c41f906992a408ba55abdb",
-    "history/titles/siguo_noble_family.txt": "ad86461b7a7a4eaacaa8917c6c8c0358e8edb5810546ec2201cfed00431ba6cf",
+    "history/titles/siguo_noble_family.txt": "c5b4cd2fcfb72e3d0c242c550bc7b727faded0b94ec3fde7bcfe1bf44c05b243",
     "history/titles/songguo_noble_family.txt": "fae34381c85119db2143c465d2d69d19aab66327bbb0e0cb0c8e6625effa4a82",
-    "history/titles/suguo1_noble_family.txt": "37b1a6a4464eca39ebe9504586bdaefc0fe3e2cb4f1a12028da40d21b6e1788c",
+    "history/titles/suguo1_noble_family.txt": "c126ca988e85ab22495feec18e0720c3b6356ef47195bb6c7c0d5b3f7264a00f",
     "history/titles/suguo_noble_family.txt": "85167ac3fd607ba54b61f95fc99d8457907450cd55cf2aa38ff60f14c31c2dc4",
     "history/titles/suiguo1_noble_family.txt": "bf7579903f569ab290ae7ab0a2273bd25208393296c6e43bd74ed557e63435ea",
     "history/titles/suiguo_noble_family.txt": "e25949a19c3f289cf195da1b675029926fa3a4aae2579fe2960477e6c90bed49",
@@ -794,15 +793,15 @@
     "history/titles/tenguo_noble_family.txt": "c7eeda31e48de91062e92517d68731251cce6ab7a4dc8da2df50c51dc638e5ee",
     "history/titles/tongguo1_noble_family.txt": "bc5bf526eae2d02f15884e16451aaddc012f6418b198280d8911ff859edab0b8",
     "history/titles/tongguo2_noble_family.txt": "e4d34b1b7a2fb6e668139cc63b493cf08cc615829db1d8fb817e6af562f909ea",
-    "history/titles/tongguo_noble_family.txt": "a77f13506e6f60fd24e89c5556980a12f977b1a63dbe3ecd17658b9d6443738b",
+    "history/titles/tongguo_noble_family.txt": "d0a95e8e417a19a032c1a81c58f85a6168b53a1675d0fd97d917432422857a4d",
     "history/titles/wanguo_noble_family.txt": "527e0cf6711c21c931c050bf29f102e4957ebda4c4e4540c5d7b90e136015ae6",
     "history/titles/weiguo1_noble_family.txt": "ce2d008bbc6ca2b6b61309a6adf12b54115553072391ff11e72e857fc736f6e0",
     "history/titles/weiguo_noble_family.txt": "b8a0cf94edc7edd3106f1713f7b9a08ffbf42d6fbff71bbb4d2ae5f593fb53bd",
     "history/titles/wuguo_noble_family.txt": "f4ed774d0e90c61ba2cc505ca8f26ebaccfd2b2e3e9cbc274889c6573a4a58ee",
     "history/titles/wuluoguo_noble_family.txt": "a9645c241f1d45c6748fbd0dfb1ab62dd470a502c5e719b6885d2b263bf6bcdc",
     "history/titles/xiaguo_noble_family.txt": "cb8d1563a918c76fa2c95712ab40542bdaf050b7f80e5c9c4b2dda066a9eb41f",
-    "history/titles/xiangguo1_noble_family.txt": "5ae4e06553861f5c4bd15eed367c327c570d92864aa3f70a4106804c7e7b1c6a",
-    "history/titles/xiangguo_noble_family.txt": "3a1750bbc898af4ab308941353c940724ea58ba64f4fd9e30ba59590c053eb9b",
+    "history/titles/xiangguo1_noble_family.txt": "ad005d6e7cbe3733ad58d8bcc7feb039332e7d19eac151abda584a0b5f7b9e81",
+    "history/titles/xiangguo_noble_family.txt": "3e14c8570bcfbefd6c0222e844cac0f807d431740e85e3d73aa23ade3e8275f7",
     "history/titles/xianguo_noble_family.txt": "39f0f8803e926350e4fab633167d627921b89a913d03c4b1444ebc55470729d5",
     "history/titles/xiaoguo_noble_family.txt": "31e96264f325e8f3d56bbf222dc0d6b3e8e76a4843c884bbee961740dbb8d610",
     "history/titles/xiaoguoguo_noble_family.txt": "a6b724a5eef829fc29886773f23662c7b024112acab74fa4e36911899339d5b4",
@@ -813,24 +812,24 @@
     "history/titles/xuguo1_noble_family.txt": "9430c5f0124c82b54ff0cf5750dfcce9923e5a383826e995aabe5f37ee2e05f7",
     "history/titles/xuguo_noble_family.txt": "38a8145443eb5d866933eab2fb98b85cd816b6ff85f0901b66a7f0ee66f45aff",
     "history/titles/xujuguo_noble_family.txt": "8ca547076b82a700113be363ccbaf2e7e5548f47a65516a60a09d4b19bde02b2",
-    "history/titles/xunguo1_noble_family.txt": "95232ecb7f39fe0aa77c13f83256b58193d95a3f89b7a1c123a83a3d53cd1c64",
-    "history/titles/xunguo2_noble_family.txt": "7138a2db7f4e98fdd80006a7b38a0552e24821cb2cf44c236b41834afdb4c32b",
-    "history/titles/yangguo1_noble_family.txt": "7bbebffb93ba9f37e2e4e7e2d74c6926fbf3bec6b6b73d3de39f700bf347b736",
+    "history/titles/xunguo1_noble_family.txt": "cf9a5a7e4da62d8383bbf82d9e189f22341750c64cfb07cfed126c73d0feadf4",
+    "history/titles/xunguo2_noble_family.txt": "e5adaf6db3666087a69da005e1be8c7c6da51e55c877eca13fe56f3d03acaf57",
+    "history/titles/yangguo1_noble_family.txt": "1a7b41b6988b9bfd2cb5bdca76e025bb25ba8a8731fa1918471aa0fcf65161f1",
     "history/titles/yangguo2_noble_family.txt": "f88bd90c103dd00fecd57e9ecd68737e421d24fd8997d36605136d7a465abec5",
     "history/titles/yangguo_noble_family.txt": "18e502ec67641cdd5fbd81a96cc3e2fdc8857811f90d50ce54405ee595dfa1a7",
     "history/titles/yanguo1_noble_family.txt": "6b7430e947072335ad4ae848c05c6f457234ae1c93df399fe922cb629344a82b",
     "history/titles/yanguo2_noble_family.txt": "005440db2bac2f52f293da8d1d211550676b8054a310d4707513f0a3a132efbf",
-    "history/titles/yanguo_noble_family.txt": "01cf5b3b8e867f36ac40061f03cd291aaee8d29a3ecbbb22d810d2df0da63876",
+    "history/titles/yanguo_noble_family.txt": "26c1fb26798669f20af7a6458dadae9aeb5109548d225d87280f1163600557cc",
     "history/titles/yeguo_noble_family.txt": "6b58212d0a2d0e4ec2cab27b581575367ddca3976c70a71127c6a1611f32cfb1",
     "history/titles/yiguo1_noble_family.txt": "595746ae5504112536267247c5eeff97f135512e960d7f50faa8aee8c9dfe24a",
     "history/titles/yiguo_noble_family.txt": "599c193085ce7cfb56e04c4b34f8b672bdc108d26b3109e1bbd0c47a3939e35a",
     "history/titles/yingguo1_noble_family.txt": "3501850255d8e53a1b27cba32101fe4cc42891ed37ce4f0fc0a15b0950530909",
-    "history/titles/yingguo_noble_family.txt": "31037d1775feb8d80917283ea9837821d8d781832df65edd74680bc8237d20f1",
+    "history/titles/yingguo_noble_family.txt": "03b89a79d40c07d0c1d8af473b7d6862576e01c23410dd8a4031ade048c019ff",
     "history/titles/yinguo1_noble_family.txt": "0398cfe62aaf900e69d50ae56eb508ef8b6487da227415cb9f122c6b152defc4",
     "history/titles/yinguo_noble_family.txt": "ea96fb9cbd654b9695b809debe48518aa9409ef74d29a3399b401f5fbaa69349",
     "history/titles/yongguo1_noble_family.txt": "437a16263fcc018652ca67a82adfcf78f8d9a414dd4d9ca654d2ed8b20de5123",
     "history/titles/yongguo_noble_family.txt": "97043e8a8e2ba0653dd48c988443192e61c88cd9b14385ba264837755a7ec653",
-    "history/titles/youguo1_noble_family.txt": "a8db6b9220776b71a8b5e3401855e14530f456fa9d4ef4e2deeaceca964bba27",
+    "history/titles/youguo1_noble_family.txt": "34c2baa1f6a74895004e3b014a99bc4dbcf543d38c91379980b0f104e0e825d5",
     "history/titles/youguo_noble_family.txt": "d3081a733f78fe7760c1a33db6b8d16f9c8ac7481ede4e6c3e35fa42a6edd0ad",
     "history/titles/yuanguo1_noble_family.txt": "9dd38c9f8cf49ab56b2cd70d9c156f1ddb96193031742337dcdfcd91e50d60a8",
     "history/titles/yuanguo_noble_family.txt": "9555d61f3c0dddca71c6817f9a62892063931e789d44a36049647abaec471c24",
@@ -839,27 +838,27 @@
     "history/titles/yuguo2_noble_family.txt": "35e4af581682149a0df84af989f97e44524cceaa517f6319b5724879ea33b1df",
     "history/titles/yuguo3_noble_family.txt": "9e30c75147dc0a4e606b99bac22b9ab77e050c26db515e3df095d8cffe6f9b9c",
     "history/titles/yuguo_noble_family.txt": "81af4706d5fd619e7ae68f958fafd92d06b5d4a331cde9196f8b2e839f186520",
-    "history/titles/yunguo_noble_family.txt": "85fab6b6f02caf9aaf8a960f3006718fb450603f55c3dc9d432a57b7928c9d8e",
+    "history/titles/yunguo_noble_family.txt": "6485201a557caa845132e033fba877078eeb4b0e1ebedc8f1871d90fda3b90ca",
     "history/titles/yuyuqiuguo_noble_family.txt": "21bcf5d7daab4bd32860d96020825ef9f1168b70431c980476cb1ee03821b4e7",
     "history/titles/zengguo1_noble_family.txt": "f934cf3d0efcdbe28b907ed03723f1990077012ba5a89db5ef5ea79bfec5070b",
     "history/titles/zengguo_noble_family.txt": "d55441500e4d9e59d11fd38f31998aee402fb34928398b527d033332242a3cf1",
-    "history/titles/zhangguo_noble_family.txt": "c2a17279d768a5ca977e5f4c4f4c0c9dc27975517a5d1ff1fe9b1dcbf92dad9f",
+    "history/titles/zhangguo_noble_family.txt": "80b5b4c1601c4493cf23bc47be7701a8c2ef3ab528daa1301f14585e68141c13",
     "history/titles/zhanguo1_noble_family.txt": "f58146bfd688663b83e70a15e78f2dc7d8bac4179a4088eb1fd8dff4e51aae00",
-    "history/titles/zhaoguo_noble_family.txt": "0256a8d0162072632a1eb869511a3f63d665f9b6faafdd4da09ced32bf5fb787",
+    "history/titles/zhaoguo_noble_family.txt": "b2dc164eade259c2c25a3ab531595da86600f2a5ad9983683de26a7436ba01a8",
     "history/titles/zhengguo_noble_family.txt": "56ac316f7b0932591d765efbb6bd30ea02e71fbaae23204e0d61b231a39e0247",
-    "history/titles/zhenguo_noble_family.txt": "36d2b924bc1cdfcccbd854740345280aeb8ce11c19b0d5b7c9965bab63f051b5",
+    "history/titles/zhenguo_noble_family.txt": "f13e4f5a7002a7c4bcdac6ad538ce47e695513f701802a0b8cc4e921b0c826e5",
     "history/titles/zhongliguo_noble_family.txt": "45f8642599ff1286efe07780e20c43164063f2e244ab6f589eec82f0962e3326",
     "history/titles/zhongwuguo_noble_family.txt": "9143f58693d47e23baf578603e086302e0bbb08325be895bbc8071b51aca93f4",
-    "history/titles/zhouguo1_noble_family.txt": "ef9fbbddf5b09b350a9b9b7b99f0d6456e492200fccc941b1196b18b2b85bf92",
-    "history/titles/zhouguo4_noble_family.txt": "27ee350b343c35fe99078b43dd5de8c9df6e7f15a33c7d731355362396ac86f5",
-    "history/titles/zhouguo_noble_family.txt": "1efe2cd087c68fa10a5bc0955f6a1c7075b544289fa507e4602a19478708f290",
+    "history/titles/zhouguo1_noble_family.txt": "2d0b28def2ae30792a4984b21806b8b5e46af2caa8f5ef14bf1b07a99b04243c",
+    "history/titles/zhouguo4_noble_family.txt": "ef2b693304e776c43a21a4e100d1197e719fba387edf52f500a49e0758d5f2de",
+    "history/titles/zhouguo_noble_family.txt": "e5489f5fa21c186d824626419822fc312279c50a7d9c2b2d4080fbd6cad0a0c8",
     "history/titles/zhoulaiguo_noble_family.txt": "91555d3ca4abc2859b1bb5509d3e2390329f7054986308a184648a0382997e8b",
     "history/titles/zhuanguo_noble_family.txt": "350f0a9a52cc46c4d535885e13d6e659edf2689803115a45383a780b85297d7e",
     "history/titles/zhuanyuguo_noble_family.txt": "9b5ef341890fe670ff302d50f9bae80dacce25a35a2e6a82965e803b4fa142a1",
-    "history/titles/zhuguo1_noble_family.txt": "859eae9e9d223f0eb0544e7ca1602302998ac5eb845d5f765f6e93fb401d10c7",
+    "history/titles/zhuguo1_noble_family.txt": "fb4cccb2c0ab58c9f8ce2294f2b94b3052ddb1693d3f10ccfbd6a406f5bb0f2f",
     "history/titles/zhuguo2_noble_family.txt": "76accd4fead8c14ffcb2947da22dad6b4995449c55b517634d160b3a20e5c661",
     "history/titles/zhuguo3_noble_family.txt": "5b2c28750c5935018195ad5cab672d247b3773518dec4fa395f8317eff20d007",
-    "history/titles/zhuguo_noble_family.txt": "36415f3ebd6b5992739627af4809283f7ca0d92534049472f92f01c6b797d970",
+    "history/titles/zhuguo_noble_family.txt": "276bc539e0cf3334b49f9cca12bf0fafbce10d451a3c92678704ecd82c13c9eb",
     "history/titles/zhuqiguo_noble_family.txt": "a74091583817c4066ae102e0f3d27265b359a173d8216101377e83a43f60f120",
     "history/titles/zongguo_noble_family.txt": "a0a17edd3cdd78b1c21fcf72d5791c4fb82266a03319b0961cd56cd4a1605666",
     "history/titles/zuoguo_noble_family.txt": "6327a158ad1a013ad1b212b3e624631427d4da6a1fa637224b7560957759c52f",
@@ -867,6 +866,7 @@
     "localization/simp_chinese/DM_to_SG_story_cycle_l_simp_chinese.yml": "5c14ada379c205c7f0d5a34a575009b206f1251018d974d459e00d2500c0b487",
     "localization/simp_chinese/buildings/dm_special_buildings_l_simp_chinese.yml": "01df315a8b0d90ec18b57e24ca180148791e92e2ae04a3b75b0db8848633f06a",
     "localization/simp_chinese/buildings_l_simp_chinese.yml": "43f110dd271a32f94211281a335e12cce74e75b69d390be7245d66b7c92e6826",
+    "localization/simp_chinese/cq636_domains_l_simp_chinese.yml": "69a49fdec91659c9e5094364f0daafb579649c8aa8970ee7310897db445126f5",
     "localization/simp_chinese/cq_636_kin_l_simp_chinese.yml": "bf8bacc08322ccb79bd221713319c88cb75daa53323c96580b5ac5f5b741d9fe",
     "localization/simp_chinese/cq_636_l_simp_chinese.yml": "ed96bfd7d9c17916cc536f1cc7caeb932af8e60093606bddffc92b485dec5349",
     "localization/simp_chinese/cq_bc636_l_simp_chinese.yml": "791ef2c5d09d13b99bd4f79956a59f70b58e9ff07da62fe9a8203046d3b878fb",
@@ -2621,38 +2621,6 @@
       "bom": true,
       "crlf": false
     },
-    "gui/windows/DM_YP_YuTu.gui": {
-      "from": "parent",
-      "sha256": "56fd9b080c5b60775eb91e24bc26a61a0fd23f64ab6579a98339489ea2c93080",
-      "ops": [
-        [
-          0,
-          20350
-        ],
-        "            visible = \"[Not(GetGlobalVariable('cq_world_phase').IsSet)]\"\n",
-        [
-          20350,
-          20486
-        ],
-        "\t\t}\n        text_single = {\n            visible = \"[GetGlobalVariable('cq_world_phase').IsSet]\"\n\t\t\tparentanchor = top|hcenter\n\t\t\tposition = { 0 8 }\n\t\t\tusing = Font_Size_Big\n\t\t\tdefault_format = \"#high\"\n\t\t\ttext = \"[GetPlayer.Custom('cq_zhou_title')]\"\n            tooltip = \"cq_zhou_rank_tt\"\n",
-        [
-          20486,
-          22358
-        ],
-        "            visible = \"[Not(GetGlobalVariable('cq_world_phase').IsSet)]\"\n",
-        [
-          22358,
-          22919
-        ],
-        "        widget = {\n            visible = \"[GetGlobalVariable('cq_world_phase').IsSet]\"\n\t\t\tparentanchor = top|hcenter\n\t\t\tblock \"auth_pos\" { position = { 0 356 } }\n\t\t\tsize = { 460 46 }\n\n\t\t\ttext_single = {\n\t\t\t\tparentanchor = top|left\n\t\t\t\ttext = \"cq_zhou_au\"\n\t\t\t\tdefault_format = \"#high\"\n\t\t\t}\n\t\t\ttext_single = {\n\t\t\t\tparentanchor = top|right\n\t\t\t\ttext = \"cq_zhou_val\"\n\t\t\t\tdefault_format = \"#high\"\n\t\t\t}\n\t\t\tprogressbar_standard = {\n\t\t\t\tparentanchor = top|hcenter\n\t\t\t\tposition = { 0 30 }\n\t\t\t\tsize = { 460 22 }\n\t\t\t\tmin = 0\n\t\t\t\tmax = 100\n\t\t\t\tvalue = \"[FixedPointToFloat(GetGlobalVariable('cq_world_authority').GetValue)]\"\n\t\t\t\ttooltip = \"cq_zhou_tt\"\n\t\t\t}\n\t\t}\n",
-        [
-          22919,
-          22924
-        ]
-      ],
-      "bom": true,
-      "crlf": false
-    },
     "history/characters/caiguo.txt": {
       "from": "parent",
       "sha256": "a59d3c93c2a6498b68231453666fd9dd1318b76f6e44e85a1950dd55faab34b5",
@@ -3609,12 +3577,12 @@
           0,
           162
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_2\n\t\tliege = k_aoguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_zhengguo\n\t\tholder = cq_office_2\n\t\tliege = k_zhengguo\n\t\tgovernment = feudal_admin_government\n",
         [
           162,
           334
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_752\n\t\tliege = k_aoguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_zhengguo\n\t\tholder = cq_office_752\n\t\tliege = k_zhengguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           334,
           336
@@ -3750,12 +3718,12 @@
           0,
           171
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_10\n\t\tliege = k_beiziguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_10\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           171,
           354
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_311\n\t\tliege = k_beiziguo\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = d_xiaochenshi\n\t\tholder = cq_office_311\n\t\tliege = d_xiaochenshi\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
       ],
       "bom": true,
       "crlf": false
@@ -3781,7 +3749,7 @@
           0,
           159
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_11\n\t\tliege = k_biguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_qinguo1\n\t\tholder = cq_office_11\n\t\tliege = k_qinguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           159,
           161
@@ -3798,7 +3766,7 @@
           0,
           171
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_13\n\t\tliege = k_bingguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_qinguo1\n\t\tholder = cq_office_13\n\t\tliege = k_qinguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           171,
           173
@@ -3877,7 +3845,7 @@
           0,
           169
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_19\n\t\tliege = k_buguo1\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_zhengguo\n\t\tholder = cq_office_19\n\t\tliege = k_zhengguo\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
       ],
       "bom": true,
       "crlf": false
@@ -4278,12 +4246,12 @@
           0,
           159
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_34\n\t\tliege = k_daiguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_zhengguo\n\t\tholder = cq_office_34\n\t\tliege = k_zhengguo\n\t\tgovernment = feudal_admin_government\n",
         [
           159,
           326
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_348\n\t\tliege = k_daiguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_zhengguo\n\t\tholder = cq_office_348\n\t\tliege = k_zhengguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           326,
           328
@@ -4441,17 +4409,17 @@
           0,
           167
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_47\n\t\tliege = k_donglaiguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_laiguo\n\t\tholder = cq_office_47\n\t\tliege = k_laiguo\n\t\tgovernment = feudal_admin_government\n",
         [
           167,
           339
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_365\n\t\tliege = k_donglaiguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_laiguo\n\t\tholder = cq_office_365\n\t\tliege = k_laiguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           339,
           509
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_366\n\t\tliege = k_donglaiguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_laiguo\n\t\tholder = cq_office_366\n\t\tliege = k_laiguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           509,
           511
@@ -4490,7 +4458,7 @@
           0,
           167
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_727\n\t\tliege = k_duguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_qinguo1\n\t\tholder = cq_office_727\n\t\tliege = k_qinguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           167,
           335
@@ -4500,7 +4468,7 @@
           335,
           510
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_49\n\t\tliege = k_duguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_qinguo1\n\t\tholder = cq_office_49\n\t\tliege = k_qinguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           510,
           512
@@ -4587,12 +4555,12 @@
           0,
           156
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_53\n\t\tliege = k_erguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_53\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           156,
           327
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_371\n\t\tliege = k_erguo\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_371\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
       ],
       "bom": true,
       "crlf": false
@@ -5018,12 +4986,12 @@
           0,
           162
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_76\n\t\tliege = k_guangguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_76\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           162,
           340
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_392\n\t\tliege = k_guangguo\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_392\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
       ],
       "bom": true,
       "crlf": false
@@ -5192,12 +5160,12 @@
           0,
           166
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_87\n\t\tliege = k_hanguo2\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_jinguo1\n\t\tholder = cq_office_87\n\t\tliege = k_jinguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           166,
           339
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_746\n\t\tliege = k_hanguo2\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_jinguo1\n\t\tholder = cq_office_746\n\t\tliege = k_jinguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           339,
           341
@@ -5488,12 +5456,12 @@
           0,
           162
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_103\n\t\tliege = k_jiaoguo3\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_103\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           162,
           341
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_425\n\t\tliege = k_jiaoguo3\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_425\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
       ],
       "bom": true,
       "crlf": false
@@ -5506,12 +5474,12 @@
           0,
           172
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_100\n\t\tliege = k_jiaoguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_100\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           172,
           353
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_422\n\t\tliege = k_jiaoguo\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = d_shanshi1\n\t\tholder = cq_office_422\n\t\tliege = d_shanshi1\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
       ],
       "bom": true,
       "crlf": false
@@ -5622,12 +5590,12 @@
           0,
           158
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_437\n\t\tliege = k_jiguo4\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_yanguo1\n\t\tholder = cq_office_437\n\t\tliege = k_yanguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           158,
           325
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_109\n\t\tliege = k_jiguo4\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_yanguo1\n\t\tholder = cq_office_109\n\t\tliege = k_yanguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           325,
           327
@@ -5644,12 +5612,12 @@
           0,
           166
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_110\n\t\tliege = k_jiguo5\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_jinguo1\n\t\tholder = cq_office_110\n\t\tliege = k_jinguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           166,
           340
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_439\n\t\tliege = k_jiguo5\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_jinguo1\n\t\tholder = cq_office_439\n\t\tliege = k_jinguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           340,
           342
@@ -5843,12 +5811,12 @@
           0,
           997
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_2\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           997,
           1948
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_2\n\t\tliege = k_aoguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_zhengguo\n\t\tholder = cq_office_2\n\t\tliege = k_zhengguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           1948,
           2989
@@ -6300,12 +6268,12 @@
           0,
           834
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_10\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           834,
           1634
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_10\n\t\tliege = k_beiziguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_10\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           1634,
           2525
@@ -6325,7 +6293,7 @@
           4304,
           5108
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_311\n\t\tliege = k_beiziguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\teffect = { set_title_name = cq636_d_xiaochenshi }\n\t\tholder = cq_office_311\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n",
         [
           5108,
           6004
@@ -6345,7 +6313,7 @@
           7786,
           8586
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_310\n\t\tliege = k_beiziguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\teffect = { set_title_name = cq636_d_suoshi2 }\n\t\tholder = cq_office_310\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n",
         [
           8586,
           9478
@@ -6382,19 +6350,19 @@
           0,
           419
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_11\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           419,
           833
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_11\n\t\tliege = k_biguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_qinguo1\n\t\tholder = cq_office_11\n\t\tliege = k_qinguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           833,
-          1377
+          1341
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_701\n\t\tliege = d_bishi\n\t\tgovernment = tribal_government\n\t}\n",
+        "\t\tgovernment = tribal_government\n\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_701\n\t\tliege = d_bishi\n",
         [
-          1377,
+          1341,
           1882
         ],
         "\n\t3984.11.30 = {\n\t\tholder = cq_office_11\n\t\tliege = d_bishi\n\t\tgovernment = feudal_admin_government\n\t}\n",
@@ -6453,12 +6421,12 @@
           0,
           706
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_13\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           706,
           1338
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_13\n\t\tliege = k_bingguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_qinguo1\n\t\tholder = cq_office_13\n\t\tliege = k_qinguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           1338,
           2056
@@ -6739,14 +6707,14 @@
       "ops": [
         [
           0,
-          2477
+          2465
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_19\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n",
+        "\t\tliege = 0\n\t}\n\n\t3984.11.30 = {\n\t\tholder = 0\n",
         [
-          2477,
+          2465,
           4884
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_19\n\t\tliege = k_buguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_zhengguo\n\t\tholder = cq_office_19\n\t\tliege = k_zhengguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           4884,
           7375
@@ -7914,12 +7882,12 @@
           0,
           335
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_34\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           335,
           595
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_34\n\t\tliege = k_daiguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_zhengguo\n\t\tholder = cq_office_34\n\t\tliege = k_zhengguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           595,
           939
@@ -7939,7 +7907,7 @@
           1632,
           1892
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_348\n\t\tliege = k_daiguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_zhengguo\n\t\tholder = cq_office_348\n\t\tliege = k_zhengguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           1892,
           2240
@@ -8765,12 +8733,12 @@
           0,
           414
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_47\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           414,
           755
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_47\n\t\tliege = k_donglaiguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_laiguo\n\t\tholder = cq_office_47\n\t\tliege = k_laiguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           755,
           1180
@@ -8790,7 +8758,7 @@
           2036,
           2633
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_366\n\t\tliege = k_donglaiguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_laiguo\n\t\tholder = cq_office_366\n\t\tliege = k_laiguo\n\t\tgovernment = feudal_admin_government\n",
         [
           2633,
           3323
@@ -8810,7 +8778,7 @@
           4707,
           5706
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_365\n\t\tliege = k_donglaiguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_laiguo\n\t\tholder = cq_office_365\n\t\tliege = k_laiguo\n\t\tgovernment = feudal_admin_government\n",
         [
           5706,
           6800
@@ -8885,12 +8853,12 @@
           0,
           380
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_49\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n",
         [
           380,
           761
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_49\n\t\tliege = k_duguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_qinguo1\n\t\tholder = cq_office_49\n\t\tliege = k_qinguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           761,
           1241
@@ -9075,12 +9043,12 @@
           0,
           443
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_53\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           443,
           807
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_53\n\t\tliege = k_erguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_53\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           807,
           1257
@@ -9095,7 +9063,7 @@
           1704,
           2074
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_371\n\t\tliege = k_erguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_371\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           2074,
           2532
@@ -10221,12 +10189,12 @@
           0,
           596
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_76\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           596,
           1113
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_76\n\t\tliege = k_guangguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_76\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           1113,
           1720
@@ -10241,7 +10209,7 @@
           2331,
           2855
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_392\n\t\tliege = k_guangguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_392\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           2855,
           3473
@@ -10465,12 +10433,12 @@
           0,
           483
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_81\n\t\tliege = 0\n\t\tgovernment = tribal_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           483,
           994
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_81\n\t\tliege = k_guirong\n\t\tgovernment = tribal_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_qinguo1\n\t\tholder = cq_office_81\n\t\tliege = k_qinguo1\n\t\tgovernment = tribal_government\n\t}\n",
         [
           994,
           1584
@@ -10490,7 +10458,7 @@
           2767,
           3274
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_398\n\t\tliege = k_guirong\n\t\tgovernment = tribal_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\teffect = { set_title_name = cq636_d_hankaishi }\n\t\tholder = cq_office_398\n\t\tliege = 0\n\t\tgovernment = tribal_government\n",
         [
           3274,
           3865
@@ -10841,12 +10809,12 @@
           0,
           241
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_87\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           241,
           405
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_87\n\t\tliege = k_hanguo2\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_jinguo1\n\t\tholder = cq_office_87\n\t\tliege = k_jinguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           405,
           618
@@ -11604,12 +11572,12 @@
           0,
           567
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_100\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           567,
           1057
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_100\n\t\tliege = k_jiaoguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_100\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           1057,
           1631
@@ -11629,7 +11597,7 @@
           2780,
           3271
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_422\n\t\tliege = k_jiaoguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\teffect = { set_title_name = cq636_d_shanshi1 }\n\t\tholder = cq_office_422\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           3271,
           3847
@@ -11747,12 +11715,12 @@
           0,
           433
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_103\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           433,
           836
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_103\n\t\tliege = k_jiaoguo3\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_103\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           836,
           1322
@@ -11767,7 +11735,7 @@
           1810,
           2221
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_425\n\t\tliege = k_jiaoguo3\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_425\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           2221,
           2715
@@ -12187,12 +12155,12 @@
           0,
           896
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_109\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           896,
           1763
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_109\n\t\tliege = k_jiguo4\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_yanguo1\n\t\tholder = cq_office_109\n\t\tliege = k_yanguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           1763,
           2721
@@ -12207,7 +12175,7 @@
           3676,
           4538
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_437\n\t\tliege = k_jiguo4\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_yanguo1\n\t\tholder = cq_office_437\n\t\tliege = k_yanguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           4538,
           5493
@@ -12227,7 +12195,7 @@
           7398,
           8260
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_438\n\t\tliege = k_jiguo4\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_yanguo1\n\t\tholder = cq_office_438\n\t\tliege = k_yanguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           8260,
           9212
@@ -12255,12 +12223,12 @@
           0,
           544
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_110\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           544,
           1010
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_110\n\t\tliege = k_jiguo5\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_jinguo1\n\t\tholder = cq_office_110\n\t\tliege = k_jinguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           1010,
           1567
@@ -12275,7 +12243,7 @@
           2125,
           2591
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_439\n\t\tliege = k_jiguo5\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_jinguo1\n\t\tholder = cq_office_439\n\t\tliege = k_jinguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           2591,
           3147
@@ -12398,12 +12366,12 @@
           0,
           305
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_112\n\t\tliege = 0\n\t\tgovernment = tribal_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           305,
           637
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_112\n\t\tliege = k_jirong\n\t\tgovernment = tribal_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_qinguo1\n\t\tholder = cq_office_112\n\t\tliege = k_qinguo1\n\t\tgovernment = tribal_government\n\t}\n",
         [
           637,
           1049
@@ -12423,7 +12391,7 @@
           1873,
           2262
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_443\n\t\tliege = k_jirong\n\t\tgovernment = tribal_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\teffect = { set_title_name = cq636_d_yanshi6 }\n\t\tholder = cq_office_443\n\t\tliege = 0\n\t\tgovernment = tribal_government\n\t}\n",
         [
           2262,
           2732
@@ -12443,7 +12411,7 @@
           3667,
           4005
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_442\n\t\tliege = k_jirong\n\t\tgovernment = tribal_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\teffect = { set_title_name = cq636_d_shendushi }\n\t\tholder = cq_office_442\n\t\tliege = 0\n\t\tgovernment = tribal_government\n",
         [
           4005,
           4429
@@ -12765,12 +12733,12 @@
           0,
           1013
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_118\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           1013,
           1909
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_118\n\t\tliege = k_kanguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_luguo\n\t\tholder = cq_office_118\n\t\tliege = k_luguo\n\t\tgovernment = feudal_admin_government\n",
         [
           1909,
           2895
@@ -12785,7 +12753,7 @@
           3881,
           4776
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_451\n\t\tliege = k_kanguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_luguo\n\t\tholder = cq_office_451\n\t\tliege = k_luguo\n\t\tgovernment = feudal_admin_government\n",
         [
           4776,
           5766
@@ -12884,7 +12852,7 @@
           0,
           1748
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_120\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\teffect = { set_title_name = cq636_k_kuangguo }\n\t\tholder = cq_office_120\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n",
         [
           1748,
           3423
@@ -13261,14 +13229,14 @@
       "ops": [
         [
           0,
-          1200
+          1188
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_125\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n",
+        "\t\tliege = 0\n\t}\n\n\t3984.11.30 = {\n\t\tholder = 0\n",
         [
-          1200,
+          1188,
           2329
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_125\n\t\tliege = k_liaoguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_125\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           2329,
           3539
@@ -13283,7 +13251,7 @@
           4750,
           5884
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_463\n\t\tliege = k_liaoguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_463\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           5884,
           7102
@@ -14150,12 +14118,12 @@
           0,
           784
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_139\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           784,
           1533
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_139\n\t\tliege = k_luguo1\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_139\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           1533,
           2373
@@ -14175,7 +14143,7 @@
           4049,
           4799
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_484\n\t\tliege = k_luguo1\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_484\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           4799,
           5639
@@ -14284,12 +14252,12 @@
           0,
           384
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_142\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           384,
           736
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_142\n\t\tliege = k_luoguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_142\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           736,
           1172
@@ -14309,7 +14277,7 @@
           2045,
           2404
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_486\n\t\tliege = k_luoguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_486\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           2404,
           2847
@@ -14494,12 +14462,12 @@
           0,
           636
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_146\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           636,
           1198
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_146\n\t\tliege = k_mangguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_songguo\n\t\tholder = cq_office_146\n\t\tliege = k_songguo\n\t\tgovernment = feudal_admin_government\n",
         [
           1198,
           1850
@@ -14519,7 +14487,7 @@
           3156,
           3717
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_489\n\t\tliege = k_mangguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_songguo\n\t\tholder = cq_office_489\n\t\tliege = k_songguo\n\t\tgovernment = feudal_admin_government\n",
         [
           3717,
           4372
@@ -15118,12 +15086,12 @@
           0,
           998
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_159\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           998,
           1916
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_159\n\t\tliege = k_naneguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_159\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           1916,
           2921
@@ -15138,7 +15106,7 @@
           3927,
           4845
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_500\n\t\tliege = k_naneguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_500\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           4845,
           5852
@@ -15159,14 +15127,14 @@
       "ops": [
         [
           0,
-          2238
+          2226
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_160\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n",
+        "\t\tliege = 0\n\t}\n\n\t3984.11.30 = {\n\t\tholder = 0\n",
         [
-          2238,
+          2226,
           4407
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_160\n\t\tliege = k_nanlvguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_160\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           4407,
           6657
@@ -15186,7 +15154,7 @@
           11165,
           13300
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_501\n\t\tliege = k_nanlvguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_501\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           13300,
           15521
@@ -15577,14 +15545,14 @@
       "ops": [
         [
           0,
-          1406
+          1394
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_167\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n",
+        "\t\tliege = 0\n\t}\n\n\t3984.11.30 = {\n\t\tholder = 0\n",
         [
-          1406,
+          1394,
           2823
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_167\n\t\tliege = k_pengguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_songguo\n\t\tholder = cq_office_167\n\t\tliege = k_songguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           2823,
           4320
@@ -15599,7 +15567,7 @@
           5823,
           7160
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_509\n\t\tliege = k_pengguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_songguo\n\t\tholder = cq_office_509\n\t\tliege = k_songguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           7160,
           8662
@@ -15614,7 +15582,7 @@
           10162,
           11595
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_510\n\t\tliege = k_pengguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_songguo\n\t\tholder = cq_office_510\n\t\tliege = k_songguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           11595,
           13142
@@ -15827,12 +15795,12 @@
           0,
           863
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_172\n\t\tliege = 0\n\t\tgovernment = tribal_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           863,
           1750
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_172\n\t\tliege = k_puguo\n\t\tgovernment = tribal_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_jinguo1\n\t\tholder = cq_office_172\n\t\tliege = k_jinguo1\n\t\tgovernment = tribal_government\n\t}\n",
         [
           1750,
           2717
@@ -15852,7 +15820,7 @@
           4656,
           5541
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_514\n\t\tliege = k_puguo\n\t\tgovernment = tribal_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_jinguo1\n\t\tholder = cq_office_514\n\t\tliege = k_jinguo1\n\t\tgovernment = tribal_government\n",
         [
           5541,
           6512
@@ -16707,12 +16675,12 @@
           0,
           540
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_181\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           540,
           1006
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_181\n\t\tliege = k_quguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_jinguo1\n\t\tholder = cq_office_181\n\t\tliege = k_jinguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           1006,
           1560
@@ -17108,7 +17076,7 @@
           1240,
           1817
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_703\n\t\tliege = d_rongshi1\n\t\tgovernment = tribal_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = d_dushi\n\t\tholder = cq_office_703\n\t\tliege = d_dushi\n\t\tgovernment = tribal_government\n\t}\n",
         [
           1817,
           2218
@@ -17274,7 +17242,7 @@
           517,
           863
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_191\n\t\tliege = d_ruoshi\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\teffect = { set_title_name = cq636_c_shangmi }\n\t\tholder = cq_office_191\n\t\tliege = d_ruoshi\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           863,
           1206
@@ -18210,14 +18178,14 @@
       "ops": [
         [
           0,
-          1823
+          1811
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_210\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n",
+        "\t\tliege = 0\n\t}\n\n\t3984.11.30 = {\n\t\tholder = 0\n",
         [
-          1823,
+          1811,
           3624
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_210\n\t\tliege = k_siguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_jinguo1\n\t\tholder = cq_office_210\n\t\tliege = k_jinguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           3624,
           5508
@@ -18533,12 +18501,12 @@
           0,
           407
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_213\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           407,
           768
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_213\n\t\tliege = k_suguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_zhouguo2\n\t\tholder = cq_office_213\n\t\tliege = k_zhouguo2\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           768,
           1215
@@ -18553,7 +18521,7 @@
           1639,
           2103
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_577\n\t\tliege = k_suguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_zhouguo2\n\t\tholder = cq_office_577\n\t\tliege = k_zhouguo2\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           2103,
           2615
@@ -18927,12 +18895,12 @@
           0,
           1649
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_219\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n",
         [
           1649,
           3305
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_219\n\t\tliege = k_tongguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_qinguo1\n\t\tholder = cq_office_219\n\t\tliege = k_qinguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           3305,
           5048
@@ -18947,7 +18915,7 @@
           6788,
           8234
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_587\n\t\tliege = k_tongguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\teffect = { set_title_name = cq636_d_tongchengshi }\n\t\tholder = cq_office_587\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           8234,
           9763
@@ -19633,12 +19601,12 @@
           0,
           455
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_228\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           455,
           839
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_228\n\t\tliege = k_xiangguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_juguo\n\t\tholder = cq_office_228\n\t\tliege = k_juguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           839,
           1310
@@ -19658,7 +19626,7 @@
           2252,
           2635
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_604\n\t\tliege = k_xiangguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_juguo\n\t\tholder = cq_office_604\n\t\tliege = k_juguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           2635,
           3105
@@ -19681,12 +19649,12 @@
           0,
           486
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_229\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           486,
           894
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_229\n\t\tliege = k_xiangguo1\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_luguo\n\t\tholder = cq_office_229\n\t\tliege = k_luguo\n\t\tgovernment = feudal_admin_government\n",
         [
           894,
           1391
@@ -19701,7 +19669,7 @@
           1884,
           2289
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_605\n\t\tliege = k_xiangguo1\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_dunguo1\n\t\tholder = cq_office_605\n\t\tliege = k_dunguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           2289,
           2783
@@ -20669,14 +20637,14 @@
       "ops": [
         [
           0,
-          1022
+          1010
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_629\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n",
+        "\t\tliege = 0\n\t}\n\n\t3984.11.30 = {\n\t\tholder = 0\n",
         [
-          1022,
+          1010,
           1977
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_629\n\t\tliege = k_xunguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\teffect = { set_capital_county = title:c_zhangcheng }\n\t\tde_jure_liege = k_jinguo1\n\t\tholder = cq_office_629\n\t\tliege = k_jinguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           1977,
           3017
@@ -20691,7 +20659,7 @@
           4055,
           5006
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_629\n\t\tliege = k_xunguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\teffect = { set_capital_county = title:c_zhangcheng }\n\t\tde_jure_liege = k_jinguo1\n\t\tholder = cq_office_629\n\t\tliege = k_jinguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           5006,
           6047
@@ -20718,12 +20686,12 @@
           0,
           500
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_241\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           500,
           926
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_241\n\t\tliege = k_xunguo2\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_jinguo1\n\t\tholder = cq_office_241\n\t\tliege = k_jinguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           926,
           1436
@@ -20899,12 +20867,12 @@
           0,
           139
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_244\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           139,
           247
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_244\n\t\tliege = k_yangguo1\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_jinguo1\n\t\tholder = cq_office_244\n\t\tliege = k_jinguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           247,
           403
@@ -20924,7 +20892,7 @@
           841,
           989
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_632\n\t\tliege = k_yangguo1\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_jinguo1\n\t\tholder = cq_office_632\n\t\tliege = k_jinguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           989,
           1184
@@ -21030,12 +20998,12 @@
           0,
           499
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_247\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           499,
           923
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_247\n\t\tliege = k_yanguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_zhengguo\n\t\tholder = cq_office_247\n\t\tliege = k_zhengguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           923,
           1432
@@ -21050,7 +21018,7 @@
           1902,
           2414
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_633\n\t\tliege = k_yanguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_zhengguo\n\t\tholder = cq_office_633\n\t\tliege = k_zhengguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           2414,
           2970
@@ -21568,12 +21536,12 @@
           0,
           398
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_254\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           398,
           714
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_254\n\t\tliege = k_yingguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_254\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           714,
           1121
@@ -21588,7 +21556,7 @@
           1527,
           1855
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_647\n\t\tliege = k_yingguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_647\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           1855,
           2270
@@ -21976,12 +21944,12 @@
           0,
           509
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_263\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           509,
           965
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_263\n\t\tliege = k_youguo1\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\teffect = { set_capital_county = title:c_liqiu }\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_263\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           965,
           1513
@@ -21991,7 +21959,7 @@
           1513,
           2055
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_263\n\t\tliege = d_youshi1\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = d_dengshi\n\t\tholder = cq_office_local_d_dengshi\n\t\tliege = d_dengshi\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           2055,
           2598
@@ -22405,12 +22373,12 @@
           0,
           454
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_270\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           454,
           873
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_270\n\t\tliege = k_yunguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_270\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           873,
           1382
@@ -22425,7 +22393,7 @@
           1888,
           2315
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_663\n\t\tliege = k_yunguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_663\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           2315,
           2832
@@ -22744,12 +22712,12 @@
           0,
           392
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_276\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           392,
           756
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_276\n\t\tliege = k_zhangguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_qiguo\n\t\tholder = cq_office_276\n\t\tliege = k_qiguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           756,
           1206
@@ -22764,7 +22732,7 @@
           1654,
           2016
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_670\n\t\tliege = k_zhangguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_qiguo\n\t\tholder = cq_office_670\n\t\tliege = k_qiguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           2016,
           2463
@@ -22839,12 +22807,12 @@
           0,
           458
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_278\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n",
         [
           458,
           967
         ],
-        "\t\tgovernment = feudal_admin_government\n\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_278\n\t\tliege = k_zhaoguo\n",
+        "\t\tgovernment = feudal_admin_government\n\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_qinguo1\n\t\tholder = cq_office_278\n\t\tliege = k_qinguo1\n",
         [
           967,
           1630
@@ -22954,12 +22922,12 @@
           0,
           548
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_279\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           548,
           1019
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_279\n\t\tliege = k_zhenguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_279\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           1019,
           1574
@@ -22979,7 +22947,7 @@
           2684,
           3164
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_674\n\t\tliege = k_zhenguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_674\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           3164,
           3727
@@ -23156,12 +23124,12 @@
           0,
           395
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_282\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           395,
           715
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_282\n\t\tliege = k_zhouguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_qiguo\n\t\tholder = cq_office_282\n\t\tliege = k_qiguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           715,
           1118
@@ -23186,7 +23154,7 @@
           2339,
           2659
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_679\n\t\tliege = k_zhouguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_qiguo1\n\t\tholder = cq_office_679\n\t\tliege = k_qiguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           2659,
           3067
@@ -23214,12 +23182,12 @@
           0,
           471
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_283\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           471,
           940
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_283\n\t\tliege = k_zhouguo1\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_qinguo1\n\t\tholder = cq_office_283\n\t\tliege = k_qinguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           940,
           1499
@@ -23234,7 +23202,7 @@
           2124,
           2753
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_701\n\t\tliege = d_zhoushi1\n\t\tgovernment = tribal_government\n\t}\n}\n"
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = d_bishi\n\t\tholder = cq_office_701\n\t\tliege = d_bishi\n\t\tgovernment = tribal_government\n\t}\n}\n"
       ],
       "bom": true,
       "crlf": false
@@ -23285,12 +23253,12 @@
           0,
           1143
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_284\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           1143,
           1642
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_284\n\t\tliege = k_zhouguo3\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_qinguo1\n\t\tholder = cq_office_284\n\t\tliege = k_qinguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           1642,
           2231
@@ -23313,12 +23281,12 @@
           0,
           558
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_285\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           558,
           1040
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_285\n\t\tliege = k_zhouguo4\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_285\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           1040,
           1605
@@ -23338,7 +23306,7 @@
           2735,
           3259
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_681\n\t\tliege = k_zhouguo4\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\teffect = { set_title_name = cq636_d_eshi1 }\n\t\tholder = cq_office_681\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           3259,
           3866
@@ -23358,7 +23326,7 @@
           5082,
           5603
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_680\n\t\tliege = k_zhouguo4\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\teffect = { set_title_name = cq636_d_aoshi1 }\n\t\tholder = cq_office_680\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           5603,
           6206
@@ -23586,12 +23554,12 @@
           0,
           1743
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_290\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
         [
           1743,
           2371
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_290\n\t\tliege = k_zhuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_luguo\n\t\tholder = cq_office_290\n\t\tliege = k_luguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           2371,
           2784
@@ -23611,7 +23579,7 @@
           3618,
           3948
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_686\n\t\tliege = k_zhuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_juguo\n\t\tholder = cq_office_686\n\t\tliege = k_juguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           3948,
           4367
@@ -23626,7 +23594,7 @@
           4784,
           5155
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_687\n\t\tliege = k_zhuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_luguo\n\t\tholder = cq_office_687\n\t\tliege = k_luguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           5155,
           5614
@@ -23932,12 +23900,12 @@
           0,
           163
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_451\n\t\tliege = k_kanguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_luguo\n\t\tholder = cq_office_451\n\t\tliege = k_luguo\n\t\tgovernment = feudal_admin_government\n",
         [
           163,
           332
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_118\n\t\tliege = k_kanguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_luguo\n\t\tholder = cq_office_118\n\t\tliege = k_luguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           332,
           334
@@ -24144,12 +24112,12 @@
           0,
           160
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_125\n\t\tliege = k_liaoguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_125\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           160,
           337
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_463\n\t\tliege = k_liaoguo\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_463\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
       ],
       "bom": true,
       "crlf": false
@@ -24304,12 +24272,12 @@
           0,
           167
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_139\n\t\tliege = k_luguo1\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_139\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           167,
           344
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_484\n\t\tliege = k_luguo1\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_484\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
       ],
       "bom": true,
       "crlf": false
@@ -24387,12 +24355,12 @@
           0,
           158
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_142\n\t\tliege = k_luoguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_142\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           158,
           332
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_486\n\t\tliege = k_luoguo\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
+        "\n\t3984.11.30 = {\n\t\tholder = cq_office_486\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
       ],
       "bom": true,
       "crlf": false
@@ -24422,12 +24390,12 @@
           0,
           162
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_146\n\t\tliege = k_mangguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_songguo\n\t\tholder = cq_office_146\n\t\tliege = k_songguo\n\t\tgovernment = feudal_admin_government\n",
         [
           162,
           334
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_489\n\t\tliege = k_mangguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_songguo\n\t\tholder = cq_office_489\n\t\tliege = k_songguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           334,
           336
@@ -24626,12 +24594,12 @@
           0,
           160
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_159\n\t\tliege = k_naneguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_159\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           160,
           329
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_500\n\t\tliege = k_naneguo\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_500\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
       ],
       "bom": true,
       "crlf": false
@@ -24644,12 +24612,12 @@
           0,
           162
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_160\n\t\tliege = k_nanlvguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_160\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           162,
           338
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_501\n\t\tliege = k_nanlvguo\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_501\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
       ],
       "bom": true,
       "crlf": false
@@ -24831,22 +24799,22 @@
           0,
           162
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_167\n\t\tliege = k_pengguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_songguo\n\t\tholder = cq_office_167\n\t\tliege = k_songguo\n\t\tgovernment = feudal_admin_government\n",
         [
           162,
           332
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_779\n\t\tliege = k_pengguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_songguo\n\t\tholder = cq_office_779\n\t\tliege = k_songguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           332,
           496
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_509\n\t\tliege = k_pengguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_songguo\n\t\tholder = cq_office_509\n\t\tliege = k_songguo\n\t\tgovernment = feudal_admin_government\n",
         [
           496,
           667
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_510\n\t\tliege = k_pengguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_songguo\n\t\tholder = cq_office_510\n\t\tliege = k_songguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           667,
           669
@@ -25092,12 +25060,12 @@
           0,
           164
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_776\n\t\tliege = k_quguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_jinguo1\n\t\tholder = cq_office_776\n\t\tliege = k_jinguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           164,
           336
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_181\n\t\tliege = k_quguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_jinguo1\n\t\tholder = cq_office_181\n\t\tliege = k_jinguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           336,
           338
@@ -25572,7 +25540,7 @@
           0,
           165
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_210\n\t\tliege = k_siguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_jinguo1\n\t\tholder = cq_office_210\n\t\tliege = k_jinguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           165,
           167
@@ -25632,7 +25600,7 @@
           0,
           158
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_213\n\t\tliege = k_suguo1\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_zhouguo2\n\t\tholder = cq_office_213\n\t\tliege = k_zhouguo2\n\t\tgovernment = feudal_admin_government\n",
         [
           158,
           334
@@ -25875,12 +25843,12 @@
           0,
           173
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_587\n\t\tliege = k_tongguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = d_tongchengshi\n\t\tholder = cq_office_587\n\t\tliege = d_tongchengshi\n\t\tgovernment = feudal_admin_government\n",
         [
           173,
           348
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_219\n\t\tliege = k_tongguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_qinguo1\n\t\tholder = cq_office_219\n\t\tliege = k_qinguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           348,
           350
@@ -26056,12 +26024,12 @@
           0,
           164
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_229\n\t\tliege = k_xiangguo1\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_luguo\n\t\tholder = cq_office_229\n\t\tliege = k_luguo\n\t\tgovernment = feudal_admin_government\n",
         [
           164,
           334
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_605\n\t\tliege = k_xiangguo1\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_dunguo1\n\t\tholder = cq_office_605\n\t\tliege = k_dunguo1\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
       ],
       "bom": true,
       "crlf": false
@@ -26074,12 +26042,12 @@
           0,
           162
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_604\n\t\tliege = k_xiangguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_juguo\n\t\tholder = cq_office_604\n\t\tliege = k_juguo\n\t\tgovernment = feudal_admin_government\n",
         [
           162,
           336
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_228\n\t\tliege = k_xiangguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_juguo\n\t\tholder = cq_office_228\n\t\tliege = k_juguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           336,
           338
@@ -26334,7 +26302,7 @@
           0,
           159
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_629\n\t\tliege = k_xunguo1\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_jinguo1\n\t\tholder = cq_office_629\n\t\tliege = k_jinguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           159,
           326
@@ -26356,12 +26324,12 @@
           0,
           159
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_241\n\t\tliege = k_xunguo2\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_jinguo1\n\t\tholder = cq_office_241\n\t\tliege = k_jinguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           159,
           335
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_732\n\t\tliege = k_xunguo2\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_jinguo1\n\t\tholder = cq_office_732\n\t\tliege = k_jinguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           335,
           337
@@ -26378,12 +26346,12 @@
           0,
           162
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_632\n\t\tliege = k_yangguo1\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_jinguo1\n\t\tholder = cq_office_632\n\t\tliege = k_jinguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           162,
           330
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_244\n\t\tliege = k_yangguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_jinguo1\n\t\tholder = cq_office_244\n\t\tliege = k_jinguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           330,
           332
@@ -26500,12 +26468,12 @@
           0,
           166
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_247\n\t\tliege = k_yanguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_zhengguo\n\t\tholder = cq_office_247\n\t\tliege = k_zhengguo\n\t\tgovernment = feudal_admin_government\n",
         [
           166,
           342
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_633\n\t\tliege = k_yanguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_zhengguo\n\t\tholder = cq_office_633\n\t\tliege = k_zhengguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           342,
           344
@@ -26612,12 +26580,12 @@
           0,
           161
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_254\n\t\tliege = k_yingguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_254\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           161,
           339
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_647\n\t\tliege = k_yingguo\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_647\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
       ],
       "bom": true,
       "crlf": false
@@ -26710,7 +26678,7 @@
           0,
           163
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_263\n\t\tliege = k_youguo1\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_263\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
       ],
       "bom": true,
       "crlf": false
@@ -26922,12 +26890,12 @@
           0,
           159
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_270\n\t\tliege = k_yunguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_270\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           159,
           334
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_663\n\t\tliege = k_yunguo\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_663\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
       ],
       "bom": true,
       "crlf": false
@@ -27007,12 +26975,12 @@
           0,
           159
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_670\n\t\tliege = k_zhangguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_qiguo\n\t\tholder = cq_office_670\n\t\tliege = k_qiguo\n\t\tgovernment = feudal_admin_government\n",
         [
           159,
           329
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_276\n\t\tliege = k_zhangguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_qiguo\n\t\tholder = cq_office_276\n\t\tliege = k_qiguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           329,
           331
@@ -27051,7 +27019,7 @@
           0,
           162
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_278\n\t\tliege = k_zhaoguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_qinguo1\n\t\tholder = cq_office_278\n\t\tliege = k_qinguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           162,
           164
@@ -27100,12 +27068,12 @@
           0,
           160
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_279\n\t\tliege = k_zhenguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_279\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           160,
           337
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_674\n\t\tliege = k_zhenguo\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_674\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
       ],
       "bom": true,
       "crlf": false
@@ -27177,7 +27145,7 @@
           0,
           164
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_283\n\t\tliege = k_zhouguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_qinguo1\n\t\tholder = cq_office_283\n\t\tliege = k_qinguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           164,
           166
@@ -27194,7 +27162,7 @@
           0,
           180
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_285\n\t\tliege = k_zhouguo4\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_chuguo1\n\t\tholder = cq_office_285\n\t\tliege = k_chuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
       ],
       "bom": true,
       "crlf": false
@@ -27207,12 +27175,12 @@
           0,
           160
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_679\n\t\tliege = k_zhouguo\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_qiguo1\n\t\tholder = cq_office_679\n\t\tliege = k_qiguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           160,
           327
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_282\n\t\tliege = k_zhouguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_qiguo\n\t\tholder = cq_office_282\n\t\tliege = k_qiguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           327,
           329
@@ -27291,17 +27259,17 @@
           0,
           163
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_686\n\t\tliege = k_zhuguo1\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_juguo\n\t\tholder = cq_office_686\n\t\tliege = k_juguo\n\t\tgovernment = feudal_admin_government\n",
         [
           163,
           332
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_687\n\t\tliege = k_zhuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_luguo\n\t\tholder = cq_office_687\n\t\tliege = k_luguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           332,
           496
         ],
-        "\n\t3984.11.30 = {\n\t\tholder = cq_office_290\n\t\tliege = k_zhuguo1\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        "\n\t3984.11.30 = {\n\t\tde_jure_liege = k_luguo\n\t\tholder = cq_office_290\n\t\tliege = k_luguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
         [
           496,
           498
@@ -27372,7 +27340,7 @@
           0,
           158
         ],
-        "\t}\n\n\t3984.11.30 = {\n\t\tholder = cq_office_438\n\t\tliege = k_jiguo4\n\t\tgovernment = feudal_admin_government\n",
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_yanguo1\n\t\tholder = cq_office_438\n\t\tliege = k_yanguo1\n\t\tgovernment = feudal_admin_government\n",
         [
           158,
           325
