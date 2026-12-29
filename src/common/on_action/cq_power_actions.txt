@@ -1,0 +1,56 @@
+﻿# Synchronous war receipts. Never attach liability to the next war or heir.
+on_war_started = { on_actions = { cq_power_open } }
+cq_power_open = {
+    trigger = {
+        scope:attacker ?= { cq_power_direct_war = { FOE = scope:defender WAR = scope:war } }
+    }
+    effect = {
+        scope:war = {
+            set_variable = { name = cq_power_king value = scope:attacker }
+            set_variable = { name = cq_power_realm value = scope:attacker.primary_title }
+            set_variable = { name = cq_power_foe value = scope:defender }
+            set_variable = { name = cq_power_enemy_realm value = scope:defender.primary_title }
+            set_variable = { name = cq_power_level value = 1 }
+            if = {
+                limit = { scope:attacker.primary_title = { has_variable = cq_prec_expedition_level } }
+                set_variable = { name = cq_power_level value = scope:attacker.primary_title.var:cq_prec_expedition_level }
+            }
+        }
+        scope:attacker = {
+            if = {
+                limit = { is_ai = no }
+                send_interface_message = { type = event_generic_neutral title = cq_power.risk right_icon = scope:defender }
+            }
+        }
+    }
+}
+
+on_war_transferred = { on_actions = { cq_power_transfer } }
+cq_power_transfer = {
+    trigger = { scope:war ?= { has_variable = cq_power_king } }
+    effect = { scope:war = { cq_power_clear = yes } }
+}
+
+on_war_won_defender = { on_actions = { cq_power_defeat } }
+cq_power_defeat = {
+    trigger = {
+        scope:war ?= {
+            cq_power_live_war = yes
+            var:cq_power_king ?= scope:attacker
+            var:cq_power_foe ?= scope:defender
+        }
+    }
+    effect = {
+        scope:war = { cq_power_clear = yes }
+        scope:attacker = {
+            primary_title = {
+                set_variable = { name = cq_prec_expedition_level value = 3 }
+                set_variable = { name = cq_prec_expedition_drift value = 0 }
+            }
+            if = {
+                limit = { is_ai = no }
+                send_interface_message = { type = event_generic_bad title = cq_power.loss right_icon = scope:defender }
+            }
+        }
+    }
+}

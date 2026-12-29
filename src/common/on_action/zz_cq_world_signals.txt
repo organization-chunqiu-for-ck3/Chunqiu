@@ -1,0 +1,22 @@
+﻿on_war_started = { on_actions = { cq_world_war_open } }
+cq_world_war_open = {
+    trigger = {
+        game_start_date = 3984.12.1
+        has_game_rule = cq_assembly_on
+        scope:war ?= { is_civil_war = no }
+        scope:attacker ?= { cq_world_country = yes }
+        scope:defender ?= {
+            cq_world_country = yes
+            primary_title.tier = tier_kingdom
+            exists = capital_county
+            NOT = { has_title = title:e_zhoutianzi }
+        }
+    }
+    effect = {
+        scope:war = {
+            set_variable = { name = cq_world_victim value = scope:defender }
+            set_variable = { name = cq_world_crown value = scope:defender.primary_title }
+            set_variable = { name = cq_world_seat value = scope:defender.capital_county }
+        }
+    }
+}

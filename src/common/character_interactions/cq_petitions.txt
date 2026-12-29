@@ -1,0 +1,106 @@
+﻿cq_petition_office_interaction = {
+    category = interaction_category_vassal
+    icon = vassal_claim_liege_title_interaction
+    interface_priority = 52
+    use_diplomatic_range = no
+    desc = cq_petition_office_interaction_desc
+    send_name = cq_petition_send
+    auto_accept = yes
+    is_available = { cq_service_person_trigger = yes }
+    is_shown = {
+        scope:recipient = { cq_service_lord_trigger = yes }
+        scope:actor = { this != scope:recipient liege_or_court_owner ?= scope:recipient }
+    }
+    is_valid_showing_failures_only = {
+        custom_tooltip = {
+            text = cq_petition_ready_tt
+            scope:actor = { cq_petition_ready_trigger = yes }
+        }
+        custom_tooltip = {
+            text = cq_petition_office_tt
+            scope:actor = { cq_petition_office_trigger = { LORD = scope:recipient } }
+        }
+    }
+    on_accept = {
+        scope:actor = { save_scope_as = cq_person }
+        scope:recipient = {
+            save_scope_as = cq_receiver
+            cq_petition_file_office = yes
+        }
+    }
+}
+
+cq_petition_house_interaction = {
+    category = interaction_category_vassal
+    icon = vassal_claim_liege_title_interaction
+    interface_priority = 52
+    use_diplomatic_range = no
+    desc = cq_petition_house_interaction_desc
+    send_name = cq_petition_send
+    auto_accept = yes
+    is_available = { cq_service_person_trigger = yes }
+    is_shown = {
+        scope:recipient = { cq_service_lord_trigger = yes }
+        scope:actor = { this != scope:recipient liege_or_court_owner ?= scope:recipient }
+    }
+    is_valid_showing_failures_only = {
+        custom_tooltip = {
+            text = cq_petition_ready_tt
+            scope:actor = { cq_petition_ready_trigger = yes }
+        }
+        custom_tooltip = {
+            text = cq_petition_house_tt
+            scope:actor = { cq_petition_house_trigger = { LORD = scope:recipient } }
+        }
+    }
+    on_accept = {
+        scope:actor = { save_scope_as = cq_person }
+        scope:recipient = {
+            save_scope_as = cq_receiver
+            cq_petition_file_house = yes
+        }
+    }
+}
+
+cq_petition_county_interaction = {
+    category = interaction_category_vassal
+    icon = vassal_claim_liege_title_interaction
+    interface_priority = 52
+    use_diplomatic_range = no
+    desc = cq_petition_county_interaction_desc
+    send_name = cq_petition_send
+    auto_accept = yes
+    target_type = title
+    target_filter = recipient_domain_titles
+    show_all_targets = no
+    can_be_picked_title = {
+        scope:target = { cq_petition_county_safe_trigger = { LORD = scope:recipient } }
+    }
+    has_valid_target_showing_failures_only = {
+        scope:target ?= { cq_petition_county_safe_trigger = { LORD = scope:recipient } }
+    }
+    is_available = { cq_service_person_trigger = yes }
+    is_shown = {
+        scope:recipient = { cq_service_lord_trigger = yes }
+        scope:actor = { this != scope:recipient liege_or_court_owner ?= scope:recipient }
+    }
+    is_valid_showing_failures_only = {
+        custom_tooltip = {
+            text = cq_petition_ready_tt
+            scope:actor = { cq_petition_ready_trigger = yes }
+        }
+        custom_tooltip = {
+            text = cq_petition_county_tt
+            scope:actor = { cq_petition_county_trigger = { LORD = scope:recipient } }
+            scope:recipient = { any_held_county = { cq_petition_county_safe_trigger = { LORD = scope:recipient } } }
+        }
+    }
+    on_accept = {
+        scope:actor = { save_scope_as = cq_person }
+        scope:target = { save_scope_as = cq_parcel }
+        scope:recipient = {
+            save_scope_as = cq_receiver
+            cq_petition_file_county = yes
+        }
+    }
+}

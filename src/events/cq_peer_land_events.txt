@@ -1,0 +1,58 @@
+﻿namespace = cq_peer_land
+
+cq_peer_land.0001 = {
+    type = character_event
+    theme = realm
+    title = cq_peer_land.title
+    trigger = { this ?= scope:cq_asm_lord }
+    left_portrait = root
+    right_portrait = scope:cq_land_presenter
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { cq_peer_land_ready = yes }
+                desc = {
+                    triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:grant_fief } desc = cq_peer_land.grant }
+                    triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:revoke_fief } desc = cq_peer_land.revoke }
+                    triggered_desc = {
+                        trigger = {
+                            scope:cq_asm_topic ?= flag:revoke_fief
+                            scope:cq_peer_county ?= { cq_land_tyranny = { LORD = scope:cq_asm_lord PERSON = scope:cq_peer_person } }
+                        }
+                        desc = cq_land.tyranny
+                    }
+                    desc = cq_war.petition_help
+                }
+            }
+            desc = cq_peer_land.lapsed
+        }
+    }
+    option = {
+        name = cq_war.table
+        trigger = { cq_peer_land_ready = yes }
+        hidden_effect = { cq_peer_land_accept = yes }
+        ai_chance = {
+            base = 30
+            modifier = { factor = 0 scope:cq_asm_topic ?= flag:grant_fief cq_land_ai_grant = no }
+            modifier = {
+                factor = 0
+                scope:cq_asm_topic ?= flag:revoke_fief
+                scope:cq_peer_county ?= { cq_land_tyranny = { LORD = scope:cq_asm_lord PERSON = scope:cq_peer_person } }
+            }
+        }
+    }
+    option = {
+        name = cq_war.return
+        timeout_option = yes
+        hidden_effect = {
+            if = {
+                limit = { cq_peer_land_ready = yes }
+                scope:cq_land_presenter = {
+                    send_interface_message = { type = event_generic_neutral title = cq_peer_land.returned left_icon = scope:cq_asm_lord }
+                }
+            }
+            else = { cq_peer_land_lapse = yes }
+        }
+        ai_chance = { base = 10 }
+    }
+}

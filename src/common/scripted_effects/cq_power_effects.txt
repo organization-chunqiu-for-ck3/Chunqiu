@@ -1,0 +1,72 @@
+﻿cq_power_clear = {
+    remove_variable = cq_power_king
+    remove_variable = cq_power_foe
+    remove_variable = cq_power_realm
+    remove_variable = cq_power_enemy_realm
+    remove_variable = cq_power_level
+}
+
+# One snapshot per addressee. Reuse the vote terms, never a pending promise,
+# the preceding motion's target or the military strength of another house.
+cq_power_request = {
+    save_scope_value_as = { name = cq_power_free value = 0 }
+    save_scope_value_as = { name = cq_power_decline value = 0 }
+    save_scope_value_as = { name = cq_power_level value = 0 }
+    save_scope_value_as = { name = cq_power_stance value = 0 }
+    if = {
+        limit = {
+            scope:cq_relief_defense = 0
+            scope:cq_relief_summoned = 1
+            scope:cq_relief_lord = {
+                primary_title = { OR = { var:cq_prec_expedition_level ?= 2 var:cq_prec_expedition_level ?= 3 } }
+                cq_power_direct_war = { FOE = scope:cq_relief_enemy WAR = scope:dm_war_call_war }
+            }
+        }
+        save_scope_value_as = { name = cq_power_free value = 1 }
+        save_scope_value_as = { name = cq_power_level value = scope:cq_relief_lord.primary_title.var:cq_prec_expedition_level }
+        scope:cq_relief_lord = {
+            save_temporary_scope_as = cq_asm_lord
+            save_temporary_scope_as = proposer
+            save_temporary_scope_as = enactor
+        }
+        scope:cq_relief_enemy = { save_temporary_scope_as = cq_war_target }
+        save_scope_value_as = {
+            name = cq_power_stance
+            value = { value = cq_interest_diplomacy add = cq_interest_native_expedition add = cq_interest_war_stake }
+        }
+        if = {
+            limit = {
+                OR = {
+                    AND = { scope:cq_power_level = 2 scope:cq_power_stance <= -15 }
+                    AND = { scope:cq_power_level = 3 scope:cq_power_stance < 15 }
+                }
+            }
+            save_scope_value_as = { name = cq_power_decline value = 1 }
+        }
+    }
+}
+
+# Fired, after on_lose_position. Ordinary deaths, departures and vacant seats
+# never invoke this hook. Keep native opinion, appointment and cooldown effects.
+cq_power_fired = {
+    scope:councillor_liege ?= {
+        if = {
+            limit = {
+                cq_asm_lord_trigger = yes
+                NOT = { has_variable = cq_power_installing }
+                NOT = { primary_title = { var:cq_prec_command_level ?= 0 } }
+                current_date > 3984.12.1
+            }
+            if = {
+                limit = { primary_title = { var:cq_prec_command_level ?= 2 } }
+                add_prestige = -100
+                if = { limit = { is_ai = no } send_interface_message = { type = event_generic_bad title = cq_power.fire2 } }
+            }
+            else_if = {
+                limit = { NOT = { primary_title = { var:cq_prec_command_level ?= 3 } } }
+                add_prestige = -50
+                if = { limit = { is_ai = no } send_interface_message = { type = event_generic_bad title = cq_power.fire1 } }
+            }
+        }
+    }
+}

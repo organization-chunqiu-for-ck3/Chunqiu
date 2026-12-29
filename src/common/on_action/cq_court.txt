@@ -1,0 +1,55 @@
+﻿on_game_start_after_lobby = { on_actions = { cq_install_ministers } }
+cq_install_ministers = {
+    trigger = { game_start_date = 3984.12.1 current_date = 3984.12.1 }
+    effect = {
+        title:e_zhoutianzi.holder = {
+            every_vassal = {
+                limit = { primary_title.tier = tier_kingdom has_government = feudal_admin_government }
+                if = { limit = { OR = { has_title = title:k_jinguo1 has_title = title:k_qinguo1 has_title = title:k_zhengguo has_title = title:k_chuguo1 has_title = title:k_luguo has_title = title:k_qiguo has_title = title:k_songguo has_title = title:k_weiguo has_title = title:k_chenguo has_title = title:k_caiguo has_title = title:k_caoguo has_title = title:k_yanguo1 has_title = title:k_xingguo has_title = title:k_huaguo1 has_title = title:k_xuguo1 has_title = title:k_juguo has_title = title:k_zhuguo3 has_title = title:k_niguo has_title = title:k_tenguo has_title = title:k_xueguo has_title = title:k_qiguo1 has_title = title:k_dunguo1 has_title = title:k_suiguo1 has_title = title:k_jiangguo1 has_title = title:k_xuguo } } vassal_contract_set_obligation_level = { type = feudal_government_taxes level = 1 } } else = { vassal_contract_set_obligation_level = { type = feudal_government_taxes level = 0 } }
+                vassal_contract_set_obligation_level = { type = feudal_government_levies level = 0 }
+            }
+        }
+        character:cq_p_j8 = { trigger_event = { on_action = cq_court_j25 } }
+character:cq_p_j8 = { trigger_event = { on_action = cq_court_j28 } }
+character:cq_p_r3 = { trigger_event = { on_action = cq_court_r10 } }
+character:cq_p_z3 = { trigger_event = { on_action = cq_court_z7 } }
+character:cq_p_n6 = { trigger_event = { on_action = cq_court_n7 } }
+character:cq_p_l11 = { trigger_event = { on_action = cq_court_l13 } }
+    }
+}
+cq_court_j25 = {
+    trigger = { has_title = title:k_jinguo1 }
+    effect = { cq_appoint_j25 = yes }
+}
+cq_court_j28 = {
+    trigger = { has_title = title:k_jinguo1 }
+    effect = { cq_appoint_j28 = yes }
+}
+cq_court_r10 = {
+    trigger = { has_title = title:k_chuguo1 }
+    effect = { cq_appoint_r10 = yes }
+}
+cq_court_z7 = {
+    trigger = { has_title = title:e_zhoutianzi }
+    effect = { cq_appoint_z7 = yes }
+}
+cq_court_n7 = {
+    trigger = { has_title = title:k_zhengguo }
+    effect = { cq_appoint_n7 = yes }
+}
+cq_court_l13 = {
+    trigger = { has_title = title:k_luguo }
+    effect = { cq_appoint_l13 = yes }
+}
+yearly_global_pulse = { on_actions = { cq_annual_court } }
+cq_annual_court = {
+    trigger = { game_start_date = 3984.12.1 }
+    effect = {
+        title:e_zhoutianzi.holder ?= { cq_check_houses = yes }
+title:k_jinguo1.holder ?= { cq_check_houses = yes }
+title:k_chuguo1.holder ?= { cq_check_houses = yes }
+title:k_zhengguo.holder ?= { cq_check_houses = yes }
+title:k_luguo.holder ?= { cq_check_houses = yes }
+title:k_qiguo.holder ?= { cq_check_houses = yes }
+    }
+}

@@ -1,0 +1,96 @@
+﻿on_combat_end_winner = { on_actions = { cq_service_won_battle } }
+on_siege_completion = { on_actions = { cq_service_won_siege } }
+
+cq_service_won_battle = {
+    trigger = { game_start_date = 3984.12.1 has_game_rule = cq_service_on }
+    effect = {
+        every_side_commander = {
+            if = {
+                limit = {
+                    cq_service_person_trigger = yes
+                    top_liege != this
+                    NOT = { is_in_list = cq_service_battle_credited }
+                }
+                add_to_temporary_list = cq_service_battle_credited
+                cq_service_award = { AMOUNT = military_career_battle_commander_merit_value REASON = cq_service_battle }
+            }
+        }
+        every_side_knight = {
+            if = {
+                limit = {
+                    cq_service_person_trigger = yes
+                    top_liege != this
+                    NOT = { is_in_list = cq_service_battle_credited }
+                }
+                add_to_temporary_list = cq_service_battle_credited
+                cq_service_award = { AMOUNT = military_career_battle_knight_merit_value REASON = cq_service_battle }
+            }
+        }
+    }
+}
+
+cq_service_won_siege = {
+    trigger = {
+        game_start_date = 3984.12.1
+        has_game_rule = cq_service_on
+        exists = scope:barony
+    }
+    effect = {
+        scope:barony.title_province = {
+            every_army_in_location = {
+                limit = {
+                    army_owner = {
+                        OR = {
+                            this = root
+                            AND = {
+                                exists = scope:war
+                                is_participant_in_war = scope:war
+                                NOT = { is_at_war_with = root }
+                            }
+                        }
+                    }
+                }
+                army_commander ?= {
+                    if = {
+                        limit = {
+                            cq_service_person_trigger = yes
+                            top_liege != this
+                            NOT = { is_in_list = cq_service_siege_credited }
+                        }
+                        add_to_temporary_list = cq_service_siege_credited
+                        cq_service_award = { AMOUNT = minor_merit_gain REASON = cq_service_siege }
+                    }
+                }
+            }
+            every_army_in_location = {
+                limit = {
+                    army_owner = {
+                        OR = {
+                            this = root
+                            AND = {
+                                exists = scope:war
+                                is_participant_in_war = scope:war
+                                NOT = { is_at_war_with = root }
+                            }
+                        }
+                    }
+                }
+                save_temporary_scope_as = cq_service_siege_army
+                army_owner = {
+                    every_knight = {
+                        limit = { knight_army ?= scope:cq_service_siege_army }
+                        if = {
+                            limit = {
+                                cq_service_person_trigger = yes
+                                top_liege != this
+                                NOT = { is_in_list = cq_service_siege_credited }
+                            }
+                            add_to_temporary_list = cq_service_siege_credited
+                            cq_service_award = { AMOUNT = miniscule_merit_gain REASON = cq_service_siege }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

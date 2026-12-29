@@ -1,0 +1,124 @@
+﻿cq_power_recall_identity = {
+    cq_asm_lord_trigger = yes
+    var:cq_land_pending_topic ?= flag:revoke_fief
+    var:cq_land_pending_realm ?= primary_title
+    exists = var:cq_prec_recall_id
+    var:cq_prec_recall_id ?= primary_title.var:cq_asm_last_revoke_fief_id
+    this ?= primary_title.var:cq_asm_last_revoke_fief_lord
+    var:cq_land_pending_county ?= primary_title.var:cq_asm_last_revoke_fief_county
+    var:cq_land_pending_person ?= primary_title.var:cq_asm_last_revoke_fief_person
+    save_temporary_scope_as = cq_recall_lord
+    var:cq_land_pending_person = {
+        house ?= scope:cq_recall_lord.var:cq_land_pending_house
+        liege ?= scope:cq_recall_lord
+    }
+    var:cq_land_pending_county = {
+        holder ?= scope:cq_recall_lord.var:cq_land_pending_person
+        var:cq_land_issuer ?= scope:cq_recall_lord
+    }
+}
+
+# Character scope. Only a functioning local assembly can be bypassed.
+cq_power_court = {
+    cq_asm_lord_trigger = yes
+    save_temporary_scope_as = cq_power_owner
+    OR = {
+        any_vassal = { cq_asm_local_active_person_trigger = { LORD = scope:cq_power_owner } }
+        any_courtier = { cq_asm_local_active_person_trigger = { LORD = scope:cq_power_owner } }
+    }
+}
+
+# Check the same pair and actual campaign before as well as after on_war_started.
+# The parent's on_war_started can dispatch before ours runs.
+cq_power_direct_war = {
+    cq_power_court = yes
+    $FOE$ ?= { cq_war_country = { LORD = scope:cq_power_owner } }
+    NOR = {
+        target_is_liege_or_above = $FOE$
+        target_is_vassal_or_below = $FOE$
+        primary_title = { var:cq_prec_expedition_level ?= 0 }
+        AND = {
+            cq_war_has_mandate = yes
+            var:cq_war_approved ?= $FOE$
+            OR = { NOT = { has_variable = cq_war_active } var:cq_war_active ?= $WAR$ }
+        }
+    }
+    $WAR$ ?= {
+        primary_attacker ?= scope:cq_power_owner
+        primary_defender ?= $FOE$
+        is_civil_war = no
+        NOT = { using_cb = DM_faith_cb_erwangbingli }
+    }
+}
+
+# War scope. A ratification or transfer voids this receipt even if the
+# corresponding three-year levy bonus would expire before the war ends.
+cq_power_live_war = {
+    exists = var:cq_power_king
+    primary_attacker ?= var:cq_power_king
+    primary_defender ?= var:cq_power_foe
+    var:cq_power_king ?= {
+        is_alive = yes
+        primary_title ?= prev.var:cq_power_realm
+    }
+    var:cq_power_foe ?= { primary_title ?= prev.var:cq_power_enemy_realm }
+}
+
+# Same type, same issuer, same respondent, same county and same case number.
+# The shared identity test excludes neither humans nor their native constraints.
+cq_power_county_target = {
+    trigger_if = {
+        limit = { exists = scope:landed_title }
+        scope:landed_title = { save_temporary_scope_as = cq_power_county }
+    }
+    trigger_else = {
+        scope:target ?= { save_temporary_scope_as = cq_power_county }
+    }
+}
+
+cq_power_land_match = {
+    cq_power_county_target = yes
+    cq_power_recall_identity = yes
+    var:cq_land_pending_county ?= scope:cq_power_county
+    var:cq_land_pending_person ?= scope:recipient
+}
+
+cq_power_private_recall = {
+    cq_asm_lord_trigger = yes
+    this ?= scope:actor
+    cq_power_county_target = yes
+    scope:recipient ?= {
+        liege ?= scope:actor
+        highest_held_title_tier < tier_kingdom
+        exists = house
+        NOT = { house ?= scope:actor.house }
+    }
+    scope:cq_power_county ?= {
+        tier = tier_county
+        holder ?= scope:recipient
+        is_titular = no
+        is_landless_type_title = no
+    }
+    cq_power_land_match = no
+}
+
+# The four original secular positions only. Exempt an actual voted handover.
+cq_power_seat_locked = {
+    cq_power_court = yes
+    primary_title = { var:cq_prec_command_level ?= 3 }
+    NOT = { has_variable = cq_power_installing }
+}
+
+cq_power_recall_allowed = {
+    OR = {
+        cq_power_private_recall = no
+        primary_title = {
+            NOR = { var:cq_prec_revoke_fief_level ?= 2 var:cq_prec_revoke_fief_level ?= 3 }
+        }
+        AND = {
+            primary_title = { var:cq_prec_revoke_fief_level ?= 2 }
+            cq_power_county_target = yes
+            OR = { has_revoke_title_reason = scope:recipient has_claim_on = scope:cq_power_county }
+        }
+    }
+}

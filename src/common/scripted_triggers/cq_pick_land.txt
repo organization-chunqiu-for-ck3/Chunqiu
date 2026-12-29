@@ -1,0 +1,65 @@
+﻿# Viewer scope. A draft may be inspected while the convening decision cools.
+cq_pick_land_open = {
+    cq_panel_same_realm = yes
+    var:cq_panel_lord ?= {
+        NOT = { primary_title = { has_variable = cq_vote_open } }
+        save_temporary_scope_as = cq_pick_land_lord
+    }
+    OR = {
+        this ?= scope:cq_pick_land_lord
+        cq_war_petition_delegate = { LORD = scope:cq_pick_land_lord }
+    }
+}
+
+cq_pick_land_list_current = {
+    cq_pick_land_open = yes
+    var:cq_pick_$CASE$_host ?= var:cq_panel_lord
+    var:cq_pick_$CASE$_home ?= var:cq_panel_realm
+}
+
+# The right-click grant uses these same recipient and county checks.
+cq_pick_land_grantee = {
+    cq_land_grantee = { LORD = scope:cq_pick_land_lord }
+    save_temporary_scope_as = cq_pick_land_target
+    scope:cq_pick_land_parcel ?= {
+        cq_land_grant_pair = { LORD = scope:cq_pick_land_lord PERSON = scope:cq_pick_land_target }
+    }
+}
+
+cq_pick_land_grantable = {
+    holder ?= scope:cq_pick_land_lord
+    cq_land_grantable = { LORD = scope:cq_pick_land_lord }
+    save_temporary_scope_as = cq_pick_land_parcel
+    scope:cq_pick_land_lord = {
+        OR = {
+            any_courtier = { cq_pick_land_grantee = yes }
+            any_vassal = { cq_pick_land_grantee = yes }
+        }
+    }
+}
+
+cq_pick_land_revocable = {
+    holder ?= {
+        cq_land_vassal = { LORD = scope:cq_pick_land_lord }
+        save_temporary_scope_as = cq_pick_land_owner
+    }
+    cq_land_revocable = { PERSON = scope:cq_pick_land_owner }
+}
+
+cq_pick_land_first = {
+    cq_pick_land_list_current = { CASE = $CASE$ }
+    exists = scope:first
+    is_target_in_variable_list = { name = cq_pick_$CASE$_first target = scope:first }
+    scope:first ?= { $GATE$ = yes }
+}
+
+cq_pick_land_second = {
+    cq_pick_land_list_current = { CASE = grant_fief }
+    exists = scope:second
+    is_target_in_variable_list = { name = cq_pick_grant_fief_second target = scope:second }
+    var:cq_pick_grant_fief_choice ?= {
+        holder ?= scope:cq_pick_land_lord
+        save_temporary_scope_as = cq_pick_land_parcel
+    }
+    scope:second ?= { cq_pick_land_grantee = yes }
+}

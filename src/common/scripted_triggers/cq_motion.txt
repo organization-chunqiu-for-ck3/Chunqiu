@@ -1,0 +1,63 @@
+﻿cq_war_can_pay_delegate = { influence >= 50 }
+cq_motion_lord_funds = { influence >= 25 }
+
+# Shared by the ordinary decision and all petitions. A ruler who has
+# already been entrusted with an action cannot take another motion.
+cq_motion_no_mandate = {
+    NOR = {
+        cq_war_has_mandate = yes
+        has_variable = cq_land_pending_topic
+        has_character_modifier = cq_asm_mandate_expedition
+        has_character_modifier = cq_asm_mandate_command
+        has_character_modifier = cq_asm_mandate_fiefs
+    }
+}
+
+# Before a peer's request is accepted there is no handoff flag. The
+# decision's normal 25-influence check would test the wrong person's funds.
+# Check the native cooldown here, then the complete decision at acceptance.
+cq_motion_peer_window = {
+    cq_asm_lord_trigger = yes
+    NOT = { is_decision_on_cooldown = cq_assembly_convene_decision }
+    NOT = { primary_title = { has_variable = cq_vote_open } }
+    cq_motion_no_mandate = yes
+}
+
+# The caller has rechecked the seat, parcel or target before opening.
+# A failed petition must never fall back to charging the sovereign.
+cq_motion_peer_valid = {
+    cq_war_can_pay_delegate = yes
+    cq_panel_subject = { LORD = scope:cq_motion_lord }
+    save_temporary_scope_as = cq_war_asker
+    scope:cq_motion_lord = {
+        trigger_if = {
+            limit = { NOT = { exists = scope:cq_asm_lord } }
+            save_temporary_scope_as = cq_asm_lord
+        }
+        this = scope:cq_asm_lord
+        cq_war_is_delegate = 1
+    }
+}
+
+cq_motion_can_open = {
+    save_temporary_scope_as = cq_motion_lord
+    trigger_if = {
+        limit = { scope:cq_asm_topic ?= flag:expedition exists = scope:cq_war_presenter }
+        scope:cq_war_presenter = { cq_motion_peer_valid = yes }
+    }
+    trigger_else_if = {
+        limit = { scope:cq_asm_topic ?= flag:command exists = scope:cq_prec_presenter }
+        scope:cq_prec_presenter = {
+            cq_war_can_pay_delegate = yes
+            cq_rn_prospect = { LORD = scope:cq_motion_lord }
+        }
+    }
+    trigger_else_if = {
+        limit = {
+            exists = scope:cq_land_presenter
+            OR = { scope:cq_asm_topic ?= flag:grant_fief scope:cq_asm_topic ?= flag:revoke_fief }
+        }
+        scope:cq_land_presenter = { cq_motion_peer_valid = yes }
+    }
+    trigger_else = { cq_motion_lord_funds = yes }
+}

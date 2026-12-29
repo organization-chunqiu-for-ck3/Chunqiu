@@ -1,0 +1,82 @@
+﻿# Name a proposal and open the existing preview. No land changes hands.
+cq_assembly_grant_fief_interaction = {
+    icon = scroll_scales
+    category = interaction_category_vassal
+    desc = cq_assembly_grant_fief_interaction_desc
+    send_name = cq_land.preview
+    interface_priority = 46
+    common_interaction = no
+    ignores_pending_interaction_block = yes
+    use_diplomatic_range = no
+    auto_accept = yes
+    target_type = title
+    target_filter = actor_domain_titles
+    show_all_targets = no
+    is_shown = {
+        scope:actor = { is_ai = no cq_asm_lord_trigger = yes }
+        scope:recipient = { cq_asm_local_member_trigger = { LORD = scope:actor }  }
+    }
+    is_valid_showing_failures_only = {
+        custom_tooltip = { text = cq_land.grant_eligible cq_land_may_grant = yes }
+    }
+    can_be_picked_title = {
+        scope:target = { cq_land_grant_pair = { LORD = scope:actor PERSON = scope:recipient } }
+    }
+    has_valid_target_showing_failures_only = {
+        scope:target ?= { cq_land_grant_pair = { LORD = scope:actor PERSON = scope:recipient } }
+    }
+    on_accept = {
+        if = {
+            limit = {
+                cq_land_may_grant = yes
+                scope:target ?= { cq_land_grant_pair = { LORD = scope:actor PERSON = scope:recipient } }
+            }
+            scope:actor = {
+                cq_land_pin_grant = { PERSON = scope:recipient COUNTY = scope:target }
+                save_scope_value_as = { name = cq_asm_topic value = flag:grant_fief }
+                trigger_event = cq_assembly.0090
+            }
+        }
+    }
+}
+
+cq_assembly_revoke_fief_interaction = {
+    icon = scroll_scales
+    category = interaction_category_vassal
+    desc = cq_assembly_revoke_fief_interaction_desc
+    send_name = cq_land.preview
+    interface_priority = 46
+    common_interaction = no
+    ignores_pending_interaction_block = yes
+    use_diplomatic_range = no
+    auto_accept = yes
+    target_type = title
+    target_filter = recipient_domain_titles
+    show_all_targets = no
+    is_shown = {
+        scope:actor = { is_ai = no cq_asm_lord_trigger = yes }
+        scope:recipient = { cq_asm_local_member_trigger = { LORD = scope:actor } liege ?= scope:actor any_held_county = { always = yes }  }
+    }
+    is_valid_showing_failures_only = {
+        custom_tooltip = { text = cq_land.revoke_eligible cq_land_may_revoke = yes }
+    }
+    can_be_picked_title = {
+        scope:target = { cq_land_revocable = { PERSON = scope:recipient } }
+    }
+    has_valid_target_showing_failures_only = {
+        scope:target ?= { cq_land_revocable = { PERSON = scope:recipient } }
+    }
+    on_accept = {
+        if = {
+            limit = {
+                cq_land_may_revoke = yes
+                scope:target ?= { cq_land_revocable = { PERSON = scope:recipient } }
+            }
+            scope:actor = {
+                cq_land_pin_revoke = { PERSON = scope:recipient COUNTY = scope:target }
+                save_scope_value_as = { name = cq_asm_topic value = flag:revoke_fief }
+                trigger_event = cq_assembly.0090
+            }
+        }
+    }
+}

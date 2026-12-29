@@ -1,0 +1,1520 @@
+﻿# Per-realm domestic noble assembly for 636 winter.
+# All realms (Zhou and every vassal kingdom) share one identical rule set.
+cq_asm_lord_trigger = {
+    game_start_date = 3984.12.1
+    has_game_rule = cq_assembly_on
+    is_alive = yes
+    is_adult = yes
+    is_landed = yes
+    has_government = feudal_admin_government
+    primary_title.tier >= tier_kingdom
+    is_imprisoned = no
+    is_incapable = no
+}
+
+# Strictly stops at kingdom boundaries so Zhou's domestic assembly only counts
+# Zhou's own courtiers and sub-kingdom vassals, never Jin/Chu/Qi subjects.
+cq_asm_local_member_trigger = {
+    is_alive = yes
+    is_adult = yes
+    this != $LORD$
+    exists = house
+    NOT = { house ?= $LORD$.house }
+    OR = {
+        is_courtier_of = $LORD$
+        AND = {
+            is_ruler = yes
+            highest_held_title_tier < tier_kingdom
+            OR = {
+                liege ?= $LORD$
+                liege ?= {
+                    highest_held_title_tier < tier_kingdom
+                    liege ?= $LORD$
+                }
+                liege ?= {
+                    highest_held_title_tier < tier_kingdom
+                    liege ?= {
+                        highest_held_title_tier < tier_kingdom
+                        liege ?= $LORD$
+                    }
+                }
+            }
+        }
+    }
+}
+
+cq_asm_local_active_person_trigger = {
+    cq_asm_local_member_trigger = { LORD = $LORD$ }
+    OR = {
+        AND = {
+            is_councillor_of = $LORD$
+            NOT = { has_council_position = councillor_spouse }
+        }
+        AND = {
+            employer ?= $LORD$
+            has_any_court_position = yes
+        }
+        cq_rn_has_land = yes
+        cq_rn_admitted = { LORD = $LORD$ }
+    }
+}
+
+# Dynasty house scope.
+cq_asm_house_active_trigger = {
+    NOT = { this ?= $LORD$.house }
+    any_house_member = {
+        cq_asm_local_active_person_trigger = { LORD = $LORD$ }
+    }
+}
+
+cq_ballot_current = {
+    exists = scope:cq_vote_id
+    scope:cq_asm_lord ?= {
+        cq_asm_lord_trigger = yes
+        primary_title ?= scope:cq_asm_realm
+    }
+    scope:cq_asm_realm ?= {
+        holder ?= scope:cq_asm_lord
+        var:cq_vote_open ?= scope:cq_asm_lord
+        var:cq_vote_seq ?= scope:cq_vote_id
+        var:cq_vote_topic ?= scope:cq_asm_topic
+    }
+}
+
+cq_ballot_can_vote = {
+    is_ai = no
+    cq_ballot_current = yes
+    cq_war_vote_valid = yes
+    cq_land_vote_valid = yes
+    cq_office_vote_valid = yes
+    cq_asm_local_member_trigger = { LORD = scope:cq_asm_lord }
+    house ?= scope:cq_voting_house
+    house ?= var:cq_vote_house
+    house = { cq_asm_house_active_trigger = { LORD = scope:cq_asm_lord } }
+    scope:cq_asm_realm = {
+        var:cq_vote_phase ?= 0
+        var:cq_accept_vote ?= scope:cq_vote_id
+        is_target_in_variable_list = { name = cq_vote_waiting target = root }
+    }
+}
+
+cq_ballot_live = {
+    cq_ballot_current = yes
+    cq_war_vote_valid = yes
+    cq_land_vote_valid = yes
+    cq_office_vote_valid = yes
+    scope:cq_asm_realm = { var:cq_vote_phase ?= $PHASE$ }
+}
+
+
+# A promise is not a petition for promotion. Reuse grant safety, not its
+# personal merit or petition cooldown. Check the same person on both clicks.
+cq_asm_grantee_safe = {
+    cq_asm_local_member_trigger = { LORD = $LORD$ }
+    can_be_granted_titles_by = { RULER = $LORD$ }
+    bp2_valid_for_standard_interactions_trigger = yes
+    NOR = {
+        is_at_war_with = $LORD$
+        has_trait = devoted
+        has_trait = order_member
+        has_trait = gallivanter
+        has_council_position = councillor_moao
+    }
+}
+
+# Character scope. One live county promise across all of this ruler's titles.
+cq_asm_can_pledge = {
+    cq_asm_lord_trigger = yes
+    this ?= scope:cq_asm_lord
+    primary_title ?= scope:cq_asm_realm
+    NOT = { any_held_title = { has_variable = cq_asm_promise_county } }
+    exists = capital_county
+    any_held_county = { count >= 2 }
+    scope:cq_asm_pledge_county ?= { cq_petition_county_safe_trigger = { LORD = scope:cq_asm_lord } }
+    scope:cq_asm_pivot_rep ?= {
+        house ?= scope:cq_asm_pivot_house
+        cq_asm_grantee_safe = { LORD = scope:cq_asm_lord }
+    }
+}
+
+# Realm title scope. Older saves predate the maker field. A county granted
+# to a local rival stays in the ledger for the existing breach rule.
+# Occupation can suspend a grant but is not itself a change of ownership.
+cq_asm_promise_live = {
+    holder ?= $LORD$
+    has_variable = cq_asm_promise_ticket
+    OR = {
+        NOT = { has_variable = cq_asm_promise_maker }
+        var:cq_asm_promise_maker ?= $LORD$
+    }
+    exists = var:cq_asm_promise_house
+    var:cq_asm_promise_rep.house ?= var:cq_asm_promise_house
+    var:cq_asm_promise_rep ?= { cq_asm_local_member_trigger = { LORD = $LORD$ } }
+    OR = {
+        var:cq_asm_promise_county.holder ?= $LORD$
+        var:cq_asm_promise_county.holder ?= {
+            highest_held_title_tier < tier_kingdom
+            OR = {
+                liege ?= $LORD$
+                liege ?= { highest_held_title_tier < tier_kingdom liege ?= $LORD$ }
+                liege ?= {
+                    highest_held_title_tier < tier_kingdom
+                    liege ?= { highest_held_title_tier < tier_kingdom liege ?= $LORD$ }
+                }
+            }
+        }
+    }
+}
+
+# Character root, used by both the decision and the actual title transfer.
+cq_asm_can_fulfill = {
+    cq_asm_lord_trigger = yes
+    exists = capital_county
+    any_held_county = { count >= 2 }
+    primary_title = {
+        cq_asm_promise_live = { LORD = root }
+        var:cq_asm_promise_county ?= { cq_petition_county_safe_trigger = { LORD = root } }
+        var:cq_asm_promise_rep ?= { cq_asm_grantee_safe = { LORD = root } }
+    }
+}
+
+# Eligible incumbents retain the actual office or direct holding they stood for.
+cq_asm_chief_member = {
+    cq_asm_local_member_trigger = { LORD = $LORD$ }
+    is_imprisoned = no
+    is_hostage = no
+    is_incapable = no
+    NOT = { is_at_war_with = $LORD$ }
+    OR = {
+        AND = {
+            is_councillor_of = $LORD$
+            cq_service_four_posts_trigger = yes
+        }
+        AND = {
+            liege ?= $LORD$
+            any_held_title = {
+                tier >= tier_county
+                is_titular = no
+                is_landless_type_title = no
+            }
+        }
+    }
+}
+
+# Title scope. An obsolete term never prevents an immediate replacement.
+cq_asm_chief_occupied = {
+    exists = holder
+    var:cq_asm_chief_patron ?= holder
+    exists = var:cq_asm_chief_house
+    exists = var:cq_asm_chief_ticket
+    holder = {
+        primary_title ?= prev
+        has_character_modifier = cq_asm_chief_court
+        save_temporary_scope_as = cq_asm_chief_owner
+    }
+    var:cq_asm_chief_minister ?= {
+        house ?= prev.var:cq_asm_chief_house
+        var:cq_asm_chief_home ?= prev
+        has_character_modifier = cq_asm_chief_office
+        cq_asm_chief_member = { LORD = scope:cq_asm_chief_owner }
+    }
+}
+
+cq_asm_chief_available = {
+    current_date >= 4004.1.1
+    cq_asm_lord_trigger = yes
+    OR = {
+        is_independent_ruler = yes
+        liege ?= { highest_held_title_tier >= tier_kingdom }
+    }
+    NOT = { primary_title = { cq_asm_chief_occupied = yes } }
+}
+
+cq_asm_chief_candidate = {
+    cq_asm_chief_member = { LORD = $LORD$ }
+    OR = {
+        NOT = { has_character_modifier = cq_asm_chief_office }
+        var:cq_asm_chief_home ?= $LORD$.primary_title
+    }
+}
+
+# Character scope. Never bind an undertaking to a surname, dynasty or heir.
+cq_decree_pledged = {
+    is_alive = yes
+    var:cq_pledge_lord ?= $LORD$
+    var:cq_pledge_realm ?= $LORD$.primary_title
+    var:cq_pledge_house ?= house
+    save_temporary_scope_as = cq_decree_signer
+    $LORD$ = {
+        is_target_in_variable_list = { name = cq_decree_approvers target = scope:cq_decree_signer }
+    }
+}
+
+# Test the actual delegate, including kin from another house. An unrelated
+# member of the same dynasty does not acquire a veto over the pledge.
+cq_decree_kin_conflict = {
+    scope:cq_asm_topic ?= flag:revoke_fief
+    exists = scope:cq_revoke_person
+    cq_land_pledged_revoke < 15
+}
+
+# Character scope, used only inside the original interaction's actor/recipient pair.
+cq_decree_representative = {
+    cq_asm_local_member_trigger = { LORD = scope:actor }
+    scope:actor = { save_temporary_scope_as = cq_asm_lord }
+    house = {
+        cq_asm_house_active_trigger = { LORD = scope:actor }
+        cq_asm_house_weight > 0
+    }
+    cq_decree_is_delegate = 1
+}
+
+cq_decree_can_agree = {
+    scope:actor = {
+        cq_asm_lord_trigger = yes
+        has_gdp_dlc_trigger = yes
+        exists = house
+        primary_title = { NOT = { has_variable = cq_vote_open } }
+        NOT = { is_at_war_with = scope:recipient }
+    }
+    scope:recipient = {
+        cq_decree_representative = yes
+        is_imprisoned = no
+        is_incapable = no
+        NOT = { cq_decree_pledged = { LORD = scope:actor } }
+    }
+}
+
+cq_decree_reply_valid = {
+    cq_decree_can_agree = yes
+    scope:recipient = {
+        var:cq_decree_sender ?= scope:actor
+        var:cq_decree_sent_realm ?= scope:actor.primary_title
+        var:cq_decree_sent_house ?= house
+        has_variable = cq_decree_sent_seq
+    }
+    scope:actor.primary_title = { cq_decree_openings = scope:recipient.var:cq_decree_sent_seq }
+    trigger_if = {
+        limit = { scope:offer_gold = yes }
+        scope:actor = { short_term_gold >= scope:recipient.major_gold_value }
+    }
+    trigger_if = {
+        limit = { scope:offer_hook = yes }
+        scope:recipient = { can_add_hook = { target = scope:actor type = favor_hook } }
+    }
+    trigger_if = {
+        limit = { scope:hook = yes }
+        scope:actor = { has_usable_hook = scope:recipient }
+    }
+    trigger_if = {
+        limit = { scope:offer_patrician_house_support = yes }
+        scope:actor = { is_house_head = yes }
+        scope:recipient = {
+            is_house_head = yes
+            gdp_can_get_patrician_house_support_trigger = { TARGET_CHAR = scope:actor }
+        }
+    }
+}
+
+# Voting character. An alliance belongs to the person, not to a shared dynasty.
+cq_war_house_allied = {
+    house = {
+        any_house_member = {
+            cq_asm_local_member_trigger = { LORD = scope:cq_asm_lord }
+            is_allied_to = scope:cq_war_target
+        }
+    }
+}
+
+# Match a current marriage with the target or a close relative. A spouse
+# who has moved abroad must still have close kin in the domestic branch.
+cq_war_house_married = {
+    house = {
+        any_house_member = {
+            is_alive = yes
+            any_spouse = {
+                is_alive = yes
+                OR = {
+                    this = scope:cq_war_target
+                    is_close_family_of = scope:cq_war_target
+                }
+            }
+            OR = {
+                cq_asm_local_member_trigger = { LORD = scope:cq_asm_lord }
+                any_close_family_member = {
+                    house ?= prev.house
+                    cq_asm_local_member_trigger = { LORD = scope:cq_asm_lord }
+                }
+            }
+        }
+    }
+}
+
+# County title. Zhou and its constituent kingdoms can share a top liege.
+# Follow the holder upwards only as far as the first sovereign kingdom.
+cq_war_target_county = {
+    tier = tier_county
+    is_titular = no
+    is_landless_type_title = no
+    holder ?= {
+        OR = {
+            this = scope:cq_war_target
+            AND = {
+                highest_held_title_tier < tier_kingdom
+                OR = {
+                    liege ?= scope:cq_war_target
+                    liege ?= {
+                        highest_held_title_tier < tier_kingdom
+                        liege ?= scope:cq_war_target
+                    }
+                }
+            }
+        }
+    }
+}
+
+cq_war_house_claim = {
+    house = {
+        any_house_member = {
+            cq_asm_local_member_trigger = { LORD = scope:cq_asm_lord }
+            any_claim = { cq_war_target_county = yes }
+        }
+    }
+}
+
+cq_war_house_border = {
+    house = {
+        any_house_member = {
+            cq_asm_local_member_trigger = { LORD = scope:cq_asm_lord }
+            any_held_county = {
+                is_titular = no
+                is_landless_type_title = no
+                # The vanilla CB trigger tests the adjacent holder against
+                # CHARACTER and its vassals. Above king it includes other states.
+                trigger_if = {
+                    limit = { scope:cq_war_target = { highest_held_title_tier <= tier_kingdom } }
+                    valid_struggle_cb_target_trigger = { CHARACTER = scope:cq_war_target }
+                }
+                trigger_else = {
+                    any_neighboring_county = { cq_war_target_county = yes }
+                }
+            }
+        }
+    }
+}
+
+cq_republic_can_grant_county_to_landed_trigger = {
+    custom_tooltip = {
+        text = republic_title_must_be_neighboring_or_de_jure_vassal_desc
+        OR = {
+            # Holds county neighboring target county
+            $COUNTY$ = {
+                any_title_to_title_neighboring_county = { holder = $PERSON$ }
+            }
+            $PERSON$ = { 
+                OR = {
+                    # Holds duchy or higher that target county belongs to
+                    any_held_title = { is_de_jure_liege_or_above_target = $COUNTY$ }
+                    # Holds barony that belongs to target county
+                    AND = { 
+                        highest_held_title_tier = tier_barony
+                        capital_province.county = $COUNTY$
+                    }
+                }
+            }
+        }
+    }
+}
+
+cq_title_revocation_standard_valid_showing_failures_only_trigger = {
+    $LORD$ = {
+        NOR =  {
+            is_at_war_with = $PERSON$
+            has_truce = $PERSON$
+        }
+        custom_description = {
+            text = "character_interactions_revoke_title_from_ally_without_reason"
+            object = $PERSON$
+            OR = {
+                NOT = {
+                    is_allied_to = $PERSON$
+                }
+                has_revoke_title_reason = $PERSON$
+            }
+        }
+    }
+    $PERSON$ = {
+        NOT = { has_strong_hook = $LORD$ }
+    }
+}
+
+# Character scope. Permit prospective campaigns and an offensive already led
+# by this ruler. A raider, an allied belligerent or a claimant is not the target.
+cq_war_country = {
+    is_alive = yes
+    is_landed = yes
+    this != $LORD$
+    exists = primary_title
+    OR = {
+        highest_held_title_tier >= tier_kingdom
+        is_independent_ruler = yes
+    }
+}
+
+# Attacker scope. The mod's declaration trigger uses scope:recipient to
+# evaluate liege hooks. Explicitly rebind that name for each candidate.
+cq_war_can_propose = {
+    $FOE$ = {
+        cq_war_country = { LORD = prev }
+        trigger_if = {
+            limit = { NOT = { scope:recipient ?= this } }
+            save_temporary_scope_as = recipient
+        }
+    }
+    OR = {
+        any_character_war = {
+            primary_attacker ?= prev
+            primary_defender ?= $FOE$
+        }
+        AND = {
+            $FOE$ = { is_playable_character = yes }
+            in_diplomatic_range = $FOE$
+            NOR = {
+                is_at_war_with = $FOE$
+                is_allied_to = $FOE$
+                has_truce = $FOE$
+                liege ?= { is_at_war_with = $FOE$ }
+                AND = {
+                    DM_lizhi_zhuhou_trigger = yes
+                    NOT = { has_character_flag = dmqbz_song_pozhou_cb_flag }
+                    $FOE$ = { DM_tianzi_trigger = yes }
+                }
+                AND = {
+                    DM_tianzi_trigger = yes
+                    $FOE$ = { DM_lizhi_zhuhou_trigger = yes }
+                }
+            }
+            has_any_cb_on = $FOE$
+            allows_declaring_war_against_target_trigger = { TARGET = $FOE$ }
+        }
+    }
+}
+
+# Character scope. Neither a dead ruler's replacement nor a new primary
+# title may be substituted between the proposal, the ballot and the ruling.
+cq_war_pair_valid = {
+    exists = scope:cq_war_target
+    exists = scope:cq_war_title
+    scope:cq_war_target ?= {
+        is_alive = yes
+        primary_title ?= scope:cq_war_title
+    }
+    scope:cq_war_title ?= { holder ?= scope:cq_war_target }
+    trigger_if = {
+        limit = { scope:cq_rescue_request ?= 1 }
+        cq_rescue_ready = yes
+    }
+    trigger_else = { cq_war_can_propose = { FOE = scope:cq_war_target } }
+}
+
+# Can be called from the voter or ruler.
+cq_war_vote_valid = {
+    trigger_if = {
+        limit = { scope:cq_asm_topic ?= flag:expedition }
+        scope:cq_asm_realm ?= {
+            var:cq_vote_target ?= scope:cq_war_target
+            var:cq_vote_war_title ?= scope:cq_war_title
+        }
+        scope:cq_asm_lord ?= { cq_war_pair_valid = yes }
+    }
+}
+
+cq_war_has_mandate = {
+    has_variable = cq_war_approved
+    var:cq_war_approved_realm ?= primary_title
+    trigger_if = {
+        limit = { has_variable = cq_war_approved }
+        var:cq_war_approved ?= { is_alive = yes }
+        var:cq_war_approved_title ?= var:cq_war_approved.primary_title
+    }
+}
+
+cq_war_target_available = {
+    scope:actor = {
+        cq_asm_lord_trigger = yes
+        is_ai = no
+        NOT = { primary_title = { has_variable = cq_vote_open } }
+        cq_war_can_propose = { FOE = scope:recipient }
+    }
+}
+
+# Foreign character scope. A delegate may only ask for a prospective
+# campaign. Ratifying the ruler's own ongoing offensive is a royal action.
+cq_war_legal_enemy = {
+    cq_war_country = { LORD = $LORD$ }
+    save_temporary_scope_as = cq_war_foreign
+    $LORD$ ?= {
+        cq_asm_lord_trigger = yes
+        NOT = { is_at_war_with = scope:cq_war_foreign }
+        cq_war_can_propose = { FOE = scope:cq_war_foreign }
+    }
+}
+
+# This is the actual voting representative, including the multiplayer
+# ordering rule. The caller supplies a candidate sovereign, never top_liege.
+cq_war_petition_delegate = {
+    is_ai = no
+    is_imprisoned = no
+    is_incapable = no
+    cq_panel_subject = { LORD = $LORD$ }
+    NOT = { is_at_war_with = $LORD$ }
+    save_temporary_scope_as = cq_war_asker
+    $LORD$ = {
+        trigger_if = {
+            limit = { NOT = { exists = scope:cq_asm_lord } }
+            save_temporary_scope_as = cq_asm_lord
+        }
+        this = scope:cq_asm_lord
+    }
+    cq_war_is_delegate = 1
+}
+
+# Resolve the court before testing its CB, diplomatic range, truces and
+# alliances. The viewer may be a courtier or up to three lieges removed.
+cq_war_petition_path = {
+    cq_war_petition_delegate = { LORD = $LORD$ }
+    $LORD$ ?= { NOT = { primary_title = { has_variable = cq_vote_open } } }
+    scope:recipient ?= { cq_war_legal_enemy = { LORD = $LORD$ } }
+}
+
+cq_war_petition_available = {
+    scope:actor ?= {
+        is_ai = no
+        NOT = { cq_asm_lord_trigger = yes }
+        OR = {
+            cq_war_petition_path = { LORD = scope:actor.liege }
+            cq_war_petition_path = { LORD = scope:actor.employer }
+            cq_war_petition_path = { LORD = scope:actor.liege.liege }
+            cq_war_petition_path = { LORD = scope:actor.liege.liege.liege }
+        }
+    }
+}
+
+cq_war_choice_available = {
+    exists = scope:actor
+    exists = scope:recipient
+    OR = {
+        cq_war_target_available = yes
+        cq_war_petition_available = yes
+    }
+}
+
+# Ruler scope. A pending petition cannot survive a change of representative,
+# dynasty branch, ruler, realm, target, war status or another assembly.
+cq_war_petition_current = {
+    this ?= scope:cq_asm_lord
+    cq_asm_lord_trigger = yes
+    primary_title ?= scope:cq_asm_realm
+    primary_title = {
+        NOT = { has_variable = cq_vote_open }
+        cq_decree_openings = scope:cq_war_round
+    }
+    scope:cq_war_presenter ?= {
+        house ?= scope:cq_war_house
+        cq_war_petition_delegate = { LORD = scope:cq_asm_lord }
+        cq_war_can_pay_delegate = yes
+    }
+    cq_war_pair_valid = yes
+    NOT = { is_at_war_with = scope:cq_war_target }
+}
+
+# Only the hearing consumes a meeting. After execute_decision the cooldown
+# has already started, so the synchronous handoff rechecks only "current".
+cq_war_petition_ready = {
+    cq_war_petition_current = yes
+    cq_motion_peer_window = yes
+}
+
+# The court names one adult from a domestic, non-ruling house.
+cq_land_grantee = {
+    cq_asm_grantee_safe = { LORD = $LORD$ }
+    OR = { is_courtier_of = $LORD$ liege ?= $LORD$ }
+    is_imprisoned = no
+    is_hostage = no
+    NAND = { is_acclaimed = yes $LORD$ = { is_ai = yes } }
+    trigger_if = {
+        limit = { has_trait = DM_mmortal }
+        $LORD$ = { has_trait = DM_mmortal }
+    }
+}
+
+cq_land_grantable = {
+    tier = tier_county
+    is_contested = no
+    cq_petition_county_safe_trigger = { LORD = $LORD$ }
+    NOR = { has_variable = cq_asm_pledged_by has_variable = wagered_county }
+    save_temporary_scope_as = cq_test_parcel
+    $LORD$ = {
+        exists = capital_county
+        NOT = { any_held_title = { var:cq_asm_promise_county ?= scope:cq_test_parcel } }
+    }
+}
+
+# County scope, after checking both the recipient and the grantor.
+cq_land_grant_pair = {
+    cq_land_grantable = { LORD = $LORD$ }
+    NAND = {
+        $LORD$ = { has_active_diarchy = yes }
+        any_dejure_vassal_title_holder = { this ?= $LORD$.diarch }
+        NOT = { $PERSON$ ?= $LORD$.diarch }
+    }
+    trigger_if = {
+        limit = {
+            title_province = { has_holding_type = church_holding }
+            $LORD$.rite = { NOT = { rite_has_parameter = lay_clergy } }
+        }
+        $PERSON$ = { can_be_granted_theocratic_titles_by = { RULER = $LORD$ } }
+    }
+}
+
+# An AI ruler must have a practical reason before putting a grant to a vote.
+cq_land_ai_grant = {
+    any_held_county = { count >= 2 dm_moao_fief_landed_county_trigger = yes is_noble_family_title = no }
+    OR = {
+        domain_size > domain_limit
+        AND = {
+            any_held_county = { count >= 3 dm_moao_fief_landed_county_trigger = yes is_noble_family_title = no }
+            save_temporary_scope_as = cq_ai_grantor
+            scope:cq_grant_person ?= {
+                OR = {
+                    has_claim_on = scope:cq_grant_county
+                    AND = {
+                        cq_petition_ready_trigger = yes
+                        cq_petition_county_trigger = { LORD = scope:cq_ai_grantor }
+                    }
+                }
+            }
+        }
+    }
+}
+
+# Use the native interaction conditions with named arguments.
+cq_land_vassal = {
+    cq_asm_local_member_trigger = { LORD = $LORD$ }
+    is_vassal_of = $LORD$
+    liege ?= $LORD$
+    save_temporary_scope_as = cq_land_vassal_person
+    $LORD$ = {
+        has_realm_law_flag = title_revocation_allowed
+        NOT = { has_character_flag = flag_hostile_actions_disabled_delay }
+    }
+    NOR = {
+        vassal_contract_has_flag = vassal_contract_cannot_revoke_titles
+        has_character_flag = titles_protected
+        this ?= $LORD$.diarch
+    }
+    trigger_if = {
+        limit = { vassal_contract_has_flag = admin_cannot_revoke_titles_without_cause }
+        $LORD$ = { has_revoke_title_reason = scope:cq_land_vassal_person }
+    }
+    cq_title_revocation_standard_valid_showing_failures_only_trigger = { LORD = $LORD$ PERSON = scope:cq_land_vassal_person }
+}
+
+cq_land_revocable = {
+    tier = tier_county
+    holder ?= $PERSON$
+    is_titular = no
+    is_landless_type_title = no
+    is_leased_out = no
+    is_nomad_title = no
+    NOR = {
+        exists = var:ceremonial_title
+        any_county_province = { is_occupied = yes }
+    }
+    title_revocation_standard_can_pick_title_trigger = yes
+}
+
+# County scope. A reason against the holder and a claim to this county
+# are separate justifications in the native tyranny trigger.
+cq_land_tyranny = {
+    save_temporary_scope_as = landed_title
+    $LORD$ = { title_revocation_is_tyrannical_trigger = { VASSAL = $PERSON$ } }
+}
+
+# Original republic selector, used as a preference for landed nominees.
+cq_land_fit = {
+    is_landed = yes
+    save_temporary_scope_as = cq_land_neighbor
+    cq_republic_can_grant_county_to_landed_trigger = { PERSON = scope:cq_land_neighbor COUNTY = $COUNTY$ }
+}
+
+cq_land_house_claim = {
+    house = {
+        any_house_member = {
+            cq_asm_local_member_trigger = { LORD = scope:cq_asm_lord }
+            has_claim_on = $COUNTY$
+        }
+    }
+}
+
+cq_land_grant_valid = {
+    cq_asm_lord_trigger = yes
+    save_temporary_scope_as = cq_land_lord
+    exists = scope:cq_grant_person
+    exists = scope:cq_grant_house
+    exists = scope:cq_grant_county
+    scope:cq_grant_person ?= {
+        house ?= scope:cq_grant_house
+        cq_land_grantee = { LORD = scope:cq_land_lord }
+    }
+    scope:cq_grant_county ?= {
+        cq_land_grant_pair = { LORD = scope:cq_land_lord PERSON = scope:cq_grant_person }
+    }
+}
+
+cq_land_revoke_valid = {
+    cq_asm_lord_trigger = yes
+    save_temporary_scope_as = cq_land_lord
+    exists = scope:cq_revoke_person
+    exists = scope:cq_revoke_house
+    exists = scope:cq_revoke_county
+    scope:cq_revoke_person ?= {
+        house ?= scope:cq_revoke_house
+        cq_land_vassal = { LORD = scope:cq_land_lord }
+    }
+    scope:cq_revoke_county ?= {
+        cq_land_revocable = { PERSON = scope:cq_revoke_person }
+    }
+}
+
+cq_land_pair_valid = {
+    NOT = { scope:cq_asm_topic ?= flag:fiefs }
+    trigger_if = {
+        limit = { scope:cq_asm_topic ?= flag:grant_fief }
+        cq_land_grant_valid = yes
+    }
+    trigger_if = {
+        limit = { scope:cq_asm_topic ?= flag:revoke_fief }
+        cq_land_revoke_valid = yes
+    }
+}
+
+cq_land_vote_valid = {
+    trigger_if = {
+        limit = { OR = { scope:cq_asm_topic ?= flag:grant_fief scope:cq_asm_topic ?= flag:revoke_fief scope:cq_asm_topic ?= flag:fiefs } }
+        scope:cq_asm_lord ?= { cq_land_pair_valid = yes }
+    }
+    trigger_if = {
+        limit = { scope:cq_asm_topic ?= flag:grant_fief }
+        scope:cq_asm_realm ?= {
+            var:cq_vote_land_county ?= scope:cq_grant_county
+            var:cq_vote_land_person ?= scope:cq_grant_person
+            var:cq_vote_land_house ?= scope:cq_grant_house
+        }
+    }
+    trigger_if = {
+        limit = { scope:cq_asm_topic ?= flag:revoke_fief }
+        scope:cq_asm_realm ?= {
+            var:cq_vote_land_county ?= scope:cq_revoke_county
+            var:cq_vote_land_person ?= scope:cq_revoke_person
+            var:cq_vote_land_house ?= scope:cq_revoke_house
+        }
+    }
+}
+cq_land_may_grant = {
+    scope:actor = {
+        cq_asm_lord_trigger = yes
+        is_ai = no
+        NOT = { primary_title = { has_variable = cq_vote_open } }
+        any_held_county = { cq_land_grant_pair = { LORD = scope:actor PERSON = scope:recipient } }
+    }
+    scope:recipient = {
+        cq_land_grantee = { LORD = scope:actor }
+    }
+}
+
+cq_land_may_revoke = {
+    scope:actor = {
+        cq_asm_lord_trigger = yes
+        is_ai = no
+        NOT = { primary_title = { has_variable = cq_vote_open } }
+    }
+    scope:recipient = {
+        cq_land_vassal = { LORD = scope:actor }
+        any_held_county = { cq_land_revocable = { PERSON = scope:recipient } }
+    }
+}
+
+# Orders expire with the existing one-year authorization. Check again when the
+# engine schedules the interaction, including changes to the vassal's contract.
+cq_recall_identity = {
+    is_ai = yes
+    cq_asm_lord_trigger = yes
+    var:cq_land_pending_topic ?= flag:revoke_fief
+    var:cq_land_pending_realm ?= primary_title
+    exists = var:cq_prec_recall_id
+    var:cq_prec_recall_id ?= primary_title.var:cq_asm_last_revoke_fief_id
+    this ?= primary_title.var:cq_asm_last_revoke_fief_lord
+    var:cq_land_pending_county ?= primary_title.var:cq_asm_last_revoke_fief_county
+    var:cq_land_pending_person ?= primary_title.var:cq_asm_last_revoke_fief_person
+    save_temporary_scope_as = cq_recall_lord
+    var:cq_land_pending_person = {
+        house ?= scope:cq_recall_lord.var:cq_land_pending_house
+        liege ?= scope:cq_recall_lord
+    }
+    var:cq_land_pending_county = {
+        holder ?= scope:cq_recall_lord.var:cq_land_pending_person
+        var:cq_land_issuer ?= scope:cq_recall_lord
+    }
+}
+
+cq_recall_ready = {
+    cq_recall_identity = yes
+    var:cq_land_pending_person = { cq_land_vassal = { LORD = scope:cq_recall_lord } }
+    var:cq_land_pending_county = {
+        cq_land_revocable = { PERSON = scope:cq_recall_lord.var:cq_land_pending_person }
+        # A title interaction already has a permanent landed_title. Never
+        # shadow it or substitute the approved title for a different candidate.
+        trigger_if = {
+            limit = { exists = scope:landed_title }
+            this ?= scope:landed_title
+            scope:cq_recall_lord = {
+                NOT = { title_revocation_is_tyrannical_trigger = { VASSAL = scope:cq_recall_lord.var:cq_land_pending_person } }
+            }
+        }
+        trigger_else = {
+            NOT = { cq_land_tyranny = { LORD = scope:cq_recall_lord PERSON = scope:cq_recall_lord.var:cq_land_pending_person } }
+        }
+    }
+}
+
+cq_recall_unsent = {
+    has_variable = cq_recall_order
+    var:cq_recall_order ?= var:cq_prec_recall_id
+    NOT = { primary_title.var:cq_recall_sent ?= var:cq_recall_order }
+    cq_recall_ready = yes
+}
+
+# New prospective declaration only. A ratified current war already consumed
+# its receipt in cq_prec_report, before this check.
+cq_campaign_current = {
+    cq_asm_lord_trigger = yes
+    has_variable = cq_prec_war_id
+    var:cq_prec_war_id ?= scope:cq_vote_id
+    primary_title.var:cq_asm_last_expedition_id ?= scope:cq_vote_id
+    primary_title.var:cq_asm_last_expedition_lord ?= scope:cq_asm_lord
+    primary_title.var:cq_asm_last_expedition_target ?= scope:cq_war_target
+    primary_title.var:cq_asm_last_expedition_title ?= scope:cq_war_title
+    cq_war_has_mandate = yes
+    var:cq_war_approved ?= scope:cq_war_target
+    var:cq_war_approved_title ?= scope:cq_war_title
+    NOR = { has_variable = cq_war_active is_at_war_with = scope:cq_war_target }
+    cq_war_pair_valid = yes
+}
+
+cq_campaign_feasible = {
+    is_at_war = no
+    is_in_debt = no
+    current_military_strength > $FOE$.current_military_strength
+    NOT = { any_home_court_hostage = { is_hostage_of = $FOE$ } }
+    save_temporary_scope_as = cq_force_lord
+    $FOE$ = { save_temporary_scope_as = cq_force_foe }
+    military_power > 0
+    cq_campaign_limit >= scope:cq_force_foe.cq_campaign_side_power
+}
+
+# The war chest is a budget within the purse, not extra cash.
+cq_campaign_low_reserve = {
+    trigger_if = {
+        limit = { has_treasury = yes }
+        war_chest_treasury_maximum > 0
+        war_chest_treasury < halved_ai_war_chest_treasury_maximum
+    }
+    trigger_else = {
+        war_chest_gold_maximum > 0
+        war_chest_gold < halved_ai_war_chest_gold_maximum
+    }
+}
+
+# Reuse the GDP reinstatement and celestial consolidation exceptions for
+# a poorer opponent or a target with at most half our available troops.
+cq_campaign_stretched = {
+    cq_campaign_low_reserve = yes
+    cq_campaign_funds <= $FOE$.cq_campaign_funds
+    fifty_percent_of_current_military_strength < $FOE$.current_military_strength
+}
+
+# No war scope exists yet. Apply only the pre-war subset of call_ally.
+cq_campaign_available_ally = {
+    is_alive = yes
+    this != scope:cq_force_enemy
+    current_military_strength >= 100
+    save_temporary_scope_as = cq_force_joiner
+    can_potentially_call_ally_trigger = { WARRIOR = scope:cq_force_side JOINER = scope:cq_force_joiner }
+    NOR = {
+        has_truce = scope:cq_force_enemy
+        is_allied_to = scope:cq_force_enemy
+        is_at_war_with = scope:cq_force_enemy
+        is_allied_in_war = scope:cq_force_enemy
+        is_at_war_with = scope:cq_force_side
+        target_is_liege_or_above = scope:cq_force_enemy
+        target_is_vassal_or_below = scope:cq_force_enemy
+    }
+}
+
+# A nomination has the same eligibility tests as an individual review.
+# Only the seat's vacancy is relaxed. The current holder must be removable.
+cq_office_candidate = {
+    cq_service_candidate_trigger = { LORD = $LORD$ }
+    exists = house
+    OR = {
+        is_courtier_of = $LORD$
+        AND = { liege ?= $LORD$ highest_held_title_tier < tier_kingdom }
+    }
+}
+
+cq_office_fit = {
+    cq_service_fit_$ROLE$_trigger = { LORD = $LORD$ }
+    OR = {
+        $SKILL$ >= 12
+        merit >= 60
+        cq_service_referred_trigger = { LORD = $LORD$ }
+    }
+}
+
+# Ruler scope, also used when offering the four positions in the picker.
+cq_office_replaceable = {
+    save_temporary_scope_as = cq_council_owner
+    OR = {
+        NOT = { exists = cp:councillor_$ROLE$ }
+        cp:councillor_$ROLE$ ?= {
+            OR = {
+                can_be_fired_from_council_trigger = { COURT_OWNER = scope:cq_council_owner }
+                AND = {
+                    scope:cq_council_owner = { cq_power_seat_locked = yes }
+                    NOT = { var:block_fire_councillor ?= scope:cq_council_owner }
+                }
+            }
+        }
+    }
+}
+
+cq_office_offer = {
+    cq_asm_lord_trigger = yes
+    cq_service_lord_trigger = yes
+    NOT = { primary_title = { has_variable = cq_vote_open } }
+    cq_office_replaceable = { ROLE = $ROLE$ }
+    $PERSON$ ?= {
+        cq_office_candidate = { LORD = scope:cq_council_owner }
+        cq_office_fit = { ROLE = $ROLE$ SKILL = $SKILL$ LORD = scope:cq_council_owner }
+    }
+}
+
+cq_office_seat_matches = {
+    cq_office_replaceable = { ROLE = $ROLE$ }
+    trigger_if = {
+        limit = { scope:cq_office_vacant ?= 1 }
+        NOR = {
+            exists = scope:cq_office_old
+            exists = scope:cq_office_old_house
+            exists = cp:councillor_$ROLE$
+        }
+    }
+    trigger_else = {
+        scope:cq_office_vacant ?= 0
+        exists = scope:cq_office_old
+        cp:councillor_$ROLE$ ?= scope:cq_office_old
+        scope:cq_office_old ?= {
+            is_alive = yes
+            is_councillor_of = scope:cq_council_owner
+            OR = {
+                AND = { exists = house house ?= scope:cq_office_old_house }
+                NOR = { exists = house exists = scope:cq_office_old_house }
+            }
+        }
+    }
+}
+
+cq_office_eligible_here = {
+    cq_office_candidate = { LORD = scope:cq_asm_lord }
+    OR = {
+        AND = { scope:cq_office_role ?= flag:marshal cq_office_fit = { ROLE = marshal SKILL = martial LORD = scope:cq_asm_lord } }
+        AND = { scope:cq_office_role ?= flag:steward cq_office_fit = { ROLE = steward SKILL = stewardship LORD = scope:cq_asm_lord } }
+        AND = { scope:cq_office_role ?= flag:chancellor cq_office_fit = { ROLE = chancellor SKILL = diplomacy LORD = scope:cq_asm_lord } }
+        AND = { scope:cq_office_role ?= flag:spymaster cq_office_fit = { ROLE = spymaster SKILL = intrigue LORD = scope:cq_asm_lord } }
+    }
+}
+
+cq_office_valid = {
+    cq_asm_lord_trigger = yes
+    cq_service_lord_trigger = yes
+    this ?= scope:cq_asm_lord
+    primary_title ?= scope:cq_asm_realm
+    exists = scope:cq_office_role
+    exists = scope:cq_office_person
+    exists = scope:cq_office_house
+    scope:cq_office_person ?= {
+        house ?= scope:cq_office_house
+        cq_office_eligible_here = yes
+    }
+    OR = {
+        AND = { scope:cq_office_role ?= flag:marshal cq_office_seat_matches = { ROLE = marshal } }
+        AND = { scope:cq_office_role ?= flag:steward cq_office_seat_matches = { ROLE = steward } }
+        AND = { scope:cq_office_role ?= flag:chancellor cq_office_seat_matches = { ROLE = chancellor } }
+        AND = { scope:cq_office_role ?= flag:spymaster cq_office_seat_matches = { ROLE = spymaster } }
+    }
+}
+
+cq_office_vote_valid = {
+    trigger_if = {
+        limit = { scope:cq_asm_topic ?= flag:command }
+        scope:cq_asm_lord ?= { cq_office_valid = yes }
+        scope:cq_asm_realm ?= {
+            var:cq_vote_office_role ?= scope:cq_office_role
+            var:cq_vote_office_person ?= scope:cq_office_person
+            var:cq_vote_office_house ?= scope:cq_office_house
+            var:cq_vote_office_vacant ?= scope:cq_office_vacant
+            trigger_if = {
+                limit = { scope:cq_office_vacant ?= 0 }
+                var:cq_vote_office_old ?= scope:cq_office_old
+            }
+            trigger_else = { NOT = { has_variable = cq_vote_office_old } }
+            trigger_if = {
+                limit = { exists = scope:cq_office_old_house }
+                var:cq_vote_office_old_house ?= scope:cq_office_old_house
+            }
+            trigger_else = { NOT = { has_variable = cq_vote_office_old_house } }
+        }
+    }
+}
+
+# Character scope. A same-house handover changes the person but no house
+# gains or loses that seat. The two principals can still disagree.
+cq_office_gain = { exists = scope:cq_office_house house ?= scope:cq_office_house }
+cq_office_loss = { exists = scope:cq_office_old_house house ?= scope:cq_office_old_house }
+cq_office_wins_seat = { cq_office_gain = yes cq_office_loss = no }
+cq_office_loses_seat = { cq_office_loss = yes cq_office_gain = no }
+
+cq_office_competing = {
+    cq_office_gain = no
+    cq_office_loss = no
+    house ?= { any_house_member = { cq_office_eligible_here = yes } }
+}
+
+cq_office_strong_rival = {
+    house ?= {
+        any_house_member = {
+            cq_office_eligible_here = yes
+            cq_office_rank >= scope:cq_office_ranked
+        }
+    }
+}
+
+cq_office_resolved = {
+    OR = {
+        NOT = { scope:cq_asm_topic ?= flag:command }
+        scope:cq_office_installed ?= 1
+    }
+}
+
+# A petitioner is an active member of this court, not a foreign branch of a dynasty.
+cq_canvass_presenter = {
+    cq_war_can_pay_delegate = yes
+    cq_service_presenter_trigger = { LORD = $LORD$ }
+    cq_rn_prospect = { LORD = $LORD$ }
+    cq_petition_ready_trigger = yes
+}
+
+# A self-petition cannot serve as its own referral. A relative's sponsor
+# must be able to submit an ordinary recommendation at the moment of hearing.
+cq_canvass_nominee = {
+    cq_office_candidate = { LORD = $LORD$ }
+    house ?= $ASKER$.house
+    trigger_if = {
+        limit = { this != $ASKER$ }
+        $ASKER$ = { cq_service_can_recommend_trigger = { LORD = $LORD$ } }
+        cq_service_can_be_recommended_trigger = { LORD = $LORD$ }
+        NOT = { has_variable = cq_petition_pending }
+    }
+}
+
+cq_canvass_fit = {
+    trigger_if = {
+        limit = { this = $ASKER$ }
+        cq_office_fit = { ROLE = $ROLE$ SKILL = $SKILL$ LORD = $LORD$ }
+    }
+    trigger_else = { cq_service_fit_$ROLE$_trigger = { LORD = $LORD$ } }
+}
+
+cq_canvass_listed = {
+    cq_canvass_nominee = { LORD = $LORD$ ASKER = $ASKER$ }
+    OR = {
+        AND = {
+            cq_canvass_fit = { LORD = $LORD$ ASKER = $ASKER$ ROLE = marshal SKILL = martial }
+            $LORD$ = { cq_office_replaceable = { ROLE = marshal } }
+        }
+        AND = {
+            cq_canvass_fit = { LORD = $LORD$ ASKER = $ASKER$ ROLE = steward SKILL = stewardship }
+            $LORD$ = { cq_office_replaceable = { ROLE = steward } }
+        }
+        AND = {
+            cq_canvass_fit = { LORD = $LORD$ ASKER = $ASKER$ ROLE = chancellor SKILL = diplomacy }
+            $LORD$ = { cq_office_replaceable = { ROLE = chancellor } }
+        }
+        AND = {
+            cq_canvass_fit = { LORD = $LORD$ ASKER = $ASKER$ ROLE = spymaster SKILL = intrigue }
+            $LORD$ = { cq_office_replaceable = { ROLE = spymaster } }
+        }
+    }
+}
+
+cq_canvass_window = {
+    cq_asm_lord_trigger = yes
+    cq_service_lord_trigger = yes
+    NOT = { primary_title = { has_variable = cq_vote_open } }
+    NOT = { has_variable = cq_office_choice_home }
+}
+
+# A human request must still be able to use the original decision. AI can
+# approach a human or AI ruler just before that decision opens the menu.
+cq_canvass_current = {
+    cq_canvass_window = yes
+    this ?= scope:cq_asm_lord
+    primary_title ?= scope:cq_asm_realm
+    OR = {
+        AND = { scope:cq_ask_round ?= 0 NOT = { primary_title = { has_variable = cq_vote_seq } } }
+        primary_title = { var:cq_vote_seq ?= scope:cq_ask_round }
+    }
+    trigger_if = {
+        limit = { NOT = { scope:cq_ask_started ?= 1 } }
+        cq_motion_peer_window = yes
+    }
+    scope:cq_asker ?= { cq_canvass_presenter = { LORD = scope:cq_asm_lord } }
+    scope:cq_office_person ?= {
+        cq_canvass_nominee = { LORD = scope:cq_asm_lord ASKER = scope:cq_asker }
+    }
+}
+
+cq_canvass_role = {
+    scope:cq_office_person ?= {
+        cq_canvass_fit = { LORD = scope:cq_asm_lord ASKER = scope:cq_asker ROLE = $ROLE$ SKILL = $SKILL$ }
+    }
+    cq_office_replaceable = { ROLE = $ROLE$ }
+}
+
+cq_canvass_valid = {
+    cq_canvass_current = yes
+    scope:cq_asker ?= { this ?= scope:cq_ask_presenter house ?= scope:cq_office_house }
+    scope:cq_office_person ?= { this ?= scope:cq_ask_subject house ?= scope:cq_office_house }
+    OR = {
+        AND = {
+            scope:cq_office_role ?= flag:marshal scope:cq_ask_role ?= flag:marshal
+            cq_canvass_role = { ROLE = marshal SKILL = martial }
+            cq_office_seat_matches = { ROLE = marshal }
+        }
+        AND = {
+            scope:cq_office_role ?= flag:steward scope:cq_ask_role ?= flag:steward
+            cq_canvass_role = { ROLE = steward SKILL = stewardship }
+            cq_office_seat_matches = { ROLE = steward }
+        }
+        AND = {
+            scope:cq_office_role ?= flag:chancellor scope:cq_ask_role ?= flag:chancellor
+            cq_canvass_role = { ROLE = chancellor SKILL = diplomacy }
+            cq_office_seat_matches = { ROLE = chancellor }
+        }
+        AND = {
+            scope:cq_office_role ?= flag:spymaster scope:cq_ask_role ?= flag:spymaster
+            cq_canvass_role = { ROLE = spymaster SKILL = intrigue }
+            cq_office_seat_matches = { ROLE = spymaster }
+        }
+    }
+}
+
+# A pre-update ballot already at ruling time defaults to the old majority.
+cq_prec_pass = {
+    OR = {
+        scope:cq_asm_tot_w = 0
+        AND = {
+            scope:cq_asm_sup_w > 0
+            trigger_if = {
+                limit = { OR = { scope:cq_prec_level ?= 2 scope:cq_prec_level ?= 3 } }
+                cq_prec_yes >= cq_prec_required
+            }
+            trigger_else = { scope:cq_asm_sup_w > scope:cq_asm_opp_w }
+        }
+    }
+}
+
+cq_prec_can_force = {
+    cq_prec_pass = no
+    NOT = { scope:cq_prec_level ?= 3 }
+}
+
+# Remove the pledged bloc or the strongest supporter as abstentions.
+cq_prec_independent = {
+    cq_prec_balance > 0
+    trigger_if = {
+        limit = { OR = { scope:cq_prec_level ?= 2 scope:cq_prec_level ?= 3 } }
+        cq_prec_without_yes >= cq_prec_without_need
+    }
+    trigger_else = { cq_prec_balance > scope:cq_asm_opp_w }
+}
+
+# Only the local military household of a direct vassal. A Zhou vassal king
+# is a foreign policy actor and keeps the parent call, as do internal wars.
+cq_relief_local = {
+    scope:cq_relief_lord ?= {
+        cq_asm_lord_trigger = yes
+        NOR = { target_is_liege_or_above = scope:cq_relief_enemy target_is_vassal_or_below = scope:cq_relief_enemy }
+    }
+    scope:cq_relief_enemy ?= { cq_war_country = { LORD = scope:cq_relief_lord } }
+    OR = {
+        AND = { is_landed = yes liege ?= scope:cq_relief_lord }
+        cq_muster_household = yes
+    }
+    cq_asm_local_active_person_trigger = { LORD = scope:cq_relief_lord }
+}
+
+# Both at invitation and at response. The builder rebinds native scope:target to this war only.
+cq_relief_eligible = {
+    exists = scope:dm_war_call_war
+    exists = scope:cq_relief_enemy
+    cq_relief_local = yes
+    is_imprisoned = no
+    is_incapable = no
+    current_military_strength > 0
+    NOT = { is_at_war_with = scope:cq_relief_lord }
+    save_temporary_scope_as = cq_relief_joiner
+    scope:dm_war_call_war = {
+        NOT = { is_participant = scope:cq_relief_joiner }
+        NOT = { was_called = scope:cq_relief_joiner }
+        trigger_if = {
+            limit = { scope:cq_relief_defense = 1 }
+            primary_attacker ?= scope:cq_relief_enemy
+            OR = { primary_defender ?= scope:cq_relief_lord cq_rescue_secondary = yes }
+        }
+        trigger_else = {
+            primary_attacker ?= scope:cq_relief_lord
+            primary_defender ?= scope:cq_relief_enemy
+            scope:cq_relief_joiner = { NOT = { has_truce = scope:cq_relief_enemy } }
+        }
+    }
+    cq_relief_parallel_conflicts_clear = {
+        WARRIOR = scope:cq_relief_lord JOINER = scope:cq_relief_joiner
+    }
+    cq_relief_hierarchy_clear = {
+        WARRIOR = scope:cq_relief_lord JOINER = scope:cq_relief_joiner
+    }
+}
+
+cq_relief_reply_valid = {
+    this ?= scope:cq_relief_member
+    house ?= scope:cq_relief_house
+    scope:cq_relief_lord ?= { primary_title ?= scope:cq_relief_realm }
+    cq_relief_eligible = yes
+    scope:dm_war_call_war = {
+        is_target_in_variable_list = { name = cq_relief_sent target = scope:cq_relief_member }
+        NOT = { is_target_in_variable_list = { name = cq_relief_answered target = scope:cq_relief_member } }
+    }
+    trigger_if = { limit = { scope:cq_relief_summoned = 0 } cq_relief_threatened = yes }
+}
+
+# Check the contested land in THIS defensive war, not the vassal's primary
+# title or any holding flagged as contested in unrelated wars.
+cq_relief_threatened = {
+    scope:cq_relief_defense = 1
+    liege ?= scope:cq_relief_lord
+    save_temporary_scope_as = cq_relief_owner
+    scope:dm_war_call_war ?= {
+        primary_defender ?= scope:cq_relief_lord
+        OR = {
+            using_cb = claim_cb
+            using_cb = individual_county_de_jure_cb
+            using_cb = individual_duchy_de_jure_cb
+            using_cb = de_jure_cb
+            using_cb = county_conquest_cb
+            using_cb = ducal_conquest_cb
+            using_cb = duchy_conquest_cb
+            using_cb = invasion_war
+            using_cb = DM_tuotu_cb
+            using_cb = DM_mieguo_cb
+            using_cb = DM_duchy_conquest_cb
+            using_cb = DM_xingmiejijue_cb
+        }
+        casus_belli = {
+            any_target_title = {
+                OR = {
+                    AND = {
+                        tier = tier_county
+                        holder ?= { OR = { this = scope:cq_relief_owner is_vassal_or_below_of = scope:cq_relief_owner } }
+                    }
+                    AND = {
+                        tier >= tier_duchy
+                        any_de_jure_county = {
+                            holder ?= { OR = { this = scope:cq_relief_owner is_vassal_or_below_of = scope:cq_relief_owner } }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+cq_relief_parallel_conflicts_clear = {
+	###Triggers to make sure the recipient doesn't end up in a war with someone they already have a war with###
+
+	# $WARRIOR$ — the already-warring character, actor in call / recipient in offer
+	# $JOINER$ — the ally, recipient in call / actor in offer
+
+	#Set the primary enemy
+	trigger_if = {
+		limit = { scope:dm_war_call_war = { primary_attacker = $WARRIOR$ } }
+		scope:dm_war_call_war = { primary_defender = { save_temporary_scope_as = cq_relief_adversary } }
+	}
+	trigger_else = {
+		scope:dm_war_call_war = { primary_attacker = { save_temporary_scope_as = cq_relief_adversary } }
+	}
+
+	$JOINER$ = {
+		#recipient can't already be at war with the cq_relief_adversary
+		custom_description = {
+			text = "is_already_war_enemy_of_primary_enemy"
+			subject = $JOINER$
+			object = scope:cq_relief_adversary
+			NOT = {
+				any_war_enemy = { this = scope:cq_relief_adversary }
+			}
+		}
+		#recipient can't already be at war with another enemy in target war
+		custom_description = {
+			text = "is_war_enemy_with_another_target_war_enemy"
+			subject = $JOINER$
+			NOT = {
+				any_war_enemy = {
+					this != scope:cq_relief_adversary #Already handled above
+					OR = {
+						AND = {
+							scope:dm_war_call_war = { primary_defender = scope:cq_relief_adversary }
+							is_defender_in_war = scope:dm_war_call_war
+						}
+						AND = {
+							scope:dm_war_call_war = { primary_attacker = scope:cq_relief_adversary }
+							is_attacker_in_war = scope:dm_war_call_war
+						}
+					}
+				}
+			}
+		}
+		#recipient can't have a war enemy who is on actor's side in this war
+		custom_description = {
+			text = "is_war_enemy_with_my_war_ally"
+			subject = $JOINER$
+			NOT = {
+				any_war_enemy = {
+					OR = {
+						AND = {
+							scope:dm_war_call_war = { primary_defender = $WARRIOR$ }
+							is_defender_in_war = scope:dm_war_call_war
+						}
+						AND = {
+							scope:dm_war_call_war = { primary_attacker = $WARRIOR$ }
+							is_attacker_in_war = scope:dm_war_call_war
+						}
+					}
+				}
+			}
+		}
+		#recipient can't be on the same side in another war with cq_relief_adversary
+		custom_description = {
+			text = "is_war_ally_of_primary_enemy"
+			subject = $JOINER$
+			object = scope:cq_relief_adversary
+			NOT = {
+				any_character_war = {
+					OR = {
+						AND = {
+							is_defender = $JOINER$
+							any_war_defender = { this = scope:cq_relief_adversary }
+						}
+						AND = {
+							is_attacker = $JOINER$
+							any_war_attacker = { this = scope:cq_relief_adversary }
+						}
+					}
+				}
+			}
+		}
+		#recipient can't be on the same side in another war with another enemy in the target war
+		custom_description = {
+			text = "is_war_ally_of_another_target_enemy"
+			subject = $JOINER$
+			NOT = {
+				any_war_ally = {
+					this != scope:cq_relief_adversary #Already handled above
+					OR = {
+						AND = {
+							scope:dm_war_call_war = { primary_defender = scope:cq_relief_adversary }
+							is_defender_in_war = scope:dm_war_call_war
+						}
+						AND = {
+							scope:dm_war_call_war = { primary_attacker = scope:cq_relief_adversary }
+							is_attacker_in_war = scope:dm_war_call_war
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+cq_relief_hierarchy_clear = {
+	custom_description = {
+		text = "basic_ally_can_join_because_liege_or_vassals"
+		subject = $JOINER$
+
+		# actor is defender, attackers do not include recipient's liege or vassals
+		trigger_if = {
+			limit = {
+				$WARRIOR$ = { is_defender_in_war = scope:dm_war_call_war }
+			}
+			$JOINER$ = {
+				trigger_if = {
+					limit = {
+						# Diarchs can join against other vassals.
+						NOT = { this ?= $WARRIOR$.diarch }
+					}
+					NOR = {
+						any_liege_or_above = {
+							is_attacker_in_war = scope:dm_war_call_war
+						}
+						any_vassal_or_below = {
+							is_attacker_in_war = scope:dm_war_call_war
+						}
+					}
+				}
+			}
+		}
+
+		# actor is attacker, defenders do not include recipient's liege or vassals
+		trigger_else_if = {
+			limit = {
+				$WARRIOR$ = { is_attacker_in_war = scope:dm_war_call_war }
+			}
+			$JOINER$ = {
+				NOR = {
+					any_liege_or_above = {
+						is_defender_in_war = scope:dm_war_call_war
+					}
+					any_vassal_or_below = {
+						is_defender_in_war = scope:dm_war_call_war
+					}
+				}
+			}
+		}
+
+		# it's fine, whatever
+		trigger_else = {
+			always = yes
+		}
+	}
+}

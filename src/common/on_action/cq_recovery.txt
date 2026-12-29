@@ -1,0 +1,53 @@
+﻿# Retain evidence of domestic assistance even if the family leaves the war.
+# Do not cancel the liability for defeat or block external allies.
+on_join_war_as_secondary = { on_actions = { cq_recovery_join } }
+cq_recovery_join = {
+    trigger = {
+        game_start_date = 3984.12.1
+        has_game_rule = cq_assembly_on
+        scope:war ?= {
+            is_attacker = root
+            var:cq_power_level ?= 3
+            cq_power_live_war = yes
+        }
+        cq_asm_local_active_person_trigger = { LORD = scope:war.primary_attacker }
+    }
+    effect = {
+        scope:war = { set_variable = { name = cq_recovery_private value = 1 } }
+    }
+}
+
+on_war_won_attacker = { on_actions = { cq_recovery_victory } }
+cq_recovery_victory = {
+    trigger = { scope:war ?= { cq_recovery_eligible = yes } }
+    effect = {
+        scope:war = { cq_power_clear = yes }
+        scope:attacker = {
+            # No vote took place. Do not consume, invent or overwrite the last
+            # assembly's intent, rule, cause, participants or settlement.
+            primary_title = {
+                set_variable = { name = cq_recovery_wait years = 2 }
+                if = {
+                    limit = { has_variable = cq_prec_expedition_drift }
+                    change_variable = { name = cq_prec_expedition_drift add = -1 }
+                }
+                else = { set_variable = { name = cq_prec_expedition_drift value = -1 } }
+                if = {
+                    limit = { var:cq_prec_expedition_drift <= -3 }
+                    set_variable = { name = cq_prec_expedition_level value = 2 }
+                    set_variable = { name = cq_prec_expedition_drift value = 0 }
+                }
+            }
+            if = {
+                limit = { is_ai = no }
+                if = {
+                    limit = { primary_title = { var:cq_prec_expedition_level ?= 2 } }
+                    send_interface_message = { type = event_generic_good title = cq_recovery.shift right_icon = scope:defender }
+                }
+                else = {
+                    send_interface_message = { type = event_generic_good title = cq_recovery.step right_icon = scope:defender }
+                }
+            }
+        }
+    }
+}

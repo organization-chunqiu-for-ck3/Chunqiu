@@ -1,0 +1,17 @@
+﻿l_simp_chinese:
+ cq_rescue.title:0 "盟邦告急"
+ cq_rescue.desc:0 "[cq_war_target.GetShortUIName]起兵进犯，[cq_rescue_defender.GetShortUIName]遣使告急。诸侯推我为长，是否请诸卿共议救援？\n\n若出兵，我军将加入盟邦正在进行的守战。盟约仍有效、守方获胜，且公室或应召卿族确有战功，天下秩序才会提高三点。"
+ cq_rescue.ask:0 "传召诸卿，议救盟邦。"
+ cq_rescue.refuse:0 "此战由盟邦自守。"
+ cq_rescue.issue:0 "议题为救援[cq_rescue_defender.GetShortUIName]，抵御[cq_war_target.GetShortUIName]。仅可参加本次守战。"
+ cq_rescue.history:0 "援救盟邦，与[cq_case_foe.GetShortUIName]交战。"
+ cq_rescue.deployed:0 "公室已率军加入守方。"
+
+ cq_rescue.call_title:0 "援军已发，是否召集诸卿？"
+ cq_rescue.call_desc:0 "[cq_rescue_beneficiary.GetShortUIName]遭到[cq_relief_enemy.GetShortUIName]进攻。公室已加入守方，诸卿可各领家兵赴援。\n\n按各家兵力上限发书。收信者可自行决定是否出兵，军费由本家承担。"
+ cq_rescue.call_all:0 "召兵力上限至少一百的诸卿。"
+ cq_rescue.call_500:0 "召兵力上限至少五百的诸卿。"
+ cq_rescue.call_1000:0 "召兵力上限至少一千的诸卿。"
+ cq_rescue.call_2000:0 "召兵力上限至少两千的诸卿。"
+ cq_rescue.call_alone:0 "此战只动用公室军。"
+ cq_rescue.call_aid:0 "[cq_rescue_beneficiary.GetShortUIName]遭到[cq_relief_enemy.GetShortUIName]进攻。[cq_relief_lord.GetShortUIName]已率公室军赴援，遣使来召本家同往。"

@@ -1,0 +1,52 @@
+﻿# The speaker intervenes as guarantor, not as a treaty ally. Retain the
+# defensive inputs of call_ally_interaction which apply to these two rulers.
+cq_rescue_willingness = {
+    value = 20
+    add = { value = "opinion(scope:cq_rescue_defender)" multiply = 1.0 }
+    add = { value = ai_honor min = 0 multiply = 1 }
+    add = 50
+    if = { limit = { culture = { has_cultural_parameter = binding_oaths_word_is_trusted } } add = 30 }
+    if = { limit = { scope:cq_rescue_defender = { knows_language_of_culture = prev.culture } } add = 5 }
+    if = { limit = { player_heir ?= scope:cq_war_target } add = -1000 }
+    if = { limit = { is_spouse_of = scope:cq_war_target } add = -1000 }
+    if = { limit = { suzerain ?= scope:cq_war_target exists = obedience_target is_obedient = yes } add = -1000 }
+    if = { limit = { has_relation_best_friend = scope:cq_war_target } add = -100 }
+    if = { limit = { has_relation_friend = scope:cq_war_target } add = -50 }
+    if = { limit = { has_relation_lover = scope:cq_war_target } add = -100 }
+    if = { limit = { has_relation_soulmate = scope:cq_war_target } add = -200 }
+    add = {
+        value = 0
+        every_home_court_hostage = {
+            limit = {
+                warden ?= {
+                    OR = {
+                        is_at_war_with = scope:cq_rescue_defender
+                        any_ally = { is_at_war_with = scope:cq_rescue_defender }
+                    }
+                }
+            }
+            subtract = call_to_arms_hostage_value
+        }
+        multiply = 0.25
+    }
+    if = {
+        limit = {
+            cq_link_frontier = yes
+            scope:cq_rescue_defender.primary_title ?= { cq_link_recognized = yes }
+            scope:cq_war_target.primary_title ?= { NOT = { cq_link_recognized = yes } }
+        }
+        add = 15
+    }
+    else_if = { limit = { is_allied_to = scope:cq_rescue_defender } add = 10 }
+    else_if = { limit = { cq_link_loyal = yes cq_link_approved = yes } add = 10 }
+    else_if = { limit = { cq_link_neutral = yes } subtract = 10 }
+    if = { limit = { is_at_war = yes } subtract = 15 }
+    if = { limit = { gold < 0 } subtract = 15 }
+    if = {
+        limit = {
+            OR = { ai_boldness < 0 cq_link_ambition = yes }
+            current_military_strength < scope:cq_war_target.current_military_strength
+        }
+        subtract = 10
+    }
+}

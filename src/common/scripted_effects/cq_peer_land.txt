@@ -1,0 +1,115 @@
+﻿cq_peer_land_lapse = {
+    scope:cq_land_presenter ?= {
+        if = {
+            limit = { is_alive = yes is_ai = no }
+            send_interface_message = { type = event_generic_neutral title = cq_peer_land.lapsed }
+        }
+    }
+}
+
+# Restore only the submitted pair. Never borrow the sovereign's draft,
+# substitute an AI suggestion, or write a nomination for the sovereign.
+cq_peer_land_bind = {
+    cq_land_clear_grant = yes
+    cq_land_clear_revoke = yes
+    if = {
+        limit = { scope:cq_asm_topic ?= flag:grant_fief }
+        scope:cq_peer_person ?= { save_scope_as = cq_grant_person }
+        scope:cq_peer_county ?= { save_scope_as = cq_grant_county }
+        scope:cq_peer_house ?= { save_scope_as = cq_grant_house }
+    }
+    else_if = {
+        limit = { scope:cq_asm_topic ?= flag:revoke_fief }
+        scope:cq_peer_person ?= { save_scope_as = cq_revoke_person }
+        scope:cq_peer_county ?= { save_scope_as = cq_revoke_county }
+        scope:cq_peer_house ?= { save_scope_as = cq_revoke_house }
+    }
+}
+
+# Freeze only the personally selected pair visible in this player's forecast.
+cq_peer_land_offer = {
+    save_scope_as = cq_land_presenter
+    if = {
+        limit = { cq_peer_land_available = { CASE = $CASE$ } }
+        house = { save_scope_as = cq_peer_branch }
+        var:cq_panel_realm = { save_scope_as = cq_asm_realm }
+        var:cq_panel_$CASE$_title = { save_scope_as = cq_peer_county }
+        var:cq_panel_$CASE$_person = {
+            save_scope_as = cq_peer_person
+            house ?= { save_scope_as = cq_peer_house }
+        }
+        save_scope_value_as = { name = cq_asm_topic value = flag:$CASE$ }
+        var:cq_panel_lord = {
+            save_scope_as = cq_asm_lord
+            save_scope_value_as = { name = cq_peer_round value = primary_title.cq_decree_openings }
+            cq_peer_land_bind = yes
+            if = {
+                limit = { cq_peer_land_ready = yes }
+                scope:cq_land_presenter = { add_character_flag = { flag = cq_peer_land_sent_today days = 1 } }
+                trigger_event = cq_peer_land.0001
+            }
+            else = { cq_peer_land_lapse = yes }
+        }
+    }
+    else = { cq_peer_land_lapse = yes }
+}
+
+# execute_decision starts a new scope chain. The synchronous bridge expires
+# even if the decision is interrupted. No nomination or land is transferred.
+cq_peer_land_clear = {
+    remove_character_flag = cq_peer_land_table_now
+    remove_variable = cq_peer_asker
+    remove_variable = cq_peer_branch
+    remove_variable = cq_peer_realm
+    remove_variable = cq_peer_person
+    remove_variable = cq_peer_house
+    remove_variable = cq_peer_county
+    remove_variable = cq_peer_topic
+    remove_variable = cq_peer_round
+}
+
+cq_peer_land_accept = {
+    cq_peer_land_bind = yes
+    if = {
+        limit = { cq_peer_land_ready = yes }
+        set_variable = { name = cq_peer_asker value = scope:cq_land_presenter days = 1 }
+        set_variable = { name = cq_peer_branch value = scope:cq_peer_branch days = 1 }
+        set_variable = { name = cq_peer_realm value = scope:cq_asm_realm days = 1 }
+        set_variable = { name = cq_peer_person value = scope:cq_peer_person days = 1 }
+        set_variable = { name = cq_peer_house value = scope:cq_peer_house days = 1 }
+        set_variable = { name = cq_peer_county value = scope:cq_peer_county days = 1 }
+        set_variable = { name = cq_peer_topic value = scope:cq_asm_topic days = 1 }
+        set_variable = { name = cq_peer_round value = scope:cq_peer_round days = 1 }
+        add_character_flag = { flag = cq_peer_land_table_now days = 1 }
+        if = {
+            limit = { can_execute_decision = cq_assembly_convene_decision }
+            execute_decision = cq_assembly_convene_decision
+        }
+        if = {
+            limit = { has_character_flag = cq_peer_land_table_now }
+            cq_peer_land_clear = yes
+            cq_peer_land_lapse = yes
+        }
+    }
+    else = { cq_peer_land_lapse = yes }
+}
+
+cq_peer_land_table = {
+    save_scope_as = cq_asm_lord
+    clear_saved_scope = cq_preview_lord
+    var:cq_peer_asker ?= { save_scope_as = cq_land_presenter }
+    var:cq_peer_branch ?= { save_scope_as = cq_peer_branch }
+    var:cq_peer_realm ?= { save_scope_as = cq_asm_realm }
+    var:cq_peer_person ?= { save_scope_as = cq_peer_person }
+    var:cq_peer_house ?= { save_scope_as = cq_peer_house }
+    var:cq_peer_county ?= { save_scope_as = cq_peer_county }
+    save_scope_value_as = { name = cq_asm_topic value = var:cq_peer_topic }
+    save_scope_value_as = { name = cq_peer_round value = var:cq_peer_round }
+    cq_peer_land_clear = yes
+    cq_peer_land_bind = yes
+    if = {
+        limit = { cq_peer_land_current = yes }
+        trigger_event = cq_assembly.0092
+    }
+    else = { cq_peer_land_lapse = yes }
+}

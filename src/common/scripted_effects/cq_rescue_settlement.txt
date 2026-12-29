@@ -1,0 +1,54 @@
+﻿# War scope, before the engine tears down participants. Count each actual
+# defender once. Keep the host separate from the sum of accepted private calls.
+cq_rescue_tally = {
+    save_scope_as = cq_rescue_battle
+    save_scope_value_as = { name = cq_rescue_public value = 0 }
+    set_local_variable = { name = cq_rescue_sum value = 0 }
+    every_war_participant = {
+        limit = { is_defender_in_war = scope:cq_rescue_battle }
+        save_scope_as = cq_rescue_fighter
+        if = {
+            limit = { this ?= scope:cq_rescue_battle.var:cq_rescue_host }
+            save_scope_value_as = {
+                name = cq_rescue_public
+                value = { value = "scope:cq_rescue_battle.war_contribution(scope:cq_rescue_fighter)" }
+            }
+        }
+        else_if = {
+            limit = {
+                liege ?= scope:cq_rescue_battle.var:cq_rescue_host
+                scope:cq_rescue_battle = {
+                    is_target_in_variable_list = { name = cq_rescue_joined target = scope:cq_rescue_fighter }
+                }
+            }
+            save_scope_value_as = {
+                name = cq_rescue_points
+                value = { value = "scope:cq_rescue_battle.war_contribution(scope:cq_rescue_fighter)" }
+            }
+            change_local_variable = { name = cq_rescue_sum add = scope:cq_rescue_points }
+        }
+    }
+    save_scope_value_as = { name = cq_rescue_private value = local_var:cq_rescue_sum }
+}
+
+# Only on_war_won_defender calls this. Stamp even a zero or expired receipt.
+cq_rescue_settle = {
+    if = {
+        limit = { has_variable = cq_rescue_settled }
+        debug_log = "CQ_RESCUE duplicate"
+    }
+    else = {
+        set_variable = { name = cq_rescue_settled value = 1 }
+        if = {
+            limit = { cq_rescue_live = yes }
+            cq_rescue_tally = yes
+            if = {
+                limit = { OR = { scope:cq_rescue_public > 0 scope:cq_rescue_private > 0 } }
+                cq_link_reward = yes
+                debug_log = "CQ_RESCUE credited"
+            }
+            else = { debug_log = "CQ_RESCUE no_contribution" }
+        }
+        else = { debug_log = "CQ_RESCUE stale" }
+    }
+}

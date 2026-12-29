@@ -1,0 +1,88 @@
+﻿cq_tz_appoint_interaction = {
+    icon = heir
+    category = interaction_category_diplomacy
+    desc = cq_tz_appoint_interaction_desc
+    interface_priority = 52
+    auto_accept = yes
+    is_shown = {
+        scope:actor = { cq_tz_realm = yes NOT = { designated_heir ?= scope:recipient } }
+        scope:recipient = { is_child_of = scope:actor is_alive = yes  }
+    }
+    is_valid_showing_failures_only = {
+        custom_tooltip = { text = cq_tz.free scope:actor = { cq_tz_free = yes } }
+        scope:actor = { OR = { is_ai = no NOT = { primary_heir ?= scope:recipient } cq_tz_natural_successor = { CHILD = scope:recipient } } }
+        custom_tooltip = {
+            text = cq_tz.eligible
+            scope:recipient = { cq_tz_eligible = { KING = scope:actor } }
+        }
+    }
+    cost = { prestige = designate_heir_admin_prestige_cost }
+    on_accept = {
+        if = { limit = { scope:recipient = { is_adult = yes } } custom_tooltip = cq_tz.joint }
+        else = { custom_tooltip = cq_tz.minor }
+        custom_tooltip = cq_tz.reward
+        scope:actor = { if = { limit = { cq_tz_free = yes OR = { is_ai = no NOT = { primary_heir ?= scope:recipient } cq_tz_natural_successor = { CHILD = scope:recipient } } } cq_tz_confer = yes } }
+    }
+    ai_targets = { ai_recipients = children }
+    ai_frequency_by_tier = {
+        barony = 0
+        county = 0
+        duchy = 0
+        kingdom = 120
+        empire = 120
+        hegemony = 120
+    }
+    ai_will_do = {
+        base = -100
+        cq_tz_ai = yes
+        modifier = {
+            factor = 0
+            OR = {
+                scope:actor = { age < 50 }
+                scope:actor = { NOT = { cq_tz_natural_successor = { CHILD = scope:recipient } } }
+                scope:recipient = { NOT = { is_primary_heir_of = scope:actor } }
+                scope:actor = { exists = designated_heir }
+                scope:recipient = { cq_tz_departure = { KING = scope:actor CHILD = scope:recipient } }
+            }
+        }
+    }
+}
+
+cq_tz_elevate_interaction = {
+    icon = heir
+    category = interaction_category_diplomacy
+    desc = cq_tz_elevate_interaction_desc
+    interface_priority = 52
+    auto_accept = yes
+    is_shown = {
+        scope:actor = { cq_tz_realm = yes designated_heir ?= scope:recipient }
+        scope:recipient = { is_child_of = scope:actor is_alive = yes is_adult = yes }
+    }
+    is_valid_showing_failures_only = {
+        custom_tooltip = { text = cq_tz.free scope:actor = { cq_tz_free = yes } }
+        
+        custom_tooltip = {
+            text = cq_tz.eligible
+            scope:recipient = { cq_tz_eligible = { KING = scope:actor } }
+        }
+    }
+    
+    on_accept = {
+        if = { limit = { scope:recipient = { is_adult = yes } } custom_tooltip = cq_tz.joint }
+        else = { custom_tooltip = cq_tz.minor }
+        custom_tooltip = cq_tz.reward
+        scope:actor = { cq_tz_confer = yes }
+    }
+    ai_targets = { ai_recipients = children }
+    ai_frequency_by_tier = {
+        barony = 0
+        county = 0
+        duchy = 0
+        kingdom = 12
+        empire = 12
+        hegemony = 12
+    }
+    ai_will_do = {
+        base = 100
+    }
+}

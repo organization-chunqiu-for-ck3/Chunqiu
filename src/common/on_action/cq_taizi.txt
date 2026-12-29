@@ -1,0 +1,40 @@
+﻿# At title gain the deceased no longer has a designated_heir. Record only
+# the former primary title and the real designated primary heir before death.
+on_death = { on_actions = { cq_tz_last_will } }
+cq_tz_last_will = {
+    trigger = {
+        cq_tz_realm = yes
+        exists = designated_heir
+        primary_heir ?= designated_heir
+        designated_heir ?= { is_alive = yes is_child_of = root house ?= root.house }
+    }
+    effect = {
+        primary_title = {
+            set_variable = { name = cq_tz_from value = root days = 3 }
+            set_variable = { name = cq_tz_to value = root.designated_heir days = 3 }
+        }
+    }
+}
+
+on_title_gain_inheritance = { on_actions = { cq_tz_succeeded } }
+cq_tz_succeeded = {
+    trigger = {
+        game_start_date = 3984.12.1
+        exists = scope:previous_holder
+        scope:title ?= {
+            var:cq_tz_from ?= scope:previous_holder
+            var:cq_tz_to ?= root
+        }
+    }
+    effect = {
+        scope:title = {
+            save_scope_as = cq_tz_crown
+            remove_variable = cq_tz_from
+            remove_variable = cq_tz_to
+        }
+        trigger_event = { on_action = cq_tz_next_day days = 1 }
+    }
+}
+cq_tz_next_day = {
+    effect = { cq_tz_confirm = yes }
+}

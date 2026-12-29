@@ -1,0 +1,98 @@
+﻿# The appointment picker is scoped to the player, including when that
+# player is petitioning a different character's council.
+cq_pick_command_access = {
+    cq_panel_same_realm = yes
+    var:cq_panel_lord ?= {
+        cq_service_lord_trigger = yes
+        NOT = { primary_title = { has_variable = cq_vote_open } }
+    }
+    trigger_if = {
+        limit = { this != var:cq_panel_lord }
+        save_temporary_scope_as = cq_pick_applicant
+        cq_canvass_presenter = { LORD = scope:cq_pick_applicant.var:cq_panel_lord }
+        var:cq_panel_lord = { cq_canvass_window = yes cq_motion_peer_window = yes }
+    }
+}
+
+# An unendorsed relative can be nominated if this presenter could actually
+# recommend them. Do not create the referral just to show a forecast.
+cq_pick_office_name = {
+    trigger_if = {
+        limit = { scope:cq_pick_user ?= scope:cq_pick_owner }
+        cq_office_candidate = { LORD = scope:cq_pick_owner }
+        cq_office_fit = { LORD = scope:cq_pick_owner ROLE = $ROLE$ SKILL = $SKILL$ }
+    }
+    trigger_else = {
+        cq_canvass_nominee = { LORD = scope:cq_pick_owner ASKER = scope:cq_pick_user }
+        cq_canvass_fit = { LORD = scope:cq_pick_owner ASKER = scope:cq_pick_user ROLE = $ROLE$ SKILL = $SKILL$ }
+    }
+}
+
+cq_pick_command_role = {
+    cq_pick_command_access = yes
+    save_temporary_scope_as = cq_pick_user
+    var:cq_panel_lord = {
+        save_temporary_scope_as = cq_pick_owner
+        cq_office_replaceable = { ROLE = $ROLE$ }
+        OR = {
+            any_courtier = { cq_pick_office_name = { ROLE = $ROLE$ SKILL = $SKILL$ } }
+            any_vassal = { cq_pick_office_name = { ROLE = $ROLE$ SKILL = $SKILL$ } }
+        }
+    }
+}
+
+cq_pick_command_choice = {
+    cq_pick_command_access = yes
+    var:cq_pick_cmd_owner ?= var:cq_panel_lord
+    var:cq_pick_cmd_realm ?= var:cq_panel_realm
+    exists = scope:second
+    is_target_in_variable_list = { name = cq_pick_command_second target = scope:second }
+    save_temporary_scope_as = cq_pick_user
+    var:cq_panel_lord = { save_temporary_scope_as = cq_pick_owner }
+    OR = {
+        AND = {
+            var:cq_pick_command_role ?= flag:marshal
+            scope:cq_pick_owner = { cq_office_replaceable = { ROLE = marshal } }
+            scope:second ?= { cq_pick_office_name = { ROLE = marshal SKILL = martial } }
+        }
+        AND = {
+            var:cq_pick_command_role ?= flag:steward
+            scope:cq_pick_owner = { cq_office_replaceable = { ROLE = steward } }
+            scope:second ?= { cq_pick_office_name = { ROLE = steward SKILL = stewardship } }
+        }
+        AND = {
+            var:cq_pick_command_role ?= flag:chancellor
+            scope:cq_pick_owner = { cq_office_replaceable = { ROLE = chancellor } }
+            scope:second ?= { cq_pick_office_name = { ROLE = chancellor SKILL = diplomacy } }
+        }
+        AND = {
+            var:cq_pick_command_role ?= flag:spymaster
+            scope:cq_pick_owner = { cq_office_replaceable = { ROLE = spymaster } }
+            scope:second ?= { cq_pick_office_name = { ROLE = spymaster SKILL = intrigue } }
+        }
+    }
+}
+
+# Lord scope. The normal appointment and petition paths independently
+# verify the named official, household, actual incumbent and open seat.
+cq_pick_office_valid = {
+    trigger_if = {
+        limit = { this ?= scope:cq_panel_reader }
+        cq_office_valid = yes
+    }
+    trigger_else = {
+        scope:cq_asker ?= scope:cq_panel_reader
+        cq_canvass_valid = yes
+    }
+}
+
+cq_pick_peer_command = {
+    cq_pick_command_access = yes
+    this != var:cq_panel_lord
+    has_variable = cq_panel_command_valid
+    var:cq_pick_cmd_lord ?= var:cq_panel_lord
+    var:cq_pick_cmd_home ?= var:cq_panel_realm
+    var:cq_pick_cmd_person ?= var:cq_panel_command_person
+    var:cq_pick_cmd_role ?= var:cq_panel_role
+    var:cq_pick_cmd_house ?= house
+}

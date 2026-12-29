@@ -1,0 +1,2045 @@
+﻿namespace = cq_assembly
+
+cq_assembly.0001 = {
+    type = character_event
+    theme = realm
+    title = cq_assembly.0001.t
+    left_portrait = root
+    right_portrait = scope:cq_asm_top1_r
+    trigger = { cq_asm_lord_trigger = yes }
+    desc = {
+        desc = cq_assembly.0001.head
+        triggered_desc = { trigger = { exists = scope:cq_authorized_foe exists = scope:cq_authorized_land } desc = cq_war.approved }
+        triggered_desc = {
+            trigger = { exists = scope:cq_asm_top1_r }
+            desc = cq_assembly.0001.top1
+        }
+        triggered_desc = {
+            trigger = { NOT = { exists = scope:cq_asm_top1_r } }
+            desc = cq_assembly.0001.empty
+        }
+        triggered_desc = {
+            trigger = { primary_title = { has_variable = cq_asm_breach } }
+            desc = cq_assembly.0001.breach
+        }
+    }
+    option = {
+        name = cq_preview.open
+        trigger = { NOT = { primary_title = { has_variable = cq_vote_open } } }
+        hidden_effect = {
+            save_scope_value_as = { name = cq_asm_topic value = flag:expedition }
+            trigger_event = cq_assembly.0090
+        }
+    }
+    option = {
+        name = cq_prec.open
+        hidden_effect = { cq_prec_ledger = yes trigger_event = cq_assembly.0015 }
+    }
+    option = {
+        name = cq_case.expedition
+        trigger = { primary_title = { has_variable = cq_asm_last_expedition_id } }
+        hidden_effect = {
+            save_scope_value_as = { name = cq_case_topic value = flag:expedition }
+            cq_asm_read_case = { TOPIC = expedition }
+            trigger_event = cq_assembly.0010
+        }
+    }
+    option = {
+        name = cq_case.command
+        trigger = { primary_title = { has_variable = cq_asm_last_command_id } }
+        hidden_effect = {
+            save_scope_value_as = { name = cq_case_topic value = flag:command }
+            cq_asm_read_case = { TOPIC = command }
+            trigger_event = cq_assembly.0010
+        }
+    }
+    option = {
+        name = cq_case.grant_fief
+        trigger = { primary_title = { has_variable = cq_asm_last_grant_fief_id } }
+        hidden_effect = {
+            save_scope_value_as = { name = cq_case_topic value = flag:grant_fief }
+            cq_asm_read_case = { TOPIC = grant_fief }
+            trigger_event = cq_assembly.0010
+        }
+    }
+    option = {
+        name = cq_case.revoke_fief
+        trigger = { primary_title = { has_variable = cq_asm_last_revoke_fief_id } }
+        hidden_effect = {
+            save_scope_value_as = { name = cq_case_topic value = flag:revoke_fief }
+            cq_asm_read_case = { TOPIC = revoke_fief }
+            trigger_event = cq_assembly.0010
+        }
+    }
+    option = {
+        name = cq_case.fiefs
+        trigger = { primary_title = { has_variable = cq_asm_last_fiefs_id } }
+        hidden_effect = {
+            save_scope_value_as = { name = cq_case_topic value = flag:fiefs }
+            cq_asm_read_case = { TOPIC = fiefs }
+            trigger_event = cq_assembly.0010
+        }
+    }
+    option = { name = cq_assembly.0001.close }
+}
+
+cq_assembly.0002 = {
+    type = character_event
+    theme = realm
+    title = cq_assembly.0002.t
+    immediate = { cq_war_suggest = yes cq_land_suggest = yes cq_office_suggest = yes }
+    desc = {
+        desc = cq_assembly.0002.desc
+        triggered_desc = { trigger = { exists = scope:cq_office_person } desc = cq_office.nomination }
+        triggered_desc = {
+    trigger = { scope:cq_office_role ?= flag:marshal exists = scope:cq_office_person }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    has_realm_law = dm_officialdom_chu
+                }
+                desc = councillor_marshal_chu_officialdom
+            }
+            triggered_desc = {
+                trigger = {
+                    primary_title = {
+                        is_head_of_faith = yes
+                    }
+                    dm_lizhi_faith_trigger = yes
+                }
+                desc = councillor_marshal_lijiao_tianzi
+            }
+            triggered_desc = {
+                trigger = {
+                    dm_lizhi_faith_trigger = yes
+                }
+                desc = councillor_marshal_lijiao_zhuhou
+            }
+            desc = councillor_marshal_yidi
+        }
+        desc = cq_office.person_marshal
+        first_valid = {
+            triggered_desc = { trigger = { exists = scope:cq_office_old } desc = cq_office.old_marshal }
+            desc = cq_office.open
+        }
+    }
+}
+        triggered_desc = {
+    trigger = { scope:cq_office_role ?= flag:steward exists = scope:cq_office_person }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    has_realm_law = dm_officialdom_chu
+                }
+                desc = councillor_steward_chu_officialdom
+            }
+            triggered_desc = {
+                trigger = {
+                    primary_title = {
+                        is_head_of_faith = yes
+                    }
+                    dm_lizhi_faith_trigger = yes
+                }
+                desc = councillor_steward_lijiao_tianzi
+            }
+            triggered_desc = {
+                trigger = {
+                    dm_lizhi_faith_trigger = yes
+                }
+                desc = councillor_steward_lijiao_zhuhou
+            }
+            desc = councillor_steward_yidi
+        }
+        desc = cq_office.person_steward
+        first_valid = {
+            triggered_desc = { trigger = { exists = scope:cq_office_old } desc = cq_office.old_steward }
+            desc = cq_office.open
+        }
+    }
+}
+        triggered_desc = {
+    trigger = { scope:cq_office_role ?= flag:chancellor exists = scope:cq_office_person }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    has_realm_law = dm_officialdom_chu
+                }
+                desc = councillor_chancellor_chu_officialdom
+            }
+            triggered_desc = {
+                trigger = {
+                    primary_title = {
+                        is_head_of_faith = yes
+                    }
+                    dm_lizhi_faith_trigger = yes
+                }
+                desc = councillor_chancellor_lijiao_tianzi
+            }
+            triggered_desc = {
+                trigger = {
+                    dm_lizhi_faith_trigger = yes
+                }
+                desc = councillor_chancellor_lijiao_zhuhou
+            }
+            triggered_desc = {
+                trigger = {
+                    is_independent_ruler = yes
+                }
+                desc = councillor_chancellor_yidi
+            }
+            desc = councillor_chancellor_lijiao_zhuhou
+        }
+        desc = cq_office.person_chancellor
+        first_valid = {
+            triggered_desc = { trigger = { exists = scope:cq_office_old } desc = cq_office.old_chancellor }
+            desc = cq_office.open
+        }
+    }
+}
+        triggered_desc = {
+    trigger = { scope:cq_office_role ?= flag:spymaster exists = scope:cq_office_person }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    has_realm_law = dm_officialdom_chu
+                }
+                desc = councillor_spymaster_chu_officialdom
+            }
+            triggered_desc = {
+                trigger = {
+                    primary_title = {
+                        is_head_of_faith = yes
+                    }
+                    dm_lizhi_faith_trigger = yes
+                }
+                desc = councillor_spymaster_lijiao_tianzi
+            }
+            triggered_desc = {
+                trigger = {
+                    dm_lizhi_faith_trigger = yes
+                }
+                desc = councillor_spymaster_lijiao_zhuhou
+            }
+            desc = councillor_spymaster_yidi
+        }
+        desc = cq_office.person_spymaster
+        first_valid = {
+            triggered_desc = { trigger = { exists = scope:cq_office_old } desc = cq_office.old_spymaster }
+            desc = cq_office.open
+        }
+    }
+}
+        triggered_desc = { trigger = { exists = scope:cq_war_target } desc = cq_war.who }
+        triggered_desc = { trigger = { NOT = { exists = scope:cq_war_target } } desc = cq_war.none }
+    }
+    left_portrait = root
+    trigger = { cq_asm_lord_trigger = yes }
+    option = {
+        name = cq_assembly.0002.expedition
+        trigger = { exists = scope:cq_war_target cq_war_pair_valid = yes }
+        hidden_effect = {
+            save_scope_value_as = { name = cq_asm_topic value = flag:expedition }
+            trigger_event = cq_assembly.0092
+        }
+        ai_chance = { base = 30
+            modifier = {
+                factor = 0.5
+                is_at_war = no
+                exists = scope:cq_war_target
+                cq_campaign_stretched = { FOE = scope:cq_war_target }
+            } }
+    }
+    option = {
+        name = cq_assembly.0002.command
+        trigger = { cq_office_valid = yes }
+        hidden_effect = {
+            save_scope_value_as = { name = cq_asm_topic value = flag:command }
+            trigger_event = cq_assembly.0092
+        }
+        ai_chance = { base = 30 }
+    }
+    option = {
+        name = cq_assembly.0002.grant_fief
+        trigger = { cq_land_grant_valid = yes OR = { is_ai = no cq_land_ai_grant = yes } }
+        hidden_effect = {
+            save_scope_value_as = { name = cq_asm_topic value = flag:grant_fief }
+            trigger_event = cq_assembly.0092
+        }
+        ai_chance = { base = 5 modifier = { add = 40 domain_size > domain_limit } modifier = { add = 10 scope:cq_grant_person ?= { merit >= 240 } } }
+    }
+    option = {
+        name = cq_assembly.0002.revoke_fief
+        trigger = { cq_land_revoke_valid = yes }
+        hidden_effect = {
+            save_scope_value_as = { name = cq_asm_topic value = flag:revoke_fief }
+            trigger_event = cq_assembly.0092
+        }
+        ai_chance = { base = 30 }
+    }
+    option = { name = cq_assembly.0002.cancel ai_chance = { base = 10 } }
+}
+
+cq_assembly.0003 = {
+    type = character_event
+    window = cq_ballot_window
+    theme = realm
+    title = cq_assembly.0003.t
+    after = { cq_ballot_report = yes }
+    trigger = { this ?= scope:cq_asm_lord cq_ballot_current = yes primary_title = { var:cq_vote_phase ?= 3 } }
+    desc = {
+        triggered_desc = {
+            trigger = { scope:cq_asm_topic ?= flag:expedition NOT = { scope:cq_rescue_request ?= 1 } }
+            desc = cq_assembly.0003.topic_expedition
+        }
+        triggered_desc = { trigger = { scope:cq_rescue_request ?= 1 exists = scope:cq_rescue_defender } desc = cq_rescue.issue }
+        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:expedition NOT = { scope:cq_rescue_request ?= 1 } exists = scope:cq_war_target } desc = cq_war.who }
+        triggered_desc = {
+    trigger = { scope:cq_asm_topic ?= flag:command scope:cq_office_role ?= flag:marshal exists = scope:cq_office_person }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { has_realm_law = dm_officialdom_chu } }
+                desc = councillor_marshal_chu_officialdom
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { primary_title = {
+            is_head_of_faith = yes
+        }
+        dm_lizhi_faith_trigger = yes } }
+                desc = councillor_marshal_lijiao_tianzi
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { dm_lizhi_faith_trigger = yes } }
+                desc = councillor_marshal_lijiao_zhuhou
+            }
+            desc = councillor_marshal_yidi
+        }
+        desc = cq_office.person_marshal
+        first_valid = {
+            triggered_desc = { trigger = { exists = scope:cq_office_old } desc = cq_office.old_marshal }
+            desc = cq_office.open
+        }
+    }
+}
+        triggered_desc = {
+    trigger = { scope:cq_asm_topic ?= flag:command scope:cq_office_role ?= flag:steward exists = scope:cq_office_person }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { has_realm_law = dm_officialdom_chu } }
+                desc = councillor_steward_chu_officialdom
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { primary_title = {
+            is_head_of_faith = yes
+        }
+        dm_lizhi_faith_trigger = yes } }
+                desc = councillor_steward_lijiao_tianzi
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { dm_lizhi_faith_trigger = yes } }
+                desc = councillor_steward_lijiao_zhuhou
+            }
+            desc = councillor_steward_yidi
+        }
+        desc = cq_office.person_steward
+        first_valid = {
+            triggered_desc = { trigger = { exists = scope:cq_office_old } desc = cq_office.old_steward }
+            desc = cq_office.open
+        }
+    }
+}
+        triggered_desc = {
+    trigger = { scope:cq_asm_topic ?= flag:command scope:cq_office_role ?= flag:chancellor exists = scope:cq_office_person }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { has_realm_law = dm_officialdom_chu } }
+                desc = councillor_chancellor_chu_officialdom
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { primary_title = {
+            is_head_of_faith = yes
+        }
+        dm_lizhi_faith_trigger = yes } }
+                desc = councillor_chancellor_lijiao_tianzi
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { dm_lizhi_faith_trigger = yes } }
+                desc = councillor_chancellor_lijiao_zhuhou
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { is_independent_ruler = yes } }
+                desc = councillor_chancellor_yidi
+            }
+            desc = councillor_chancellor_lijiao_zhuhou
+        }
+        desc = cq_office.person_chancellor
+        first_valid = {
+            triggered_desc = { trigger = { exists = scope:cq_office_old } desc = cq_office.old_chancellor }
+            desc = cq_office.open
+        }
+    }
+}
+        triggered_desc = {
+    trigger = { scope:cq_asm_topic ?= flag:command scope:cq_office_role ?= flag:spymaster exists = scope:cq_office_person }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { has_realm_law = dm_officialdom_chu } }
+                desc = councillor_spymaster_chu_officialdom
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { primary_title = {
+            is_head_of_faith = yes
+        }
+        dm_lizhi_faith_trigger = yes } }
+                desc = councillor_spymaster_lijiao_tianzi
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { dm_lizhi_faith_trigger = yes } }
+                desc = councillor_spymaster_lijiao_zhuhou
+            }
+            desc = councillor_spymaster_yidi
+        }
+        desc = cq_office.person_spymaster
+        first_valid = {
+            triggered_desc = { trigger = { exists = scope:cq_office_old } desc = cq_office.old_spymaster }
+            desc = cq_office.open
+        }
+    }
+}
+        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:command exists = scope:cq_office_person } desc = cq_office.purpose }
+        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:grant_fief exists = scope:cq_grant_county exists = scope:cq_grant_person } desc = cq_land.grant }
+        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:revoke_fief exists = scope:cq_revoke_county exists = scope:cq_revoke_person } desc = cq_land.revoke }
+        triggered_desc = {
+            trigger = {
+                scope:cq_asm_topic ?= flag:revoke_fief
+                scope:cq_revoke_county ?= { cq_land_tyranny = { LORD = scope:cq_asm_lord PERSON = scope:cq_revoke_person } }
+            }
+            desc = cq_land.tyranny
+        }
+        desc = cq_assembly.0003.tally
+        triggered_desc = { trigger = { scope:cq_prec_level ?= 0 } desc = cq_prec.rule_0 }
+        triggered_desc = { trigger = { scope:cq_prec_level ?= 1 } desc = cq_prec.rule_1 }
+        triggered_desc = { trigger = { scope:cq_prec_level ?= 2 } desc = cq_prec.rule_2 }
+        triggered_desc = { trigger = { scope:cq_prec_level ?= 3 } desc = cq_prec.rule_3 }
+        triggered_desc = { trigger = { exists = scope:cq_motion_author } desc = cq_motion.author }
+        triggered_desc = {
+            trigger = { scope:cq_asm_opp_n > 0 exists = scope:cq_asm_pivot_rep }
+            desc = cq_assembly.0003.pivot
+        }
+        triggered_desc = {
+            trigger = { primary_title = { has_variable = cq_asm_breach } }
+            desc = cq_assembly.0001.breach
+        }
+    }
+    option = {
+        name = cq_assembly.0003.pass
+        trigger = {
+            cq_war_vote_valid = yes
+            cq_land_vote_valid = yes
+            cq_office_vote_valid = yes
+            cq_prec_pass = yes
+        }
+        custom_tooltip = cq_assembly.0003.pass_tt
+        hidden_effect = {
+            if = {
+                limit = { this ?= scope:cq_asm_lord cq_ballot_live = { PHASE = 3 } cq_prec_pass = yes }
+                cq_office_resolve = yes
+                if = {
+                    limit = { cq_office_resolved = yes }
+                    save_scope_value_as = { name = cq_ruling value = flag:passed }
+                    cq_asm_grant_mandate = yes
+                    if = {
+                        limit = { exists = scope:cq_asm_top_sup_house }
+                        cq_asm_record_favor = { HOUSE = scope:cq_asm_top_sup_house }
+                    }
+                }
+            }
+        }
+        ai_chance = { base = 80 }
+    }
+    option = {
+        name = cq_assembly.0003.overrule
+        trigger = {
+            cq_war_vote_valid = yes
+            cq_land_vote_valid = yes
+            cq_office_vote_valid = yes
+            cq_prec_can_force = yes
+        }
+        custom_tooltip = cq_assembly.0003.overrule_tt
+        hidden_effect = {
+            if = {
+                limit = { this ?= scope:cq_asm_lord cq_ballot_live = { PHASE = 3 } cq_prec_can_force = yes }
+                cq_office_resolve = yes
+                if = {
+                    limit = { cq_office_resolved = yes }
+                    cq_prec_cost = yes
+                    save_scope_value_as = { name = cq_ruling value = flag:forced }
+                    cq_asm_grant_mandate = yes
+                }
+            }
+        }
+        ai_chance = { base = 15 }
+    }
+    option = {
+        name = cq_assembly.0003.defer
+        timeout_option = yes
+        trigger = {
+            OR = {
+                NOT = { cq_war_vote_valid = yes }
+                NOT = { cq_land_vote_valid = yes }
+                NOT = { cq_office_vote_valid = yes }
+                is_ai = no
+                cq_prec_pass = no
+            }
+        }
+        hidden_effect = { save_scope_value_as = { name = cq_ruling value = flag:deferred } }
+        ai_chance = { base = 40 }
+    }
+}
+
+cq_assembly.0091 = {
+    type = character_event
+    hidden = yes
+    immediate = {
+        cq_asm_census = yes
+        if = {
+            limit = { cq_war_has_mandate = yes }
+            var:cq_war_approved = { save_scope_as = cq_authorized_foe }
+            var:cq_war_approved_title = { save_scope_as = cq_authorized_land }
+        }
+        trigger_event = cq_assembly.0001
+    }
+}
+cq_assembly.0092 = {
+    type = character_event
+    hidden = yes
+    trigger = {
+        cq_asm_lord_trigger = yes
+        cq_motion_can_open = yes
+        NOT = { primary_title = { has_variable = cq_vote_open } }
+        cq_land_pair_valid = yes
+        trigger_if = { limit = { scope:cq_asm_topic ?= flag:command } cq_office_valid = yes }
+        trigger_if = {
+            limit = { scope:cq_asm_topic ?= flag:expedition }
+            cq_war_pair_valid = yes
+        }
+    }
+    immediate = {
+        save_scope_value_as = { name = cq_regular_motion value = 1 }
+        cq_ballot_open = yes
+    }
+}
+# The ballot deadline also releases pending offers from the previous build.
+cq_assembly.0098 = {
+    type = character_event
+    hidden = yes
+    trigger = {
+        this ?= scope:cq_asm_lord cq_ballot_current = yes
+        primary_title = { OR = { var:cq_vote_phase ?= 0 var:cq_vote_phase ?= 1 var:cq_vote_phase ?= 2 } }
+    }
+    immediate = { cq_ballot_close = yes }
+}
+
+cq_assembly.0004 = {
+    type = character_event
+    window = cq_ballot_window
+    theme = realm
+    title = cq_assembly.0004.t
+    trigger = { cq_ballot_can_vote = yes }
+    desc = {
+        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:expedition NOT = { scope:cq_rescue_request ?= 1 } } desc = cq_assembly.0003.topic_expedition }
+        triggered_desc = { trigger = { scope:cq_rescue_request ?= 1 exists = scope:cq_rescue_defender } desc = cq_rescue.issue }
+        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:expedition NOT = { scope:cq_rescue_request ?= 1 } exists = scope:cq_war_target } desc = cq_war.who }
+        triggered_desc = {
+    trigger = { scope:cq_asm_topic ?= flag:command scope:cq_office_role ?= flag:marshal exists = scope:cq_office_person }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { has_realm_law = dm_officialdom_chu } }
+                desc = councillor_marshal_chu_officialdom
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { primary_title = {
+            is_head_of_faith = yes
+        }
+        dm_lizhi_faith_trigger = yes } }
+                desc = councillor_marshal_lijiao_tianzi
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { dm_lizhi_faith_trigger = yes } }
+                desc = councillor_marshal_lijiao_zhuhou
+            }
+            desc = councillor_marshal_yidi
+        }
+        desc = cq_office.person_marshal
+        first_valid = {
+            triggered_desc = { trigger = { exists = scope:cq_office_old } desc = cq_office.old_marshal }
+            desc = cq_office.open
+        }
+    }
+}
+        triggered_desc = {
+    trigger = { scope:cq_asm_topic ?= flag:command scope:cq_office_role ?= flag:steward exists = scope:cq_office_person }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { has_realm_law = dm_officialdom_chu } }
+                desc = councillor_steward_chu_officialdom
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { primary_title = {
+            is_head_of_faith = yes
+        }
+        dm_lizhi_faith_trigger = yes } }
+                desc = councillor_steward_lijiao_tianzi
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { dm_lizhi_faith_trigger = yes } }
+                desc = councillor_steward_lijiao_zhuhou
+            }
+            desc = councillor_steward_yidi
+        }
+        desc = cq_office.person_steward
+        first_valid = {
+            triggered_desc = { trigger = { exists = scope:cq_office_old } desc = cq_office.old_steward }
+            desc = cq_office.open
+        }
+    }
+}
+        triggered_desc = {
+    trigger = { scope:cq_asm_topic ?= flag:command scope:cq_office_role ?= flag:chancellor exists = scope:cq_office_person }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { has_realm_law = dm_officialdom_chu } }
+                desc = councillor_chancellor_chu_officialdom
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { primary_title = {
+            is_head_of_faith = yes
+        }
+        dm_lizhi_faith_trigger = yes } }
+                desc = councillor_chancellor_lijiao_tianzi
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { dm_lizhi_faith_trigger = yes } }
+                desc = councillor_chancellor_lijiao_zhuhou
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { is_independent_ruler = yes } }
+                desc = councillor_chancellor_yidi
+            }
+            desc = councillor_chancellor_lijiao_zhuhou
+        }
+        desc = cq_office.person_chancellor
+        first_valid = {
+            triggered_desc = { trigger = { exists = scope:cq_office_old } desc = cq_office.old_chancellor }
+            desc = cq_office.open
+        }
+    }
+}
+        triggered_desc = {
+    trigger = { scope:cq_asm_topic ?= flag:command scope:cq_office_role ?= flag:spymaster exists = scope:cq_office_person }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { has_realm_law = dm_officialdom_chu } }
+                desc = councillor_spymaster_chu_officialdom
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { primary_title = {
+            is_head_of_faith = yes
+        }
+        dm_lizhi_faith_trigger = yes } }
+                desc = councillor_spymaster_lijiao_tianzi
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { dm_lizhi_faith_trigger = yes } }
+                desc = councillor_spymaster_lijiao_zhuhou
+            }
+            desc = councillor_spymaster_yidi
+        }
+        desc = cq_office.person_spymaster
+        first_valid = {
+            triggered_desc = { trigger = { exists = scope:cq_office_old } desc = cq_office.old_spymaster }
+            desc = cq_office.open
+        }
+    }
+}
+        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:command exists = scope:cq_office_person } desc = cq_office.purpose }
+        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:grant_fief exists = scope:cq_grant_county exists = scope:cq_grant_person } desc = cq_land.grant }
+        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:revoke_fief exists = scope:cq_revoke_county exists = scope:cq_revoke_person } desc = cq_land.revoke }
+        triggered_desc = {
+            trigger = {
+                scope:cq_asm_topic ?= flag:revoke_fief
+                scope:cq_revoke_county ?= { cq_land_tyranny = { LORD = scope:cq_asm_lord PERSON = scope:cq_revoke_person } }
+            }
+            desc = cq_land.tyranny
+        }
+        desc = cq_assembly.0003.tally
+        triggered_desc = { trigger = { scope:cq_prec_level ?= 0 } desc = cq_prec.rule_0 }
+        triggered_desc = { trigger = { scope:cq_prec_level ?= 1 } desc = cq_prec.rule_1 }
+        triggered_desc = { trigger = { scope:cq_prec_level ?= 2 } desc = cq_prec.rule_2 }
+        triggered_desc = { trigger = { scope:cq_prec_level ?= 3 } desc = cq_prec.rule_3 }
+        triggered_desc = { trigger = { exists = scope:cq_motion_author } desc = cq_motion.author }
+        desc = cq_assembly.0004.help
+    }
+    option = {
+        name = cq_assembly.0004.yes
+        hidden_effect = {
+            save_scope_value_as = { name = cq_choice value = flag:vote_yes }
+            trigger_event = cq_assembly.0094
+        }
+    }
+    option = {
+        name = cq_assembly.0004.no
+        hidden_effect = {
+            save_scope_value_as = { name = cq_choice value = flag:vote_no }
+            trigger_event = cq_assembly.0094
+        }
+    }
+    option = {
+        name = cq_assembly.0004.neutral
+        timeout_option = yes
+        hidden_effect = {
+            save_scope_value_as = { name = cq_choice value = flag:vote_neutral }
+            trigger_event = cq_assembly.0094
+        }
+    }
+}
+
+cq_assembly.0094 = {
+    type = character_event
+    hidden = yes
+    immediate = { cq_ballot_record = yes }
+}
+
+cq_assembly.0095 = {
+    type = character_event
+    hidden = yes
+    trigger = { this ?= scope:cq_asm_lord cq_ballot_live = { PHASE = 0 } }
+    immediate = { cq_ballot_close = yes }
+}
+
+cq_assembly.0005 = {
+    type = character_event
+    window = cq_ballot_window
+    theme = realm
+    title = cq_assembly.0005.t
+    desc = {
+        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:expedition NOT = { scope:cq_rescue_request ?= 1 } } desc = cq_assembly.0003.topic_expedition }
+        triggered_desc = { trigger = { scope:cq_rescue_request ?= 1 exists = scope:cq_rescue_defender } desc = cq_rescue.issue }
+        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:expedition NOT = { scope:cq_rescue_request ?= 1 } exists = scope:cq_war_target } desc = cq_war.who }
+        triggered_desc = {
+    trigger = { scope:cq_asm_topic ?= flag:command scope:cq_office_role ?= flag:marshal exists = scope:cq_office_person }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { has_realm_law = dm_officialdom_chu } }
+                desc = councillor_marshal_chu_officialdom
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { primary_title = {
+            is_head_of_faith = yes
+        }
+        dm_lizhi_faith_trigger = yes } }
+                desc = councillor_marshal_lijiao_tianzi
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { dm_lizhi_faith_trigger = yes } }
+                desc = councillor_marshal_lijiao_zhuhou
+            }
+            desc = councillor_marshal_yidi
+        }
+        desc = cq_office.person_marshal
+        first_valid = {
+            triggered_desc = { trigger = { exists = scope:cq_office_old } desc = cq_office.old_marshal }
+            desc = cq_office.open
+        }
+    }
+}
+        triggered_desc = {
+    trigger = { scope:cq_asm_topic ?= flag:command scope:cq_office_role ?= flag:steward exists = scope:cq_office_person }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { has_realm_law = dm_officialdom_chu } }
+                desc = councillor_steward_chu_officialdom
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { primary_title = {
+            is_head_of_faith = yes
+        }
+        dm_lizhi_faith_trigger = yes } }
+                desc = councillor_steward_lijiao_tianzi
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { dm_lizhi_faith_trigger = yes } }
+                desc = councillor_steward_lijiao_zhuhou
+            }
+            desc = councillor_steward_yidi
+        }
+        desc = cq_office.person_steward
+        first_valid = {
+            triggered_desc = { trigger = { exists = scope:cq_office_old } desc = cq_office.old_steward }
+            desc = cq_office.open
+        }
+    }
+}
+        triggered_desc = {
+    trigger = { scope:cq_asm_topic ?= flag:command scope:cq_office_role ?= flag:chancellor exists = scope:cq_office_person }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { has_realm_law = dm_officialdom_chu } }
+                desc = councillor_chancellor_chu_officialdom
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { primary_title = {
+            is_head_of_faith = yes
+        }
+        dm_lizhi_faith_trigger = yes } }
+                desc = councillor_chancellor_lijiao_tianzi
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { dm_lizhi_faith_trigger = yes } }
+                desc = councillor_chancellor_lijiao_zhuhou
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { is_independent_ruler = yes } }
+                desc = councillor_chancellor_yidi
+            }
+            desc = councillor_chancellor_lijiao_zhuhou
+        }
+        desc = cq_office.person_chancellor
+        first_valid = {
+            triggered_desc = { trigger = { exists = scope:cq_office_old } desc = cq_office.old_chancellor }
+            desc = cq_office.open
+        }
+    }
+}
+        triggered_desc = {
+    trigger = { scope:cq_asm_topic ?= flag:command scope:cq_office_role ?= flag:spymaster exists = scope:cq_office_person }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { has_realm_law = dm_officialdom_chu } }
+                desc = councillor_spymaster_chu_officialdom
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { primary_title = {
+            is_head_of_faith = yes
+        }
+        dm_lizhi_faith_trigger = yes } }
+                desc = councillor_spymaster_lijiao_tianzi
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { dm_lizhi_faith_trigger = yes } }
+                desc = councillor_spymaster_lijiao_zhuhou
+            }
+            desc = councillor_spymaster_yidi
+        }
+        desc = cq_office.person_spymaster
+        first_valid = {
+            triggered_desc = { trigger = { exists = scope:cq_office_old } desc = cq_office.old_spymaster }
+            desc = cq_office.open
+        }
+    }
+}
+        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:command exists = scope:cq_office_person } desc = cq_office.purpose }
+        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:grant_fief exists = scope:cq_grant_county exists = scope:cq_grant_person } desc = cq_land.grant }
+        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:revoke_fief exists = scope:cq_revoke_county exists = scope:cq_revoke_person } desc = cq_land.revoke }
+        triggered_desc = {
+            trigger = {
+                scope:cq_asm_topic ?= flag:revoke_fief
+                scope:cq_revoke_county ?= { cq_land_tyranny = { LORD = scope:cq_asm_lord PERSON = scope:cq_revoke_person } }
+            }
+            desc = cq_land.tyranny
+        }
+        desc = cq_assembly.0003.tally
+        triggered_desc = { trigger = { scope:cq_prec_level ?= 0 } desc = cq_prec.rule_0 }
+        triggered_desc = { trigger = { scope:cq_prec_level ?= 1 } desc = cq_prec.rule_1 }
+        triggered_desc = { trigger = { scope:cq_prec_level ?= 2 } desc = cq_prec.rule_2 }
+        triggered_desc = { trigger = { scope:cq_prec_level ?= 3 } desc = cq_prec.rule_3 }
+        triggered_desc = { trigger = { exists = scope:cq_motion_author } desc = cq_motion.author }
+        triggered_desc = { trigger = { scope:cq_office_installed ?= 1 } desc = cq_office.done }
+        triggered_desc = { trigger = { scope:cq_ruling ?= flag:passed } desc = cq_assembly.0005.pass }
+        triggered_desc = { trigger = { scope:cq_ruling ?= flag:forced } desc = cq_assembly.0005.force }
+        triggered_desc = { trigger = { scope:cq_ruling ?= flag:deferred } desc = cq_assembly.0005.defer }
+    }
+    option = { name = cq_assembly.0005.close }
+}
+# Reuse the same tally and window. A preview has no ballot, invitation or outcome.
+cq_assembly.0090 = {
+    type = character_event
+    hidden = yes
+    trigger = {
+        is_ai = no
+        cq_asm_lord_trigger = yes
+        NOT = { primary_title = { has_variable = cq_vote_open } }
+    }
+    immediate = {
+        if = {
+            limit = { NOT = { exists = scope:cq_preview_lord } }
+            cq_land_suggest = yes
+            cq_office_suggest = yes
+            if = { limit = { NOR = { exists = scope:cq_war_target exists = scope:recipient } } cq_war_suggest = yes }
+        }
+        save_scope_as = cq_preview_lord
+        if = {
+            limit = {
+                OR = {
+                    AND = { scope:cq_asm_topic ?= flag:expedition NOT = { cq_war_pair_valid = yes } }
+                    AND = { scope:cq_asm_topic ?= flag:command NOT = { cq_office_valid = yes } }
+                    NOT = { cq_land_pair_valid = yes }
+                }
+            }
+            if = {
+                limit = { NOT = { scope:cq_asm_topic ?= flag:expedition } }
+                send_interface_message = { type = event_generic_neutral title = cq_preview.changed }
+            }
+            clear_saved_scope = cq_asm_topic
+            if = {
+                limit = { cq_office_valid = yes }
+                save_scope_value_as = { name = cq_asm_topic value = flag:command }
+            }
+            else_if = {
+                limit = { cq_land_grant_valid = yes }
+                save_scope_value_as = { name = cq_asm_topic value = flag:grant_fief }
+            }
+            else_if = {
+                limit = { cq_land_revoke_valid = yes }
+                save_scope_value_as = { name = cq_asm_topic value = flag:revoke_fief }
+            }
+        }
+        if = {
+            limit = { exists = scope:cq_asm_topic }
+            cq_asm_evaluate = yes
+            cq_ballot_display = yes
+            trigger_event = cq_assembly.0011
+        }
+        else = { send_interface_message = { type = event_generic_neutral title = cq_office.unavailable } }
+    }
+}
+
+cq_assembly.0011 = {
+    type = character_event
+    window = cq_ballot_window
+    theme = realm
+    title = cq_preview.title
+    trigger = { is_ai = no this ?= scope:cq_preview_lord }
+    desc = {
+        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:expedition NOT = { scope:cq_rescue_request ?= 1 } } desc = cq_assembly.0003.topic_expedition }
+        triggered_desc = { trigger = { scope:cq_rescue_request ?= 1 exists = scope:cq_rescue_defender } desc = cq_rescue.issue }
+        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:expedition NOT = { scope:cq_rescue_request ?= 1 } exists = scope:cq_war_target } desc = cq_war.who }
+        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:command NOR = { exists = scope:cq_war_target exists = scope:recipient } } desc = cq_war.none }
+        triggered_desc = {
+    trigger = { scope:cq_asm_topic ?= flag:command scope:cq_office_role ?= flag:marshal exists = scope:cq_office_person }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { has_realm_law = dm_officialdom_chu } }
+                desc = councillor_marshal_chu_officialdom
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { primary_title = {
+            is_head_of_faith = yes
+        }
+        dm_lizhi_faith_trigger = yes } }
+                desc = councillor_marshal_lijiao_tianzi
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { dm_lizhi_faith_trigger = yes } }
+                desc = councillor_marshal_lijiao_zhuhou
+            }
+            desc = councillor_marshal_yidi
+        }
+        desc = cq_office.person_marshal
+        first_valid = {
+            triggered_desc = { trigger = { exists = scope:cq_office_old } desc = cq_office.old_marshal }
+            desc = cq_office.open
+        }
+    }
+}
+        triggered_desc = {
+    trigger = { scope:cq_asm_topic ?= flag:command scope:cq_office_role ?= flag:steward exists = scope:cq_office_person }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { has_realm_law = dm_officialdom_chu } }
+                desc = councillor_steward_chu_officialdom
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { primary_title = {
+            is_head_of_faith = yes
+        }
+        dm_lizhi_faith_trigger = yes } }
+                desc = councillor_steward_lijiao_tianzi
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { dm_lizhi_faith_trigger = yes } }
+                desc = councillor_steward_lijiao_zhuhou
+            }
+            desc = councillor_steward_yidi
+        }
+        desc = cq_office.person_steward
+        first_valid = {
+            triggered_desc = { trigger = { exists = scope:cq_office_old } desc = cq_office.old_steward }
+            desc = cq_office.open
+        }
+    }
+}
+        triggered_desc = {
+    trigger = { scope:cq_asm_topic ?= flag:command scope:cq_office_role ?= flag:chancellor exists = scope:cq_office_person }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { has_realm_law = dm_officialdom_chu } }
+                desc = councillor_chancellor_chu_officialdom
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { primary_title = {
+            is_head_of_faith = yes
+        }
+        dm_lizhi_faith_trigger = yes } }
+                desc = councillor_chancellor_lijiao_tianzi
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { dm_lizhi_faith_trigger = yes } }
+                desc = councillor_chancellor_lijiao_zhuhou
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { is_independent_ruler = yes } }
+                desc = councillor_chancellor_yidi
+            }
+            desc = councillor_chancellor_lijiao_zhuhou
+        }
+        desc = cq_office.person_chancellor
+        first_valid = {
+            triggered_desc = { trigger = { exists = scope:cq_office_old } desc = cq_office.old_chancellor }
+            desc = cq_office.open
+        }
+    }
+}
+        triggered_desc = {
+    trigger = { scope:cq_asm_topic ?= flag:command scope:cq_office_role ?= flag:spymaster exists = scope:cq_office_person }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { has_realm_law = dm_officialdom_chu } }
+                desc = councillor_spymaster_chu_officialdom
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { primary_title = {
+            is_head_of_faith = yes
+        }
+        dm_lizhi_faith_trigger = yes } }
+                desc = councillor_spymaster_lijiao_tianzi
+            }
+            triggered_desc = {
+                trigger = { scope:cq_asm_lord = { dm_lizhi_faith_trigger = yes } }
+                desc = councillor_spymaster_lijiao_zhuhou
+            }
+            desc = councillor_spymaster_yidi
+        }
+        desc = cq_office.person_spymaster
+        first_valid = {
+            triggered_desc = { trigger = { exists = scope:cq_office_old } desc = cq_office.old_spymaster }
+            desc = cq_office.open
+        }
+    }
+}
+        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:command exists = scope:cq_office_person } desc = cq_office.purpose }
+        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:grant_fief exists = scope:cq_grant_county exists = scope:cq_grant_person } desc = cq_land.grant }
+        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:revoke_fief exists = scope:cq_revoke_county exists = scope:cq_revoke_person } desc = cq_land.revoke }
+        triggered_desc = {
+            trigger = {
+                scope:cq_asm_topic ?= flag:revoke_fief
+                scope:cq_revoke_county ?= { cq_land_tyranny = { LORD = scope:cq_asm_lord PERSON = scope:cq_revoke_person } }
+            }
+            desc = cq_land.tyranny
+        }
+        desc = cq_assembly.0003.tally
+        triggered_desc = { trigger = { scope:cq_prec_level ?= 0 } desc = cq_prec.rule_0 }
+        triggered_desc = { trigger = { scope:cq_prec_level ?= 1 } desc = cq_prec.rule_1 }
+        triggered_desc = { trigger = { scope:cq_prec_level ?= 2 } desc = cq_prec.rule_2 }
+        triggered_desc = { trigger = { scope:cq_prec_level ?= 3 } desc = cq_prec.rule_3 }
+        desc = cq_preview.help
+    }
+    option = {
+        name = cq_preview.expedition
+        trigger = { exists = scope:cq_war_target cq_war_pair_valid = yes NOT = { scope:cq_asm_topic ?= flag:expedition } }
+        hidden_effect = {
+            save_scope_value_as = { name = cq_asm_topic value = flag:expedition }
+            trigger_event = cq_assembly.0090
+        }
+    }
+    option = {
+        name = cq_preview.command
+        trigger = { cq_office_valid = yes NOT = { scope:cq_asm_topic ?= flag:command } }
+        hidden_effect = {
+            save_scope_value_as = { name = cq_asm_topic value = flag:command }
+            trigger_event = cq_assembly.0090
+        }
+    }
+    option = {
+        name = cq_preview.grant_fief
+        trigger = { cq_land_grant_valid = yes NOT = { scope:cq_asm_topic ?= flag:grant_fief } }
+        hidden_effect = {
+            save_scope_value_as = { name = cq_asm_topic value = flag:grant_fief }
+            trigger_event = cq_assembly.0090
+        }
+    }
+    option = {
+        name = cq_preview.revoke_fief
+        trigger = { cq_land_revoke_valid = yes NOT = { scope:cq_asm_topic ?= flag:revoke_fief } }
+        hidden_effect = {
+            save_scope_value_as = { name = cq_asm_topic value = flag:revoke_fief }
+            trigger_event = cq_assembly.0090
+        }
+    }
+    option = { name = cq_preview.close timeout_option = yes }
+}
+cq_assembly.0010 = {
+    type = character_event
+    theme = realm
+    title = cq_case.title
+    trigger = { cq_asm_lord_trigger = yes }
+    desc = {
+        triggered_desc = { trigger = { scope:cq_case_topic ?= flag:expedition NOR = { scope:cq_case_campaign ?= flag:rescue scope:cq_case_campaign ?= flag:relieved } } desc = cq_assembly.0003.topic_expedition }
+        triggered_desc = { trigger = { exists = scope:cq_case_foe exists = scope:cq_case_foe_title NOR = { scope:cq_case_campaign ?= flag:rescue scope:cq_case_campaign ?= flag:relieved } } desc = cq_war.past }
+        triggered_desc = { trigger = { exists = scope:cq_case_foe OR = { scope:cq_case_campaign ?= flag:rescue scope:cq_case_campaign ?= flag:relieved } } desc = cq_rescue.history }
+        triggered_desc = { trigger = { scope:cq_case_campaign ?= flag:relieved } desc = cq_rescue.deployed }
+        triggered_desc = { trigger = { scope:cq_case_campaign ?= flag:existing } desc = cq_war.existing }
+        triggered_desc = { trigger = { scope:cq_case_campaign ?= flag:declared } desc = cq_war.declared }
+        triggered_desc = {
+    trigger = { scope:cq_case_topic ?= flag:command scope:cq_case_role ?= flag:marshal }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    has_realm_law = dm_officialdom_chu
+                }
+                desc = councillor_marshal_chu_officialdom
+            }
+            triggered_desc = {
+                trigger = {
+                    primary_title = {
+                        is_head_of_faith = yes
+                    }
+                    dm_lizhi_faith_trigger = yes
+                }
+                desc = councillor_marshal_lijiao_tianzi
+            }
+            triggered_desc = {
+                trigger = {
+                    dm_lizhi_faith_trigger = yes
+                }
+                desc = councillor_marshal_lijiao_zhuhou
+            }
+            desc = councillor_marshal_yidi
+        }
+        desc = cq_office.past_person
+    }
+}
+        triggered_desc = {
+    trigger = { scope:cq_case_topic ?= flag:command scope:cq_case_role ?= flag:steward }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    has_realm_law = dm_officialdom_chu
+                }
+                desc = councillor_steward_chu_officialdom
+            }
+            triggered_desc = {
+                trigger = {
+                    primary_title = {
+                        is_head_of_faith = yes
+                    }
+                    dm_lizhi_faith_trigger = yes
+                }
+                desc = councillor_steward_lijiao_tianzi
+            }
+            triggered_desc = {
+                trigger = {
+                    dm_lizhi_faith_trigger = yes
+                }
+                desc = councillor_steward_lijiao_zhuhou
+            }
+            desc = councillor_steward_yidi
+        }
+        desc = cq_office.past_person
+    }
+}
+        triggered_desc = {
+    trigger = { scope:cq_case_topic ?= flag:command scope:cq_case_role ?= flag:chancellor }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    has_realm_law = dm_officialdom_chu
+                }
+                desc = councillor_chancellor_chu_officialdom
+            }
+            triggered_desc = {
+                trigger = {
+                    primary_title = {
+                        is_head_of_faith = yes
+                    }
+                    dm_lizhi_faith_trigger = yes
+                }
+                desc = councillor_chancellor_lijiao_tianzi
+            }
+            triggered_desc = {
+                trigger = {
+                    dm_lizhi_faith_trigger = yes
+                }
+                desc = councillor_chancellor_lijiao_zhuhou
+            }
+            triggered_desc = {
+                trigger = {
+                    is_independent_ruler = yes
+                }
+                desc = councillor_chancellor_yidi
+            }
+            desc = councillor_chancellor_lijiao_zhuhou
+        }
+        desc = cq_office.past_person
+    }
+}
+        triggered_desc = {
+    trigger = { scope:cq_case_topic ?= flag:command scope:cq_case_role ?= flag:spymaster }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    has_realm_law = dm_officialdom_chu
+                }
+                desc = councillor_spymaster_chu_officialdom
+            }
+            triggered_desc = {
+                trigger = {
+                    primary_title = {
+                        is_head_of_faith = yes
+                    }
+                    dm_lizhi_faith_trigger = yes
+                }
+                desc = councillor_spymaster_lijiao_tianzi
+            }
+            triggered_desc = {
+                trigger = {
+                    dm_lizhi_faith_trigger = yes
+                }
+                desc = councillor_spymaster_lijiao_zhuhou
+            }
+            desc = councillor_spymaster_yidi
+        }
+        desc = cq_office.past_person
+    }
+}
+        triggered_desc = { trigger = { scope:cq_case_topic ?= flag:command NOT = { exists = scope:cq_case_nominee } } desc = cq_office.old_record }
+        triggered_desc = { trigger = { exists = scope:cq_case_predecessor } desc = cq_office.past_old }
+        triggered_desc = { trigger = { exists = scope:cq_case_nominee NOT = { exists = scope:cq_case_predecessor } } desc = cq_office.past_empty }
+        triggered_desc = { trigger = { exists = scope:cq_case_installed } desc = cq_office.done }
+        triggered_desc = { trigger = { scope:cq_case_topic ?= flag:fiefs } desc = cq_assembly.0003.topic_fiefs }
+        triggered_desc = { trigger = { scope:cq_case_topic ?= flag:grant_fief exists = scope:cq_case_land_person exists = scope:cq_case_land_county } desc = cq_land.past_grant }
+        triggered_desc = { trigger = { scope:cq_case_topic ?= flag:revoke_fief exists = scope:cq_case_land_person exists = scope:cq_case_land_county } desc = cq_land.past_revoke }
+        triggered_desc = { trigger = { exists = scope:cq_case_land_done } desc = cq_land.done }
+        triggered_desc = { trigger = { scope:cq_case_recall ?= flag:refused } desc = cq_land.refused }
+        triggered_desc = { trigger = { scope:cq_case_recall ?= flag:sent } desc = cq_land.sent }
+        desc = cq_case.record
+        triggered_desc = { trigger = { exists = scope:cq_case_pledges scope:cq_case_pledges > 0 } desc = cq_prec.promised }
+        triggered_desc = { trigger = { exists = scope:cq_case_asker } desc = cq_prec.asker }
+        triggered_desc = { trigger = { exists = scope:cq_case_unsettled } desc = cq_prec.pending }
+        triggered_desc = { trigger = { scope:cq_case_reason ?= 0 } desc = cq_prec.reason_0 }
+        triggered_desc = { trigger = { scope:cq_case_reason ?= 1 } desc = cq_prec.reason_1 }
+        triggered_desc = { trigger = { scope:cq_case_reason ?= 2 } desc = cq_prec.reason_2 }
+        triggered_desc = { trigger = { scope:cq_case_reason ?= 3 } desc = cq_prec.reason_3 }
+        triggered_desc = { trigger = { scope:cq_case_reason ?= 4 } desc = cq_prec.reason_4 }
+        triggered_desc = { trigger = { scope:cq_case_reason ?= 5 } desc = cq_prec.reason_5 }
+        triggered_desc = { trigger = { scope:cq_case_reason ?= 6 } desc = cq_prec.reason_6 }
+        triggered_desc = { trigger = { exists = scope:cq_case_lord } desc = cq_case.lord }
+        triggered_desc = { trigger = { scope:cq_case_ruling ?= flag:passed } desc = cq_case.passed }
+        triggered_desc = { trigger = { scope:cq_case_ruling ?= flag:pledged } desc = cq_case.pledged }
+        triggered_desc = { trigger = { scope:cq_case_ruling ?= flag:forced } desc = cq_case.forced }
+        triggered_desc = { trigger = { scope:cq_case_ruling ?= flag:deferred } desc = cq_case.deferred }
+        triggered_desc = {
+            trigger = { exists = scope:cq_case_recipient scope:cq_case_cost = 0 scope:cq_case_ruling ?= flag:passed }
+            desc = cq_case.supporter
+        }
+        triggered_desc = {
+            trigger = { exists = scope:cq_case_recipient scope:cq_case_cost > 0 }
+            desc = cq_case.paid
+        }
+        triggered_desc = {
+            trigger = { exists = scope:cq_case_recipient scope:cq_case_ruling ?= flag:pledged }
+            desc = cq_case.promise
+        }
+    }
+    option = { name = cq_case.back hidden_effect = { trigger_event = cq_assembly.0001 } }
+    option = { name = cq_assembly.0001.close }
+}
+
+cq_assembly.0021 = {
+    type = character_event
+    hidden = yes
+    trigger = { cq_asm_chief_available = yes }
+    immediate = {
+        cq_asm_chief_nominate = yes
+        if = {
+            limit = { exists = scope:cq_asm_chief_one }
+            trigger_event = cq_assembly.0022
+        }
+    }
+}
+
+cq_assembly.0022 = {
+    type = character_event
+    theme = realm
+    title = cq_asm_chief_title
+    desc = cq_asm_chief_desc
+    left_portrait = root
+    right_portrait = scope:cq_asm_chief_one
+    trigger = {
+        cq_asm_chief_available = yes
+        this ?= scope:cq_asm_lord
+        primary_title ?= scope:cq_asm_chief_seat
+    }
+    option = {
+        name = cq_asm_chief_one_option
+        trigger = {
+            scope:cq_asm_chief_one ?= { cq_asm_chief_candidate = { LORD = scope:cq_asm_lord } }
+        }
+        custom_tooltip = cq_asm_chief_term_tt
+        hidden_effect = { cq_asm_chief_install = { PERSON = scope:cq_asm_chief_one } }
+        ai_chance = { base = 50 }
+    }
+    option = {
+        name = cq_asm_chief_two_option
+        trigger = {
+            scope:cq_asm_chief_two ?= { cq_asm_chief_candidate = { LORD = scope:cq_asm_lord } }
+        }
+        custom_tooltip = cq_asm_chief_term_tt
+        hidden_effect = { cq_asm_chief_install = { PERSON = scope:cq_asm_chief_two } }
+        ai_chance = { base = 30 }
+    }
+    option = {
+        name = cq_asm_chief_three_option
+        trigger = {
+            scope:cq_asm_chief_three ?= { cq_asm_chief_candidate = { LORD = scope:cq_asm_lord } }
+        }
+        custom_tooltip = cq_asm_chief_term_tt
+        hidden_effect = { cq_asm_chief_install = { PERSON = scope:cq_asm_chief_three } }
+        ai_chance = { base = 20 }
+    }
+    option = {
+        name = cq_asm_chief_defer
+        ai_chance = { base = 5 }
+    }
+}
+
+cq_assembly.0023 = {
+    type = character_event
+    hidden = yes
+    immediate = { cq_asm_chief_review = yes }
+}
+# Choosing the position only creates a proposed appointment.
+cq_assembly.0012 = {
+    type = character_event
+    theme = realm
+    title = cq_office.select
+    trigger = { is_ai = no cq_asm_lord_trigger = yes exists = scope:cq_office_pick }
+    right_portrait = scope:cq_office_pick
+    desc = {
+        desc = cq_office.instruction
+        triggered_desc = {
+            trigger = { cq_office_offer = { ROLE = marshal SKILL = martial PERSON = scope:cq_office_pick } }
+            desc = {
+                first_valid = {
+    triggered_desc = {
+        trigger = {
+            has_realm_law = dm_officialdom_chu
+        }
+        desc = councillor_marshal_chu_officialdom
+    }
+    triggered_desc = {
+        trigger = {
+            primary_title = {
+                is_head_of_faith = yes
+            }
+            dm_lizhi_faith_trigger = yes
+        }
+        desc = councillor_marshal_lijiao_tianzi
+    }
+    triggered_desc = {
+        trigger = {
+            dm_lizhi_faith_trigger = yes
+        }
+        desc = councillor_marshal_lijiao_zhuhou
+    }
+    desc = councillor_marshal_yidi
+}
+                desc = cq_office.pick_marshal
+                first_valid = {
+                    triggered_desc = { trigger = { exists = cp:councillor_marshal } desc = cq_office.holder_marshal }
+                    desc = cq_office.empty
+                }
+            }
+        }
+        triggered_desc = {
+            trigger = { cq_office_offer = { ROLE = steward SKILL = stewardship PERSON = scope:cq_office_pick } }
+            desc = {
+                first_valid = {
+    triggered_desc = {
+        trigger = {
+            has_realm_law = dm_officialdom_chu
+        }
+        desc = councillor_steward_chu_officialdom
+    }
+    triggered_desc = {
+        trigger = {
+            primary_title = {
+                is_head_of_faith = yes
+            }
+            dm_lizhi_faith_trigger = yes
+        }
+        desc = councillor_steward_lijiao_tianzi
+    }
+    triggered_desc = {
+        trigger = {
+            dm_lizhi_faith_trigger = yes
+        }
+        desc = councillor_steward_lijiao_zhuhou
+    }
+    desc = councillor_steward_yidi
+}
+                desc = cq_office.pick_steward
+                first_valid = {
+                    triggered_desc = { trigger = { exists = cp:councillor_steward } desc = cq_office.holder_steward }
+                    desc = cq_office.empty
+                }
+            }
+        }
+        triggered_desc = {
+            trigger = { cq_office_offer = { ROLE = chancellor SKILL = diplomacy PERSON = scope:cq_office_pick } }
+            desc = {
+                first_valid = {
+    triggered_desc = {
+        trigger = {
+            has_realm_law = dm_officialdom_chu
+        }
+        desc = councillor_chancellor_chu_officialdom
+    }
+    triggered_desc = {
+        trigger = {
+            primary_title = {
+                is_head_of_faith = yes
+            }
+            dm_lizhi_faith_trigger = yes
+        }
+        desc = councillor_chancellor_lijiao_tianzi
+    }
+    triggered_desc = {
+        trigger = {
+            dm_lizhi_faith_trigger = yes
+        }
+        desc = councillor_chancellor_lijiao_zhuhou
+    }
+    triggered_desc = {
+        trigger = {
+            is_independent_ruler = yes
+        }
+        desc = councillor_chancellor_yidi
+    }
+    desc = councillor_chancellor_lijiao_zhuhou
+}
+                desc = cq_office.pick_chancellor
+                first_valid = {
+                    triggered_desc = { trigger = { exists = cp:councillor_chancellor } desc = cq_office.holder_chancellor }
+                    desc = cq_office.empty
+                }
+            }
+        }
+        triggered_desc = {
+            trigger = { cq_office_offer = { ROLE = spymaster SKILL = intrigue PERSON = scope:cq_office_pick } }
+            desc = {
+                first_valid = {
+    triggered_desc = {
+        trigger = {
+            has_realm_law = dm_officialdom_chu
+        }
+        desc = councillor_spymaster_chu_officialdom
+    }
+    triggered_desc = {
+        trigger = {
+            primary_title = {
+                is_head_of_faith = yes
+            }
+            dm_lizhi_faith_trigger = yes
+        }
+        desc = councillor_spymaster_lijiao_tianzi
+    }
+    triggered_desc = {
+        trigger = {
+            dm_lizhi_faith_trigger = yes
+        }
+        desc = councillor_spymaster_lijiao_zhuhou
+    }
+    desc = councillor_spymaster_yidi
+}
+                desc = cq_office.pick_spymaster
+                first_valid = {
+                    triggered_desc = { trigger = { exists = cp:councillor_spymaster } desc = cq_office.holder_spymaster }
+                    desc = cq_office.empty
+                }
+            }
+        }
+    }
+    option = {
+        name = cq_office.option_marshal
+        trigger = { cq_office_offer = { ROLE = marshal SKILL = martial PERSON = scope:cq_office_pick } }
+        hidden_effect = {
+            if = {
+                limit = { cq_office_offer = { ROLE = marshal SKILL = martial PERSON = scope:cq_office_pick } }
+                cq_office_pin = { ROLE = marshal PERSON = scope:cq_office_pick }
+                save_scope_value_as = { name = cq_asm_topic value = flag:command }
+                trigger_event = cq_assembly.0090
+            }
+        }
+    }
+    option = {
+        name = cq_office.option_steward
+        trigger = { cq_office_offer = { ROLE = steward SKILL = stewardship PERSON = scope:cq_office_pick } }
+        hidden_effect = {
+            if = {
+                limit = { cq_office_offer = { ROLE = steward SKILL = stewardship PERSON = scope:cq_office_pick } }
+                cq_office_pin = { ROLE = steward PERSON = scope:cq_office_pick }
+                save_scope_value_as = { name = cq_asm_topic value = flag:command }
+                trigger_event = cq_assembly.0090
+            }
+        }
+    }
+    option = {
+        name = cq_office.option_chancellor
+        trigger = { cq_office_offer = { ROLE = chancellor SKILL = diplomacy PERSON = scope:cq_office_pick } }
+        hidden_effect = {
+            if = {
+                limit = { cq_office_offer = { ROLE = chancellor SKILL = diplomacy PERSON = scope:cq_office_pick } }
+                cq_office_pin = { ROLE = chancellor PERSON = scope:cq_office_pick }
+                save_scope_value_as = { name = cq_asm_topic value = flag:command }
+                trigger_event = cq_assembly.0090
+            }
+        }
+    }
+    option = {
+        name = cq_office.option_spymaster
+        trigger = { cq_office_offer = { ROLE = spymaster SKILL = intrigue PERSON = scope:cq_office_pick } }
+        hidden_effect = {
+            if = {
+                limit = { cq_office_offer = { ROLE = spymaster SKILL = intrigue PERSON = scope:cq_office_pick } }
+                cq_office_pin = { ROLE = spymaster PERSON = scope:cq_office_pick }
+                save_scope_value_as = { name = cq_asm_topic value = flag:command }
+                trigger_event = cq_assembly.0090
+            }
+        }
+    }
+    option = {
+        name = cq_office.withdraw
+        trigger = { has_variable = cq_office_choice_home }
+        hidden_effect = { cq_office_forget = yes }
+    }
+    option = { name = cq_office.close timeout_option = yes }
+}
+# The sender names one specific ordinary portfolio.
+cq_assembly.0013 = {
+    type = character_event
+    title = cq_canvass.select
+    theme = realm
+    trigger = { this ?= scope:cq_asker exists = scope:cq_office_person }
+    left_portrait = root
+    right_portrait = scope:cq_office_person
+    desc = {
+        desc = cq_canvass.instruction
+        triggered_desc = {
+            trigger = { scope:cq_asm_lord ?= { cq_canvass_role = { ROLE = marshal SKILL = martial } } }
+            desc = {
+                first_valid = {
+    triggered_desc = {
+        trigger = { scope:cq_asm_lord = { has_realm_law = dm_officialdom_chu } }
+        desc = councillor_marshal_chu_officialdom
+    }
+    triggered_desc = {
+        trigger = { scope:cq_asm_lord = { primary_title = {
+    is_head_of_faith = yes
+}
+dm_lizhi_faith_trigger = yes } }
+        desc = councillor_marshal_lijiao_tianzi
+    }
+    triggered_desc = {
+        trigger = { scope:cq_asm_lord = { dm_lizhi_faith_trigger = yes } }
+        desc = councillor_marshal_lijiao_zhuhou
+    }
+    desc = councillor_marshal_yidi
+}
+                desc = cq_canvass.skill_marshal
+                first_valid = {
+                    triggered_desc = { trigger = { exists = scope:cq_asm_lord.cp:councillor_marshal } desc = cq_canvass.old_marshal }
+                    desc = cq_office.empty
+                }
+            }
+        }
+        triggered_desc = {
+            trigger = { scope:cq_asm_lord ?= { cq_canvass_role = { ROLE = steward SKILL = stewardship } } }
+            desc = {
+                first_valid = {
+    triggered_desc = {
+        trigger = { scope:cq_asm_lord = { has_realm_law = dm_officialdom_chu } }
+        desc = councillor_steward_chu_officialdom
+    }
+    triggered_desc = {
+        trigger = { scope:cq_asm_lord = { primary_title = {
+    is_head_of_faith = yes
+}
+dm_lizhi_faith_trigger = yes } }
+        desc = councillor_steward_lijiao_tianzi
+    }
+    triggered_desc = {
+        trigger = { scope:cq_asm_lord = { dm_lizhi_faith_trigger = yes } }
+        desc = councillor_steward_lijiao_zhuhou
+    }
+    desc = councillor_steward_yidi
+}
+                desc = cq_canvass.skill_steward
+                first_valid = {
+                    triggered_desc = { trigger = { exists = scope:cq_asm_lord.cp:councillor_steward } desc = cq_canvass.old_steward }
+                    desc = cq_office.empty
+                }
+            }
+        }
+        triggered_desc = {
+            trigger = { scope:cq_asm_lord ?= { cq_canvass_role = { ROLE = chancellor SKILL = diplomacy } } }
+            desc = {
+                first_valid = {
+    triggered_desc = {
+        trigger = { scope:cq_asm_lord = { has_realm_law = dm_officialdom_chu } }
+        desc = councillor_chancellor_chu_officialdom
+    }
+    triggered_desc = {
+        trigger = { scope:cq_asm_lord = { primary_title = {
+    is_head_of_faith = yes
+}
+dm_lizhi_faith_trigger = yes } }
+        desc = councillor_chancellor_lijiao_tianzi
+    }
+    triggered_desc = {
+        trigger = { scope:cq_asm_lord = { dm_lizhi_faith_trigger = yes } }
+        desc = councillor_chancellor_lijiao_zhuhou
+    }
+    triggered_desc = {
+        trigger = { scope:cq_asm_lord = { is_independent_ruler = yes } }
+        desc = councillor_chancellor_yidi
+    }
+    desc = councillor_chancellor_lijiao_zhuhou
+}
+                desc = cq_canvass.skill_chancellor
+                first_valid = {
+                    triggered_desc = { trigger = { exists = scope:cq_asm_lord.cp:councillor_chancellor } desc = cq_canvass.old_chancellor }
+                    desc = cq_office.empty
+                }
+            }
+        }
+        triggered_desc = {
+            trigger = { scope:cq_asm_lord ?= { cq_canvass_role = { ROLE = spymaster SKILL = intrigue } } }
+            desc = {
+                first_valid = {
+    triggered_desc = {
+        trigger = { scope:cq_asm_lord = { has_realm_law = dm_officialdom_chu } }
+        desc = councillor_spymaster_chu_officialdom
+    }
+    triggered_desc = {
+        trigger = { scope:cq_asm_lord = { primary_title = {
+    is_head_of_faith = yes
+}
+dm_lizhi_faith_trigger = yes } }
+        desc = councillor_spymaster_lijiao_tianzi
+    }
+    triggered_desc = {
+        trigger = { scope:cq_asm_lord = { dm_lizhi_faith_trigger = yes } }
+        desc = councillor_spymaster_lijiao_zhuhou
+    }
+    desc = councillor_spymaster_yidi
+}
+                desc = cq_canvass.skill_spymaster
+                first_valid = {
+                    triggered_desc = { trigger = { exists = scope:cq_asm_lord.cp:councillor_spymaster } desc = cq_canvass.old_spymaster }
+                    desc = cq_office.empty
+                }
+            }
+        }
+    }
+    option = {
+        name = cq_canvass.pick_marshal
+        trigger = {
+            scope:cq_asm_lord ?= { cq_canvass_current = yes cq_canvass_role = { ROLE = marshal SKILL = martial } }
+        }
+        hidden_effect = {
+            scope:cq_asm_lord ?= {
+                if = {
+                    limit = { cq_canvass_current = yes cq_canvass_role = { ROLE = marshal SKILL = martial } }
+                    cq_canvass_capture = { ROLE = marshal }
+                    trigger_event = cq_assembly.0014
+                }
+                else = { cq_canvass_lapse = yes }
+            }
+        }
+        ai_chance = {
+            base = 10
+            modifier = { factor = scope:cq_office_person.martial }
+            modifier = { scope:cq_office_person = { highest_skill = martial } factor = 10 }
+        }
+    }
+    option = {
+        name = cq_canvass.pick_steward
+        trigger = {
+            scope:cq_asm_lord ?= { cq_canvass_current = yes cq_canvass_role = { ROLE = steward SKILL = stewardship } }
+        }
+        hidden_effect = {
+            scope:cq_asm_lord ?= {
+                if = {
+                    limit = { cq_canvass_current = yes cq_canvass_role = { ROLE = steward SKILL = stewardship } }
+                    cq_canvass_capture = { ROLE = steward }
+                    trigger_event = cq_assembly.0014
+                }
+                else = { cq_canvass_lapse = yes }
+            }
+        }
+        ai_chance = {
+            base = 10
+            modifier = { factor = scope:cq_office_person.stewardship }
+            modifier = { scope:cq_office_person = { highest_skill = stewardship } factor = 10 }
+        }
+    }
+    option = {
+        name = cq_canvass.pick_chancellor
+        trigger = {
+            scope:cq_asm_lord ?= { cq_canvass_current = yes cq_canvass_role = { ROLE = chancellor SKILL = diplomacy } }
+        }
+        hidden_effect = {
+            scope:cq_asm_lord ?= {
+                if = {
+                    limit = { cq_canvass_current = yes cq_canvass_role = { ROLE = chancellor SKILL = diplomacy } }
+                    cq_canvass_capture = { ROLE = chancellor }
+                    trigger_event = cq_assembly.0014
+                }
+                else = { cq_canvass_lapse = yes }
+            }
+        }
+        ai_chance = {
+            base = 10
+            modifier = { factor = scope:cq_office_person.diplomacy }
+            modifier = { scope:cq_office_person = { highest_skill = diplomacy } factor = 10 }
+        }
+    }
+    option = {
+        name = cq_canvass.pick_spymaster
+        trigger = {
+            scope:cq_asm_lord ?= { cq_canvass_current = yes cq_canvass_role = { ROLE = spymaster SKILL = intrigue } }
+        }
+        hidden_effect = {
+            scope:cq_asm_lord ?= {
+                if = {
+                    limit = { cq_canvass_current = yes cq_canvass_role = { ROLE = spymaster SKILL = intrigue } }
+                    cq_canvass_capture = { ROLE = spymaster }
+                    trigger_event = cq_assembly.0014
+                }
+                else = { cq_canvass_lapse = yes }
+            }
+        }
+        ai_chance = {
+            base = 10
+            modifier = { factor = scope:cq_office_person.intrigue }
+            modifier = { scope:cq_office_person = { highest_skill = intrigue } factor = 10 }
+        }
+    }
+    option = {
+        name = cq_canvass.cancel
+        timeout_option = yes
+        hidden_effect = { scope:cq_asm_lord ?= { cq_canvass_resume = yes } }
+        ai_chance = { base = 0 }
+    }
+}
+
+cq_assembly.0014 = {
+    type = character_event
+    theme = realm
+    title = cq_canvass.title
+    trigger = { this ?= scope:cq_asm_lord }
+    left_portrait = scope:cq_asker
+    right_portrait = scope:cq_office_person
+    desc = {
+        first_valid = {
+            triggered_desc = { trigger = { scope:cq_office_person ?= scope:cq_asker } desc = cq_canvass.self }
+            desc = cq_canvass.kin
+        }
+        triggered_desc = {
+    trigger = { scope:cq_office_role ?= flag:marshal exists = scope:cq_office_person }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    has_realm_law = dm_officialdom_chu
+                }
+                desc = councillor_marshal_chu_officialdom
+            }
+            triggered_desc = {
+                trigger = {
+                    primary_title = {
+                        is_head_of_faith = yes
+                    }
+                    dm_lizhi_faith_trigger = yes
+                }
+                desc = councillor_marshal_lijiao_tianzi
+            }
+            triggered_desc = {
+                trigger = {
+                    dm_lizhi_faith_trigger = yes
+                }
+                desc = councillor_marshal_lijiao_zhuhou
+            }
+            desc = councillor_marshal_yidi
+        }
+        desc = cq_office.person_marshal
+        first_valid = {
+            triggered_desc = { trigger = { exists = scope:cq_office_old } desc = cq_office.old_marshal }
+            desc = cq_office.open
+        }
+    }
+}
+        triggered_desc = {
+    trigger = { scope:cq_office_role ?= flag:steward exists = scope:cq_office_person }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    has_realm_law = dm_officialdom_chu
+                }
+                desc = councillor_steward_chu_officialdom
+            }
+            triggered_desc = {
+                trigger = {
+                    primary_title = {
+                        is_head_of_faith = yes
+                    }
+                    dm_lizhi_faith_trigger = yes
+                }
+                desc = councillor_steward_lijiao_tianzi
+            }
+            triggered_desc = {
+                trigger = {
+                    dm_lizhi_faith_trigger = yes
+                }
+                desc = councillor_steward_lijiao_zhuhou
+            }
+            desc = councillor_steward_yidi
+        }
+        desc = cq_office.person_steward
+        first_valid = {
+            triggered_desc = { trigger = { exists = scope:cq_office_old } desc = cq_office.old_steward }
+            desc = cq_office.open
+        }
+    }
+}
+        triggered_desc = {
+    trigger = { scope:cq_office_role ?= flag:chancellor exists = scope:cq_office_person }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    has_realm_law = dm_officialdom_chu
+                }
+                desc = councillor_chancellor_chu_officialdom
+            }
+            triggered_desc = {
+                trigger = {
+                    primary_title = {
+                        is_head_of_faith = yes
+                    }
+                    dm_lizhi_faith_trigger = yes
+                }
+                desc = councillor_chancellor_lijiao_tianzi
+            }
+            triggered_desc = {
+                trigger = {
+                    dm_lizhi_faith_trigger = yes
+                }
+                desc = councillor_chancellor_lijiao_zhuhou
+            }
+            triggered_desc = {
+                trigger = {
+                    is_independent_ruler = yes
+                }
+                desc = councillor_chancellor_yidi
+            }
+            desc = councillor_chancellor_lijiao_zhuhou
+        }
+        desc = cq_office.person_chancellor
+        first_valid = {
+            triggered_desc = { trigger = { exists = scope:cq_office_old } desc = cq_office.old_chancellor }
+            desc = cq_office.open
+        }
+    }
+}
+        triggered_desc = {
+    trigger = { scope:cq_office_role ?= flag:spymaster exists = scope:cq_office_person }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    has_realm_law = dm_officialdom_chu
+                }
+                desc = councillor_spymaster_chu_officialdom
+            }
+            triggered_desc = {
+                trigger = {
+                    primary_title = {
+                        is_head_of_faith = yes
+                    }
+                    dm_lizhi_faith_trigger = yes
+                }
+                desc = councillor_spymaster_lijiao_tianzi
+            }
+            triggered_desc = {
+                trigger = {
+                    dm_lizhi_faith_trigger = yes
+                }
+                desc = councillor_spymaster_lijiao_zhuhou
+            }
+            desc = councillor_spymaster_yidi
+        }
+        desc = cq_office.person_spymaster
+        first_valid = {
+            triggered_desc = { trigger = { exists = scope:cq_office_old } desc = cq_office.old_spymaster }
+            desc = cq_office.open
+        }
+    }
+}
+        desc = cq_canvass.explain
+    }
+    option = {
+        name = cq_canvass.accept
+        trigger = { cq_canvass_valid = yes }
+        hidden_effect = { cq_canvass_accept = yes }
+        ai_chance = {
+            base = 100
+            modifier = { factor = 0 cq_canvass_approval < 0 }
+        }
+    }
+    option = {
+        name = cq_canvass.decline
+        trigger = { cq_canvass_valid = yes }
+        hidden_effect = { cq_canvass_reject = yes }
+        ai_chance = {
+            base = 100
+            modifier = { factor = 0 cq_canvass_approval >= 0 }
+        }
+    }
+    option = {
+        name = cq_canvass.expired
+        trigger = { NOT = { cq_canvass_valid = yes } }
+        hidden_effect = { cq_canvass_lapse = yes }
+        ai_chance = { base = 100 }
+    }
+}
+
+cq_assembly.0015 = {
+    type = character_event
+    theme = realm
+    title = cq_prec.title
+    left_portrait = root
+    trigger = { cq_asm_lord_trigger = yes }
+    desc = {
+        desc = cq_prec.start
+        desc = cq_prec.name_command
+        triggered_desc = { trigger = { scope:cq_book_command ?= 0 } desc = cq_prec.stage_0 }
+        triggered_desc = { trigger = { scope:cq_book_command ?= 1 } desc = cq_prec.stage_1 }
+        triggered_desc = { trigger = { scope:cq_book_command ?= 2 } desc = cq_prec.stage_2 }
+        triggered_desc = { trigger = { scope:cq_book_command ?= 3 } desc = cq_prec.stage_3 }
+        desc = cq_prec.net_command
+        desc = cq_prec.name_expedition
+        triggered_desc = { trigger = { scope:cq_book_expedition ?= 0 } desc = cq_prec.stage_0 }
+        triggered_desc = { trigger = { scope:cq_book_expedition ?= 1 } desc = cq_prec.stage_1 }
+        triggered_desc = { trigger = { scope:cq_book_expedition ?= 2 } desc = cq_prec.stage_2 }
+        triggered_desc = { trigger = { scope:cq_book_expedition ?= 3 } desc = cq_prec.stage_3 }
+        desc = cq_prec.net_expedition
+        desc = cq_prec.name_revoke_fief
+        triggered_desc = { trigger = { scope:cq_book_revoke_fief ?= 0 } desc = cq_prec.stage_0 }
+        triggered_desc = { trigger = { scope:cq_book_revoke_fief ?= 1 } desc = cq_prec.stage_1 }
+        triggered_desc = { trigger = { scope:cq_book_revoke_fief ?= 2 } desc = cq_prec.stage_2 }
+        triggered_desc = { trigger = { scope:cq_book_revoke_fief ?= 3 } desc = cq_prec.stage_3 }
+        desc = cq_prec.net_revoke_fief
+        desc = cq_prec.help
+    }
+    option = { name = cq_prec.back hidden_effect = { trigger_event = cq_assembly.0091 } }
+    option = { name = cq_assembly.0001.close }
+}
+
+cq_assembly.0060 = {
+    type = letter_event
+    sender = scope:cq_relief_lord
+    opening = { desc = cq_relief.opening }
+    desc = {
+        first_valid = {
+            triggered_desc = { trigger = { exists = scope:cq_rescue_beneficiary } desc = cq_rescue.call_aid }
+            triggered_desc = { trigger = { scope:cq_relief_summoned = 0 } desc = cq_relief.volunteer }
+            triggered_desc = { trigger = { scope:cq_relief_defense = 1 } desc = cq_relief.defense }
+            desc = cq_relief.attack
+        }
+        triggered_desc = { trigger = { cq_relief_threatened = yes } desc = cq_relief.threat }
+        desc = cq_relief.cost
+        triggered_desc = { trigger = { scope:cq_power_free ?= 1 } desc = cq_power.free }
+    }
+    trigger = { cq_relief_reply_valid = yes }
+    option = {
+        name = cq_relief.join
+        trigger = { cq_relief_reply_valid = yes }
+        cq_relief_reply = { JOIN = yes }
+        ai_chance = {
+            base = 100
+            modifier = { factor = 0 scope:cq_relief_summoned = 0 cq_relief_score < 0 }
+            # Formal calls follow native ai_accept. Voluntary relief retains its own tie rule.
+            modifier = { factor = 0 scope:cq_relief_summoned = 1 cq_relief_score <= 0 }
+            modifier = { factor = 0 scope:cq_power_decline ?= 1 }
+        }
+    }
+    option = {
+        name = cq_relief.refuse
+        trigger = { scope:cq_relief_summoned = 1 cq_relief_reply_valid = yes }
+        cq_relief_reply = { JOIN = no }
+        ai_chance = {
+            base = 100
+            modifier = { factor = 0 cq_relief_score > 0 NOT = { scope:cq_power_decline ?= 1 } }
+        }
+    }
+    option = {
+        name = cq_relief.stay
+        trigger = { scope:cq_relief_summoned = 0 cq_relief_reply_valid = yes }
+        cq_relief_reply = { JOIN = no }
+        ai_chance = {
+            base = 100
+            modifier = { factor = 0 cq_relief_score >= 0 }
+        }
+    }
+    option = {
+        name = cq_relief.lapsed
+        trigger = { cq_relief_reply_valid = no }
+        ai_chance = { base = 100 }
+    }
+}

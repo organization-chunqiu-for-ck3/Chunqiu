@@ -1,0 +1,46 @@
+﻿# War scope. The parent's offensive menu and the ratified call use the
+# same boundary, irrespective of which on_war_started handler runs first.
+# A young or captive ruler cannot bypass the vote through the parent menu.
+cq_muster_offensive = {
+    game_start_date = 3984.12.1
+    has_game_rule = cq_assembly_on
+    is_civil_war = no
+    NOT = { using_cb = DM_faith_cb_erwangbingli }
+    primary_defender ?= { save_temporary_scope_as = cq_muster_enemy }
+    primary_attacker ?= {
+        is_landed = yes
+        has_government = feudal_admin_government
+        primary_title.tier >= tier_kingdom
+        scope:cq_muster_enemy ?= { cq_war_country = { LORD = prev } }
+        NOR = {
+            target_is_liege_or_above = scope:cq_muster_enemy
+            target_is_vassal_or_below = scope:cq_muster_enemy
+        }
+    }
+}
+
+# An indirect lord must still pass cq_asm_local_active_person_trigger.
+# That keeps the same kingdom boundary and the same seats as the vote.
+# Capture the exact authorizing case in the letter for the second check.
+cq_muster_household = {
+    scope:cq_relief_defense ?= 0
+    exists = scope:cq_muster_id
+    OR = {
+        liege ?= scope:cq_relief_lord
+        is_vassal_or_below_of = scope:cq_relief_lord
+    }
+    OR = {
+        is_landed = yes
+        AND = {
+            is_ruler = yes
+            is_playable_character = yes
+            any_held_title = { is_noble_family_title = yes }
+        }
+    }
+    scope:dm_war_call_war ?= {
+        var:cq_muster_case ?= scope:cq_muster_id
+        primary_attacker ?= scope:cq_relief_lord
+        primary_defender ?= scope:cq_relief_enemy
+        cq_muster_offensive = yes
+    }
+}

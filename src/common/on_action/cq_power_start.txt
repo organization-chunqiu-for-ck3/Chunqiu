@@ -1,0 +1,132 @@
+﻿on_game_start_after_lobby = { on_actions = { cq_power_setup } }
+cq_power_setup = {
+    trigger = { game_start_date = 3984.12.1 has_game_rule = cq_assembly_on }
+    effect = {
+        character:cq_p_z3 ?= {
+            if = {
+                limit = {
+                    primary_title ?= title:e_zhoutianzi
+                    has_government = feudal_admin_government
+                    has_realm_law = crown_authority_0
+                }
+                
+                primary_title = {
+                    set_variable = { name = cq_prec_command_level value = 2 }
+                        set_variable = { name = cq_prec_command_drift value = 0 }
+                        set_variable = { name = cq_prec_expedition_level value = 2 }
+                        set_variable = { name = cq_prec_expedition_drift value = 0 }
+                        set_variable = { name = cq_prec_revoke_fief_level value = 2 }
+                        set_variable = { name = cq_prec_revoke_fief_drift value = 0 }
+                }
+            }
+        }
+        character:cq_p_j8 ?= {
+            if = {
+                limit = {
+                    primary_title ?= title:k_jinguo1
+                    has_government = feudal_admin_government
+                    has_realm_law = crown_authority_0
+                }
+                add_realm_law = crown_authority_1
+                primary_title = {
+                    set_variable = { name = cq_prec_command_level value = 2 }
+                        set_variable = { name = cq_prec_command_drift value = 0 }
+                        set_variable = { name = cq_prec_expedition_level value = 1 }
+                        set_variable = { name = cq_prec_expedition_drift value = 0 }
+                        set_variable = { name = cq_prec_revoke_fief_level value = 2 }
+                        set_variable = { name = cq_prec_revoke_fief_drift value = 0 }
+                }
+            }
+        }
+        character:cq_p_p4 ?= {
+            if = {
+                limit = {
+                    primary_title ?= title:k_qinguo1
+                    has_government = feudal_admin_government
+                    has_realm_law = crown_authority_0
+                }
+                add_realm_law = crown_authority_1
+                primary_title = {
+                    set_variable = { name = cq_prec_command_level value = 1 }
+                        set_variable = { name = cq_prec_command_drift value = 0 }
+                        set_variable = { name = cq_prec_expedition_level value = 0 }
+                        set_variable = { name = cq_prec_expedition_drift value = 0 }
+                        set_variable = { name = cq_prec_revoke_fief_level value = 1 }
+                        set_variable = { name = cq_prec_revoke_fief_drift value = 0 }
+                }
+            }
+        }
+        character:cq_p_r3 ?= {
+            if = {
+                limit = {
+                    primary_title ?= title:k_chuguo1
+                    has_government = feudal_admin_government
+                    has_realm_law = crown_authority_0
+                }
+                add_realm_law = crown_authority_1
+                primary_title = {
+                    set_variable = { name = cq_prec_command_level value = 2 }
+                        set_variable = { name = cq_prec_command_drift value = 0 }
+                        set_variable = { name = cq_prec_expedition_level value = 1 }
+                        set_variable = { name = cq_prec_expedition_drift value = 0 }
+                        set_variable = { name = cq_prec_revoke_fief_level value = 1 }
+                        set_variable = { name = cq_prec_revoke_fief_drift value = 0 }
+                }
+            }
+        }
+        character:cq_p_q13 ?= {
+            if = {
+                limit = {
+                    primary_title ?= title:k_qiguo
+                    has_government = feudal_admin_government
+                    has_realm_law = crown_authority_0
+                }
+                
+                primary_title = {
+                    set_variable = { name = cq_prec_command_level value = 2 }
+                        set_variable = { name = cq_prec_command_drift value = 0 }
+                        set_variable = { name = cq_prec_expedition_level value = 1 }
+                        set_variable = { name = cq_prec_expedition_drift value = 0 }
+                        set_variable = { name = cq_prec_revoke_fief_level value = 2 }
+                        set_variable = { name = cq_prec_revoke_fief_drift value = 0 }
+                }
+            }
+        }
+        character:cq_p_l11 ?= {
+            if = {
+                limit = {
+                    primary_title ?= title:k_luguo
+                    has_government = feudal_admin_government
+                    has_realm_law = crown_authority_0
+                }
+                add_realm_law = crown_authority_1
+                primary_title = {
+                    set_variable = { name = cq_prec_command_level value = 2 }
+                        set_variable = { name = cq_prec_command_drift value = 0 }
+                        set_variable = { name = cq_prec_expedition_level value = 1 }
+                        set_variable = { name = cq_prec_expedition_drift value = 0 }
+                        set_variable = { name = cq_prec_revoke_fief_level value = 2 }
+                        set_variable = { name = cq_prec_revoke_fief_drift value = 0 }
+                }
+            }
+        }
+        character:cq_p_n6 ?= {
+            if = {
+                limit = {
+                    primary_title ?= title:k_zhengguo
+                    has_government = feudal_admin_government
+                    has_realm_law = crown_authority_0
+                }
+                add_realm_law = crown_authority_1
+                primary_title = {
+                    set_variable = { name = cq_prec_command_level value = 1 }
+                        set_variable = { name = cq_prec_command_drift value = 0 }
+                        set_variable = { name = cq_prec_expedition_level value = 1 }
+                        set_variable = { name = cq_prec_expedition_drift value = 0 }
+                        set_variable = { name = cq_prec_revoke_fief_level value = 1 }
+                        set_variable = { name = cq_prec_revoke_fief_drift value = 0 }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,2 @@
+﻿gui/cq_council.gui = cq_panel_button
+gui/cq_council.gui = cq_council

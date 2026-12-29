@@ -1,0 +1,10 @@
+﻿yearly_global_pulse = { on_actions = { cq_income_calendar } }
+cq_income_calendar = {
+    trigger = { game_start_date = 3984.12.1 has_game_rule = cq_assembly_on }
+    effect = {
+        every_ruler = {
+            limit = { game_start_date = 3984.12.1 has_game_rule = cq_assembly_on is_alive = yes is_landed = yes has_government = feudal_admin_government primary_title.tier >= tier_kingdom }
+            cq_income_distribute = yes
+        }
+    }
+}

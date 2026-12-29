@@ -1,0 +1,16 @@
+﻿cq_world_has_land = {
+    any_held_county = {
+        is_noble_family_title = no
+        is_landless_type_title = no
+    }
+}
+cq_world_country = {
+    is_alive = yes
+    is_landed = yes
+    cq_world_has_land = yes
+    primary_title ?= {
+        tier >= tier_kingdom
+        is_noble_family_title = no
+        is_landless_type_title = no
+    }
+}

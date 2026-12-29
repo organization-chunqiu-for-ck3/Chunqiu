@@ -1,0 +1,351 @@
+﻿# The original evaluation saved cq_asm_realm even before maker fields existed.
+# A serial is only unique on that title. Never infer a missing realm from
+# the ruler's current primary title, or reschedule a legacy deadline.
+cq_asm_promise_check = {
+    trigger = {
+        game_start_date = 3984.12.1
+        has_game_rule = cq_assembly_on
+        exists = scope:cq_asm_ticket
+        scope:cq_asm_realm ?= {
+            var:cq_asm_promise_ticket ?= scope:cq_asm_ticket
+            OR = {
+                var:cq_asm_promise_maker ?= root
+                AND = {
+                    NOT = { has_variable = cq_asm_promise_maker }
+                    holder ?= root
+                }
+            }
+        }
+    }
+    effect = {
+        scope:cq_asm_realm = {
+            var:cq_asm_promise_county ?= { save_scope_as = cq_asm_chk_county }
+            var:cq_asm_promise_house ?= { save_scope_as = cq_asm_chk_house }
+            var:cq_asm_promise_rep ?= { save_scope_as = cq_asm_chk_rep }
+        }
+        if = {
+            limit = {
+                is_alive = yes
+                scope:cq_asm_realm = { cq_asm_promise_live = { LORD = root } }
+                scope:cq_asm_chk_county.holder ?= scope:cq_asm_chk_rep
+            }
+            # Manual grant to the named delegate only, never an heir.
+            scope:cq_asm_realm = { cq_asm_clear_promise = yes }
+            if = {
+                limit = { primary_title ?= scope:cq_asm_realm }
+                cq_asm_record_favor = { HOUSE = scope:cq_asm_chk_house }
+            }
+            else = {
+                scope:cq_asm_realm = {
+                    remove_list_variable = { name = cq_asm_grievance_houses target = scope:cq_asm_chk_house }
+                    add_to_variable_list = { name = cq_asm_favor_houses target = scope:cq_asm_chk_house years = 5 }
+                }
+            }
+            scope:cq_asm_chk_rep = {
+                add_opinion = { target = root modifier = cq_asm_fulfilled_opinion }
+            }
+        }
+        else_if = {
+            limit = {
+                is_alive = yes
+                scope:cq_asm_realm = { cq_asm_promise_live = { LORD = root } }
+                OR = {
+                    scope:cq_asm_chk_county.holder ?= root
+                    scope:cq_asm_chk_county.holder ?= {
+                        is_vassal_or_below_of = root
+                        NOT = { house ?= scope:cq_asm_chk_house }
+                    }
+                }
+            }
+            # Breach: ruler still holds the county or granted it to a rival house.
+            scope:cq_asm_realm = {
+                cq_asm_clear_promise = yes
+                set_variable = { name = cq_asm_breach value = yes years = 5 }
+            }
+            if = {
+                limit = { primary_title ?= scope:cq_asm_realm }
+                cq_asm_record_grievance = { HOUSE = scope:cq_asm_chk_house }
+            }
+            else = {
+                scope:cq_asm_realm = {
+                    remove_list_variable = { name = cq_asm_favor_houses target = scope:cq_asm_chk_house }
+                    add_to_variable_list = { name = cq_asm_grievance_houses target = scope:cq_asm_chk_house years = 5 }
+                }
+            }
+            scope:cq_asm_chk_rep = {
+                add_opinion = { target = root modifier = cq_asm_breached_opinion }
+            }
+            add_prestige = -75
+            if = {
+                limit = { is_ai = no }
+                send_interface_message = {
+                    type = event_generic_neutral
+                    title = cq_asm_breach_msg
+                    left_icon = scope:cq_asm_chk_rep
+                }
+            }
+        }
+        else = {
+            # County lost to foreign enemy or rep died/departed: lapse cleanly.
+            scope:cq_asm_realm = { cq_asm_clear_promise = yes }
+        }
+    }
+}
+
+# Only subscribe the named person and county to an early check. A courtier
+# receiving a county can leave court before the new liege is resolved.
+on_leave_court = { on_actions = { cq_asm_delegate_moved } }
+on_vassal_change = { on_actions = { cq_asm_delegate_moved } }
+cq_asm_delegate_moved = {
+    trigger = { has_variable = cq_asm_owed_by }
+    effect = {
+        var:cq_asm_owed_by.holder ?= {
+            trigger_event = { on_action = cq_asm_review_promises days = 1 }
+        }
+    }
+}
+
+on_death = { on_actions = { cq_asm_delegate_died cq_war_identity_lost cq_land_identity_lost } }
+cq_asm_delegate_died = {
+    trigger = { has_variable = cq_asm_owed_by }
+    effect = {
+        var:cq_asm_owed_by ?= {
+            if = {
+                limit = { var:cq_asm_promise_rep ?= root }
+                cq_asm_clear_promise = yes
+            }
+        }
+    }
+}
+
+on_title_gain = { on_actions = { cq_asm_pledge_title_changed cq_land_changed } }
+cq_asm_pledge_title_changed = {
+    trigger = {
+        scope:title ?= {
+            OR = { has_variable = cq_asm_promise_county has_variable = cq_asm_pledged_by }
+        }
+    }
+    effect = {
+        scope:title = {
+            # Do not saddle a new king with the previous ruler's contract.
+            if = {
+                limit = {
+                    has_variable = cq_asm_promise_county
+                    NOT = { var:cq_asm_promise_maker ?= root }
+                }
+                cq_asm_clear_promise = yes
+            }
+            var:cq_asm_pledged_by.holder ?= {
+                trigger_event = { on_action = cq_asm_review_promises days = 1 }
+            }
+        }
+    }
+}
+
+# Native staggered pulse covers old saves and changes through an intermediate
+# liege. The first visit bounds old permanent locks without moving their
+# original day-730 check or creating a second penalty callback.
+quarterly_playable_pulse = { on_actions = { cq_asm_review_promises } }
+cq_asm_review_promises = {
+    trigger = {
+        game_start_date = 3984.12.1
+        highest_held_title_tier >= tier_kingdom
+        any_held_title = { has_variable = cq_asm_promise_county }
+    }
+    effect = {
+        every_held_title = {
+            limit = { has_variable = cq_asm_promise_county }
+            if = {
+                limit = { NOT = { cq_asm_promise_live = { LORD = root } } }
+                cq_asm_clear_promise = yes
+            }
+            else_if = {
+                limit = { NOT = { has_variable = cq_asm_promise_maker } }
+                var:cq_asm_promise_county = { save_temporary_scope_as = cq_old_county }
+                var:cq_asm_promise_house = { save_temporary_scope_as = cq_old_house }
+                var:cq_asm_promise_rep = { save_temporary_scope_as = cq_old_rep }
+                save_scope_value_as = { name = cq_old_ticket value = var:cq_asm_promise_ticket }
+                cq_asm_store_promise = {
+                    COUNTY = scope:cq_old_county HOUSE = scope:cq_old_house
+                    REP = scope:cq_old_rep TICKET = scope:cq_old_ticket
+                }
+            }
+        }
+    }
+}
+
+# Append to native war hooks. The existing death hook also calls
+# cq_war_identity_lost. No pulse or delayed event is needed.
+on_war_started = { on_actions = { cq_war_started } }
+on_join_war_as_secondary = { on_actions = { cq_war_joined } }
+on_war_transferred = { on_actions = { cq_war_transferred } }
+on_war_won_attacker = { on_actions = { cq_war_finished } }
+on_war_won_defender = { on_actions = { cq_war_finished } }
+on_war_white_peace = { on_actions = { cq_war_finished } }
+on_war_invalidated = { on_actions = { cq_war_finished } }
+on_primary_title_change = { on_actions = { cq_war_identity_lost cq_land_identity_lost } }
+
+cq_war_started = {
+    trigger = {
+        exists = scope:war
+        OR = {
+            scope:attacker ?= { has_variable = cq_war_approved }
+            scope:defender ?= { has_variable = cq_war_active }
+        }
+    }
+    effect = {
+        scope:attacker ?= {
+            if = {
+                limit = { has_variable = cq_war_active }
+                cq_war_pause = yes
+            }
+            else_if = {
+                limit = { var:cq_war_approved ?= scope:defender cq_war_has_mandate = yes }
+                cq_war_bind = { WAR = scope:war }
+            }
+        }
+        scope:defender ?= {
+            if = { limit = { has_variable = cq_war_active } cq_war_pause = yes }
+        }
+    }
+}
+
+cq_war_joined = {
+    trigger = { has_variable = cq_war_active }
+    effect = { cq_war_pause = yes }
+}
+
+# The primary attacker is root. A different defender requires a new vote.
+cq_war_transferred = {
+    effect = {
+        if = { limit = { var:cq_war_active ?= scope:war } cq_war_release = yes }
+        scope:defender ?= {
+            if = { limit = { has_variable = cq_war_active } cq_war_pause = yes }
+        }
+    }
+}
+
+# A peace effect can kill a participant before CK3 removes them from the
+# roster. Death handles their mandate. Dead characters no longer own variables.
+cq_war_finished = {
+    trigger = { scope:war ?= { any_war_participant = { is_alive = yes has_variable = cq_war_active } } }
+    effect = {
+        scope:war = {
+            save_temporary_scope_as = cq_war_closing
+            every_war_participant = {
+                limit = { is_alive = yes has_variable = cq_war_active }
+                if = { limit = { var:cq_war_active ?= scope:cq_war_closing } cq_war_release = yes }
+                else = { cq_war_refresh = yes }
+            }
+        }
+    }
+}
+
+# A ruler may be the target of several independent grants. Invalidate only
+# those issued against that ruler, without mutating the list during iteration.
+cq_war_identity_lost = {
+    trigger = { OR = { has_variable = cq_war_approved has_variable_list = cq_war_against } }
+    effect = {
+        if = { limit = { has_variable = cq_war_approved } cq_war_release = yes }
+        every_in_list = {
+            variable = cq_war_against
+            limit = { var:cq_war_approved ?= root }
+            cq_war_forget = yes
+        }
+        clear_variable_list = cq_war_against
+    }
+}
+
+# Appended to the existing title hook. The first change of this county
+# consumes the authorization, including inheritance or a different grant.
+cq_land_changed = {
+    trigger = { scope:title ?= { has_variable = cq_land_issuer } }
+    effect = {
+        scope:title.var:cq_land_issuer ?= {
+            save_temporary_scope_as = cq_land_king
+            if = {
+                limit = { var:cq_land_pending_county ?= scope:title }
+                if = {
+                    limit = {
+                        is_alive = yes
+                        primary_title ?= var:cq_land_pending_realm
+                        var:cq_land_pending_realm ?= { holder ?= scope:cq_land_king }
+                        var:cq_land_pending_person ?= {
+                            is_alive = yes
+                            house ?= scope:cq_land_king.var:cq_land_pending_house
+                        }
+                        scope:title = { holder ?= root }
+                        OR = {
+                            AND = {
+                                var:cq_land_pending_topic ?= flag:grant_fief
+                                scope:transfer_type ?= flag:granted
+                                scope:previous_holder ?= scope:cq_land_king
+                                var:cq_land_pending_person ?= root
+                            }
+                            AND = {
+                                var:cq_land_pending_topic ?= flag:revoke_fief
+                                scope:transfer_type ?= flag:revoked
+                                var:cq_land_pending_person ?= scope:previous_holder
+                                this ?= root
+                            }
+                        }
+                    }
+                    add_character_modifier = { modifier = cq_asm_mandate_fiefs years = 3 }
+                    primary_title = {
+                        if = {
+                            limit = {
+                                scope:cq_land_king.var:cq_land_pending_topic ?= flag:grant_fief
+                                var:cq_asm_last_grant_fief_county ?= scope:title
+                                var:cq_asm_last_grant_fief_person ?= root
+                            }
+                            set_variable = { name = cq_asm_last_grant_fief_done value = 1 }
+                        }
+                        else_if = {
+                            limit = {
+                                scope:cq_land_king.var:cq_land_pending_topic ?= flag:revoke_fief
+                                var:cq_asm_last_revoke_fief_county ?= scope:title
+                                var:cq_asm_last_revoke_fief_person ?= scope:previous_holder
+                            }
+                            set_variable = { name = cq_asm_last_revoke_fief_done value = 1 }
+                            if = {
+                                limit = { var:cq_asm_last_revoke_fief_id ?= scope:cq_land_king.var:cq_prec_recall_id }
+                                cq_prec_commit = { TOPIC = revoke_fief }
+                            }
+                        }
+                    }
+                }
+                cq_land_release = yes
+            }
+        }
+        scope:title = { remove_variable = cq_land_issuer }
+    }
+}
+
+cq_land_identity_lost = {
+    trigger = { has_variable = cq_land_pending_topic }
+    effect = { cq_land_release = yes }
+}
+
+# If there is nobody for the parent's opening menu, there is no letter
+# effect. Give only the threatened households below 100 their own decision.
+on_war_started = { on_actions = { cq_relief_small_defense } }
+cq_relief_small_defense = {
+    trigger = {
+        exists = scope:war
+        scope:defender ?= {
+            cq_asm_lord_trigger = yes
+            NOT = {
+                any_vassal = {
+                    is_landed = yes
+                    max_military_strength >= 100
+                    NOT = { any_character_war = { this = scope:war } }
+                    NOT = { is_at_war_with = scope:defender }
+                }
+            }
+        }
+    }
+    effect = {
+        scope:war = { save_scope_as = dm_war_call_war }
+        scope:defender = { cq_relief_unasked = { BELOW = 100 ALL = no } }
+    }
+}

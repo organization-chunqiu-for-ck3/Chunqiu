@@ -1,0 +1,76 @@
+﻿# A real external attack, not the shared frontier duty at the oath ceremony.
+on_war_started = { on_actions = { cq_rescue_alarm } }
+cq_rescue_alarm = {
+    trigger = {
+        game_start_date = 3984.12.1
+        has_game_rule = cq_assembly_on
+        cq_link_active = yes
+        cq_link_guarantor = yes
+        scope:war ?= {
+            cq_rescue_external = yes
+        }
+    }
+    effect = { scope:war = { cq_rescue_identify = yes } }
+}
+
+cq_rescue_consider = {
+    effect = {
+        if = {
+            limit = { NOT = { cq_war_pair_valid = yes } }
+            debug_log = "CQ_RESCUE blocked"
+        }
+        else_if = {
+            limit = { cq_rescue_busy = yes }
+            if = {
+                limit = { NOT = { exists = scope:cq_rescue_retry } }
+                save_scope_value_as = { name = cq_rescue_retry value = 1 }
+                trigger_event = { on_action = cq_rescue_consider days = 10 }
+            }
+            else = { debug_log = "CQ_RESCUE busy" }
+        }
+        else_if = {
+            limit = { is_ai = no }
+            trigger_event = cq_rescue.0001
+        }
+        else_if = {
+            limit = { cq_rescue_willingness > 0 }
+            cq_rescue_submit = yes
+        }
+        else = { debug_log = "CQ_RESCUE declined" }
+    }
+}
+
+# Resolve the exact campaign while scope:war is still alive.
+on_war_won_defender = { on_actions = { cq_rescue_victory } }
+cq_rescue_victory = {
+    trigger = { scope:war ?= { has_variable = cq_rescue_host } }
+    effect = { scope:war = { cq_rescue_settle = yes } }
+}
+
+on_war_won_attacker = { on_actions = { cq_rescue_loss } }
+cq_rescue_loss = {
+    trigger = { scope:war ?= { has_variable = cq_rescue_host } }
+    effect = {
+        scope:war = { set_variable = { name = cq_rescue_settled value = 1 } }
+        debug_log = "CQ_RESCUE lost"
+    }
+}
+
+on_war_white_peace = { on_actions = { cq_rescue_peace } }
+cq_rescue_peace = {
+    trigger = { scope:war ?= { has_variable = cq_rescue_host } }
+    effect = {
+        scope:war = { set_variable = { name = cq_rescue_settled value = 1 } }
+        debug_log = "CQ_RESCUE peace"
+    }
+}
+
+on_war_invalidated = { on_actions = { cq_rescue_void } }
+on_war_transferred = { on_actions = { cq_rescue_void } }
+cq_rescue_void = {
+    trigger = { scope:war ?= { has_variable = cq_rescue_host NOT = { has_variable = cq_rescue_settled } } }
+    effect = {
+        scope:war = { set_variable = { name = cq_rescue_settled value = 1 } }
+        debug_log = "CQ_RESCUE invalid"
+    }
+}

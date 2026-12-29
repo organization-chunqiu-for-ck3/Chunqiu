@@ -1,0 +1,87 @@
+﻿# Only rejoin the former polity when both title loss and transfer to the
+# sovereign occur on the same day. A move, surrender or invitation alone
+# is not proof of dispossession. The two on_actions can arrive in either order.
+on_title_lost = { on_actions = { cq_rn_last_fief } }
+cq_rn_last_fief = {
+    trigger = {
+        game_start_date = 3984.12.1
+        current_date > 3984.12.1
+        has_game_rule = cq_assembly_on
+        scope:title ?= {
+            tier = tier_county
+            is_titular = no
+            is_noble_family_title = no
+            is_landless_type_title = no
+        }
+        OR = {
+            scope:transfer_type ?= flag:revoked
+            scope:transfer_type ?= flag:conquest
+            scope:transfer_type ?= flag:conquest_holy_war
+        }
+        liege ?= { primary_title ?= { tier >= tier_empire } }
+        cq_rn_only_family = yes
+    }
+    effect = {
+        add_character_flag = { flag = cq_rn_displaced days = 1 }
+        cq_rn_pair = yes
+    }
+}
+
+on_vassal_gained = { on_actions = { cq_rn_changed_lord } }
+cq_rn_changed_lord = {
+    trigger = {
+        game_start_date = 3984.12.1
+        current_date > 3984.12.1
+        has_game_rule = cq_assembly_on
+        primary_title ?= { tier >= tier_empire }
+        scope:vassal ?= { cq_rn_only_family = yes liege ?= root }
+        scope:old_liege ?= { is_alive = yes highest_held_title_tier < tier_empire }
+    }
+    effect = {
+        scope:vassal = { cq_rn_previous_kingdom = yes }
+    }
+}
+
+# A conquest can report the loss on the vassal side only.
+on_vassal_change = { on_actions = { cq_rn_changed_service } }
+cq_rn_changed_service = {
+    trigger = {
+        game_start_date = 3984.12.1
+        current_date > 3984.12.1
+        has_game_rule = cq_assembly_on
+        liege ?= { primary_title ?= { tier >= tier_empire } }
+        cq_rn_only_family = yes
+        scope:old_liege ?= { is_alive = yes highest_held_title_tier < tier_empire }
+    }
+    effect = { cq_rn_previous_kingdom = yes }
+}
+
+# Never modify a vassal chain inside an outstanding title transfer.
+cq_rn_return = {
+    trigger = {
+        is_alive = yes
+        cq_rn_only_family = yes
+        primary_title ?= scope:cq_rn_title
+        house ?= scope:cq_rn_house
+        liege ?= scope:cq_rn_superior
+        is_councillor = no
+        has_any_court_position = no
+        scope:cq_rn_country.holder ?= {
+            cq_rn_lord = yes
+            primary_title ?= scope:cq_rn_country
+            top_liege ?= scope:cq_rn_superior
+        }
+    }
+    effect = {
+        create_title_and_vassal_change = {
+            type = appointment
+            save_scope_as = cq_rn_rejoin
+            add_claim_on_loss = no
+        }
+        change_liege = {
+            liege = scope:cq_rn_country.holder
+            change = scope:cq_rn_rejoin
+        }
+        resolve_title_and_vassal_change = scope:cq_rn_rejoin
+    }
+}

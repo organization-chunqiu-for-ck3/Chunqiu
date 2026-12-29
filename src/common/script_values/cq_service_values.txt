@@ -1,0 +1,20 @@
+﻿cq_service_rank = {
+    value = 0
+    if = {
+        limit = { scope:cq_lord = { NOT = { exists = cp:councillor_marshal } } cq_service_fit_marshal_trigger = { LORD = scope:cq_lord } }
+        min = martial
+    }
+    if = {
+        limit = { scope:cq_lord = { NOT = { exists = cp:councillor_steward } } cq_service_fit_steward_trigger = { LORD = scope:cq_lord } }
+        min = stewardship
+    }
+    if = {
+        limit = { scope:cq_lord = { NOT = { exists = cp:councillor_chancellor } } cq_service_fit_chancellor_trigger = { LORD = scope:cq_lord } }
+        min = diplomacy
+    }
+    if = {
+        limit = { scope:cq_lord = { NOT = { exists = cp:councillor_spymaster } } cq_service_fit_spymaster_trigger = { LORD = scope:cq_lord } }
+        min = intrigue
+    }
+    add = { value = merit divide = 30 floor = yes min = 0 max = 6 }
+}

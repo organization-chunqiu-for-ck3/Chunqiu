@@ -1,0 +1,40 @@
+﻿# Viewer scope. A local delegate's sovereign can be up to three steps away.
+# The house qualification and kingdom boundary are the actual ballot's.
+cq_panel_subject = {
+    $LORD$ ?= { cq_asm_lord_trigger = yes }
+    cq_asm_local_member_trigger = { LORD = $LORD$ }
+    house ?= { cq_asm_house_active_trigger = { LORD = $LORD$ } }
+}
+
+cq_panel_eligible = {
+    is_ai = no
+    save_temporary_scope_as = cq_panel_user
+    game_start_date = 3984.12.1
+    has_game_rule = cq_assembly_on
+    OR = {
+        cq_asm_lord_trigger = yes
+        cq_panel_subject = { LORD = scope:cq_panel_user.liege }
+        cq_panel_subject = { LORD = scope:cq_panel_user.employer }
+        cq_panel_subject = { LORD = scope:cq_panel_user.liege.liege }
+        cq_panel_subject = { LORD = scope:cq_panel_user.liege.liege.liege }
+    }
+}
+
+# Check the cached viewer AND jurisdiction before drawing an old page.
+cq_panel_same_realm = {
+    is_ai = no
+    has_variable = cq_panel_count
+    has_variable = cq_panel_total
+    has_variable = cq_panel_command_drift
+    has_variable = cq_panel_expedition_drift
+    has_variable = cq_panel_revoke_fief_drift
+    save_temporary_scope_as = cq_panel_user
+    var:cq_panel_lord ?= {
+        cq_asm_lord_trigger = yes
+        primary_title ?= prev.var:cq_panel_realm
+    }
+    OR = {
+        this = var:cq_panel_lord
+        cq_panel_subject = { LORD = scope:cq_panel_user.var:cq_panel_lord }
+    }
+}

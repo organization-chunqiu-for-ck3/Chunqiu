@@ -1,0 +1,6 @@
+﻿cq_assembly = {
+    categories = { Rosa }
+    default = cq_assembly_on
+    cq_assembly_on = { }
+    cq_assembly_off = { }
+}

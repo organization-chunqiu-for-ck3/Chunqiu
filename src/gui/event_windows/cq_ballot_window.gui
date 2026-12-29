@@ -1,0 +1,224 @@
+﻿# One EventWindow for the ruler, a voting representative, and the result.
+# The two variable lists belong to the event recipient. Each entry is a character.
+window = {
+    name = "cq_ballot_window"
+    parentanchor = center
+    widgetanchor = center
+    size = { 1180 628 }
+    layer = events
+    allow_outside = yes
+    datacontext = "[EventWindow.AccessEventWindowData]"
+
+    using = Event_Window_Debug_EventTools
+    blockoverride "is_event_on_top" {
+        enabled = "[EventWindow.IsOnTop]"
+    }
+    blockoverride "is_event_on_top_close" {
+        trigger_when = "[Not(EventWindow.IsOnTop)]"
+    }
+
+    state = {
+        name = show
+        trigger_on_create = yes
+        using = Animation_FadeIn_Standard
+        duration = 0.5
+        on_start = "[GetVariableSystem.Clear( 'event_window_mouse_leave' )]"
+    }
+    state = {
+        name = _hide
+        using = Animation_FadeOut_Standard
+    }
+    state = {
+        name = _mouse_hierarchy_leave
+        on_start = "[GetVariableSystem.Set( 'event_window_mouse_leave', 'true' )]"
+    }
+
+    event_window_dimmer_widget = {}
+    widget = {
+        size = { 100% 100% }
+        using = Window_Background
+        using = Window_Decoration_Frontend_Flat
+    }
+    event_window_background_widget = {
+        margin = { 30 16 }
+        alpha = 0.42
+    }
+
+    # As in the republican law window, the proposal sits between the two benches.
+    cq_ballot_bench = {
+        name = "cq_ballot_for_column"
+        position = { 32 36 }
+        blockoverride "bench_title" {
+            text = "cq_ballot_col_for"
+        }
+        blockoverride "bench_empty" {
+            visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('cq_ballot_for'))]"
+        }
+        blockoverride "bench_members" {
+            datamodel = "[GetPlayer.MakeScope.GetList('cq_ballot_for')]"
+        }
+    }
+
+    cq_ballot_bench = {
+        name = "cq_ballot_against_column"
+        position = { 860 36 }
+        blockoverride "bench_title" {
+            text = "cq_ballot_col_against"
+        }
+        blockoverride "bench_empty" {
+            visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('cq_ballot_against'))]"
+        }
+        blockoverride "bench_members" {
+            datamodel = "[GetPlayer.MakeScope.GetList('cq_ballot_against')]"
+        }
+    }
+
+    text_label_center = {
+        name = "event_title"
+        parentanchor = top|left
+        position = { 328 36 }
+        using = Font_Size_Big
+        size = { 524 46 }
+        autoresize = no
+        align = center
+        default_format = "#high"
+        text = "[EventWindowData.GetTitle]"
+    }
+
+    widget = {
+        name = "cq_ballot_proposal"
+        parentanchor = top|left
+        position = { 332 102 }
+        size = { 516 268 }
+        background = { using = Background_Area_Dark }
+        text_multi = {
+            name = "description"
+            parentanchor = center
+            widgetanchor = center
+            using = Font_Size_Medium
+            size = { 484 244 }
+            autoresize = no
+            align = center
+            text = "[EventWindowData.GetDescription]"
+        }
+    }
+
+    # Native option model provides the tooltip, shortcuts, enabled state and selection.
+    fixedgridbox = {
+        name = "option_grid"
+        parentanchor = top|left
+        position = { 340 400 }
+        addcolumn = 500
+        addrow = 42
+        datamodel = "[EventWindowData.GetOptions]"
+        item = {
+            button_eventoption = {}
+        }
+    }
+}
+
+types CQBallotTypes
+{
+    type cq_ballot_bench = widget {
+        parentanchor = top|left
+        size = { 288 556 }
+        background = { using = Background_Area }
+        text_label_center = {
+            parentanchor = top|left
+            position = { 4 4 }
+            using = Font_Size_Medium
+            size = { 280 38 }
+            autoresize = no
+            align = center
+            block "bench_title" {}
+        }
+        text_single = {
+            parentanchor = center
+            widgetanchor = center
+            default_format = "#low"
+            text = "cq_ballot_empty"
+            block "bench_empty" {}
+        }
+        scrollbox = {
+            parentanchor = top|left
+            position = { 6 46 }
+            size = { 276 502 }
+            scrollbarpolicy_horizontal = always_off
+            blockoverride "scrollbox_content" {
+                fixedgridbox = {
+                    layoutpolicy_horizontal = expanding
+                    datamodel_wrap = 1
+                    addcolumn = 252
+                    addrow = 120
+                    flipdirection = yes
+                    block "bench_members" {}
+                    item = {
+                        cq_ballot_member = {
+                            datacontext = "[Scope.Char]"
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    type cq_ballot_member = widget {
+        size = { 252 120 }
+        widget = {
+            parentanchor = top|left
+            position = { 4 4 }
+            size = { 244 112 }
+            background = { using = Background_Area_Dark }
+
+            # Keep portrait_base character hover and click actions. Show the house arms.
+            portrait_head_small = {
+                parentanchor = top|left
+                position = { 9 13 }
+                blockoverride "coa" {}
+            }
+            coa_house_tiny = {
+                parentanchor = top|left
+                position = { 97 3 }
+                datacontext = "[Character.GetHouse]"
+            }
+            text_single = {
+                parentanchor = top|left
+                position = { 145 10 }
+                using = Font_Size_Medium
+                size = { 95 32 }
+                autoresize = no
+                align = left|vcenter
+                default_format = "#high"
+                text = "[Character.GetHouse.GetNameNoTooltip]"
+            }
+            text_single = {
+                parentanchor = top|left
+                position = { 104 48 }
+                size = { 136 26 }
+                autoresize = no
+                align = left|vcenter
+                text = "[Character.Custom('DM_view_name')]"
+            }
+            text_single = {
+                parentanchor = top|left
+                position = { 104 77 }
+                size = { 68 26 }
+                autoresize = no
+                align = left|vcenter
+                default_format = "#low"
+                text = "cq_ballot_weight_caption"
+                tooltip = "cq_ballot_interest_tt"
+            }
+            text_single = {
+                parentanchor = top|left
+                position = { 172 77 }
+                size = { 68 26 }
+                autoresize = no
+                align = left|vcenter
+                default_format = "#high"
+                text = "[Character.MakeScope.Var('cq_ballot_weight').GetValue|0]"
+                tooltip = "cq_ballot_interest_tt"
+            }
+        }
+    }
+}

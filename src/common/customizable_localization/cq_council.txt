@@ -1,0 +1,37 @@
+﻿cq_pick_ministry = {
+    type = character
+    text = { trigger = { var:cq_pick_command_role ?= flag:marshal } localization_key = cq_panel.post_marshal }
+    text = { trigger = { var:cq_pick_command_role ?= flag:steward } localization_key = cq_panel.post_steward }
+    text = { trigger = { var:cq_pick_command_role ?= flag:chancellor } localization_key = cq_panel.post_chancellor }
+    text = { trigger = { var:cq_pick_command_role ?= flag:spymaster } localization_key = cq_panel.post_spymaster }
+    text = { localization_key = cq_panel.command }
+}
+cq_panel_ministry = {
+    type = character
+    text = { trigger = { var:cq_panel_role ?= flag:marshal } localization_key = cq_panel.post_marshal }
+    text = { trigger = { var:cq_panel_role ?= flag:steward } localization_key = cq_panel.post_steward }
+    text = { trigger = { var:cq_panel_role ?= flag:chancellor } localization_key = cq_panel.post_chancellor }
+    text = { trigger = { var:cq_panel_role ?= flag:spymaster } localization_key = cq_panel.post_spymaster }
+    text = { localization_key = cq_panel.command }
+}
+cq_panel_rule_command = {
+    type = character
+    text = { trigger = { var:cq_panel_command_level ?= 0 } localization_key = cq_panel.rule0 }
+    text = { trigger = { var:cq_panel_command_level ?= 2 } localization_key = cq_panel.rule2 }
+    text = { trigger = { var:cq_panel_command_level ?= 3 } localization_key = cq_panel.rule3 }
+    text = { localization_key = cq_panel.rule1 }
+}
+cq_panel_rule_expedition = {
+    type = character
+    text = { trigger = { var:cq_panel_expedition_level ?= 0 } localization_key = cq_panel.rule0 }
+    text = { trigger = { var:cq_panel_expedition_level ?= 2 } localization_key = cq_panel.rule2 }
+    text = { trigger = { var:cq_panel_expedition_level ?= 3 } localization_key = cq_panel.rule3 }
+    text = { localization_key = cq_panel.rule1 }
+}
+cq_panel_rule_revoke_fief = {
+    type = character
+    text = { trigger = { var:cq_panel_revoke_fief_level ?= 0 } localization_key = cq_panel.rule0 }
+    text = { trigger = { var:cq_panel_revoke_fief_level ?= 2 } localization_key = cq_panel.rule2 }
+    text = { trigger = { var:cq_panel_revoke_fief_level ?= 3 } localization_key = cq_panel.rule3 }
+    text = { localization_key = cq_panel.rule1 }
+}

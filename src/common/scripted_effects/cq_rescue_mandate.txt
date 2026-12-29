@@ -1,0 +1,78 @@
+﻿cq_rescue_submit = {
+    if = {
+        limit = { cq_rescue_busy = no cq_war_pair_valid = yes }
+        debug_log = "CQ_RESCUE opened"
+        cq_ballot_open = yes
+    }
+}
+
+# Called from the same point as the ordinary implementation of a passed or
+# imposed campaign. A defensive vote must not mint an offensive permit.
+cq_rescue_execute = {
+    if = {
+        limit = {
+            cq_war_pair_valid = yes
+            scope:cq_asm_topic ?= flag:expedition
+            NOT = { has_variable = cq_war_approved }
+            primary_title = {
+                var:cq_asm_last_expedition_id ?= scope:cq_vote_id
+                var:cq_asm_last_expedition_lord ?= scope:cq_asm_lord
+                var:cq_asm_last_expedition_target ?= scope:cq_war_target
+                var:cq_asm_last_expedition_title ?= scope:cq_war_title
+                var:cq_asm_last_expedition_ruling ?= scope:cq_ruling
+            }
+        }
+        scope:dm_war_call_war = {
+            hidden_effect = { set_called_to = scope:cq_asm_lord }
+            add_defender = scope:cq_asm_lord
+            if = {
+                limit = { is_defender = scope:cq_asm_lord }
+                set_variable = { name = cq_rescue_host value = scope:cq_asm_lord }
+                set_variable = { name = cq_rescue_chair value = scope:cq_asm_realm }
+                set_variable = { name = cq_rescue_client value = scope:cq_rescue_defender }
+                set_variable = { name = cq_rescue_seat value = scope:cq_rescue_crown }
+                set_variable = { name = cq_rescue_enemy value = scope:cq_war_target }
+                set_variable = { name = cq_rescue_term value = scope:cq_rescue_session }
+                scope:cq_asm_realm = {
+                    cq_prec_commit = { TOPIC = expedition }
+                    set_variable = { name = cq_campaign_record value = flag:relieved }
+                }
+                debug_log = "CQ_RESCUE joined_host"
+                scope:cq_asm_lord = { cq_rescue_letters = yes }
+            }
+            else = { debug_log = "CQ_RESCUE stale_ballot" }
+        }
+    }
+    else = { debug_log = "CQ_RESCUE stale_ballot" }
+}
+
+# War scope in both routes. Late recognition only picks still-active wars.
+cq_rescue_identify = {
+    debug_log = "CQ_RESCUE crisis"
+    # An existing in-progress meeting in an older save has no serial yet.
+    if = {
+        limit = { NOT = { has_global_variable = cq_rescue_term } }
+        set_global_variable = { name = cq_rescue_term value = 1 }
+    }
+    save_scope_value_as = { name = cq_rescue_session value = global_var:cq_rescue_term }
+        set_variable = { name = cq_rescue_asked value = 1 }
+        save_scope_as = dm_war_call_war
+        primary_defender = {
+            save_scope_as = cq_rescue_defender
+            primary_title = { save_scope_as = cq_rescue_crown }
+        }
+        primary_attacker = {
+            save_scope_as = cq_war_target
+            primary_title = { save_scope_as = cq_war_title }
+        }
+    cq_link_call = yes
+}
+
+cq_link_dispatch = {
+        save_scope_as = cq_asm_lord
+        primary_title = { save_scope_as = cq_asm_realm }
+        save_scope_value_as = { name = cq_rescue_request value = 1 }
+        save_scope_value_as = { name = cq_asm_topic value = flag:expedition }
+        # Let treaty calls take precedence. Never send a duplicate.
+        trigger_event = { on_action = cq_rescue_consider days = 2 }
+}

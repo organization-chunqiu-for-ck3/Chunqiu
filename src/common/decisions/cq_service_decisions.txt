@@ -1,0 +1,81 @@
+﻿cq_service_seek_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds" }
+    desc = cq_service_seek_decision_desc
+    selection_tooltip = cq_service_seek_decision_tooltip
+    confirm_text = cq_service_seek_decision_confirm
+    decision_group_type = courtier
+    ai_check_interval = 6
+    cooldown = { years = 1 }
+    is_shown = {
+        cq_service_lord_trigger = yes
+        cq_service_has_vacancy_trigger = yes
+    }
+    is_valid = {
+        custom_tooltip = {
+            text = cq_service_search_tt
+            OR = {
+                any_courtier = { cq_service_search_trigger = yes }
+                any_vassal = { cq_service_search_trigger = yes }
+            }
+        }
+    }
+    effect = {
+        save_scope_as = cq_lord
+        every_courtier = {
+            limit = { cq_service_search_trigger = yes }
+            add_to_temporary_list = cq_service_shortlist
+        }
+        every_vassal = {
+            limit = { cq_service_search_trigger = yes }
+            add_to_temporary_list = cq_service_shortlist
+        }
+        ordered_in_list = {
+            list = cq_service_shortlist
+            order_by = cq_service_rank
+            position = 0
+            save_scope_as = cq_person
+        }
+        if = {
+            limit = {
+                exists = scope:cq_person
+                scope:cq_person = { NOT = { cq_service_referred_trigger = { LORD = root } } }
+            }
+            # Prefer an existing officer. In an empty council, a vassal may sponsor.
+            random_councillor = {
+                limit = { cq_service_available_advisor_trigger = { PERSON = scope:cq_person } }
+                save_scope_as = cq_presenter
+            }
+            if = {
+                limit = { NOT = { exists = scope:cq_presenter } }
+                random_vassal = {
+                    limit = { cq_service_available_advisor_trigger = { PERSON = scope:cq_person } }
+                    save_scope_as = cq_presenter
+                }
+            }
+        }
+        if = {
+            limit = { exists = scope:cq_person exists = scope:cq_presenter }
+            scope:cq_person = { cq_service_recommend = { LORD = scope:cq_lord SPONSOR = scope:cq_presenter } }
+        }
+        else_if = {
+            limit = { exists = scope:cq_person }
+            trigger_event = cq_service.0001
+        }
+    }
+    ai_will_do = { base = 100 }
+}
+
+cq_service_record_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds" }
+    desc = cq_service_record_decision_desc
+    selection_tooltip = cq_service_record_decision_tooltip
+    confirm_text = cq_service_record_decision_confirm
+    decision_group_type = courtier
+    ai_check_interval = 0
+    is_shown = { is_ai = no cq_service_person_trigger = yes }
+    effect = {
+        save_scope_as = cq_person
+        trigger_event = cq_service.0001
+    }
+    ai_will_do = { base = 0 }
+}

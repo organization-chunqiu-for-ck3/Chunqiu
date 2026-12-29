@@ -1,0 +1,225 @@
+﻿# All character scopes. The native merit flag also enables other sources.
+cq_service_person_trigger = {
+    game_start_date = 3984.12.1
+    has_game_rule = cq_service_on
+    is_alive = yes
+    is_adult = yes
+    has_government = feudal_admin_government
+    NOT = { government_has_flag = government_has_merit }
+}
+
+cq_service_lord_trigger = {
+    cq_service_person_trigger = yes
+    is_landed = yes
+    primary_title.tier >= tier_kingdom
+    is_imprisoned = no
+    is_incapable = no
+}
+
+cq_service_member_trigger = {
+    cq_service_person_trigger = yes
+    this != $LORD$
+    liege_or_court_owner ?= $LORD$
+    OR = {
+        is_courtier_of = $LORD$
+        AND = { is_ruler = yes liege ?= $LORD$ }
+    }
+    is_imprisoned = no
+    is_hostage = no
+    is_incapable = no
+    is_at_war_with_liege = no
+}
+
+cq_service_presenter_trigger = {
+    cq_service_member_trigger = { LORD = $LORD$ }
+    OR = {
+        AND = {
+            is_councillor_of = $LORD$
+            cq_service_four_posts_trigger = yes
+        }
+        AND = { is_ruler = yes liege ?= $LORD$ }
+    }
+}
+
+cq_service_referred_trigger = {
+    var:cq_service_court ?= $LORD$
+    exists = var:cq_service_sponsor
+    var:cq_service_sponsor = {
+        cq_service_presenter_trigger = { LORD = $LORD$ }
+    }
+}
+
+cq_service_candidate_trigger = {
+    cq_service_member_trigger = { LORD = $LORD$ }
+    is_councillor = no
+    NOT = { has_court_position = travel_leader_court_position }
+}
+
+cq_service_can_recommend_trigger = {
+    cq_service_presenter_trigger = { LORD = $LORD$ }
+    NOT = { has_character_flag = cq_service_has_recommended }
+}
+
+cq_service_can_be_recommended_trigger = {
+    cq_service_candidate_trigger = { LORD = $LORD$ }
+    NOT = { cq_service_referred_trigger = { LORD = $LORD$ } }
+    cq_service_has_skill_trigger = { LORD = $LORD$ }
+}
+
+cq_service_fit_marshal_trigger = {
+    martial >= 8
+    exists = $LORD$
+		dm_talent_council_eligibility_trigger = { OWNER = $LORD$ SKILL = martial }
+		can_be_marshal_trigger = { COURT_OWNER = $LORD$ }
+		tgp_is_ceremonial_liege_trigger = no
+}
+
+cq_service_offer_marshal_trigger = {
+    cq_service_lord_trigger = yes
+    NOT = { exists = cp:councillor_marshal }
+    scope:cq_person = {
+        cq_service_candidate_trigger = { LORD = root }
+        cq_service_fit_marshal_trigger = { LORD = root }
+        OR = {
+            martial >= 12
+            merit >= 60
+            cq_service_referred_trigger = { LORD = root }
+        }
+    }
+}
+
+cq_service_fit_steward_trigger = {
+    stewardship >= 8
+    exists = $LORD$
+		dm_talent_council_eligibility_trigger = { OWNER = $LORD$ SKILL = stewardship }
+		can_be_steward_trigger = { COURT_OWNER = $LORD$ }
+		tgp_is_ceremonial_liege_trigger = no
+}
+
+cq_service_offer_steward_trigger = {
+    cq_service_lord_trigger = yes
+    NOT = { exists = cp:councillor_steward }
+    scope:cq_person = {
+        cq_service_candidate_trigger = { LORD = root }
+        cq_service_fit_steward_trigger = { LORD = root }
+        OR = {
+            stewardship >= 12
+            merit >= 60
+            cq_service_referred_trigger = { LORD = root }
+        }
+    }
+}
+
+cq_service_fit_chancellor_trigger = {
+    diplomacy >= 8
+    exists = $LORD$
+		dm_talent_council_eligibility_trigger = { OWNER = $LORD$ SKILL = diplomacy }
+		trigger_if = { # 保留执政卿制下令尹原有的门第要求
+			limit = { $LORD$ = { has_realm_law = dm_officialdom_chu } }
+			dm_chu_council_lineage_trigger = { OWNER = $LORD$ }
+		}
+		can_be_chancellor_trigger = { COURT_OWNER = $LORD$ }
+}
+
+cq_service_offer_chancellor_trigger = {
+    cq_service_lord_trigger = yes
+    NOT = { exists = cp:councillor_chancellor }
+    scope:cq_person = {
+        cq_service_candidate_trigger = { LORD = root }
+        cq_service_fit_chancellor_trigger = { LORD = root }
+        OR = {
+            diplomacy >= 12
+            merit >= 60
+            cq_service_referred_trigger = { LORD = root }
+        }
+    }
+}
+
+cq_service_fit_spymaster_trigger = {
+    intrigue >= 8
+    exists = $LORD$
+		dm_talent_council_eligibility_trigger = { OWNER = $LORD$ SKILL = intrigue }
+		can_be_spymaster_trigger = { COURT_OWNER = $LORD$ }
+		tgp_is_ceremonial_liege_trigger = no
+}
+
+cq_service_offer_spymaster_trigger = {
+    cq_service_lord_trigger = yes
+    NOT = { exists = cp:councillor_spymaster }
+    scope:cq_person = {
+        cq_service_candidate_trigger = { LORD = root }
+        cq_service_fit_spymaster_trigger = { LORD = root }
+        OR = {
+            intrigue >= 12
+            merit >= 60
+            cq_service_referred_trigger = { LORD = root }
+        }
+    }
+}
+
+cq_service_has_skill_trigger = {
+    OR = {
+        cq_service_fit_marshal_trigger = { LORD = $LORD$ }
+        cq_service_fit_steward_trigger = { LORD = $LORD$ }
+        cq_service_fit_chancellor_trigger = { LORD = $LORD$ }
+        cq_service_fit_spymaster_trigger = { LORD = $LORD$ }
+    }
+}
+
+cq_service_has_vacancy_trigger = {
+    OR = {
+        NOT = { exists = cp:councillor_marshal }
+        NOT = { exists = cp:councillor_steward }
+        NOT = { exists = cp:councillor_chancellor }
+        NOT = { exists = cp:councillor_spymaster }
+    }
+}
+
+cq_service_first_year_fit_trigger = {
+    OR = {
+        AND = { var:cq_service_role ?= flag:marshal has_council_position = councillor_marshal martial >= 10 }
+        AND = { var:cq_service_role ?= flag:steward has_council_position = councillor_steward stewardship >= 10 }
+        AND = { var:cq_service_role ?= flag:chancellor has_council_position = councillor_chancellor diplomacy >= 10 }
+        AND = { var:cq_service_role ?= flag:spymaster has_council_position = councillor_spymaster intrigue >= 10 }
+    }
+}
+
+cq_service_four_posts_trigger = {
+    OR = {
+        has_council_position = councillor_marshal
+        has_council_position = councillor_steward
+        has_council_position = councillor_chancellor
+        has_council_position = councillor_spymaster
+    }
+}
+
+cq_service_available_advisor_trigger = {
+    is_ai = yes
+    this != $PERSON$
+    cq_service_can_recommend_trigger = { LORD = root }
+}
+
+cq_service_search_trigger = {
+    cq_service_candidate_trigger = { LORD = root }
+    OR = {
+        AND = { root = { NOT = { exists = cp:councillor_marshal } } cq_service_fit_marshal_trigger = { LORD = root } }
+        AND = { root = { NOT = { exists = cp:councillor_steward } } cq_service_fit_steward_trigger = { LORD = root } }
+        AND = { root = { NOT = { exists = cp:councillor_chancellor } } cq_service_fit_chancellor_trigger = { LORD = root } }
+        AND = { root = { NOT = { exists = cp:councillor_spymaster } } cq_service_fit_spymaster_trigger = { LORD = root } }
+    }
+    save_temporary_scope_as = cq_search_person
+    OR = {
+        merit >= 60
+        cq_service_referred_trigger = { LORD = root }
+        AND = { root = { NOT = { exists = cp:councillor_marshal } } martial >= 12 cq_service_fit_marshal_trigger = { LORD = root } }
+        AND = { root = { NOT = { exists = cp:councillor_steward } } stewardship >= 12 cq_service_fit_steward_trigger = { LORD = root } }
+        AND = { root = { NOT = { exists = cp:councillor_chancellor } } diplomacy >= 12 cq_service_fit_chancellor_trigger = { LORD = root } }
+        AND = { root = { NOT = { exists = cp:councillor_spymaster } } intrigue >= 12 cq_service_fit_spymaster_trigger = { LORD = root } }
+        root = {
+            OR = {
+                any_councillor = { cq_service_available_advisor_trigger = { PERSON = scope:cq_search_person } }
+                any_vassal = { cq_service_available_advisor_trigger = { PERSON = scope:cq_search_person } }
+            }
+        }
+    }
+}
