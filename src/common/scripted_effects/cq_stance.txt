@@ -1,0 +1,141 @@
+﻿# This is an additional player-initiated award. Validate again after
+# the native decision price. Mark the session before raising the score.
+cq_stance_restore = {
+    if = {
+        limit = { cq_stance_may_restore = yes }
+        set_global_variable = { name = cq_stance_sponsored value = 1 }
+        change_global_variable = { name = cq_world_authority add = 5 }
+        if = {
+            limit = { global_var:cq_world_authority > 100 }
+            set_global_variable = { name = cq_world_authority value = 100 }
+        }
+        debug_log = "CQ_STANCE restore"
+    }
+}
+
+# Do not change a participant group inside the original participant iterator.
+cq_stance_calendar = {
+    situation:cq_league ?= {
+        every_situation_participant = {
+            limit = { is_ai = yes cq_can_choose_stance = yes }
+            add_to_list = cq_stance_reviewers
+        }
+    }
+    every_in_list = {
+        list = cq_stance_reviewers
+        cq_stance_consider = yes
+    }
+}
+
+cq_stance_consider = {
+    if = {
+        limit = {
+            is_ai = yes
+            cq_can_choose_stance = yes
+            OR = {
+                NOT = { has_variable = cq_stance_term }
+                AND = {
+                    var:cq_stance ?= flag:cq_loyal
+                    OR = {
+                        NOT = { exists = title:e_zhoutianzi.holder }
+                        AND = { exists = title:e_zhoutianzi.holder cq_stance_royal_hostility = yes }
+                    }
+                }
+                AND = {
+                    var:cq_stance ?= flag:cq_frontier
+                    primary_title ?= { NOT = { has_variable = cq_huayi_recognized } }
+                }
+                AND = {
+                    primary_title ?= { has_variable = cq_huayi_recognized }
+                    NOT = { var:cq_stance ?= flag:cq_frontier }
+                    any_character_war = {
+                        is_civil_war = no
+                        primary_defender ?= prev
+                        primary_attacker ?= { cq_stance_outside_crown = yes }
+                    }
+                }
+            }
+        }
+        set_variable = { name = cq_stance_term years = 5 }
+        cq_stance_evaluate = yes
+    }
+}
+
+cq_choose_loyal = {
+    if = {
+        limit = { cq_can_choose_stance = yes NOT = { var:cq_stance ?= flag:cq_loyal } }
+        set_variable = { name = cq_stance value = flag:cq_loyal }
+        recalculate_participant_group = situation:cq_league
+        debug_log = "CQ_STANCE loyal"
+    }
+}
+
+cq_choose_frontier = {
+    if = {
+        limit = { cq_can_choose_stance = yes NOT = { var:cq_stance ?= flag:cq_frontier } }
+        set_variable = { name = cq_stance value = flag:cq_frontier }
+        recalculate_participant_group = situation:cq_league
+        debug_log = "CQ_STANCE frontier"
+    }
+}
+
+cq_choose_ambition = {
+    if = {
+        limit = { cq_can_choose_stance = yes NOT = { var:cq_stance ?= flag:cq_ambition } }
+        set_variable = { name = cq_stance value = flag:cq_ambition }
+        recalculate_participant_group = situation:cq_league
+        debug_log = "CQ_STANCE ambition"
+    }
+}
+
+cq_choose_neutral = {
+    if = {
+        limit = { cq_can_choose_stance = yes NOT = { var:cq_stance ?= flag:cq_neutral } }
+        set_variable = { name = cq_stance value = flag:cq_neutral }
+        recalculate_participant_group = situation:cq_league
+        debug_log = "CQ_STANCE neutral"
+    }
+}
+
+cq_stance_evaluate = {
+    set_local_variable = { name = cq_pref_loyal value = cq_loyal_score }
+    if = {
+        limit = { var:cq_stance ?= flag:cq_loyal local_var:cq_pref_loyal > 0 }
+        change_local_variable = { name = cq_pref_loyal add = 8 }
+    }
+    set_local_variable = { name = cq_pref_frontier value = cq_frontier_score }
+    if = {
+        limit = { var:cq_stance ?= flag:cq_frontier local_var:cq_pref_frontier > 0 }
+        change_local_variable = { name = cq_pref_frontier add = 8 }
+    }
+    set_local_variable = { name = cq_pref_ambition value = cq_ambition_score }
+    if = {
+        limit = { var:cq_stance ?= flag:cq_ambition local_var:cq_pref_ambition > 0 }
+        change_local_variable = { name = cq_pref_ambition add = 8 }
+    }
+    set_local_variable = { name = cq_pref_neutral value = cq_neutral_score }
+    if = {
+        limit = { var:cq_stance ?= flag:cq_neutral local_var:cq_pref_neutral > 0 }
+        change_local_variable = { name = cq_pref_neutral add = 8 }
+    }
+    if = {
+        limit = { var:cq_stance ?= flag:cq_loyal local_var:cq_pref_loyal >= local_var:cq_pref_frontier local_var:cq_pref_loyal >= local_var:cq_pref_ambition local_var:cq_pref_loyal >= local_var:cq_pref_neutral }
+        debug_log = "CQ_STANCE retained"
+    }
+    else_if = {
+        limit = { var:cq_stance ?= flag:cq_frontier local_var:cq_pref_frontier >= local_var:cq_pref_loyal local_var:cq_pref_frontier >= local_var:cq_pref_ambition local_var:cq_pref_frontier >= local_var:cq_pref_neutral }
+        debug_log = "CQ_STANCE retained"
+    }
+    else_if = {
+        limit = { var:cq_stance ?= flag:cq_ambition local_var:cq_pref_ambition >= local_var:cq_pref_loyal local_var:cq_pref_ambition >= local_var:cq_pref_frontier local_var:cq_pref_ambition >= local_var:cq_pref_neutral }
+        debug_log = "CQ_STANCE retained"
+    }
+    else_if = {
+        limit = { var:cq_stance ?= flag:cq_neutral local_var:cq_pref_neutral >= local_var:cq_pref_loyal local_var:cq_pref_neutral >= local_var:cq_pref_frontier local_var:cq_pref_neutral >= local_var:cq_pref_ambition }
+        debug_log = "CQ_STANCE retained"
+    }
+    else_if = { limit = { local_var:cq_pref_loyal > local_var:cq_pref_frontier local_var:cq_pref_loyal > local_var:cq_pref_ambition local_var:cq_pref_loyal > local_var:cq_pref_neutral } cq_choose_loyal = yes }
+    else_if = { limit = { local_var:cq_pref_frontier > local_var:cq_pref_loyal local_var:cq_pref_frontier > local_var:cq_pref_ambition local_var:cq_pref_frontier > local_var:cq_pref_neutral } cq_choose_frontier = yes }
+    else_if = { limit = { local_var:cq_pref_ambition > local_var:cq_pref_loyal local_var:cq_pref_ambition > local_var:cq_pref_frontier local_var:cq_pref_ambition > local_var:cq_pref_neutral } cq_choose_ambition = yes }
+    else = { cq_choose_neutral = yes }
+}

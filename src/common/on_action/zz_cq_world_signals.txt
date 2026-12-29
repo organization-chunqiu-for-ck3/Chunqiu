@@ -1,0 +1,168 @@
+﻿cq_world_deferred_exile = {
+    effect = { cq_world_note_exile = yes }
+}
+
+# Keep only the defending crown, its ruler and seat for the duration of a
+# campaign. The original crown can disappear before the victory callback.
+on_war_started = { on_actions = { cq_world_war_open } }
+cq_world_war_open = {
+    trigger = {
+        cq_world_signals_active = yes
+        scope:war ?= { is_civil_war = no }
+        scope:attacker ?= { cq_world_country = yes }
+        scope:defender ?= {
+            cq_world_country = yes
+            primary_title.tier = tier_kingdom
+            exists = capital_county
+            NOT = { has_title = title:e_zhoutianzi }
+        }
+    }
+    effect = {
+        scope:war = {
+            set_variable = { name = cq_world_victim value = scope:defender }
+            set_variable = { name = cq_world_crown value = scope:defender.primary_title }
+            set_variable = { name = cq_world_seat value = scope:defender.capital_county }
+            if = {
+                limit = { scope:defender.primary_title = { has_variable = cq_huayi_recognized } }
+                set_variable = { name = cq_xia_defence value = 1 }
+            }
+        }
+    }
+}
+
+# War scopes die before tomorrow. Carry the static titles and people only.
+# A different defender, negotiated peace or defending victory cannot qualify.
+on_war_won_attacker = { on_actions = { cq_world_war_won } }
+cq_world_war_won = {
+    trigger = {
+        cq_world_signals_active = yes
+        scope:war ?= {
+            var:cq_world_victim ?= scope:defender
+            exists = var:cq_world_crown
+            exists = var:cq_world_seat
+        }
+    }
+    effect = {
+        scope:war.var:cq_world_crown = { save_scope_as = cq_world_lost_title }
+        scope:war.var:cq_world_seat = { save_scope_as = cq_world_lost_seat }
+        scope:defender = { save_scope_as = cq_world_loser }
+        # A dissolved title need not retain recognition. The war holds only positive evidence.
+        if = {
+            limit = {
+                OR = {
+                    scope:war ?= { has_variable = cq_xia_defence }
+                    scope:cq_world_lost_title ?= { has_variable = cq_huayi_recognized }
+                }
+            }
+            save_scope_value_as = { name = cq_xia_lost value = 1 }
+        }
+        else = { save_scope_value_as = { name = cq_xia_lost value = 0 } }
+        if = {
+            limit = { scope:attacker.primary_title ?= { has_variable = cq_huayi_recognized } }
+            save_scope_value_as = { name = cq_xia_won value = 1 }
+        }
+        else = { save_scope_value_as = { name = cq_xia_won value = 0 } }
+        scope:attacker = { trigger_event = { on_action = cq_world_review_annex days = 1 } }
+    }
+}
+
+# Verify ownership after the CB finishes. A county loss, a new king or a
+# personal union leaving the former ruler landed does not suffice.
+cq_world_review_annex = {
+    trigger = {
+        cq_world_signals_active = yes
+        cq_world_country = yes
+        scope:cq_world_loser ?= { cq_world_has_land = no }
+        scope:cq_world_lost_title ?= {
+            OR = {
+                NOT = { exists = holder }
+                AND = { holder ?= root NOT = { this = root.primary_title } }
+            }
+        }
+        scope:cq_world_lost_seat.holder ?= {
+            OR = { this = root target_is_liege_or_above = root }
+        }
+    }
+    effect = { scope:cq_world_lost_title = { cq_world_note_annex = yes } }
+}
+
+# Native transfer_type distinguishes a conquest from a grant or succession.
+# One shock per day even when a single transaction moves several counties.
+on_title_gain = { on_actions = { cq_world_royal_taken cq_world_succession } }
+
+# One transfer of the royal title, even when the late king leaves a minor.
+cq_world_succession = {
+    trigger = {
+        scope:title ?= title:e_zhoutianzi
+        cq_world_signals_active = yes
+        exists = scope:previous_holder
+        NOT = { scope:previous_holder = root }
+        OR = {
+            scope:previous_holder ?= { is_alive = no }
+            is_adult = no
+        }
+    }
+    effect = {
+        cq_world_change = { AUTH = -5 ORDER = 0 }
+        debug_log = "CQ_WORLD succession"
+    }
+}
+
+cq_world_royal_taken = {
+    trigger = {
+        scope:title ?= { cq_world_royal_county = yes }
+        OR = {
+            scope:transfer_type = flag:conquest
+            scope:transfer_type = flag:conquest_holy_war
+            scope:transfer_type = flag:conquest_claim
+            scope:transfer_type = flag:conquest_populist
+        }
+        cq_world_signals_active = yes
+        NOT = { has_global_variable = cq_world_royal_alarm }
+        scope:previous_holder ?= { cq_world_royal_control = yes }
+        cq_world_royal_control = no
+    }
+    effect = {
+        set_global_variable = { name = cq_world_royal_alarm value = 1 days = 1 }
+        cq_world_change = { AUTH = -10 ORDER = -4 }
+        debug_log = "CQ_WORLD royal_seizure"
+    }
+}
+
+# No extra legitimacy. Vanilla has already paid and marked the defeated leader by on_war_won_defender.
+# Read its anti-repeat condition at the outbreak instead, while it still refers to an earlier revolt.
+on_war_started = { on_actions = { cq_world_repeat_leader } }
+cq_world_repeat_leader = {
+    trigger = {
+        cq_world_signals_active = yes
+        scope:defender ?= title:e_zhoutianzi.holder
+        scope:attacker ?= { has_variable = recently_lost_war_for_legitimacy }
+        scope:war ?= { cq_world_princely_cb = yes }
+    }
+    effect = { scope:war = { set_variable = { name = cq_world_repeat value = scope:attacker } } }
+}
+
+on_war_won_defender = { on_actions = { cq_world_pacified } }
+cq_world_pacified = {
+    trigger = {
+        cq_world_signals_active = yes
+        scope:defender ?= title:e_zhoutianzi.holder
+        scope:war ?= {
+            cq_world_princely_cb = yes
+            NOT = { var:cq_world_repeat ?= scope:attacker }
+            NOT = { has_variable = cq_world_restored_order }
+            any_war_attacker = {
+                cq_royal_protected = yes
+                cq_world_country = yes
+                scope:defender = {
+                    has_opinion_modifier = { modifier = vassal_lost_faction_revolt_war target = prev }
+                }
+            }
+        }
+    }
+    effect = {
+        scope:war = { set_variable = { name = cq_world_restored_order value = 1 } }
+        cq_world_change = { AUTH = 3 ORDER = 3 }
+        debug_log = "CQ_WORLD pacified"
+    }
+}

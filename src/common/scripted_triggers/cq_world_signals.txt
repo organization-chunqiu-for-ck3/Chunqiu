@@ -1,0 +1,67 @@
+﻿# The situation is initialized only in the winter 636 bookmark.
+cq_world_signals_active = {
+    game_start_date = 3984.12.1
+    has_global_variable = cq_world_authority
+    has_global_variable = cq_world_order
+}
+
+# A crown with actual land, including the other titled rulers outside the
+# invitation roster. A family title, independent county or court is not a state.
+# A noble family's titular county can survive the loss of all real land.
+cq_world_has_land = {
+    any_held_county = {
+        is_noble_family_title = no
+        is_landless_type_title = no
+    }
+}
+
+cq_world_country = {
+    is_alive = yes
+    is_landed = yes
+    cq_world_has_land = yes
+    primary_title ?= {
+        tier >= tier_kingdom
+        is_noble_family_title = no
+        is_landless_type_title = no
+    }
+}
+
+# The eight counties in the 636 Zhou control table. Wen is not initially
+# held by the king. No county enters this list merely by reverting to Zhou.
+cq_world_royal_county = {
+    tier = tier_county
+    OR = {
+        this = title:c_wangcheng
+        this = title:c_tang3
+        this = title:c_yin1
+        this = title:c_ti
+        this = title:c_wen
+        this = title:c_yuan2
+        this = title:c_yangfang
+        this = title:c_cuanmao
+    }
+}
+
+# Like the assembly's local land checks, stop before crossing a prince's
+# crown. Using top_liege here would turn most of the map into royal land.
+cq_world_royal_control = {
+    OR = {
+        has_title = title:e_zhoutianzi
+        AND = {
+            highest_held_title_tier < tier_kingdom
+            OR = {
+                liege ?= title:e_zhoutianzi.holder
+                liege ?= {
+                    highest_held_title_tier < tier_kingdom
+                    liege ?= title:e_zhoutianzi.holder
+                }
+            }
+        }
+    }
+}
+
+# War scope. Keep the vanilla faction list, exclude popular risings and include personal independence.
+cq_world_princely_cb = {
+    OR = { using_civil_war_cb_trigger = yes using_cb = independence_war }
+    NOR = { using_cb = peasant_war using_cb = populist_war }
+}

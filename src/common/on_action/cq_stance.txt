@@ -1,0 +1,4 @@
+﻿cq_stance_entry = {
+    trigger = { is_ai = yes NOT = { has_variable = cq_stance } cq_can_choose_stance = yes }
+    effect = { cq_stance_consider = yes }
+}

@@ -1,0 +1,100 @@
+﻿# Both lobby hooks can run first. Read the real exile flag now or one day
+# later, before the original appeal. The opening 35/55 already includes it.
+cq_world_exile_signal = {
+    if = {
+        limit = {
+            cq_world_signals_active = yes
+            current_date = 3984.12.1
+            NOT = { has_global_variable = cq_world_exile_seen }
+        }
+        character:cq_p_z3 ?= {
+            if = {
+                limit = { has_global_variable = cq_in_exile }
+                cq_world_note_exile = yes
+            }
+            else = { trigger_event = { on_action = cq_world_deferred_exile days = 1 } }
+        }
+    }
+}
+
+cq_world_note_exile = {
+    if = {
+        limit = {
+            has_global_variable = cq_in_exile
+            has_title = title:e_zhoutianzi
+            NOT = { has_global_variable = cq_world_exile_seen }
+        }
+        set_global_variable = { name = cq_world_exile_seen value = 1 }
+        debug_log = "CQ_WORLD exile"
+    }
+}
+
+# Called only from the successful cq_royal_return, before grants, with the
+# restored king still in scope. A second escort or an appeal is not a return.
+cq_world_return_signal = {
+    if = {
+        limit = {
+            cq_world_signals_active = yes
+            has_global_variable = cq_returned
+            has_title = title:e_zhoutianzi
+            NOT = { has_global_variable = cq_world_return_seen }
+        }
+        set_global_variable = { name = cq_world_return_seen value = 1 }
+        if = {
+            limit = { var:cq_rescuer ?= { cq_eligible_aid = yes } }
+            cq_world_change = { AUTH = 6 ORDER = 6 }
+            debug_log = "CQ_WORLD restoration"
+        }
+        else = {
+            cq_world_change = { AUTH = 4 ORDER = 1 }
+            debug_log = "CQ_WORLD self_return"
+        }
+    }
+}
+
+# One recorded loss per state and calendar year. A fourth loss still marks
+# the defeated title. Exempt losses are recorded without consuming a slot.
+cq_world_note_annex = {
+    if = {
+        limit = { NOT = { var:cq_world_fallen_year ?= current_year } }
+        set_variable = { name = cq_world_fallen_year value = current_year }
+        if = {
+            limit = { NOT = { global_var:cq_world_annex_year ?= current_year } }
+            set_global_variable = { name = cq_world_annex_year value = current_year }
+            set_global_variable = { name = cq_world_annex_count value = 0 }
+        }
+        if = {
+            limit = { global_var:cq_world_phase = 2 }
+            debug_log = "CQ_WORLD annex_disorder"
+        }
+        else_if = {
+            limit = { scope:cq_xia_lost ?= 0 scope:cq_xia_won ?= 1 }
+            debug_log = "CQ_WORLD annex_xia_won"
+        }
+        else_if = {
+            limit = { global_var:cq_world_annex_count < 3 }
+            change_global_variable = { name = cq_world_annex_count add = 1 }
+            # The capital and the old title are still checked next day by cq_world_review_annex.
+            # Classify the participants from the victory receipt, before a new round of diplomacy.
+            if = {
+                limit = { scope:cq_xia_lost ?= 1 scope:cq_xia_won ?= 1 }
+                cq_world_change = { AUTH = -2 ORDER = -4 }
+                debug_log = "CQ_XIA both"
+            }
+            else_if = {
+                limit = { scope:cq_xia_lost ?= 1 scope:cq_xia_won ?= 0 }
+                cq_world_change = { AUTH = -5 ORDER = -2 }
+                debug_log = "CQ_XIA lost"
+            }
+            else = {
+                cq_world_change = { AUTH = 0 ORDER = -1 }
+                debug_log = "CQ_XIA neither"
+            }
+            debug_log = "CQ_WORLD annex"
+        }
+        else = { debug_log = "CQ_WORLD annex_capped" }
+    }
+}
+
+cq_link_call = { global_var:cq_speaker = { cq_link_dispatch = yes } }
+cq_link_reward = { cq_world_change = { AUTH = 0 ORDER = 3 } }

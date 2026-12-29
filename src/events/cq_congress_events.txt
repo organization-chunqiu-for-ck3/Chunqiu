@@ -1,0 +1,357 @@
+﻿namespace = cq_congress
+
+cq_congress.0020 = {
+    type = character_event
+    theme = realm
+    title = cq_congress.0020.t
+    desc = cq_congress.0020.desc
+    left_portrait = root
+    trigger = { game_start_date = 3984.12.1 game_start_date = 3984.12.1 any_character_situation = { situation_type = cq_league } global_var:cq_speaker ?= { has_variable = cq_leader has_variable = cq_meeting_site } }
+    option = {
+        name = cq_congress.0020.a
+        
+        
+        ai_chance = { base = 1  }
+    }
+}
+
+cq_congress.0001 = {
+    type = character_event
+    theme = realm
+    title = cq_congress.0001.t
+    desc = cq_congress.0001.desc
+    left_portrait = root
+    trigger = { game_start_date = 3984.12.1 is_alive = yes is_landed = yes is_imprisoned = no NOT = { has_title = title:e_zhoutianzi } any_character_situation = { situation_type = cq_league } global_var:cq_world_congress ?= 1 global_var:cq_speaker ?= scope:cq_inviter NOT = { has_variable = cq_leader } NOT = { has_variable = cq_attendee } }
+    option = {
+        name = cq_congress.0001.a
+        
+        set_variable = { name = cq_attendee years = 5 } debug_log = "CQ_PACT attended" trigger_event = { id = cq_congress.0002 days = 12 }
+        ai_chance = { base = 62 modifier = { factor = 0.5 is_at_war = yes }
+            modifier = { factor = 1.25 var:cq_stance ?= flag:cq_loyal scope:cq_inviter ?= { OR = { has_title = title:e_zhoutianzi has_character_modifier = cq_return_honour } } }
+            modifier = { factor = 1.15 OR = { has_relation_friend = scope:cq_inviter is_allied_to = scope:cq_inviter } }
+            modifier = { factor = 0.65 OR = { has_relation_rival = scope:cq_inviter is_at_war_with = scope:cq_inviter } }
+            modifier = { factor = 0.8 var:cq_stance ?= flag:cq_neutral gold < 12 }
+        }
+    }
+    option = {
+        name = cq_congress.0001.b
+        
+        debug_log = "CQ_PACT absent"
+        ai_chance = { base = 38 modifier = { factor = 0 cq_lg_test_lab = yes }  }
+    }
+}
+
+cq_congress.0002 = {
+    type = character_event
+    theme = realm
+    title = cq_congress.0002.t
+    desc = cq_congress.0002.desc
+    left_portrait = root
+    trigger = { game_start_date = 3984.12.1 is_alive = yes is_landed = yes is_imprisoned = no NOT = { has_title = title:e_zhoutianzi } any_character_situation = { situation_type = cq_league } global_var:cq_world_congress ?= 1 global_var:cq_speaker ?= scope:cq_inviter NOT = { has_variable = cq_leader } has_variable = cq_attendee NOT = { has_variable = cq_signatory } }
+    option = {
+        name = cq_congress.0002.a
+        
+        set_variable = { name = cq_signatory years = 5 } if = { limit = { any_character_situation = { situation_type = cq_league } } recalculate_participant_group = situation:cq_league } debug_log = "CQ_PACT signed"
+        ai_chance = { base = 67 modifier = { factor = 0 OR = { cq_lg_test_rebuff = yes AND = { cq_lg_test_success = yes has_title = title:k_luguo } } } modifier = { factor = 0.65 gold < 6 }
+            modifier = { factor = 1.2 var:cq_stance ?= flag:cq_loyal scope:cq_inviter ?= { OR = { has_title = title:e_zhoutianzi has_character_modifier = cq_return_honour } } }
+            modifier = { factor = 0.7 var:cq_stance ?= flag:cq_ambition current_military_strength >= scope:cq_inviter.current_military_strength }
+            modifier = { factor = 0.55 OR = { has_relation_rival = scope:cq_inviter is_at_war_with = scope:cq_inviter } }
+            modifier = { factor = 1.15 ai_honor > 25 }
+            modifier = { factor = 0.8 ai_honor < -25 }
+        }
+    }
+    option = {
+        name = cq_congress.0002.b
+        
+        set_variable = { name = cq_refusal years = 5 } debug_log = "CQ_PACT refused_sign"
+        ai_chance = { base = 33 modifier = { factor = 0 cq_lg_test_success = yes NOT = { AND = { cq_lg_test_success = yes has_title = title:k_luguo } } }  }
+    }
+}
+
+cq_congress.0010 = {
+    type = character_event
+    hidden = yes
+    trigger = { game_start_date = 3984.12.1 cq_world_chair_live = yes has_variable = cq_leader global_var:cq_speaker ?= this any_character_situation = { situation_type = cq_league } global_var:cq_world_congress ?= 1 }
+    immediate = { 
+        if = {
+            limit = { situation:cq_league ?= { any_situation_participant = { count >= 3 is_alive = yes is_landed = yes has_variable = cq_signatory } } }
+            situation:cq_league ?= { every_situation_participant = { limit = { is_alive = yes is_landed = yes has_variable = cq_signatory } set_variable = { name = cq_bound years = 5 } debug_log = "CQ_PACT bound" } }
+            set_variable = { name = cq_term_time days = 1140 }
+            cq_world_step = { STEP = 2 } debug_log = "CQ_PACT phase_oath"
+            if = {
+                limit = { NOT = { has_title = title:e_zhoutianzi } NOT = { global_var:cq_world_phase ?= 2 } }
+                title:e_zhoutianzi.holder ?= { trigger_event = { id = cq_congress.0003 days = 3 } }
+            }
+            trigger_event = { id = cq_congress.0011 days = 18 }
+            trigger_event = { id = cq_congress.0016 days = 1095 }
+        }
+        else = {
+            add_prestige = -35
+            debug_log = "CQ_PACT no_quorum"
+            trigger_event = cq_congress.0008
+            cq_close_meeting = yes
+        } }
+}
+
+cq_congress.0008 = {
+    type = character_event
+    theme = realm
+    title = cq_congress.0008.t
+    desc = cq_congress.0008.desc
+    left_portrait = root
+    trigger = { game_start_date = 3984.12.1 is_alive = yes }
+    option = {
+        name = cq_congress.0008.a
+        
+        
+        ai_chance = { base = 1  }
+    }
+}
+
+cq_congress.0003 = {
+    type = character_event
+    theme = realm
+    title = cq_congress.0003.t
+    desc = cq_congress.0003.desc
+    left_portrait = root
+    trigger = { game_start_date = 3984.12.1 has_title = title:e_zhoutianzi global_var:cq_world_congress ?= 2 global_var:cq_speaker ?= scope:cq_inviter }
+    option = {
+        name = cq_congress.0003.a
+        
+        global_var:cq_speaker ?= {
+                set_variable = { name = cq_approved years = 5 }
+                add_character_modifier = { modifier = cq_king_sanction years = 3 }
+             } debug_log = "CQ_PACT assent"
+        ai_chance = { base = 58 modifier = { factor = 0.3 has_global_variable = cq_in_exile }
+            modifier = { factor = 1.2 scope:cq_inviter ?= { var:cq_stance ?= flag:cq_loyal } }
+            modifier = { factor = 0.7 scope:cq_inviter ?= { var:cq_stance ?= flag:cq_ambition } }
+            modifier = { factor = 1.25 OR = { opinion = { target = scope:cq_inviter value >= 40 } OR = { has_relation_friend = scope:cq_inviter is_allied_to = scope:cq_inviter } } }
+            modifier = { factor = 0.45 OR = { opinion = { target = scope:cq_inviter value < -20 } OR = { has_relation_rival = scope:cq_inviter is_at_war_with = scope:cq_inviter } } }
+            modifier = { factor = 0.8 ai_vengefulness > 25 opinion = { target = scope:cq_inviter value < 0 } }
+            modifier = { factor = 1.15 ai_honor > 25 scope:cq_inviter ?= { has_character_modifier = cq_return_honour } }
+        }
+    }
+    option = {
+        name = cq_congress.0003.b
+        
+        debug_log = "CQ_PACT withheld"
+        ai_chance = { base = 42 modifier = { factor = 0 cq_lg_test_lab = yes }  }
+    }
+}
+
+cq_congress.0011 = {
+    type = character_event
+    hidden = yes
+    trigger = { game_start_date = 3984.12.1 cq_world_chair_live = yes has_variable = cq_leader global_var:cq_speaker ?= this any_character_situation = { situation_type = cq_league } global_var:cq_world_congress ?= 2 }
+    immediate = { 
+        if = {
+            limit = { situation:cq_league ?= { any_situation_participant = { count >= 3 is_alive = yes is_landed = yes has_variable = cq_bound } } }
+            situation:cq_league = {
+                ordered_situation_participant = {
+                    limit = {
+                        is_alive = yes is_landed = yes has_variable = cq_bound NOT = { has_variable = cq_leader }
+                        OR = { cq_lg_test_lab = no NOT = { has_title = title:k_qinguo1 } }
+                    }
+                    order_by = { value = current_military_strength multiply = -1 if = { limit = { is_at_war = no } add = 30000 } }
+                    position = 0
+                    save_scope_as = cq_frontier
+                }
+            }
+            if = {
+                limit = { exists = scope:cq_frontier }
+                debug_log = "CQ_PACT aid_called"
+                situation:cq_league ?= { every_situation_participant = { limit = { is_alive = yes is_landed = yes has_variable = cq_bound NOT = { has_variable = cq_leader } NOT = { this = scope:cq_frontier } } trigger_event = { id = cq_congress.0004 days = 3 } } }
+                trigger_event = { id = cq_congress.0012 days = 50 }
+            }
+            else = { cq_close_meeting = yes }
+        }
+        else = { cq_close_meeting = yes } }
+}
+
+cq_congress.0004 = {
+    type = character_event
+    theme = realm
+    title = cq_congress.0004.t
+    desc = cq_congress.0004.desc
+    left_portrait = root
+    trigger = { game_start_date = 3984.12.1 global_var:cq_world_congress ?= 2 is_alive = yes is_landed = yes has_variable = cq_bound global_var:cq_speaker ?= scope:cq_inviter exists = scope:cq_frontier situation:cq_league ?= { any_situation_participant = { count >= 1 is_alive = yes is_landed = yes has_variable = cq_bound this ?= scope:cq_frontier } } NOR = { has_variable = cq_served has_variable = cq_defaulted } }
+    option = {
+        name = cq_congress.0004.a
+        trigger = { gold >= 6 is_imprisoned = no NOT = { is_at_war_with = scope:cq_frontier } }
+        remove_short_term_gold = 6
+                add_prestige = 12
+                add_character_modifier = { modifier = cq_muster months = 6 }
+                set_variable = { name = cq_served years = 5 } debug_log = "CQ_PACT served"
+        ai_chance = { base = 78 modifier = { factor = 0 AND = { cq_lg_test_success = yes has_title = title:k_qinguo1 } } modifier = { factor = 0.4 is_at_war = yes }
+            modifier = { factor = 1.2 var:cq_stance ?= flag:cq_loyal scope:cq_inviter ?= { OR = { has_title = title:e_zhoutianzi has_variable = cq_approved } } }
+            modifier = { factor = 1.3 var:cq_stance ?= flag:cq_frontier scope:cq_frontier ?= {
+                primary_title ?= { has_variable = cq_huayi_recognized }
+                any_character_war = {
+                    is_civil_war = no
+                    primary_defender ?= scope:cq_frontier
+                    primary_attacker ?= {
+                        cq_world_country = yes
+                        primary_title ?= { NOT = { has_variable = cq_huayi_recognized } }
+                    }
+                }
+            } }
+            modifier = { factor = 1.15 OR = { is_allied_to = scope:cq_frontier has_relation_friend = scope:cq_frontier } }
+            modifier = { factor = 0.65 has_relation_rival = scope:cq_frontier }
+            modifier = { factor = 0.75 gold < 12 }
+            modifier = { factor = 0.8 ai_greed > 25 ai_honor <= 0 }
+        }
+    }
+    option = {
+        name = cq_congress.0004.b
+        
+        cq_break_pledge = yes
+        ai_chance = { base = 22 modifier = { factor = 0 cq_lg_test_success = yes NOT = { AND = { cq_lg_test_success = yes has_title = title:k_qinguo1 } } gold >= 6 is_imprisoned = no NOT = { is_at_war_with = scope:cq_frontier } }  }
+    }
+}
+
+cq_congress.0012 = {
+    type = character_event
+    hidden = yes
+    trigger = { game_start_date = 3984.12.1 cq_world_chair_live = yes has_variable = cq_leader global_var:cq_speaker ?= this any_character_situation = { situation_type = cq_league } global_var:cq_world_congress ?= 2 }
+    immediate = { 
+        if = {
+            limit = { situation:cq_league ?= { any_situation_participant = { count >= 3 is_alive = yes is_landed = yes has_variable = cq_bound } } }
+            if = {
+                limit = { situation:cq_league ?= { any_situation_participant = { count >= 1 has_variable = cq_served } } exists = scope:cq_frontier situation:cq_league ?= { any_situation_participant = { count >= 1 is_alive = yes is_landed = yes has_variable = cq_bound this ?= scope:cq_frontier } } }
+                scope:cq_frontier = {
+                    add_character_modifier = { modifier = cq_guarded months = 9 }
+                    if = { limit = { is_at_war = no } cq_world_relief = yes } debug_log = "CQ_PACT relieved"
+                }
+            }
+            
+        set_local_variable = { name = cq_round_debits value = 0 }
+        situation:cq_league ?= { every_situation_participant = { limit = { has_variable = cq_defaulted NOT = { has_variable = cq_breach_counted } } change_local_variable = { name = cq_round_debits add = 1 } set_variable = { name = cq_breach_counted years = 5 } debug_log = "CQ_PACT score_breach" } }
+        situation:cq_league ?= { every_situation_participant = { limit = { has_variable = cq_served has_variable = cq_bound } 
+        debug_log = "CQ_PACT score_assist"
+        if = { limit = { local_var:cq_round_debits > 0 } change_local_variable = { name = cq_round_debits add = -1 } }
+        else = { cq_world_credit = { ADD = 2 } debug_log = "CQ_SETTLED assist" } } }
+        if = {
+            limit = { has_variable = cq_approved NOT = { has_variable = cq_second_call } }
+            debug_log = "CQ_PACT score_royal_assent"
+            if = { limit = { local_var:cq_round_debits >= 2 } change_local_variable = { name = cq_round_debits add = -2 } }
+            else_if = { limit = { local_var:cq_round_debits = 1 } change_local_variable = { name = cq_round_debits add = -1 } cq_world_credit = { ADD = 2 } debug_log = "CQ_SETTLED royal_net" }
+            else = { cq_world_credit = { ADD = 4 } debug_log = "CQ_SETTLED royal_assent" }
+        }
+        if = { limit = { local_var:cq_round_debits > 0 } situation:cq_league ?= { every_situation_participant = { limit = { has_variable = cq_defaulted } if = { limit = { local_var:cq_round_debits > 0 } change_local_variable = { name = cq_round_debits add = -1 } cq_world_credit = { ADD = -2 } debug_log = "CQ_SETTLED breach" } } } }
+        if = { limit = { local_var:cq_round_debits > 0 } debug_log = "CQ_SETTLED unmatched" }
+        cq_world_settle = yes debug_log = "CQ_PACT round_closed"
+            trigger_event = { id = cq_congress.0013 days = 40 }
+        }
+        else = { debug_log = "CQ_PACT quorum_lost" cq_close_meeting = yes } }
+}
+
+cq_congress.0013 = {
+    type = character_event
+    hidden = yes
+    trigger = { game_start_date = 3984.12.1 cq_world_chair_live = yes has_variable = cq_leader global_var:cq_speaker ?= this any_character_situation = { situation_type = cq_league } }
+    immediate = { 
+        if = {
+            limit = { global_var:cq_world_congress ?= 3 NOT = { has_variable = cq_overlord } }
+            if = {
+                limit = { has_title = title:e_zhoutianzi }
+                cq_world_host_reward = { ORDER = 2 }
+                debug_log = "CQ_PACT royal_presides"
+            }
+            else = {
+                set_variable = { name = cq_overlord years = 5 }
+                add_character_modifier = { modifier = cq_first_lord years = 3 }
+                add_prestige = 65
+                debug_log = "CQ_PACT recognised"
+                if = {
+                    limit = { cq_rescue_enabled = yes }
+                    situation:cq_league ?= {
+                        every_situation_participant = {
+                            limit = { has_variable = cq_bound NOT = { has_variable = cq_leader } is_at_war = yes }
+                            every_character_war = {
+                                limit = { primary_defender ?= prev cq_rescue_external = yes }
+                                cq_rescue_identify = yes
+                            }
+                        }
+                    }
+                }
+            }
+            trigger_event = cq_congress.0005
+        }
+        else_if = {
+            limit = { global_var:cq_world_congress ?= 2 NOT = { has_variable = cq_second_call } }
+            set_variable = { name = cq_second_call years = 5 }
+            debug_log = "CQ_PACT remain_oath"
+            # Assent expires at the close of this assembly, including renewal.
+            situation:cq_league ?= { every_situation_participant = { limit = { has_variable = cq_served } if = { limit = { has_variable = cq_served } remove_variable = cq_served } } }
+            trigger_event = { id = cq_congress.0011 days = 365 }
+        }
+        else_if = { limit = { global_var:cq_world_congress ?= 2 } debug_log = "CQ_PACT no_primacy" }
+     }
+}
+
+cq_congress.0005 = {
+    type = character_event
+    theme = realm
+    title = cq_congress.0005.t
+    desc = cq_congress.0005.desc
+    left_portrait = root
+    trigger = { game_start_date = 3984.12.1 cq_world_chair_live = yes has_variable = cq_leader global_var:cq_speaker ?= this any_character_situation = { situation_type = cq_league } global_var:cq_world_congress ?= 3 }
+    option = {
+        name = cq_congress.0005.a
+        trigger = { cq_can_propose_peace = yes }
+        cq_propose_peace_effect = yes
+        ai_chance = {
+            base = 64
+            modifier = { factor = 2 global_var:cq_world_order < 40 }
+            modifier = { factor = 1.2 OR = { var:cq_stance ?= flag:cq_neutral ai_compassion > 25 } }
+            modifier = { factor = 0.75 var:cq_stance ?= flag:cq_ambition ai_boldness > 0 is_at_war = no }
+            modifier = { factor = 1.1 gold < 0 }
+        }
+    }
+    option = {
+        name = cq_congress.0005.b
+        
+        debug_log = "CQ_PACT no_truce_vote"
+        ai_chance = { base = 36 modifier = { factor = 0 cq_lg_test_success = yes cq_can_propose_peace = yes }  }
+    }
+}
+
+cq_congress.0016 = {
+    type = character_event
+    hidden = yes
+    trigger = { game_start_date = 3984.12.1 cq_world_chair_live = yes has_variable = cq_leader global_var:cq_speaker ?= this any_character_situation = { situation_type = cq_league } }
+    immediate = { 
+        if = {
+            limit = { NOT = { has_variable = cq_second_term } situation:cq_league ?= { any_situation_participant = { count >= 3 is_alive = yes is_landed = yes has_variable = cq_bound } } }
+            trigger_event = cq_congress.0006
+        }
+        else = { debug_log = "CQ_PACT term_complete" cq_close_meeting = yes }
+     }
+}
+
+cq_congress.0006 = {
+    type = character_event
+    theme = realm
+    title = cq_congress.0006.t
+    desc = cq_congress.0006.desc
+    left_portrait = root
+    trigger = { game_start_date = 3984.12.1 cq_world_chair_live = yes has_variable = cq_leader global_var:cq_speaker ?= this any_character_situation = { situation_type = cq_league } NOT = { has_variable = cq_second_term } }
+    option = {
+        name = cq_congress.0006.a
+        trigger = { gold >= 24 }
+        remove_short_term_gold = 24
+            situation:cq_league ?= { every_situation_participant = { limit = { OR = { has_variable = cq_attendee has_variable = cq_signatory has_variable = cq_bound has_variable = cq_refusal has_variable = cq_served has_variable = cq_defaulted has_variable = cq_leader has_variable = cq_pact_used has_variable = cq_approved has_variable = cq_overlord has_variable = cq_second_call has_variable = cq_second_term has_variable = cq_breach_counted has_variable = cq_meeting_site has_variable = cq_peace_joined has_variable = cq_invitation_time has_variable = cq_term_time } } cq_clear_league_marks = yes } }
+            set_variable = { name = cq_second_term years = 5 } debug_log = "CQ_PACT renewed"
+            cq_new_assembly = yes
+        ai_chance = { base = 48 modifier = { factor = 0 cq_lg_test_lab = yes cq_lg_test_renew = no }
+            modifier = { factor = 1.2 var:cq_stance ?= flag:cq_ambition has_variable = cq_overlord }
+            modifier = { factor = 0.7 OR = { gold < 48 is_at_war = yes } }
+        }
+    }
+    option = {
+        name = cq_congress.0006.b
+        
+        debug_log = "CQ_PACT expired" cq_close_meeting = yes
+        ai_chance = { base = 52 modifier = { factor = 0 cq_lg_test_renew = yes gold >= 24 }  }
+    }
+}

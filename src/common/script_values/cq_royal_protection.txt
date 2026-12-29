@@ -1,0 +1,129 @@
+﻿# Same personal terms as a domestic removal, extracted from the GDP decree vote.
+cq_royal_stance = {
+    value = 0
+    if = {
+        limit = { exists = scope:cq_revoke_person scope:cq_revoke_person ?= { is_alive = yes } }
+        if = {
+            limit = {
+                this = scope:cq_revoke_person
+            }
+            add = {
+                value = -200
+            }
+        }
+        else_if = {
+            limit = {
+                OR = {
+                    is_close_family_of = scope:cq_revoke_person
+                    is_spouse_of = scope:cq_revoke_person
+                }
+            }
+            add = {
+                value = -75
+            }
+        }
+        if = {
+            limit = {
+                NOR = {
+                    this = scope:cq_revoke_person
+                    is_close_family_of = scope:cq_revoke_person
+                    is_spouse_of = scope:cq_revoke_person
+                }
+            }
+            if = {
+                limit = {
+                    is_extended_family_of = scope:cq_revoke_person
+                }
+                add = {
+                    value = -50
+                }
+            }
+            else_if = {
+                limit = {
+                    exists = house
+                    exists = scope:cq_revoke_person.house
+                    house = scope:cq_revoke_person.house
+                }
+                add = {
+                    value = -25
+                }
+            }
+        }
+        if = {
+            limit = {
+                this != scope:cq_revoke_person
+            }
+            add = {
+                value = "opinion(scope:cq_revoke_person)"
+                multiply = -0.5
+            }
+        }
+        if = {
+            limit = {
+                OR = {
+                    has_relation_rival = scope:cq_revoke_person
+                    has_relation_nemesis = scope:cq_revoke_person
+                }
+            }
+            add = {
+                value = 30
+            }
+        }
+        else_if = {
+            limit = {
+                OR = {
+                    has_relation_friend = scope:cq_revoke_person
+                    has_relation_best_friend = scope:cq_revoke_person
+                }
+            }
+            add = {
+                value = -30
+            }
+        }
+        if = {
+            limit = {
+                house_has_feud_relation_with_trigger = { TARGET = scope:cq_revoke_person }
+            }
+            add = {
+                value = 20
+            }
+        }
+        else_if = {
+            limit = {
+                exists = scope:cq_revoke_person.house
+                house ?= {
+                    this != scope:cq_revoke_person.house
+                    has_house_relation_with = scope:cq_revoke_person.house
+                    any_house_relation = {
+                        has_house_relation_level = amity
+                        any_relation_house = { this = scope:cq_revoke_person.house }
+                    }
+                }
+            }
+            add = {
+                value = -20
+            }
+        }
+    }
+    add = { value = "opinion(scope:actor)" multiply = 0.5 }
+}
+
+cq_royal_margin = {
+    value = 0
+    scope:recipient = { save_temporary_scope_as = cq_revoke_person }
+    situation:cq_league ?= {
+        every_situation_participant = {
+            limit = {
+                this != scope:actor
+                this != scope:recipient
+                cq_world_country = yes
+                cq_world_seat = yes
+                is_adult = yes
+                is_incapable = no
+                is_imprisoned = no
+            }
+            if = { limit = { cq_royal_stance >= 15 } add = 1 }
+            else_if = { limit = { cq_royal_stance <= -15 } subtract = 1 }
+        }
+    }
+}

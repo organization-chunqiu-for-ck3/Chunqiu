@@ -1,0 +1,98 @@
+﻿cq_loyal_score = {
+    value = 0
+    if = {
+        limit = {
+            exists = title:e_zhoutianzi.holder
+            NOT = { has_title = title:e_zhoutianzi }
+        }
+        if = {
+            limit = { cq_stance_royal_hostility = no }
+            title:e_zhoutianzi.holder = { save_temporary_scope_as = cq_stance_king }
+            value = 13
+            add = { value = ai_honor min = -100 max = 100 multiply = 0.12 }
+            add = { value = "opinion(scope:cq_stance_king)" multiply = 0.12 }
+            if = { limit = { scope:cq_stance_king.legitimacy_level >= 4 } add = 10 }
+            else_if = { limit = { scope:cq_stance_king.legitimacy_level >= 2 } add = 5 }
+            else = { subtract = 12 }
+            if = {
+                limit = { OR = { is_close_family_of = scope:cq_stance_king house ?= scope:cq_stance_king.house } }
+                add = 18
+            }
+            if = {
+                limit = { OR = { has_relation_friend = scope:cq_stance_king has_relation_best_friend = scope:cq_stance_king } }
+                add = 15
+            }
+            if = { limit = { is_allied_to = scope:cq_stance_king } add = 10 }
+            if = { limit = { has_trait = loyal } add = 20 }
+            if = { limit = { has_trait = disloyal } subtract = 13 }
+            if = { limit = { has_dread_level_towards = { target = scope:cq_stance_king level >= 1 } } add = 6 }
+        }
+    }
+    min = 0
+    max = 100
+    round = yes
+}
+
+cq_frontier_score = {
+    value = 0
+    if = {
+        limit = { primary_title ?= { has_variable = cq_huayi_recognized } }
+        save_temporary_scope_as = cq_stance_prince
+        value = 12
+        if = {
+            limit = {
+                any_character_war = {
+                    is_civil_war = no
+                    primary_defender ?= scope:cq_stance_prince
+                    primary_attacker ?= { cq_stance_outside_crown = yes }
+                }
+            }
+            add = 50
+        }
+        else_if = { limit = { cq_stance_exposed_border = yes } add = 17 }
+        if = {
+            limit = {
+                OR = {
+                    has_trait = strategist
+                    has_trait = overseer
+                    has_trait = gallant
+                    ai_has_warlike_personality = yes
+                }
+            }
+            add = 11
+        }
+        add = { value = ai_boldness min = -100 max = 100 multiply = 0.10 }
+        if = { limit = { has_trait = brave } add = 9 }
+        if = { limit = { has_trait = craven } subtract = 14 }
+    }
+    min = 0
+    max = 100
+    round = yes
+}
+
+cq_ambition_score = {
+    value = 10
+    add = { value = ai_boldness min = -100 max = 100 multiply = 0.10 }
+    add = { value = ai_greed min = -100 max = 100 multiply = 0.08 }
+    add = { value = current_military_strength min = 0 max = 5250 divide = 250 }
+    if = { limit = { gold >= 100 } add = 8 }
+    else_if = { limit = { gold >= 40 } add = 4 }
+    else_if = { limit = { gold < 0 } subtract = 15 }
+    if = { limit = { has_trait = ambitious } add = 17 }
+    if = { limit = { has_trait = content } subtract = 15 }
+    min = 0
+    max = 100
+    round = yes
+}
+
+cq_neutral_score = {
+    value = 25
+    subtract = { value = ai_boldness min = -100 max = 100 multiply = 0.06 }
+    if = { limit = { has_trait = craven } add = 20 }
+    if = { limit = { OR = { has_trait = content has_trait = calm has_trait = lazy } } add = 10 }
+    if = { limit = { gold < 0 } add = 15 }
+    if = { limit = { is_at_war = yes } add = 12 }
+    min = 0
+    max = 100
+    round = yes
+}

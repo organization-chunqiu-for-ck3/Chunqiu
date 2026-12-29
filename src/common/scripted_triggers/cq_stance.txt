@@ -1,0 +1,51 @@
+﻿cq_can_choose_stance = {
+    game_start_date = 3984.12.1
+    cq_world_country = yes
+    is_adult = yes
+    is_incapable = no
+    is_imprisoned = no
+    NOT = { has_title = title:e_zhoutianzi }
+    cq_world_seat = yes
+    any_character_situation = { situation_type = cq_league }
+}
+
+# The chair, a prince who actually served and the sovereign can commit
+# their prestige. A change of ruler cannot transfer a personal pledge.
+cq_stance_sponsor = {
+    OR = {
+        has_title = title:e_zhoutianzi
+        AND = {
+            cq_can_choose_stance = yes
+            var:cq_stance ?= flag:cq_loyal
+            has_variable = cq_bound
+            NOT = { has_variable = cq_defaulted }
+            OR = { has_variable = cq_served global_var:cq_speaker ?= this }
+            exists = title:e_zhoutianzi.holder
+            cq_stance_royal_hostility = no
+        }
+    }
+}
+
+cq_stance_royal_pact = {
+    OR = { global_var:cq_world_congress ?= 3 global_var:cq_world_congress ?= 4 }
+    global_var:cq_speaker ?= {
+        cq_world_chair_live = yes
+        has_variable = cq_leader
+        OR = {
+            has_title = title:e_zhoutianzi
+            AND = { has_variable = cq_approved has_variable = cq_overlord }
+        }
+    }
+}
+
+cq_stance_may_restore = {
+    game_start_date = 3984.12.1
+    is_ai = no
+    cq_world_king_present = yes
+    cq_stance_royal_pact = yes
+    cq_stance_sponsor = yes
+    global_var:cq_world_authority >= 60
+    global_var:cq_world_authority < 100
+    global_var:cq_world_order >= 60
+    NOT = { has_global_variable = cq_stance_sponsored }
+}

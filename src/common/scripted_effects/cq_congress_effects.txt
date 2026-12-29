@@ -1,0 +1,102 @@
+﻿cq_read_book = {
+    save_scope_as = cq_reader
+    global_var:cq_speaker = { save_scope_as = cq_inviter }
+    set_variable = { name = cq_count_attendee value = 0 days = 2 }
+situation:cq_league ?= { every_situation_participant = { limit = { has_variable = cq_attendee } scope:cq_reader = { change_variable = { name = cq_count_attendee add = 1 } } } }
+set_variable = { name = cq_count_refusal value = 0 days = 2 }
+situation:cq_league ?= { every_situation_participant = { limit = { has_variable = cq_refusal } scope:cq_reader = { change_variable = { name = cq_count_refusal add = 1 } } } }
+set_variable = { name = cq_count_signatory value = 0 days = 2 }
+situation:cq_league ?= { every_situation_participant = { limit = { has_variable = cq_signatory } scope:cq_reader = { change_variable = { name = cq_count_signatory add = 1 } } } }
+set_variable = { name = cq_count_bound value = 0 days = 2 }
+situation:cq_league ?= { every_situation_participant = { limit = { has_variable = cq_bound } scope:cq_reader = { change_variable = { name = cq_count_bound add = 1 } } } }
+set_variable = { name = cq_count_served value = 0 days = 2 }
+situation:cq_league ?= { every_situation_participant = { limit = { has_variable = cq_served } scope:cq_reader = { change_variable = { name = cq_count_served add = 1 } } } }
+set_variable = { name = cq_count_defaulted value = 0 days = 2 }
+situation:cq_league ?= { every_situation_participant = { limit = { has_variable = cq_defaulted } scope:cq_reader = { change_variable = { name = cq_count_defaulted add = 1 } } } }
+set_variable = { name = cq_count_peace_joined value = 0 days = 2 }
+situation:cq_league ?= { every_situation_participant = { limit = { has_variable = cq_peace_joined } scope:cq_reader = { change_variable = { name = cq_count_peace_joined add = 1 } } } }
+    trigger_event = cq_congress.0020
+    debug_log = "CQ_PACT ledger_read"
+}
+cq_clear_league_marks = {
+    if = { limit = { has_variable = cq_attendee } remove_variable = cq_attendee }
+if = { limit = { has_variable = cq_signatory } remove_variable = cq_signatory }
+if = { limit = { has_variable = cq_bound } remove_variable = cq_bound }
+if = { limit = { has_variable = cq_refusal } remove_variable = cq_refusal }
+if = { limit = { has_variable = cq_served } remove_variable = cq_served }
+if = { limit = { has_variable = cq_defaulted } remove_variable = cq_defaulted }
+if = { limit = { has_variable = cq_leader } remove_variable = cq_leader }
+if = { limit = { has_variable = cq_pact_used } remove_variable = cq_pact_used }
+if = { limit = { has_variable = cq_approved } remove_variable = cq_approved }
+if = { limit = { has_variable = cq_overlord } remove_variable = cq_overlord }
+if = { limit = { has_variable = cq_second_call } remove_variable = cq_second_call }
+if = { limit = { has_variable = cq_second_term } remove_variable = cq_second_term }
+if = { limit = { has_variable = cq_breach_counted } remove_variable = cq_breach_counted }
+if = { limit = { has_variable = cq_meeting_site } remove_variable = cq_meeting_site }
+if = { limit = { has_variable = cq_peace_joined } remove_variable = cq_peace_joined }
+if = { limit = { has_variable = cq_invitation_time } remove_variable = cq_invitation_time }
+if = { limit = { has_variable = cq_term_time } remove_variable = cq_term_time }
+    if = { limit = { has_character_modifier = cq_first_lord } remove_character_modifier = cq_first_lord } if = { limit = { has_character_modifier = cq_king_sanction } remove_character_modifier = cq_king_sanction }
+    if = { limit = { any_character_situation = { situation_type = cq_league } } recalculate_participant_group = situation:cq_league }
+}
+cq_close_meeting = {
+    if = {
+        limit = { has_global_variable = cq_speaker }
+        global_var:cq_speaker ?= {
+            set_variable = { name = cq_recent_speaker years = 4 }
+            cq_clear_league_marks = yes
+        }
+        remove_global_variable = cq_speaker
+    }
+    situation:cq_league ?= { every_situation_participant = { limit = { OR = { has_variable = cq_attendee has_variable = cq_signatory has_variable = cq_bound has_variable = cq_refusal has_variable = cq_served has_variable = cq_defaulted has_variable = cq_leader has_variable = cq_pact_used has_variable = cq_approved has_variable = cq_overlord has_variable = cq_second_call has_variable = cq_second_term has_variable = cq_breach_counted has_variable = cq_meeting_site has_variable = cq_peace_joined has_variable = cq_invitation_time has_variable = cq_term_time } } cq_clear_league_marks = yes } }
+    cq_world_step = { STEP = 0 } debug_log = "CQ_PACT phase_unbound"
+    set_global_variable = { name = cq_recess months = 6 }
+    debug_log = "CQ_PACT dissolved"
+}
+cq_send_summons = {
+    if = {
+        limit = { game_start_date = 3984.12.1 cq_world_may_host = yes any_character_situation = { situation_type = cq_league } is_adult = yes global_var:cq_world_congress ?= 0 NOT = { has_global_variable = cq_speaker } NOT = { has_global_variable = cq_recess } gold >= 24 }
+        remove_short_term_gold = 24
+        set_global_variable = { name = cq_speaker value = this }
+        cq_new_assembly = yes
+    }
+}
+cq_new_assembly = {
+    save_scope_as = cq_inviter
+    if = {
+        limit = { has_title = title:e_zhoutianzi }
+        set_global_variable = { name = cq_world_royal_chair value = this }
+    }
+    else = { remove_global_variable = cq_world_royal_chair }
+    if = { limit = { has_variable = cq_pact_used } remove_variable = cq_pact_used }
+    if = {
+        limit = {
+            title:c_jiantu ?= {
+                exists = holder
+                NOT = { any_county_province = { is_occupied = yes } }
+                holder = { NOT = { is_at_war_with = scope:cq_inviter } }
+            }
+        }
+        set_variable = { name = cq_meeting_site value = title:c_jiantu years = 5 }
+        debug_log = "CQ_PACT site_jiantu"
+    }
+    else = {
+        set_variable = { name = cq_meeting_site value = capital_county years = 5 }
+        debug_log = "CQ_PACT site_capital"
+    }
+    set_variable = { name = cq_leader years = 5 } set_variable = { name = cq_attendee years = 5 } set_variable = { name = cq_signatory years = 5 }
+    if = { limit = { any_character_situation = { situation_type = cq_league } } recalculate_participant_group = situation:cq_league }
+    set_variable = { name = cq_invitation_time days = 100 }
+    cq_world_step = { STEP = 1 } debug_log = "CQ_PACT phase_inviting"
+    debug_log = "CQ_PACT summoned"
+    situation:cq_league ?= { every_situation_participant = { limit = { is_alive = yes is_landed = yes is_imprisoned = no NOT = { has_title = title:e_zhoutianzi } NOT = { has_variable = cq_leader } } trigger_event = { id = cq_congress.0001 days = 4 } } }
+    trigger_event = { id = cq_congress.0010 days = 64 }
+}
+cq_break_pledge = {
+    if = { limit = { has_variable = cq_bound } remove_variable = cq_bound }
+    set_variable = { name = cq_defaulted years = 5 }
+    if = { limit = { any_character_situation = { situation_type = cq_league } } recalculate_participant_group = situation:cq_league }
+    add_prestige = -40
+    add_character_modifier = { modifier = cq_discredit months = 16 }
+    cq_world_default = yes debug_log = "CQ_PACT defaulted"
+}

@@ -1,0 +1,49 @@
+﻿cq_convene_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_castle_view.dds" }
+    selection_tooltip = cq_convene_decision_tooltip
+    desc = cq_convene_decision_desc
+    confirm_text = cq_convene_decision_confirm
+    decision_group_type = courtier
+    ai_check_interval = 12
+    is_shown = { game_start_date = 3984.12.1 cq_world_may_host = yes any_character_situation = { situation_type = cq_league } is_adult = yes global_var:cq_world_congress ?= 0 NOT = { has_global_variable = cq_speaker } NOT = { has_global_variable = cq_recess } current_date >= 3985.6.1 }
+    is_valid = {
+        OR = { has_title = title:e_zhoutianzi current_military_strength >= 2300 } prestige >= 100 gold >= 24
+        NOT = { has_variable = cq_recent_speaker }
+    }
+    effect = { cq_send_summons = yes }
+    ai_will_do = {
+        base = 30
+        modifier = { factor = 3 has_title = title:e_zhoutianzi }
+        modifier = { factor = 0 cq_lg_test_lab = yes }
+        modifier = { factor = 2 has_character_modifier = cq_return_honour }
+        modifier = { factor = 0.5 is_at_war = yes }
+        modifier = { factor = 1.4 current_military_strength >= 4500 }
+        modifier = { factor = 1.25 var:cq_stance ?= flag:cq_ambition gold >= 48 is_at_war = no }
+        modifier = { factor = 1.15 var:cq_stance ?= flag:cq_frontier global_var:cq_world_order < 40 }
+        modifier = { factor = 0.75 var:cq_stance ?= flag:cq_neutral }
+        modifier = { factor = 0.75 gold < 36 ai_greed > 0 }
+    }
+}
+cq_break_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_castle_view.dds" }
+    selection_tooltip = cq_break_decision_tooltip
+    desc = cq_break_decision_desc
+    confirm_text = cq_break_decision_confirm
+    decision_group_type = courtier
+    ai_check_interval = 0
+    is_shown = { game_start_date = 3984.12.1 has_variable = cq_bound NOT = { has_variable = cq_leader } any_character_situation = { situation_type = cq_league } }
+    is_valid = { is_imprisoned = no }
+    effect = { cq_break_pledge = yes cq_world_credit = { ADD = -2 } debug_log = "CQ_PACT score_breach" set_variable = { name = cq_breach_counted years = 5 } }
+    ai_will_do = { base = 0 }
+}
+cq_ledger_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_castle_view.dds" }
+    selection_tooltip = cq_ledger_decision_tooltip
+    desc = cq_ledger_decision_desc
+    confirm_text = cq_ledger_decision_confirm
+    decision_group_type = courtier
+    ai_check_interval = 0
+    is_shown = { is_ai = no game_start_date = 3984.12.1 any_character_situation = { situation_type = cq_league } global_var:cq_speaker ?= { has_variable = cq_leader has_variable = cq_meeting_site } }
+    effect = { hidden_effect = { cq_read_book = yes } }
+    ai_will_do = { base = 0 }
+}

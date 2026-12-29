@@ -1,0 +1,20 @@
+﻿cq_world_ledger_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_castle_view.dds" }
+    decision_group_type = courtier
+    desc = cq_world_ledger_decision_desc
+    selection_tooltip = cq_world_ledger_decision_tooltip
+    confirm_text = cq_world_ledger_decision_confirm
+    ai_check_interval = 0
+    is_shown = {
+        is_ai = no
+        game_start_date = 3984.12.1
+        has_global_variable = cq_world_phase
+        OR = {
+            cq_huayi_member = yes
+            liege ?= { cq_huayi_member = yes }
+            employer ?= { cq_huayi_member = yes }
+        }
+    }
+    effect = { hidden_effect = { cq_world_view = yes } }
+    ai_will_do = { base = 0 }
+}

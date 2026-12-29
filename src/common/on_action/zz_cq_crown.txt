@@ -1,0 +1,127 @@
+﻿on_title_gain = { on_actions = { cq_crown_accession } }
+cq_crown_accession = {
+    trigger = { game_start_date = 3984.12.1 scope:title ?= title:e_zhoutianzi }
+    effect = {
+        if = {
+            limit = { OR = { has_variable = cq_attendee has_variable = cq_signatory has_variable = cq_bound has_variable = cq_refusal has_variable = cq_served has_variable = cq_defaulted has_variable = cq_leader has_variable = cq_pact_used has_variable = cq_approved has_variable = cq_overlord has_variable = cq_second_call has_variable = cq_second_term has_variable = cq_breach_counted has_variable = cq_meeting_site has_variable = cq_peace_joined has_variable = cq_invitation_time has_variable = cq_term_time has_variable = cq_peace_pending has_variable = cq_peace_invitation has_variable = cq_peace_vote global_var:cq_speaker ?= this has_character_modifier = cq_first_lord has_character_modifier = cq_king_sanction } }
+            if = { limit = { has_variable = cq_peace_pending } remove_variable = cq_peace_pending }
+if = { limit = { has_variable = cq_peace_invitation } remove_variable = cq_peace_invitation }
+if = { limit = { has_variable = cq_peace_vote } remove_variable = cq_peace_vote }
+            if = {
+                limit = { global_var:cq_speaker ?= this }
+                debug_log = "CQ_PACT speaker_crowned"
+                cq_close_meeting = yes
+            }
+            else = {
+                debug_log = "CQ_PACT signer_crowned"
+                cq_clear_league_marks = yes
+            }
+        }
+        trigger_event = { on_action = cq_zhou_line days = 1 }
+    }
+}
+yearly_global_pulse = { on_actions = { cq_crown_winter } }
+cq_crown_winter = {
+    trigger = { game_start_date = 3984.12.1 }
+    effect = {
+        title:e_zhoutianzi.holder ?= {
+            if = {
+            limit = {
+                NOT = {
+                    global_var:cq_world_royal_chair ?= this
+                    global_var:cq_speaker ?= this
+                    has_variable = cq_leader
+                    global_var:cq_world_congress > 0
+                    NOR = { has_variable = cq_overlord has_character_modifier = cq_first_lord }
+                }
+                OR = { has_variable = cq_attendee has_variable = cq_signatory has_variable = cq_bound has_variable = cq_refusal has_variable = cq_served has_variable = cq_defaulted has_variable = cq_leader has_variable = cq_pact_used has_variable = cq_approved has_variable = cq_overlord has_variable = cq_second_call has_variable = cq_second_term has_variable = cq_breach_counted has_variable = cq_meeting_site has_variable = cq_peace_joined has_variable = cq_invitation_time has_variable = cq_term_time has_variable = cq_peace_pending has_variable = cq_peace_invitation has_variable = cq_peace_vote global_var:cq_speaker ?= this has_character_modifier = cq_first_lord has_character_modifier = cq_king_sanction } }
+            if = { limit = { has_variable = cq_peace_pending } remove_variable = cq_peace_pending }
+if = { limit = { has_variable = cq_peace_invitation } remove_variable = cq_peace_invitation }
+if = { limit = { has_variable = cq_peace_vote } remove_variable = cq_peace_vote }
+            if = {
+                limit = { global_var:cq_speaker ?= this }
+                debug_log = "CQ_PACT speaker_crowned"
+                cq_close_meeting = yes
+            }
+            else = {
+                debug_log = "CQ_PACT signer_crowned"
+                cq_clear_league_marks = yes
+            }
+        }
+            trigger_event = { on_action = cq_zhou_line days = 1 }
+        }
+    }
+}
+on_death = { on_actions = { cq_crown_bereaved cq_crown_last_will } }
+cq_crown_last_will = {
+    trigger = { game_start_date = 3984.12.1 has_title = title:e_zhoutianzi
+        dynasty ?= character:cq_p_z3.dynasty
+        is_male = yes age >= 16
+        NOR = { has_game_rule = no_adoption has_character_flag = cq_adoption_review }
+        NOT = { any_child = { is_alive = yes has_character_modifier = cq_zhou_adopted } }
+        NOT = { primary_heir ?= { dynasty = root.dynasty } } }
+    effect = {
+        if = {
+        limit = { NOT = { has_character_flag = cq_adoption_review } }
+        add_character_flag = { flag = cq_adoption_review days = 3 }
+        create_character = {
+            age = { value = root.age subtract = 16 max = 16 min = 0 }
+            gender = male
+            dynasty_house = root.house
+            culture = root.culture
+            rite = root.rite
+            employer = root
+            save_scope_as = cq_zhou_heir
+        }
+        adopt = scope:cq_zhou_heir
+        scope:cq_zhou_heir = {
+            add_character_modifier = cq_zhou_adopted
+        }
+        debug_log = "CQ_CROWN adoption"
+    }
+    }
+}
+cq_crown_bereaved = {
+    trigger = {
+        game_start_date = 3984.12.1 is_male = yes
+        dynasty ?= character:cq_p_z3.dynasty
+        NOT = { has_title = title:e_zhoutianzi }
+    }
+    effect = {
+        title:e_zhoutianzi.holder ?= {
+            if = {
+                limit = { NOT = { has_character_flag = cq_heir_review_queued } }
+                add_character_flag = { flag = cq_heir_review_queued days = 1 }
+                trigger_event = { on_action = cq_zhou_line days = 1 }
+            }
+        }
+    }
+}
+cq_zhou_line = {
+    trigger = { game_start_date = 3984.12.1 is_alive = yes age >= 32 has_title = title:e_zhoutianzi
+        dynasty ?= character:cq_p_z3.dynasty
+        is_male = yes age >= 16
+        NOR = { has_game_rule = no_adoption has_character_flag = cq_adoption_review }
+        NOT = { any_child = { is_alive = yes has_character_modifier = cq_zhou_adopted } }
+        NOT = { primary_heir ?= { dynasty = root.dynasty } } }
+    effect = {
+        if = {
+        limit = { NOT = { has_character_flag = cq_adoption_review } }
+        add_character_flag = { flag = cq_adoption_review days = 3 }
+        create_character = {
+            age = { value = root.age subtract = 16 max = 16 min = 0 }
+            gender = male
+            dynasty_house = root.house
+            culture = root.culture
+            rite = root.rite
+            employer = root
+            save_scope_as = cq_zhou_heir
+        }
+        adopt = scope:cq_zhou_heir
+        scope:cq_zhou_heir = {
+            add_character_modifier = cq_zhou_adopted
+        }
+        debug_log = "CQ_CROWN adoption"
+    }
+    }
+}

@@ -1,0 +1,2 @@
+﻿cq_huayi_assent_opinion = { opinion = 16 years = 6 decaying = yes stacking = no }
+cq_huayi_witness_opinion = { opinion = 8 years = 4 decaying = yes stacking = no }
