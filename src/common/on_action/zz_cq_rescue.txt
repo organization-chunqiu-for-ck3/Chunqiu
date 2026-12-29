@@ -43,13 +43,13 @@ cq_rescue_consider = {
 # Resolve the exact campaign while scope:war is still alive.
 on_war_won_defender = { on_actions = { cq_rescue_victory } }
 cq_rescue_victory = {
-    trigger = { scope:war ?= { has_variable = cq_rescue_host } }
+    trigger = { scope:war ?= { has_variable = cq_rescue_host NOT = { has_variable = cq_rescue_settled } } }
     effect = { scope:war = { cq_rescue_settle = yes } }
 }
 
 on_war_won_attacker = { on_actions = { cq_rescue_loss } }
 cq_rescue_loss = {
-    trigger = { scope:war ?= { has_variable = cq_rescue_host } }
+    trigger = { scope:war ?= { has_variable = cq_rescue_host NOT = { has_variable = cq_rescue_settled } } }
     effect = {
         scope:war = { set_variable = { name = cq_rescue_settled value = 1 } }
         debug_log = "CQ_RESCUE lost"
@@ -58,7 +58,7 @@ cq_rescue_loss = {
 
 on_war_white_peace = { on_actions = { cq_rescue_peace } }
 cq_rescue_peace = {
-    trigger = { scope:war ?= { has_variable = cq_rescue_host } }
+    trigger = { scope:war ?= { has_variable = cq_rescue_host NOT = { has_variable = cq_rescue_settled } } }
     effect = {
         scope:war = { set_variable = { name = cq_rescue_settled value = 1 } }
         debug_log = "CQ_RESCUE peace"

@@ -1,40 +1,4 @@
-﻿# Independent scripted widgets. No replacement of HUD or republican windows.
-window = {
-    name = "cq_panel_button"
-    parentanchor = bottom|right
-    widgetanchor = bottom|right
-    position = { -760 -3 }
-    size = { 136 42 }
-    layer = hud_layer
-    alwaystransparent = yes
-    visible = "[GetPlayer.IsValid]"
-    button_standard_big = {
-        name = "cq_panel_entry"
-        size = { 136 42 }
-        shortcut = government_hud
-        text = "cq_panel.entry"
-        tooltip = "cq_panel.entry_tt"
-        visible = "[And(And(IsDefaultGUIMode,Not(Or(IsObserver,Or(IsPauseMenuShown,IsGameViewOpen('barbershop'))))),GetScriptedGui('cq_panel_show').IsShown(GuiScope.AddScope('actor',GetPlayer.MakeScope).End))]"
-        down = "[And(Not(IsRightWindowOpen),And(GetVariableSystem.Exists('cq_panel_tab'),GetPlayer.MakeScope.Var('cq_panel_lord').IsSet))]"
-        # Only dismiss ordinary HUD views. Keep the panel hidden while any other right view remains.
-        onclick = "[CloseGameView('my_realm')]"
-        onclick = "[CloseGameView('military')]"
-        onclick = "[CloseGameView('council_window')]"
-        onclick = "[CloseGameView('trade_window')]"
-        onclick = "[CloseGameView('court_window')]"
-        onclick = "[CloseGameView('intrigue_window')]"
-        onclick = "[CloseGameView('factions_window')]"
-        onclick = "[CloseGameView('decisions')]"
-        onclick = "[CloseGameView('activity_list_window')]"
-        onclick = "[CloseGameView('situations')]"
-        onclick = "[CloseGameView('government_administration')]"
-        onclick = "[CloseGameView('government_republic')]"
-        onclick = "[GetScriptedGui('cq_panel_refresh').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-        onclick = "[GetVariableSystem.Clear('cq_panel_case')]"
-        onclick = "[GetVariableSystem.Set('cq_panel_tab','overview')]"
-    }
-}
-
+﻿# The only registered window. The launcher is a government tab in the main HUD.
 window = {
     name = "cq_council"
     parentanchor = top|right
@@ -51,7 +15,11 @@ window = {
         margin_bottom = 84
         visible = "[And(GetPlayer.MakeScope.Var('cq_panel_lord').IsSet,GetScriptedGui('cq_panel_show_current').IsShown(GuiScope.AddScope('actor',GetPlayer.MakeScope).End))]"
         widget = {
+            name = "cq_panel_surface"
             size = { 100% 100% }
+            # Match the outliner. Only the visible panel blocks the map, never the HUD margins.
+            alwaystransparent = no
+            filter_mouse = all
             using = Window_Background
             using = Window_Decoration_Frontend_Flat
             vbox = {
@@ -112,7 +80,17 @@ window = {
                     cq_caption = {
                         position = { 321 7 } size = { 147 36 }
                         text = "cq_panel.crown"
-                        visible = "[Not(GetPlayer.MakeScope.Var('cq_panel_mine').IsSet)]"
+                        visible = "[And(Not(GetPlayer.MakeScope.Var('cq_panel_mine').IsSet),Not(GetScriptedGui('cq_wt_request').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+                    }
+                    button_standard = {
+                        name = "cq_wt_request"
+                        position = { 321 7 } size = { 147 36 }
+                        text = "cq_wt_call_decision"
+                        tooltip = "cq_wt_call_decision_tooltip"
+                        visible = "[GetScriptedGui('cq_wt_request').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                        enabled = "[GetScriptedGui('cq_wt_request').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                        onclick = "[GetScriptedGui('cq_wt_request').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                        onclick = "[GetVariableSystem.Clear('cq_panel_tab')]"
                     }
                     button_standard = {
                         position = { 468 7 } size = { 94 36 }

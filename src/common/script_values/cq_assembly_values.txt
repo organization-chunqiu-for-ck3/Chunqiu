@@ -1,6 +1,23 @@
 ﻿# Dynasty house scope. Expects scope:cq_asm_lord to be set to the realm ruler.
 # Mirrors cq_qing_panel.py weights; NO military strength enters this score.
+# Apply once to the whole house, in the conquering court only. A new head
+# or sovereign does not change the relation between a house and a crown.
 cq_asm_house_weight = {
+    value = cq_conquest_base_weight
+    if = {
+        limit = {
+            game_start_date = 3984.12.1
+            exists = scope:cq_asm_lord.primary_title
+            is_target_in_variable_list = {
+                name = cq_conquest_realms
+                target = scope:cq_asm_lord.primary_title
+            }
+        }
+        multiply = 0.3
+    }
+}
+
+cq_conquest_base_weight = {
     value = 0
     every_house_member = {
         limit = { cq_asm_local_member_trigger = { LORD = scope:cq_asm_lord } }
@@ -122,7 +139,7 @@ cq_decree_nomination_rank = {
         limit = {
             is_target_in_variable_list = { name = patrician_house_support_gained target = scope:cq_asm_lord }
         }
-        add = 0.5
+        add = 0.05
     }
 }
 

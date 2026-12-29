@@ -1,0 +1,20 @@
+﻿cq_wt_call_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds" }
+    desc = cq_wt_call_decision_desc
+    selection_tooltip = cq_wt_call_decision_tooltip
+    confirm_text = cq_wt_call_decision_confirm
+    decision_group_type = courtier
+    ai_check_interval = 0
+    is_shown = {
+        game_start_date = 3984.12.1
+        is_ai = no
+        cq_asm_lord_trigger = yes
+        any_character_war = { cq_wt_available = { LORD = prev } }
+    }
+    is_valid = {
+        custom_tooltip = { text = cq_motion.fee_lord cq_motion_lord_funds = yes }
+        NOT = { primary_title = { has_variable = cq_vote_open } }
+    }
+    effect = { cq_wt_begin = yes }
+    ai_will_do = { base = 0 }
+}

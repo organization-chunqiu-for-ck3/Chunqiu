@@ -514,6 +514,7 @@ cq_war_pair_valid = {
         limit = { scope:cq_rescue_request ?= 1 }
         cq_rescue_ready = yes
     }
+    trigger_else_if = { limit = { scope:cq_wt_call ?= 1 } cq_wt_same_war = yes }
     trigger_else = { cq_war_can_propose = { FOE = scope:cq_war_target } }
 }
 
@@ -1271,6 +1272,7 @@ cq_relief_local = {
     OR = {
         AND = { is_landed = yes liege ?= scope:cq_relief_lord }
         cq_muster_household = yes
+        cq_wt_called_member = yes
     }
     cq_asm_local_active_person_trigger = { LORD = scope:cq_relief_lord }
 }

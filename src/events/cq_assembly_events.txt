@@ -292,11 +292,12 @@ cq_assembly.0003 = {
     trigger = { this ?= scope:cq_asm_lord cq_ballot_current = yes primary_title = { var:cq_vote_phase ?= 3 } }
     desc = {
         triggered_desc = {
-            trigger = { scope:cq_asm_topic ?= flag:expedition NOT = { scope:cq_rescue_request ?= 1 } }
+            trigger = { scope:cq_asm_topic ?= flag:expedition NOR = { scope:cq_rescue_request ?= 1 scope:cq_wt_call ?= 1 } }
             desc = cq_assembly.0003.topic_expedition
         }
         triggered_desc = { trigger = { scope:cq_rescue_request ?= 1 exists = scope:cq_rescue_defender } desc = cq_rescue.issue }
-        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:expedition NOT = { scope:cq_rescue_request ?= 1 } exists = scope:cq_war_target } desc = cq_war.who }
+        triggered_desc = { trigger = { scope:cq_wt_call ?= 1 exists = scope:cq_wt_war } desc = cq_wt.issue }
+        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:expedition NOR = { scope:cq_rescue_request ?= 1 scope:cq_wt_call ?= 1 } exists = scope:cq_war_target } desc = cq_war.who }
         triggered_desc = {
     trigger = { scope:cq_asm_topic ?= flag:command scope:cq_office_role ?= flag:marshal exists = scope:cq_office_person }
     desc = {
@@ -446,7 +447,8 @@ cq_assembly.0003 = {
             cq_office_vote_valid = yes
             cq_prec_pass = yes
         }
-        custom_tooltip = cq_assembly.0003.pass_tt
+        if = { limit = { scope:cq_wt_call ?= 1 } custom_tooltip = cq_wt.pass }
+        else = { custom_tooltip = cq_assembly.0003.pass_tt }
         hidden_effect = {
             if = {
                 limit = { this ?= scope:cq_asm_lord cq_ballot_live = { PHASE = 3 } cq_prec_pass = yes }
@@ -467,6 +469,7 @@ cq_assembly.0003 = {
     option = {
         name = cq_assembly.0003.overrule
         trigger = {
+            NOT = { scope:cq_wt_call ?= 1 }
             cq_war_vote_valid = yes
             cq_land_vote_valid = yes
             cq_office_vote_valid = yes
@@ -554,9 +557,10 @@ cq_assembly.0004 = {
     title = cq_assembly.0004.t
     trigger = { cq_ballot_can_vote = yes }
     desc = {
-        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:expedition NOT = { scope:cq_rescue_request ?= 1 } } desc = cq_assembly.0003.topic_expedition }
+        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:expedition NOR = { scope:cq_rescue_request ?= 1 scope:cq_wt_call ?= 1 } } desc = cq_assembly.0003.topic_expedition }
         triggered_desc = { trigger = { scope:cq_rescue_request ?= 1 exists = scope:cq_rescue_defender } desc = cq_rescue.issue }
-        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:expedition NOT = { scope:cq_rescue_request ?= 1 } exists = scope:cq_war_target } desc = cq_war.who }
+        triggered_desc = { trigger = { scope:cq_wt_call ?= 1 exists = scope:cq_wt_war } desc = cq_wt.issue }
+        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:expedition NOR = { scope:cq_rescue_request ?= 1 scope:cq_wt_call ?= 1 } exists = scope:cq_war_target } desc = cq_war.who }
         triggered_desc = {
     trigger = { scope:cq_asm_topic ?= flag:command scope:cq_office_role ?= flag:marshal exists = scope:cq_office_person }
     desc = {
@@ -734,9 +738,10 @@ cq_assembly.0005 = {
     theme = realm
     title = cq_assembly.0005.t
     desc = {
-        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:expedition NOT = { scope:cq_rescue_request ?= 1 } } desc = cq_assembly.0003.topic_expedition }
+        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:expedition NOR = { scope:cq_rescue_request ?= 1 scope:cq_wt_call ?= 1 } } desc = cq_assembly.0003.topic_expedition }
         triggered_desc = { trigger = { scope:cq_rescue_request ?= 1 exists = scope:cq_rescue_defender } desc = cq_rescue.issue }
-        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:expedition NOT = { scope:cq_rescue_request ?= 1 } exists = scope:cq_war_target } desc = cq_war.who }
+        triggered_desc = { trigger = { scope:cq_wt_call ?= 1 exists = scope:cq_wt_war } desc = cq_wt.issue }
+        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:expedition NOR = { scope:cq_rescue_request ?= 1 scope:cq_wt_call ?= 1 } exists = scope:cq_war_target } desc = cq_war.who }
         triggered_desc = {
     trigger = { scope:cq_asm_topic ?= flag:command scope:cq_office_role ?= flag:marshal exists = scope:cq_office_person }
     desc = {
@@ -936,9 +941,10 @@ cq_assembly.0011 = {
     title = cq_preview.title
     trigger = { is_ai = no this ?= scope:cq_preview_lord }
     desc = {
-        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:expedition NOT = { scope:cq_rescue_request ?= 1 } } desc = cq_assembly.0003.topic_expedition }
+        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:expedition NOR = { scope:cq_rescue_request ?= 1 scope:cq_wt_call ?= 1 } } desc = cq_assembly.0003.topic_expedition }
         triggered_desc = { trigger = { scope:cq_rescue_request ?= 1 exists = scope:cq_rescue_defender } desc = cq_rescue.issue }
-        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:expedition NOT = { scope:cq_rescue_request ?= 1 } exists = scope:cq_war_target } desc = cq_war.who }
+        triggered_desc = { trigger = { scope:cq_wt_call ?= 1 exists = scope:cq_wt_war } desc = cq_wt.issue }
+        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:expedition NOR = { scope:cq_rescue_request ?= 1 scope:cq_wt_call ?= 1 } exists = scope:cq_war_target } desc = cq_war.who }
         triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:command NOR = { exists = scope:cq_war_target exists = scope:recipient } } desc = cq_war.none }
         triggered_desc = {
     trigger = { scope:cq_asm_topic ?= flag:command scope:cq_office_role ?= flag:marshal exists = scope:cq_office_person }

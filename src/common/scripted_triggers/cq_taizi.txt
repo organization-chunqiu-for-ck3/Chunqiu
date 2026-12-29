@@ -25,6 +25,14 @@ cq_tz_free = {
 # Require the line of succession of the actual crown as well. The parent's
 # temporary birth modifier is distinct from its absolute inheritance blocker.
 cq_tz_crown_right = {
+    cq_tz_lineage_right = { KING = $KING$ }
+    # An incumbent priest may still lead every title queue while the engine
+    # refuses designation. Do not displace them or charge for an invalid offer.
+    NOT = { AND = { is_clergy = yes has_council_position = councillor_court_chaplain } }
+}
+
+# A temporary priesthood must not change birth precedence for a younger son.
+cq_tz_lineage_right = {
     is_alive = yes
     NOR = {
         has_trait = disinherited
@@ -105,7 +113,7 @@ cq_tz_departure = {
                 house ?= $KING$.house
                 cq_tz_shu = no
                 is_eunuch_trigger = no
-                cq_tz_crown_right = { KING = $KING$ }
+                cq_tz_lineage_right = { KING = $KING$ }
                 OR = {
                     AND = {
                         cq_tz_di = yes

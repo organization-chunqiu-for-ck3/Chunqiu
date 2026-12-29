@@ -54,7 +54,7 @@ cq_asm_grant_mandate = {
     cq_decree_enacted = yes
     if = {
         limit = { scope:cq_asm_topic ?= flag:expedition }
-        if = { limit = { NOT = { scope:cq_rescue_request ?= 1 } } cq_war_grant = yes }
+        if = { limit = { NOR = { scope:cq_rescue_request ?= 1 scope:cq_wt_call ?= 1 } } cq_war_grant = yes }
     }
     else_if = {
         limit = { scope:cq_asm_topic ?= flag:command cq_office_resolved = yes }
@@ -824,7 +824,7 @@ cq_asm_record_case = {
                 }
                 if = {
                     limit = {
-                        scope:cq_asm_lord ?= { has_variable = cq_war_active }
+                        OR = { scope:cq_wt_call ?= 1 scope:cq_asm_lord ?= { has_variable = cq_war_active } }
                         NOT = { scope:cq_ruling ?= flag:deferred }
                     }
                     set_variable = { name = cq_campaign_record value = flag:existing }
@@ -978,6 +978,7 @@ cq_asm_read_case = {
             }
         }
         var:cq_asm_last_$TOPIC$_lord ?= { save_scope_as = cq_case_lord }
+        var:cq_asm_last_$TOPIC$_recipient ?= { save_scope_as = cq_case_recipient }
         if = { limit = { scope:cq_case_topic ?= flag:command }
             var:cq_prec_command_asker ?= { save_scope_as = cq_case_asker }
             cq_prec_read = { TOPIC = command }
@@ -1723,6 +1724,7 @@ cq_mandate_follow_up = {
             OR = { scope:cq_ruling ?= flag:passed scope:cq_ruling ?= flag:forced }
         }
         if = { limit = { scope:cq_rescue_request ?= 1 } cq_rescue_execute = yes }
+        else_if = { limit = { scope:cq_wt_call ?= 1 } cq_wt_execute = yes }
         else_if = {
             limit = {
                 scope:cq_asm_topic ?= flag:revoke_fief
@@ -2544,7 +2546,7 @@ cq_prec_report = {
         else_if = {
             limit = {
                 scope:cq_asm_topic ?= flag:expedition
-                NOT = { scope:cq_ruling ?= flag:deferred }
+                NOR = { scope:cq_ruling ?= flag:deferred scope:cq_wt_call ?= 1 }
                 var:cq_war_approved ?= scope:cq_war_target
                 var:cq_war_approved_title ?= scope:cq_war_title
             }
@@ -2717,6 +2719,8 @@ cq_muster_dispatch = {
             var:cq_war_active ?= {
                 cq_muster_offensive = yes
                 NOT = { has_variable = cq_muster_case }
+                cq_wt_conquest = no
+                NOT = { var:cq_wt_offense ?= prev.primary_title }
             }
         }
         # Seal the war before any reply can enter another on_action.

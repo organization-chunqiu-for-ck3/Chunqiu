@@ -332,6 +332,7 @@ on_war_started = { on_actions = { cq_relief_small_defense } }
 cq_relief_small_defense = {
     trigger = {
         exists = scope:war
+        scope:defender ?= { any_character_war = { this ?= scope:war cq_wt_special = no } }
         scope:defender ?= {
             cq_asm_lord_trigger = yes
             NOT = {

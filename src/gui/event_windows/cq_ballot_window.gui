@@ -216,7 +216,7 @@ types CQBallotTypes
                 autoresize = no
                 align = left|vcenter
                 default_format = "#high"
-                text = "[Character.MakeScope.Var('cq_ballot_weight').GetValue|0]"
+                text = "[Character.MakeScope.Var('cq_ballot_weight').GetValue|1]"
                 tooltip = "cq_ballot_interest_tt"
             }
         }

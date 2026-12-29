@@ -1,0 +1,141 @@
+﻿# CK3 war scope. A tribute demand is distinct from a territorial subjugation.
+cq_wt_conquest = {
+    OR = {
+        using_cb = tribal_subjugation_cb
+        using_cb = dm_subjugation_cb
+        using_cb = DM_mieguo_cb
+        using_cb = vassalization_cb
+        using_cb = county_conquest_cb
+        using_cb = duchy_conquest_cb
+        using_cb = ducal_conquest_cb
+        using_cb = DM_duchy_conquest_cb
+        using_cb = DM_tuotu_cb
+        using_cb = invasion_war
+        using_cb = clan_invasion_war
+    }
+}
+
+cq_wt_external = {
+    game_start_date = 3984.12.1
+    has_game_rule = cq_assembly_on
+    is_civil_war = no
+    NOT = { using_cb = DM_faith_cb_erwangbingli }
+    primary_defender ?= { save_temporary_scope_as = cq_wt_defender }
+    primary_attacker ?= {
+        is_landed = yes
+        scope:cq_wt_defender ?= { cq_war_country = { LORD = prev } }
+        NOR = {
+            target_is_liege_or_above = scope:cq_wt_defender
+            target_is_vassal_or_below = scope:cq_wt_defender
+        }
+    }
+}
+
+cq_wt_special = {
+    cq_wt_external = yes
+    OR = { using_cb = make_tributary_cb cq_wt_conquest = yes }
+}
+
+# The assembly boundary stops at any subordinate kingdom, even during an
+# emergency. A tributary, a family estate with no troops, an existing
+# participant or a lord fighting this sovereign is never attached here.
+cq_wt_warrior = {
+    is_ruler = yes
+    OR = { is_landed = yes any_held_title = { is_noble_family_title = yes } }
+    is_imprisoned = no
+    is_incapable = no
+    current_military_strength > 0
+    NOT = { is_at_war_with = scope:cq_relief_lord }
+    cq_asm_local_active_person_trigger = { LORD = scope:cq_relief_lord }
+    save_temporary_scope_as = cq_wt_joiner
+    scope:dm_war_call_war ?= {
+        NOT = { is_participant = scope:cq_wt_joiner }
+        NOT = { was_called = scope:cq_wt_joiner }
+    }
+    cq_relief_parallel_conflicts_clear = { WARRIOR = scope:cq_relief_lord JOINER = scope:cq_wt_joiner }
+    cq_relief_hierarchy_clear = { WARRIOR = scope:cq_relief_lord JOINER = scope:cq_wt_joiner }
+}
+
+# Only a living belligerent who actually leads this side can call a ballot.
+# Never let the same side call twice or reuse a pre-war summons.
+cq_wt_available = {
+    cq_wt_external = yes
+    cq_wt_conquest = no
+    OR = {
+        AND = {
+            primary_attacker ?= $LORD$
+            NOT = { has_variable = cq_muster_case }
+            NOT = { var:cq_wt_offense ?= $LORD$.primary_title }
+        }
+        AND = {
+            primary_defender ?= $LORD$
+            NOT = { var:cq_wt_defense ?= $LORD$.primary_title }
+        }
+    }
+    # Do not charge for a vote with no possible recipient. The native
+    # parallel-war checks below need the same war scope used by the letters.
+    save_temporary_scope_as = dm_war_call_war
+    $LORD$ = {
+        save_temporary_scope_as = cq_relief_lord
+        custom_tooltip = {
+            text = cq_wt.can_call
+            any_vassal_or_below = {
+                cq_wt_warrior = yes
+                scope:dm_war_call_war = {
+                    NOT = { is_target_in_variable_list = { name = cq_relief_sent target = scope:cq_wt_joiner } }
+                    trigger_if = {
+                        limit = { primary_attacker ?= scope:cq_relief_lord }
+                        primary_defender = { save_temporary_scope_as = cq_wt_foe }
+                        scope:cq_wt_joiner = { NOT = { has_truce = scope:cq_wt_foe } }
+                    }
+                }
+            }
+        }
+    }
+}
+
+cq_wt_can_open = {
+    cq_asm_lord_trigger = yes
+    cq_motion_lord_funds = yes
+    NOT = { primary_title = { has_variable = cq_vote_open } }
+    any_character_war = { cq_wt_available = { LORD = prev } }
+}
+
+# The saved war itself travels with the vote. Do not fall back to a new
+# conflict against the same opponent after peace, succession or transfer.
+cq_wt_same_war = {
+    this ?= scope:cq_asm_lord
+    primary_title ?= scope:cq_asm_realm
+    cq_asm_lord_trigger = yes
+    any_character_war = {
+        this ?= scope:cq_wt_war
+        cq_wt_available = { LORD = scope:cq_asm_lord }
+        OR = {
+            AND = {
+                scope:cq_wt_side ?= 0
+                primary_attacker ?= scope:cq_asm_lord
+                primary_defender ?= scope:cq_war_target
+            }
+            AND = {
+                scope:cq_wt_side ?= 1
+                primary_defender ?= scope:cq_asm_lord
+                primary_attacker ?= scope:cq_war_target
+            }
+        }
+    }
+    scope:cq_war_target ?= { is_alive = yes primary_title ?= scope:cq_war_title }
+}
+
+# Include indirect military households only on an authorized call on this side.
+cq_wt_called_member = {
+    scope:cq_wt_call ?= 1
+    scope:dm_war_call_war ?= scope:cq_wt_war
+    scope:cq_wt_war ?= {
+        OR = {
+            AND = { primary_attacker ?= scope:cq_relief_lord var:cq_wt_offense ?= scope:cq_relief_realm }
+            AND = { primary_defender ?= scope:cq_relief_lord var:cq_wt_defense ?= scope:cq_relief_realm }
+        }
+    }
+    is_vassal_or_below_of = scope:cq_relief_lord
+    OR = { is_landed = yes any_held_title = { is_noble_family_title = yes } }
+}

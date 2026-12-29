@@ -1,0 +1,148 @@
+﻿# War scope. Recheck participation before adding each eligible lord,
+# since adding a participant can itself run other hooks.
+cq_wt_mobilize = {
+    save_scope_as = dm_war_call_war
+    primary_attacker ?= {
+        if = {
+            limit = { highest_held_title_tier >= tier_kingdom }
+            cq_relief_bind = { DEFENSE = 0 ENEMY = primary_defender }
+            cq_wt_join_side = yes
+        }
+    }
+    primary_defender ?= {
+        if = {
+            limit = { highest_held_title_tier >= tier_kingdom }
+            cq_relief_bind = { DEFENSE = 1 ENEMY = primary_attacker }
+            cq_wt_join_side = yes
+        }
+    }
+}
+
+cq_wt_join_side = {
+    set_local_variable = { name = cq_wt_join_count value = 0 }
+    every_vassal_or_below = {
+        limit = { cq_wt_warrior = yes }
+        save_scope_as = cq_wt_new_member
+        scope:dm_war_call_war = {
+            if = {
+                limit = { NOT = { is_participant = scope:cq_wt_new_member } }
+                hidden_effect = { set_called_to = scope:cq_wt_new_member }
+                if = {
+                    limit = { primary_attacker ?= scope:cq_relief_lord }
+                    add_attacker = scope:cq_wt_new_member
+                }
+                else_if = {
+                    limit = { primary_defender ?= scope:cq_relief_lord }
+                    add_defender = scope:cq_wt_new_member
+                }
+                if = {
+                    limit = { is_participant = scope:cq_wt_new_member }
+                    change_local_variable = { name = cq_wt_join_count add = 1 }
+                }
+            }
+        }
+    }
+    if = {
+        limit = { is_ai = no }
+        save_scope_value_as = { name = cq_wt_count value = local_var:cq_wt_join_count }
+        send_interface_message = { type = event_generic_neutral title = cq_wt.joined right_icon = scope:cq_relief_enemy }
+    }
+}
+
+# Both the decision and the assembly button open the same selector.
+cq_wt_begin = {
+    if = {
+        limit = { cq_wt_can_open = yes }
+        save_scope_as = cq_asm_lord
+        primary_title = { save_scope_as = cq_asm_realm }
+        cq_wt_select_next = yes
+    }
+}
+
+cq_wt_select_next = {
+    # Exhaust the other campaigns once before cycling back. Never repeat
+    # the current war if another selectable one remains.
+    if = {
+        limit = {
+            exists = scope:cq_wt_war
+            NOT = { any_character_war = { cq_wt_available = { LORD = scope:cq_asm_lord } NOT = { is_in_list = cq_wt_seen } } }
+        }
+        every_in_list = { list = cq_wt_seen remove_from_list = cq_wt_seen }
+        scope:cq_wt_war = { add_to_list = cq_wt_seen }
+    }
+    random_character_war = {
+        limit = {
+            cq_wt_available = { LORD = scope:cq_asm_lord }
+            NOT = { is_in_list = cq_wt_seen }
+        }
+        add_to_list = cq_wt_seen
+        save_scope_as = cq_wt_war
+        if = {
+            limit = { primary_attacker ?= scope:cq_asm_lord }
+            save_scope_value_as = { name = cq_wt_side value = 0 }
+            primary_defender = { save_scope_as = cq_war_target }
+        }
+        else = {
+            save_scope_value_as = { name = cq_wt_side value = 1 }
+            primary_attacker = { save_scope_as = cq_war_target }
+        }
+        scope:cq_war_target.primary_title = { save_scope_as = cq_war_title }
+        scope:cq_asm_lord = { trigger_event = cq_wartime.0001 }
+    }
+}
+
+cq_wt_submit = {
+    if = {
+        limit = { cq_wt_can_open = yes cq_wt_same_war = yes }
+        save_scope_value_as = { name = cq_wt_call value = 1 }
+        save_scope_value_as = { name = cq_asm_topic value = flag:expedition }
+        # The standard hidden opening event assigns the ballot ID and
+        # collects the fee. Hovering an option must not preview that ID.
+        trigger_event = cq_assembly.0092
+    }
+}
+
+# Only a passed vote sends letters. No new declaration, general mandate,
+# overseas alliance, second fee or forced participation in a tributary war.
+cq_wt_execute = {
+    if = {
+        limit = {
+            scope:cq_ruling ?= flag:passed
+            cq_wt_same_war = yes
+            primary_title = {
+                var:cq_asm_last_expedition_id ?= scope:cq_vote_id
+                var:cq_asm_last_expedition_lord ?= scope:cq_asm_lord
+                var:cq_asm_last_expedition_target ?= scope:cq_war_target
+                var:cq_asm_last_expedition_title ?= scope:cq_war_title
+                var:cq_asm_last_expedition_ruling ?= flag:passed
+            }
+        }
+        scope:cq_wt_war = { save_scope_as = dm_war_call_war }
+        if = {
+            limit = { scope:cq_wt_side = 0 }
+            scope:cq_wt_war = { set_variable = { name = cq_wt_offense value = scope:cq_asm_realm } }
+            cq_relief_bind = { DEFENSE = 0 ENEMY = primary_defender }
+        }
+        else = {
+            scope:cq_wt_war = { set_variable = { name = cq_wt_defense value = scope:cq_asm_realm } }
+            cq_relief_bind = { DEFENSE = 1 ENEMY = primary_attacker }
+        }
+        set_local_variable = { name = cq_muster_sent value = 0 }
+        every_vassal_or_below = {
+            limit = {
+                cq_relief_eligible = yes
+                scope:dm_war_call_war = {
+                    NOT = { is_target_in_variable_list = { name = cq_relief_sent target = prev } }
+                }
+            }
+            cq_relief_invite = { SUMMONED = 1 }
+            change_local_variable = { name = cq_muster_sent add = 1 }
+        }
+        primary_title = { cq_prec_commit = { TOPIC = expedition } }
+        if = {
+            limit = { is_ai = no }
+            save_scope_value_as = { name = cq_muster_count value = local_var:cq_muster_sent }
+            send_interface_message = { type = event_generic_neutral title = cq_muster.sent right_icon = scope:cq_relief_enemy }
+        }
+    }
+}
