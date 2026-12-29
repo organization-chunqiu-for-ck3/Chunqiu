@@ -2,22 +2,22 @@
   "id": "cq_situations",
   "outputs": {
     "common/character_interactions/00_diarch_interactions.txt": "fe56ece0815cb01cf0db5d1d589f04527e6c5b21afe91391d0b312f9a729721e",
-    "common/character_interactions/Rosa/zz_DM_WHSZ_yan_prison_compatibility.txt": "f6e4a21bcb041b6a608a802c6ed99ea900ae4244144482acabb5e161a7d2d338",
-    "common/character_interactions/cq_huayi_interactions.txt": "daf688a052209b6df28a7be62b2f03e69730258b12e8a70a0156a2d1a31b5627",
-    "common/character_interactions/cq_royal_depose.txt": "1447ff8afb2e7d3c8ea08684ac5dc894091ac7b6db66a75f32d3bf71f8ba6498",
-    "common/decisions/cq_congress_decisions.txt": "bddd28c93e1bea9d3662601c6a27d9e84e39de00d07bbf034ebd60bdbafe55ca",
-    "common/decisions/cq_restore.txt": "b04c03e3724058076dcc05cece2577f8a3e52ec22dadd5d9ae5606268d6eadc4",
-    "common/decisions/cq_stance.txt": "4d52aac3eb11f79e2544a16bb4b53c9b4c40376a3acd8f0498e028ebbff0e429",
-    "common/decisions/cq_world.txt": "703566fed50a5116a73546b70085d886cb47d19d19405be706a79f820a877e82",
+    "common/character_interactions/Rosa/zz_DM_WHSZ_yan_prison_compatibility.txt": "bde024e439dfd67d86ab9408be4c871f8029eb1b90174ece139d731ee4f27b6d",
+    "common/character_interactions/cq_huayi_interactions.txt": "94470c72333aa85d528114fe0e5a53d45731de0451b4060ecfd92d0f067864e8",
+    "common/character_interactions/cq_royal_depose.txt": "ee28fc451dfdc1487b8dadf5fa1ce95f23ed5e1fade8ac397bbd88e6e7c8c539",
+    "common/decisions/cq_congress_decisions.txt": "3dcd66aab00d69c03943fbd2e05b240bf105617380de720da216ce2e2f7768ea",
+    "common/decisions/cq_restore.txt": "855171cb417303f29bd095a4635654ee9ab777e6b8ece85a1f67b16e9b2706e1",
+    "common/decisions/cq_stance.txt": "f144ef98e7b8e2dacc99d8a15c01abe08584c24bc614c0ee9b853b6b844698d5",
+    "common/decisions/cq_world.txt": "8accbd7d4cf42070bcc82881c4616737f29d4cec4da4755558603d8078d5a873",
     "common/modifiers/cq_congress.txt": "f21d10e3b7ec6849a5ca3b2cde2d50f681e20d14b0bc48401fc08e8eae0c2f8c",
     "common/modifiers/zz_cq_crown.txt": "de20959d727ec03a6636242fd287ac4761e86575948cb5b195fe931575e7098a",
-    "common/on_action/cq_huayi_actions.txt": "91cddc74ded077b4ddf2b80afc1d666df8ab0a0acb50fae8d3c4978c66f007d3",
-    "common/on_action/cq_stance.txt": "a8c04760a4b9c4a3fd261c05e4403f26c2c14515f377e4860cfb7d5f8c8c0ad1",
+    "common/on_action/cq_huayi_actions.txt": "18ff5a25530de3263e25d8fe685bd765b40d876056cf5ef30c5e49108958869a",
+    "common/on_action/cq_stance.txt": "43360d32f98ed088f1483f75e7698447b2bb47967807360c9cc8842c1163b01d",
     "common/on_action/zz_cq_congress.txt": "81f4d71073f145299aaad3f60e484204e139c201b678080ac9e48776f807db00",
     "common/on_action/zz_cq_crown.txt": "deb1d33c210bf6863ce533173b78b097d7c100ef7601b6f8bbd28e8f376a0cd7",
     "common/on_action/zz_cq_league_start.txt": "54e9ea08cc7dbf16fb3274124f8cf3d1c4260b17b04989be848e644b5e38e7af",
-    "common/on_action/zz_cq_retirement.txt": "c944df37f319a31d430f7bf66f92d6361527a755911ade42593e7d7733734fb7",
-    "common/on_action/zz_cq_world_signals.txt": "c9449f703f4950fa2a6938ed679b75e63d886e1ec8079841c9dc2a9870458a96",
+    "common/on_action/zz_cq_retirement.txt": "add78f607400c034d477fa0e70541b4a09ae96f447a9ab038a2f75c842792d25",
+    "common/on_action/zz_cq_world_signals.txt": "e998a109f701dc6ba0cd3f821b69bb8b1bf3fe35e2fcdb190bf1f1fb4969c53f",
     "common/opinion_modifiers/cq_huayi_opinions.txt": "28be51e5dce6dbd3404aca9a341df2083c533316811c666f7175586e508dfd11",
     "common/script_values/cq_royal_protection.txt": "7e7203a5ac57e9dbfeca125a88c3c807a28991fab741f979ddd2a3268927c173",
     "common/script_values/cq_stance.txt": "09d2b90f3dc3db4875cdf57c09a37d86d1089039617979defcf644e77d143e53",
@@ -34,16 +34,17 @@
     "common/scripted_triggers/cq_royal_protection.txt": "7723984bc9b840718f07cfefab7b3ef4ab59f4214076d07847feac5b79f53d85",
     "common/scripted_triggers/cq_stance.txt": "4f6965221294e48f830a6d720317549227bafabfd6fb7532f2905e6954c9bc2c",
     "common/scripted_triggers/cq_stance_scores.txt": "ef2cfc35cfe81706ab6e07967fc8ef377acdabf4afbb73dafc173c4db5cf328f",
-    "common/scripted_triggers/cq_world.txt": "adc9c81cd91465276d571973b7954fb10f39efb5e0908a07587321a1086d3c0a",
+    "common/scripted_triggers/cq_world.txt": "3b849d34133161e725a1ecd87338977c76fecb96ba6f0c3ca194de69017fd0a9",
     "common/scripted_triggers/cq_world_signals.txt": "20e2f073c1599dc9a221c3462bb55b4d377b71b11718901ed362a1e58cb2ef36",
     "common/situation/catalysts/cq_league.txt": "c09308ec6774f63a91217bf77354d9c6ea6216f265163da999c9882662bf38c6",
     "common/situation/situations/cq_huayi.txt": "f1270cbaebebfd18eedfa66a3ba170902f25051a483ebe8c404df6a045a77e7f",
     "common/situation/situations/cq_league.txt": "e6d9202d9774a4ca3af85e39a8f65723520df3198c9b64132836e78ccd338fd4",
-    "descriptor.mod": "bf34866302f0c2074bfa024fffb3d86497177813035ec78e99f57494229ea71b",
+    "descriptor.mod": "7646a0e6b3621e52195efe0d02b61041ef304040cdd3113ad905aa28b2fcf83f",
     "events/cq_armistice.txt": "514e73b59aa17536cab8774e15994868b82c5a50d8048108953e7c40ee07b0aa",
     "events/cq_congress_events.txt": "fe0e53dc2a2ae8778769572bd183a2c8d08796e398ab703532d7b42b1acde634",
     "events/cq_world_events.txt": "b9d74705f98a4bb4dbbba6a253572c76c3f26186b12fadcb23fea1465da980da",
     "gui/window_cq_league.gui": "ace543d01c9a33f1d09816fb18449db21e4e697dbffda596fb6435ac366a5e37",
+    "gui/windows/DM_YP_YuTu.gui": "5b9a9cd27173d83ad4f5049566c6dc384a92bdc4d6c3b8502f8200a802e48d50",
     "localization/simp_chinese/cq_armistice_l_simp_chinese.yml": "d9b364cdcbf4eb5f04594f7d3aa20372c86cd5c91bfcdcf129c8d2d46750524d",
     "localization/simp_chinese/cq_congress_l_simp_chinese.yml": "5211204e9fd9752ca399687c3c662d745ae4ade983af0c912f0df00f47100a89",
     "localization/simp_chinese/cq_crown_l_simp_chinese.yml": "6b72f91f2e37662ad2eadadafd9ed193b0f9230a0f4865daa10fc2091abd2096",
@@ -86,19 +87,107 @@
       "from": "parent",
       "sha256": "ab2f941e631a47b95663d626fcd656546e2e4f79c1a3566e8f34750287b6477d",
       "ops": [
+        "# Source: common/character_interactions/00_prison_interactions.txt\n",
         [
-          0,
+          119,
+          3103
+        ],
+        "# Source: common/character_interactions/00_prison_interactions.txt\n",
+        [
+          3222,
+          5464
+        ],
+        "# Source: common/character_interactions/00_prison_interactions.txt\n",
+        [
+          5583,
+          22119
+        ],
+        "# Source: common/character_interactions/00_prison_interactions.txt\n",
+        [
+          22238,
+          48612
+        ],
+        "# Source: common/character_interactions/00_prison_interactions.txt\n",
+        [
+          48731,
+          62998
+        ],
+        "# Source: common/character_interactions/00_prison_interactions.txt\n",
+        [
+          63117,
           92637
         ],
         "\t\t\tscope:recipient = { cq_royal_protected = no }\n",
         [
           92637,
+          118333
+        ],
+        "# Source: common/character_interactions/00_prison_interactions.txt\n",
+        [
+          118452,
+          142799
+        ],
+        "# Source: common/character_interactions/00_prison_interactions.txt\n",
+        [
+          142918,
+          148296
+        ],
+        "# Source: common/character_interactions/00_prison_interactions.txt\n",
+        [
+          148415,
+          152081
+        ],
+        "# Source: common/character_interactions/00_prison_interactions.txt\n",
+        [
+          152200,
+          156600
+        ],
+        "# Source: common/character_interactions/00_prison_interactions.txt\n",
+        [
+          156719,
           160282
         ],
         "\t\t\tscope:recipient = { cq_royal_protected = no }\n",
         [
           160282,
+          174507
+        ],
+        "# Source: common/character_interactions/00_prison_interactions.txt\n",
+        [
+          174626,
           214970
+        ]
+      ],
+      "bom": true,
+      "crlf": false
+    },
+    "gui/windows/DM_YP_YuTu.gui": {
+      "from": "parent",
+      "sha256": "56fd9b080c5b60775eb91e24bc26a61a0fd23f64ab6579a98339489ea2c93080",
+      "ops": [
+        [
+          0,
+          20350
+        ],
+        "            visible = \"[Not(GetGlobalVariable('cq_world_phase').IsSet)]\"\n",
+        [
+          20350,
+          20486
+        ],
+        "\t\t}\n        text_single = {\n            visible = \"[GetGlobalVariable('cq_world_phase').IsSet]\"\n\t\t\tparentanchor = top|hcenter\n\t\t\tposition = { 0 8 }\n\t\t\tusing = Font_Size_Big\n\t\t\tdefault_format = \"#high\"\n\t\t\ttext = \"[GetPlayer.Custom('cq_zhou_title')]\"\n            tooltip = \"cq_zhou_rank_tt\"\n",
+        [
+          20486,
+          22358
+        ],
+        "            visible = \"[Not(GetGlobalVariable('cq_world_phase').IsSet)]\"\n",
+        [
+          22358,
+          22919
+        ],
+        "        widget = {\n            visible = \"[GetGlobalVariable('cq_world_phase').IsSet]\"\n\t\t\tparentanchor = top|hcenter\n\t\t\tblock \"auth_pos\" { position = { 0 356 } }\n\t\t\tsize = { 460 46 }\n\n\t\t\ttext_single = {\n\t\t\t\tparentanchor = top|left\n\t\t\t\ttext = \"cq_zhou_au\"\n\t\t\t\tdefault_format = \"#high\"\n\t\t\t}\n\t\t\ttext_single = {\n\t\t\t\tparentanchor = top|right\n\t\t\t\ttext = \"cq_zhou_val\"\n\t\t\t\tdefault_format = \"#high\"\n\t\t\t}\n\t\t\tprogressbar_standard = {\n\t\t\t\tparentanchor = top|hcenter\n\t\t\t\tposition = { 0 30 }\n\t\t\t\tsize = { 460 22 }\n\t\t\t\tmin = 0\n\t\t\t\tmax = 100\n\t\t\t\tvalue = \"[FixedPointToFloat(GetGlobalVariable('cq_world_authority').GetValue)]\"\n\t\t\t\ttooltip = \"cq_zhou_tt\"\n\t\t\t}\n\t\t}\n",
+        [
+          22919,
+          22924
         ]
       ],
       "bom": true,

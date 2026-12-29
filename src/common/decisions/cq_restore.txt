@@ -8,7 +8,7 @@
     sort_order = 79
     ai_check_interval = 0
     ai_will_do = { base = 0 }
-    is_shown = {
+    is_shown = { game_start_date = 3984.12.1
         is_ai = no
         game_start_date = 3984.12.1
         any_character_situation = { situation_type = cq_league }

@@ -1,4 +1,4 @@
 ﻿cq_stance_entry = {
-    trigger = { is_ai = yes NOT = { has_variable = cq_stance } cq_can_choose_stance = yes }
+    trigger = { game_start_date = 3984.12.1  is_ai = yes NOT = { has_variable = cq_stance } cq_can_choose_stance = yes }
     effect = { cq_stance_consider = yes }
 }

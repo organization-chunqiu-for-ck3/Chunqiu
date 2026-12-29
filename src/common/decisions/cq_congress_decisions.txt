@@ -43,7 +43,7 @@ cq_ledger_decision = {
     confirm_text = cq_ledger_decision_confirm
     decision_group_type = courtier
     ai_check_interval = 0
-    is_shown = { is_ai = no game_start_date = 3984.12.1 any_character_situation = { situation_type = cq_league } global_var:cq_speaker ?= { has_variable = cq_leader has_variable = cq_meeting_site } }
+    is_shown = { game_start_date = 3984.12.1  is_ai = no game_start_date = 3984.12.1 any_character_situation = { situation_type = cq_league } global_var:cq_speaker ?= { has_variable = cq_leader has_variable = cq_meeting_site } }
     effect = { hidden_effect = { cq_read_book = yes } }
     ai_will_do = { base = 0 }
 }

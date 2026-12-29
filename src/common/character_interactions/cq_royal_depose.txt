@@ -11,7 +11,7 @@
         has_title = title:e_zhoutianzi
         has_prisoners = yes
     }
-    is_shown = { scope:actor = { cq_royal_prisoner = yes } }
+    is_shown = { game_start_date = 3984.12.1  scope:actor = { cq_royal_prisoner = yes } }
     is_valid_showing_failures_only = { scope:actor = { cq_royal_verdict = yes } }
     can_send = { scope:actor = { cq_royal_verdict = yes } }
     on_accept = { scope:actor = { cq_royal_depose = yes } }

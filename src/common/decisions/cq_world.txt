@@ -5,7 +5,7 @@
     selection_tooltip = cq_world_ledger_decision_tooltip
     confirm_text = cq_world_ledger_decision_confirm
     ai_check_interval = 0
-    is_shown = {
+    is_shown = { game_start_date = 3984.12.1
         is_ai = no
         game_start_date = 3984.12.1
         has_global_variable = cq_world_phase

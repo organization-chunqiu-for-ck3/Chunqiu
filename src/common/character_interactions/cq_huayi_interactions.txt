@@ -12,7 +12,7 @@ cq_huayi_request_interaction = {
     ai_max_reply_days = 9
     cooldown = { years = 2 }
     is_available = { cq_huayi_candidate = yes }
-    is_shown = {
+    is_shown = { game_start_date = 3984.12.1
         scope:actor = { this != scope:recipient }
         scope:recipient = { cq_huayi_authority = yes }
     }
@@ -122,7 +122,7 @@ cq_huayi_invite_interaction = {
     ai_max_reply_days = 9
     cooldown = { years = 1 }
     is_available = { is_ai = no cq_huayi_authority = yes }
-    is_shown = {
+    is_shown = { game_start_date = 3984.12.1
         scope:recipient = { this != scope:actor cq_huayi_candidate = yes }
     }
     is_valid_showing_failures_only = {

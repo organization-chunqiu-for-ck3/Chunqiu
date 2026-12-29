@@ -3,7 +3,7 @@
 # players see. No artificial acceptance or per-country monthly pulse.
 yearly_playable_pulse = { on_actions = { cq_huayi_audience } }
 cq_huayi_audience = {
-    trigger = {
+    trigger = { game_start_date = 3984.12.1
         current_date >= 3985.12.1
         cq_huayi_authority = yes
         is_imprisoned = no

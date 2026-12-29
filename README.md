@@ -7,6 +7,10 @@
 
 诸夏与非诸夏之间的兼并按方向判断，进入礼崩乐坏后停止兼并扣分。可在 [开局诸夏名册](reference/cq_huayi.psv)、[局势定义](src/common/situation/situations) 和 [事件结算](src/common/scripted_effects/cq_world_signals.txt) 查看配置。
 
+### v1.1 的模块搭配
+
+仅搭配剧本也能使用两项局势，沿用修订后的疆域与五国贡约。若同时启用卿族政治，霸主救援会接入朝议与军书。复国志向、请求接纳和国内征召规则由卿族政治提供。前770年开局不会启用这套前636年的局势交互。
+
 ### 何时能由天子主持会盟
 
 「诸侯争霸」阶段，王室权威至少 70、天下秩序至少 60，且天子还都并能亲政，连续两次年议满足条件后才能转入「政出天子」。[局势切换](src/common/scripted_effects/cq_world.txt)会同步刷新天子的身份。
@@ -35,7 +39,7 @@
 python -B build.py
 ```
 
-构建器读取已安装的 CK3 和工坊母版，校验上游文件，在本地复原 2 项差量，输出共 52 个模块文件。若未找到 Steam 库，可将下例路径换成本机实际目录。
+构建器读取已安装的 CK3 和工坊母版，校验上游文件，在本地复原 3 项差量，输出共 53 个模块文件。若未找到 Steam 库，可将下例路径换成本机实际目录。
 
 ```powershell
 python -B build.py --parent "E:/Steam/steamapps/workshop/content/1158310/3828404105" --game "E:/Steam/steamapps/common/Crusader Kings III/game"
