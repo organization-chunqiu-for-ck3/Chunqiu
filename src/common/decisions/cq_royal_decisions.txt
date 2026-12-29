@@ -1,0 +1,13 @@
+﻿cq_recall_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_castle_view.dds" }
+    selection_tooltip = cq_recall_decision_tooltip
+    desc = cq_recall_decision_desc
+    confirm_text = cq_recall_decision_confirm
+    decision_group_type = courtier
+    ai_check_interval = 6
+    cooldown = { years = 1 }
+    is_shown = { game_start_date = 3984.12.1 has_global_variable = cq_in_exile NOT = { has_global_variable = cq_returned } this = character:cq_p_z3 is_alive = yes has_title = title:e_zhoutianzi has_global_variable = cq_failed }
+    is_valid = { is_imprisoned = no NOT = { has_global_variable = cq_awaiting } custom_tooltip = { text = cq_dispatch_window NOT = { has_variable = cq_royal_mission } } }
+    effect = { trigger_event = cq_royal.0001 }
+    ai_will_do = { base = 70 }
+}

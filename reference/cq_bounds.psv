@@ -1,0 +1,8 @@
+region|keys|reason
+朝鲜|@chaoxian|母版朝鲜分区，在汉地范围外
+扶桑|@fusang|母版扶桑分区，在汉地范围外
+海东补核|k_rixiangguo k_yushanguo k_jiejiao|日向、于山和海上单独的截教地块，母版两组区域未列
+辽东以北|k_donghu k_huiren k_gaoyi k_moren k_qingqiu k_zhoutou k_tuheguo k_yuren k_yilv|以蓟与燕山、令支、孤竹方向为东北边缘，保留这些边地
+北缘|k_danlan k_qusou k_xiuhunzhuhe k_hezongshi k_linhu k_xixiashi|暂以河套南缘、晋北代地、燕山为过渡带，不延伸到更北草原
+西缘|k_zhuyushi k_yushi k_zuoduguo|陇右东部至成都平原以西外围，保留巴蜀、青衣羌和冉駹方向
+西南补核|k_wuximan k_fengzhongman|工坊新版将原山地改成两组县邑，前636年尚无相应封属和持有人，保持本剧本原有边界

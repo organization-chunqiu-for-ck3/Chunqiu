@@ -1,0 +1,6 @@
+﻿cq_local_heir = {
+    categories = { Rosa }
+    default = cq_local_branch
+    cq_local_branch = { }
+    cq_local_original = { }
+}

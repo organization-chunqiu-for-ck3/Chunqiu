@@ -1,0 +1,274 @@
+﻿namespace = cq_east
+
+cq_east.0001 = {
+    type = character_event
+    title = cq_east.0001.t
+    desc = cq_east.0001.desc
+    theme = realm
+    left_portrait = root
+    trigger = { game_start_date = 3984.12.1 has_title = title:k_xingguo cq_east_xing_pending = yes }
+    option = {
+        name = cq_east.0001.xing_pays
+        trigger = { has_title = title:k_xingguo cq_east_xing_pending = yes gold >= 12 }
+        debug_log = "CQ_EAST xing_pays"
+        pay_short_term_gold = { target = title:k_weiguo.holder gold = 12 } title:k_weiguo.holder = { send_interface_toast = { type = event_toast_effect_neutral title = cq_east_msg_paid } }
+        ai_chance = { base = 32 modifier = { factor = 0 OR = { cq_east_test_detour = yes cq_east_test_open = yes cq_east_test_decline = yes } } }
+    }
+    option = {
+        name = cq_east.0001.xing_refuses
+        trigger = { has_title = title:k_xingguo cq_east_xing_pending = yes  }
+        debug_log = "CQ_EAST xing_refuses"
+        title:c_yiyi = { add_county_modifier = { modifier = cq_east_walls months = 18 } } title:k_weiguo.holder = { trigger_event = { id = cq_east.0002 days = 2 } }
+        ai_chance = { base = 68 modifier = { factor = 0 OR = { cq_east_test_settle = yes } } }
+    }
+    option = {
+        name = cq_east_stale
+        trigger = { NOT = { AND = { has_title = title:k_xingguo cq_east_xing_pending = yes } } }
+        debug_log = "CQ_EAST cancel_1"
+    }
+}
+
+cq_east.0002 = {
+    type = character_event
+    title = cq_east.0002.t
+    desc = cq_east.0002.desc
+    theme = realm
+    left_portrait = root
+    trigger = { game_start_date = 3984.12.1 has_title = title:k_weiguo cq_east_xing_pending = yes }
+    option = {
+        name = cq_east.0002.wei_claim
+        trigger = { has_title = title:k_weiguo cq_east_xing_pending = yes gold >= 18 NOT = { has_claim_on = title:c_yiyi } }
+        debug_log = "CQ_EAST wei_claim"
+        remove_short_term_gold = 18 add_unpressed_claim = title:c_yiyi title:k_xingguo.holder = { send_interface_toast = { type = event_toast_effect_neutral title = cq_east_msg_claim } }
+        ai_chance = { base = 60 modifier = { factor = 0 OR = { cq_east_test_open = yes cq_east_test_settle = yes cq_east_test_decline = yes } } }
+    }
+    option = {
+        name = cq_east.0002.wei_recall
+        trigger = { has_title = title:k_weiguo cq_east_xing_pending = yes  }
+        debug_log = "CQ_EAST wei_recall"
+        title:k_xingguo.holder = { send_interface_toast = { type = event_toast_effect_neutral title = cq_east_msg_recall } }
+        ai_chance = { base = 40 modifier = { factor = 0 OR = { cq_east_test_detour = yes cq_east_test_settle = yes } } }
+    }
+    option = {
+        name = cq_east_stale
+        trigger = { NOT = { AND = { has_title = title:k_weiguo cq_east_xing_pending = yes } } }
+        debug_log = "CQ_EAST cancel_2"
+    }
+}
+
+cq_east.0010 = {
+    type = character_event
+    title = cq_east.0010.t
+    desc = cq_east.0010.desc
+    theme = realm
+    left_portrait = root
+    trigger = { game_start_date = 3984.12.1 has_title = title:k_songguo cq_east_blockade = yes }
+    option = {
+        name = cq_east.0010.song_appeal
+        trigger = { has_title = title:k_songguo cq_east_blockade = yes cq_east_can_help = yes }
+        debug_log = "CQ_EAST song_appeal"
+        add_prestige = -15 title:k_jinguo1.holder = { trigger_event = { id = cq_east.0011 days = 2 } }
+        ai_chance = { base = 72 modifier = { factor = 0 OR = { cq_east_test_settle = yes } } }
+    }
+    option = {
+        name = cq_east.0010.song_pays
+        trigger = { has_title = title:k_songguo cq_east_blockade = yes gold >= 26 }
+        debug_log = "CQ_EAST song_pays"
+        pay_short_term_gold = { target = title:k_chuguo1.holder gold = 26 } title:c_shangqiu = { remove_county_modifier = cq_east_siege } title:k_chuguo1.holder = { send_interface_toast = { type = event_toast_effect_neutral title = cq_east_msg_tribute } }
+        ai_chance = { base = 18 modifier = { factor = 0 OR = { cq_east_test_detour = yes cq_east_test_open = yes cq_east_test_decline = yes } } }
+    }
+    option = {
+        name = cq_east.0010.song_holds
+        trigger = { has_title = title:k_songguo cq_east_blockade = yes  }
+        debug_log = "CQ_EAST song_holds"
+        title:k_chuguo1.holder = { send_interface_toast = { type = event_toast_effect_neutral title = cq_east_msg_hold } }
+        ai_chance = { base = 10 modifier = { factor = 0 OR = { cq_east_test_detour = yes cq_east_test_open = yes cq_east_test_settle = yes cq_east_test_decline = yes } } }
+    }
+    option = {
+        name = cq_east_stale
+        trigger = { NOT = { AND = { has_title = title:k_songguo cq_east_blockade = yes } } }
+        debug_log = "CQ_EAST cancel_10"
+    }
+}
+
+cq_east.0011 = {
+    type = character_event
+    title = cq_east.0011.t
+    desc = cq_east.0011.desc
+    theme = realm
+    left_portrait = root
+    trigger = { game_start_date = 3984.12.1 has_title = title:k_jinguo1 cq_east_aid = yes }
+    option = {
+        name = cq_east.0011.jin_asks
+        trigger = { has_title = title:k_jinguo1 cq_east_aid = yes gold >= 4 cq_east_wei_road = yes }
+        debug_log = "CQ_EAST jin_asks"
+        remove_short_term_gold = 4 title:k_weiguo.holder = { trigger_event = { id = cq_east.0012 days = 2 } }
+        ai_chance = { base = 75 modifier = { factor = 0 OR = { cq_east_test_settle = yes cq_east_test_decline = yes } } }
+    }
+    option = {
+        name = cq_east.0011.jin_south
+        trigger = { has_title = title:k_jinguo1 cq_east_aid = yes gold >= 16 }
+        debug_log = "CQ_EAST jin_south"
+        remove_short_term_gold = 16 if = { limit = { cq_east_cao_road = yes } title:k_caoguo.holder = { trigger_event = { id = cq_east.0014 days = 2 } } } else = { title:k_jinguo1.holder = { trigger_event = { id = cq_east.0015 days = 2 } } }
+        ai_chance = { base = 12 modifier = { factor = 0 OR = { cq_east_test_detour = yes cq_east_test_open = yes cq_east_test_settle = yes cq_east_test_decline = yes } } }
+    }
+    option = {
+        name = cq_east.0011.jin_declines
+        trigger = { has_title = title:k_jinguo1 cq_east_aid = yes  }
+        debug_log = "CQ_EAST jin_declines"
+        title:k_songguo.holder = { send_interface_toast = { type = event_toast_effect_neutral title = cq_east_msg_alone } }
+        ai_chance = { base = 18 modifier = { factor = 0 OR = { cq_east_test_detour = yes cq_east_test_open = yes cq_east_test_settle = yes } } }
+    }
+    option = {
+        name = cq_east_stale
+        trigger = { NOT = { AND = { has_title = title:k_jinguo1 cq_east_aid = yes } } }
+        debug_log = "CQ_EAST cancel_11"
+    }
+}
+
+cq_east.0012 = {
+    type = character_event
+    title = cq_east.0012.t
+    desc = cq_east.0012.desc
+    theme = realm
+    left_portrait = root
+    trigger = { game_start_date = 3984.12.1 has_title = title:k_weiguo cq_east_aid = yes cq_east_wei_road = yes }
+    option = {
+        name = cq_east.0012.wei_opens
+        trigger = { has_title = title:k_weiguo cq_east_aid = yes cq_east_wei_road = yes  }
+        debug_log = "CQ_EAST wei_opens"
+        title:c_chuqiu1 = { add_county_modifier = { modifier = cq_east_passage months = 6 } } add_prestige = 20 if = { limit = { cq_east_cao_road = yes } title:k_caoguo.holder = { trigger_event = { id = cq_east.0014 days = 2 } } } else = { title:k_jinguo1.holder = { trigger_event = { id = cq_east.0015 days = 2 } } }
+        ai_chance = { base = 45 modifier = { factor = 0 OR = { cq_east_test_detour = yes cq_east_test_settle = yes cq_east_test_decline = yes } } }
+    }
+    option = {
+        name = cq_east.0012.wei_refuses
+        trigger = { has_title = title:k_weiguo cq_east_aid = yes cq_east_wei_road = yes  }
+        debug_log = "CQ_EAST wei_refuses"
+        title:k_jinguo1.holder = { trigger_event = { id = cq_east.0013 days = 2 } }
+        ai_chance = { base = 55 modifier = { factor = 0 OR = { cq_east_test_open = yes cq_east_test_settle = yes cq_east_test_decline = yes } } }
+    }
+    option = {
+        name = cq_east_stale
+        trigger = { NOT = { AND = { has_title = title:k_weiguo cq_east_aid = yes cq_east_wei_road = yes } } }
+        debug_log = "CQ_EAST cancel_12"
+    }
+}
+
+cq_east.0013 = {
+    type = character_event
+    title = cq_east.0013.t
+    desc = cq_east.0013.desc
+    theme = realm
+    left_portrait = root
+    trigger = { game_start_date = 3984.12.1 has_title = title:k_jinguo1 cq_east_aid = yes }
+    option = {
+        name = cq_east.0013.jin_south
+        trigger = { has_title = title:k_jinguo1 cq_east_aid = yes gold >= 16 }
+        debug_log = "CQ_EAST jin_south"
+        remove_short_term_gold = 16 if = { limit = { cq_east_cao_road = yes } title:k_caoguo.holder = { trigger_event = { id = cq_east.0014 days = 2 } } } else = { title:k_jinguo1.holder = { trigger_event = { id = cq_east.0015 days = 2 } } }
+        ai_chance = { base = 50 modifier = { factor = 0 OR = { cq_east_test_open = yes cq_east_test_settle = yes cq_east_test_decline = yes } } }
+    }
+    option = {
+        name = cq_east.0013.jin_declines
+        trigger = { has_title = title:k_jinguo1 cq_east_aid = yes  }
+        debug_log = "CQ_EAST jin_declines"
+        title:k_songguo.holder = { send_interface_toast = { type = event_toast_effect_neutral title = cq_east_msg_alone } }
+        ai_chance = { base = 18 modifier = { factor = 0 OR = { cq_east_test_detour = yes cq_east_test_open = yes cq_east_test_settle = yes } } }
+    }
+    option = {
+        name = cq_east_stale
+        trigger = { NOT = { AND = { has_title = title:k_jinguo1 cq_east_aid = yes } } }
+        debug_log = "CQ_EAST cancel_13"
+    }
+}
+
+cq_east.0014 = {
+    type = character_event
+    title = cq_east.0014.t
+    desc = cq_east.0014.desc
+    theme = realm
+    left_portrait = root
+    trigger = { game_start_date = 3984.12.1 has_title = title:k_caoguo cq_east_aid = yes cq_east_cao_road = yes }
+    option = {
+        name = cq_east.0014.cao_lends
+        trigger = { has_title = title:k_caoguo cq_east_aid = yes cq_east_cao_road = yes  }
+        debug_log = "CQ_EAST cao_lends"
+        title:c_tao3 = { add_county_modifier = { modifier = cq_east_carts months = 6 } } add_prestige = 20 title:k_jinguo1.holder = { trigger_event = { id = cq_east.0015 days = 2 } }
+        ai_chance = { base = 45 modifier = { factor = 0 OR = { cq_east_test_detour = yes cq_east_test_settle = yes cq_east_test_decline = yes } } }
+    }
+    option = {
+        name = cq_east.0014.cao_refuses
+        trigger = { has_title = title:k_caoguo cq_east_aid = yes cq_east_cao_road = yes  }
+        debug_log = "CQ_EAST cao_refuses"
+        title:k_jinguo1.holder = { trigger_event = { id = cq_east.0015 days = 2 } }
+        ai_chance = { base = 55 modifier = { factor = 0 OR = { cq_east_test_open = yes cq_east_test_settle = yes cq_east_test_decline = yes } } }
+    }
+    option = {
+        name = cq_east_stale
+        trigger = { NOT = { AND = { has_title = title:k_caoguo cq_east_aid = yes cq_east_cao_road = yes } } }
+        debug_log = "CQ_EAST cancel_14"
+    }
+}
+
+cq_east.0015 = {
+    type = character_event
+    title = cq_east.0015.t
+    desc = cq_east.0015.desc
+    theme = realm
+    left_portrait = root
+    trigger = { game_start_date = 3984.12.1 has_title = title:k_jinguo1 cq_east_aid = yes }
+    option = {
+        name = cq_east.0015.jin_delivers
+        trigger = { has_title = title:k_jinguo1 cq_east_aid = yes gold >= 12 cq_east_has_carts = yes }
+        debug_log = "CQ_EAST jin_delivers"
+        pay_short_term_gold = { target = title:k_songguo.holder gold = 12 } add_prestige = 40 title:c_shangqiu = { remove_county_modifier = cq_east_siege } title:c_shangqiu = { add_county_modifier = { modifier = cq_east_relief months = 6 } } title:k_songguo.holder = { send_interface_toast = { type = event_toast_effect_neutral title = cq_east_msg_rescue } } title:k_chuguo1.holder = { trigger_event = { id = cq_east.0016 days = 2 } }
+        ai_chance = { base = 90 modifier = { factor = 0 OR = { cq_east_test_detour = yes cq_east_test_settle = yes cq_east_test_decline = yes } } }
+    }
+    option = {
+        name = cq_east.0015.jin_detours
+        trigger = { has_title = title:k_jinguo1 cq_east_aid = yes gold >= 26 cq_east_has_carts = no }
+        debug_log = "CQ_EAST jin_detours"
+        remove_short_term_gold = 14 pay_short_term_gold = { target = title:k_songguo.holder gold = 12 } add_prestige = 40 title:c_shangqiu = { remove_county_modifier = cq_east_siege } title:c_shangqiu = { add_county_modifier = { modifier = cq_east_relief months = 6 } } title:k_songguo.holder = { send_interface_toast = { type = event_toast_effect_neutral title = cq_east_msg_rescue } } title:k_chuguo1.holder = { trigger_event = { id = cq_east.0016 days = 2 } }
+        ai_chance = { base = 65 modifier = { factor = 0 OR = { cq_east_test_open = yes cq_east_test_settle = yes cq_east_test_decline = yes } } }
+    }
+    option = {
+        name = cq_east.0015.jin_declines
+        trigger = { has_title = title:k_jinguo1 cq_east_aid = yes  }
+        debug_log = "CQ_EAST jin_declines"
+        title:k_songguo.holder = { send_interface_toast = { type = event_toast_effect_neutral title = cq_east_msg_alone } }
+        ai_chance = { base = 18 modifier = { factor = 0 OR = { cq_east_test_detour = yes cq_east_test_open = yes cq_east_test_settle = yes } } }
+    }
+    option = {
+        name = cq_east_stale
+        trigger = { NOT = { AND = { has_title = title:k_jinguo1 cq_east_aid = yes } } }
+        debug_log = "CQ_EAST cancel_15"
+    }
+}
+
+cq_east.0016 = {
+    type = character_event
+    title = cq_east.0016.t
+    desc = cq_east.0016.desc
+    theme = realm
+    left_portrait = root
+    trigger = { game_start_date = 3984.12.1 has_title = title:k_chuguo1 cq_east_song_pair = yes title:c_shangqiu = { has_county_modifier = cq_east_relief } }
+    option = {
+        name = cq_east.0016.chu_stays
+        trigger = { has_title = title:k_chuguo1 cq_east_song_pair = yes title:c_shangqiu = { has_county_modifier = cq_east_relief } gold >= 12 }
+        debug_log = "CQ_EAST chu_stays"
+        remove_short_term_gold = 12 title:k_songguo.holder = { send_interface_toast = { type = event_toast_effect_neutral title = cq_east_msg_stays } } title:k_jinguo1.holder = { send_interface_toast = { type = event_toast_effect_neutral title = cq_east_msg_stays } }
+        ai_chance = { base = 50 modifier = { factor = 0 OR = { cq_east_test_open = yes cq_east_test_settle = yes cq_east_test_decline = yes } } }
+    }
+    option = {
+        name = cq_east.0016.chu_withdraws
+        trigger = { has_title = title:k_chuguo1 cq_east_song_pair = yes title:c_shangqiu = { has_county_modifier = cq_east_relief }  }
+        debug_log = "CQ_EAST chu_withdraws"
+        title:c_shangqiu = { remove_county_modifier = cq_east_relief } title:k_songguo.holder = { send_interface_toast = { type = event_toast_effect_neutral title = cq_east_msg_ends } } title:k_jinguo1.holder = { send_interface_toast = { type = event_toast_effect_neutral title = cq_east_msg_ends } }
+        ai_chance = { base = 50 modifier = { factor = 0 OR = { cq_east_test_detour = yes cq_east_test_settle = yes cq_east_test_decline = yes } } }
+    }
+    option = {
+        name = cq_east_stale
+        trigger = { NOT = { AND = { has_title = title:k_chuguo1 cq_east_song_pair = yes title:c_shangqiu = { has_county_modifier = cq_east_relief } } } }
+        debug_log = "CQ_EAST cancel_16"
+    }
+}

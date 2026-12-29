@@ -1,0 +1,45 @@
+﻿cq_grant_open = {
+    game_start_date = 3984.12.1
+    has_global_variable = cq_returned
+    NOT = { has_global_variable = cq_grant_finished }
+}
+
+cq_grant_ready = {
+    cq_grant_open = yes
+    has_global_variable = cq_grant_pending
+    exists = scope:cq_grant_king
+    exists = scope:cq_grant_savior
+    exists = scope:cq_grant_crown
+    scope:cq_grant_king ?= {
+        is_alive = yes
+        is_landed = yes
+        is_imprisoned = no
+        has_title = title:e_zhoutianzi
+        exists = capital_county
+        exists = var:cq_rescuer
+        var:cq_rescuer ?= scope:cq_grant_savior
+    }
+    scope:cq_grant_savior ?= {
+        is_alive = yes
+        is_landed = yes
+        is_imprisoned = no
+        exists = capital_county
+        exists = capital_barony
+        is_vassal_of = scope:cq_grant_king
+        NOT = { is_at_war_with = scope:cq_grant_king }
+        has_title = scope:cq_grant_crown
+    }
+}
+
+cq_grant_available = {
+    tier = tier_county
+    is_noble_family_title = no
+    is_landless_type_title = no
+    exists = holder
+    holder ?= scope:cq_grant_king
+    NOT = { this = scope:cq_grant_king.capital_county }
+    NOT = { any_county_province = { is_occupied = yes } }
+}
+
+cq_grant_core = { OR = { title:c_wen = { exists = scope:cq_grant_offer_c_wen cq_grant_available = yes } title:c_cuanmao = { exists = scope:cq_grant_offer_c_cuanmao cq_grant_available = yes } } }
+cq_grant_disputed = { OR = { title:c_yangfang = { exists = scope:cq_grant_offer_c_yangfang cq_grant_available = yes } title:c_yuan2 = { exists = scope:cq_grant_offer_c_yuan2 cq_grant_available = yes } } }

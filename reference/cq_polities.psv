@@ -1,0 +1,34 @@
+state|title|capital|site|ruler|refs|note
+周|e_zhoutianzi|c_wangcheng|wang|z3|S04 S14 LX.24 LX.25 M01|改都候选。母版此天子头衔默认镐，东周以洛邑王城793为都，成周786同县。襄王出居郑地氾，王子带据温，另查两处实际控制
+晋|k_jinguo1|c_jiang|jiang|j8|S39 LX.24 G1 G2 LC.6|候选。母版县名翼，暂定位故绛方向。曲沃为宗邑，前585年迁新田尚早，河内四邑未赐
+秦|k_qinguo1|c_guo|yong|p4|S05 S14 M03 G1|改都候选。母版原都秦，雍888为小虢分区虢县第二据点，首据点虢881。须核县治、持有与迁都，排除河内雍1096
+郑|k_zhengguo|c_xinzheng|xinzheng|n6|S42 LX.24 M02 G1|沿用新郑，区别关中郑。王出居地氾及滑国另列，不随郑都改置
+楚|k_chuguo1|c_yan6|ying_a|r3|S40 M10 M07 G3|候选。母版原都乔多。借罗地鄢邑标宜城方向，江陵c_jiangling对应另一说ying_b，二者互斥。郢都未定，不移用战国城址
+鲁|k_luguo|c_qufu|qufu|l11|S33 S14 M04 G1|沿用曲阜。费邑另核季氏食邑，勿与费滑相混
+齐|k_qiguo|c_linzi|linzi|q13|S32 S14 M05 LX.18|沿用临淄。k_qiguo1为杞
+宋|k_songguo|c_shangqiu|song|s4|S38 S14 G1 M09|以商丘标宋都，宋成公承宋襄公之后
+卫|k_weiguo|c_chuqiu1|chuqiu|v4|S37 LM.2 LX.2 LX.31 G1|改都。母版默认沬含朝歌，前636年都楚丘683，前629年方迁帝丘。排除曹县方向楚丘547及魏国k_weiguo1
+陈|k_chenguo|c_wanqiu|chen|c3|S36 S14 G1|沿用宛丘。与楚交涉另核
+蔡|k_caiguo|c_shangcai|cai|a3|S35 S14 G1|沿用上蔡，新蔡及下蔡为后期都地
+曹|k_caoguo|c_tao3|taoqiu|o2|S35 S14 G1|沿用陶丘，城濮战场另列
+燕|k_yanguo1|c_ji11|ji|y2|S34 S14 G2|候选。北燕母版作郾，默认c_yan11。蓟1250在蓟国分区，须核改都与归属。区分南燕k_nanyanguo及鄢k_yanguo
+邢|k_xingguo|c_yiyi|yiyi_b||LX.1 LX.25 G1 M22|候选。迁夷仪后前636年仍存，前635年卫灭邢。母版邢县c_xing4为旧都，夷仪82仅供聊城说，另一邢台说yiyi未落点
+滑|k_huaguo1|c_houshi|hua||LX.24 G1 G2|费滑见于周郑争端，取母版滑区费775，区别鲁费384。不可仅凭郑军进攻并入郑
+许|k_xuguo1|c_xu3|xu||G1 LC.15|沿用许，迁叶在后。与淮泗徐国k_xuguo分列
+莒|k_juguo|c_ju|ju||G1 LX.28|莒国同名邑，排除铎辰氏分区同名点
+邾|k_zhuguo3|c_zhu2|zhu||G1 LW.13|取邾，未迁绎，区别郳与匡区同名点
+小邾|k_niguo|c_ni|xiaozhu||G1|母版国名郳，单列核对，不合并于邾
+滕|k_tenguo|c_ten|teng||G1|母版滕区本邑，区别其他地区同名邑
+薛|k_xueguo|c_xue|xue||G1|取薛地本邑，排除郭地同名点
+杞|k_qiguo1|c_yuanling|yuanling||LX.14 G1|候选。缘陵141在母版州地，城缘陵与迁都、实际控制须分别考订，原都键c_qi
+顿|k_dunguo1|c_dun|dun||LX.23 LX.25 G1|候选。顿邑可定位，楚筑城与纳顿子分属前后事，在国者及控制关系待核
+随|k_suiguo1|c_sui2|sui||S40 G1 M21|以随地本邑作参照，曾随异称另考，不再设同地曾国
+江|k_jiangguo1|c_jiang1|jiang_huai||G1 LX.5 LW.4|淮水附近江国，前636年尚存。区别晋地翼c_jiang
+徐|k_xuguo|c_xu|xu_huai||G1 LX.3|候选。用徐地本邑表示淮泗区域，具体都址未定
+吴|k_wuguo|c_gouwu|wu||S31 S14|区域参照。母版默认句吴2094，研究点仅指太湖流域，未核定前636年都址，不提早设置阖闾城
+南燕|k_nanyanguo|c_yan3|nanyan||G1|区域参照。母版国名燕，郾665近廪延，存续及都城待核，区别北燕
+虞|k_yuguo1|c_yu5|yu||LX.5 G1|已亡。前655年为晋所灭。仅登记旧邑，不授独立君位
+虢|k_xiguoguo|c_shangyang|guo||LX.2 LX.5 G1|已亡。前655年晋灭西虢。以上阳代表陕地虢，下阳另核。东虢k_dongguoguo和小虢k_xiaoguoguo不得误配
+梁|k_liangguo|c_shaoliang|liang||S14 S39 LX.19 G1|已亡。前641年亡于秦。少梁为旧邑，谱中梁伯不作在位君
+黄|k_huangguo1|c_huang6|huang||LX.12 G1|已亡。前648年楚灭黄。取潢川方向，排除晋地k_huangguo
+息|k_xiguo|c_xi3|xi_chu||LZ.14 LX.25 G1|已亡。息邑已入楚，母版旧国头衔仅供地理对照

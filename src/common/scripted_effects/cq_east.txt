@@ -1,0 +1,21 @@
+﻿cq_east_begin_xing = {
+    if = {
+        limit = { cq_east_xing_ready = yes }
+        title:k_weiguo = { set_variable = cq_east_xing_sent }
+        remove_short_term_gold = 6
+        
+        debug_log = "CQ_EAST xing_sent"
+        title:k_xingguo.holder = { trigger_event = { id = cq_east.0001 days = 2 } }
+    }
+}
+
+cq_east_begin_song = {
+    if = {
+        limit = { cq_east_song_ready = yes }
+        title:k_chuguo1 = { set_variable = cq_east_song_sent }
+        remove_short_term_gold = 24
+        title:c_shangqiu = { add_county_modifier = { modifier = cq_east_siege months = 12 } }
+        debug_log = "CQ_EAST song_sent"
+        title:k_songguo.holder = { trigger_event = { id = cq_east.0010 days = 2 } }
+    }
+}

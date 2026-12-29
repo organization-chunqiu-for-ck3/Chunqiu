@@ -1,0 +1,4 @@
+﻿cq_house_jin_zhao = {
+    name = "dynn_baijia1"
+    dynasty = xin571
+}

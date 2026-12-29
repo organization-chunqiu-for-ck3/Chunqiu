@@ -1,0 +1,41 @@
+﻿on_game_start_after_lobby = { on_actions = { cq_opening_royal } }
+cq_opening_royal = {
+    trigger = { game_start_date = 3984.12.1 current_date = 3984.12.1 NOT = { has_global_variable = cq_returned } }
+    effect = {
+        character:cq_p_z3 = {
+            if = {
+                limit = { has_title = title:e_zhoutianzi character:cq_p_z4 ?= { is_alive = yes has_title = title:c_wen } }
+                set_global_variable = cq_in_exile
+                add_character_modifier = { modifier = cq_exile }
+                set_variable = { name = cq_refuge_site value = province:1612 }
+                if = {
+                    limit = {
+                        should_in_default_location_trigger = yes
+                        title:c_fan5.holder ?= title:k_zhengguo.holder
+                    }
+                    set_location = { location = province:1612 stick_to_location = yes }
+                }
+                if = { limit = { location = province:1612 } debug_log = "CQ_PLOT refuge_fan" }
+                else = { debug_log = "CQ_PLOT refuge_record_only" }
+                title:k_zhengguo.holder ?= { trigger_event = { id = cq_royal.0002 days = 2 } }
+                trigger_event = { id = cq_royal.0001 days = 4 }
+            }
+        }
+    }
+}
+on_death = { on_actions = { cq_watch_king } }
+cq_watch_king = {
+    trigger = { game_start_date = 3984.12.1 has_global_variable = cq_in_exile NOT = { has_global_variable = cq_returned } this = character:cq_p_z3 }
+    effect = { if = { limit = { has_global_variable = cq_in_exile } remove_global_variable = cq_in_exile } if = { limit = { has_global_variable = cq_awaiting } remove_global_variable = cq_awaiting } if = { limit = { has_global_variable = cq_negotiating } remove_global_variable = cq_negotiating } debug_log = "CQ_PLOT king_died" }
+}
+yearly_global_pulse = { on_actions = { cq_king_status } }
+cq_king_status = {
+    trigger = { game_start_date = 3984.12.1 has_global_variable = cq_in_exile NOT = { has_global_variable = cq_returned } }
+    effect = {
+        if = {
+            limit = { NOT = { title:e_zhoutianzi.holder ?= character:cq_p_z3 } }
+            character:cq_p_z3 ?= { if = { limit = { is_alive = yes } cq_end_refuge = yes } }
+            if = { limit = { has_global_variable = cq_in_exile } remove_global_variable = cq_in_exile } if = { limit = { has_global_variable = cq_awaiting } remove_global_variable = cq_awaiting } if = { limit = { has_global_variable = cq_negotiating } remove_global_variable = cq_negotiating } debug_log = "CQ_PLOT king_deposed"
+        }
+    }
+}

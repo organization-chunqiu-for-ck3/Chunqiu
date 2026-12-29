@@ -1,0 +1,15 @@
+mode|province|county|anchor|key|name|tech|bce|gold|days|benefits|desc|refs|note
+town|793|c_wangcheng|castle_garrison_1|cq_wang_gate_1|东门重垣|innovation_battlements||45|240|garrison_size=0.08 hostile_raid_time=0.05|王城东门尝遭兵火。增筑门垣，留戍卒守钥，警至则闭门拒敌。|LX.11 M01|东门被焚见传，重垣为可选修防方案。已有周王宫，保留王城与成周的区别
+town|1034|c_jiang|castle_court_1|cq_jiang_granary_1|绛邑转廪|innovation_manorialism||40|210|monthly_civic_tax=0.06 supply_limit=250|秦人尝自雍输粟至绛。于邑中设廪，分储四方来粟，按籍给食。|LX.13 G2 LC.6|取泛舟输粟为背景，绛暂借翼城落点。未认定仓址，不提前迁新田
+town|635|c_xinzheng|castle_citadel_1|cq_zheng_market_1|行商之市|innovation_craft_ordinances||50|270|monthly_artisan_tax=0.10 monthly_control_change_when_below_baseline_add=0.03|郑地商贾往来于周、郑之间。城中设肆，工匠得以陈货，过客可备车马之需。|M02 LX.33 S42|以稍后弦高事旁证商旅。市肆属玩法推拟，未沿用韩都分期
+town|1022|c_tong2|castle_training_grounds_1|cq_tong_stables_1|乘车之厩|innovation_caballeros||35|180|stationed_maa_toughness_mult=0.04 supply_limit=100|校场旁置厩，平日储刍、养马、检校车具，征发时供邑中甲士使用。|LX.27 LX.28|取栾枝所部车战为题，桐为开局代理采邑。厩属城邑，随地易手，不替栾氏预建铜矿
+defer|848|c_hu1|built|taolin_01|桃林塞||614||||桃林地险，筑塞设戍，可扼东西往来之道。|LW.13|以晋命詹嘉守桃林之塞的年份作开放门槛，未据此断定始筑之年
+defer|650|c_jiantu|slot|jiantu_01|践土会盟台||632||||诸侯有会，须择地备礼，筑坛为盟。|LX.28|仅开放建筑，保留母版井田与礼制要求，绝不自动结盟
+defer|351|c_jinyang|slot|jinyang_01|晋阳城||497||||晋北可筑坚城，聚兵储粮，倚汾水为守。|LT.13 S43|以赵鞅入晋阳之年作门槛，未据此断定始建年
+defer|2598|c_beitang|slot|hongzhisai_01|鸿之塞||475||||山道险狭，筑塞可扼南北往来。|母版建筑说明|母版称战国置，统一采用战国初期的玩法门槛
+defer|1288|c_qieju|slot|zijin_01|紫荆关||475||||于太行山隘设关，察行旅，备外兵。|母版建筑说明|母版称战国始建，确年待考
+defer|1302|c_loufan|slot|loufan_01|楼烦关||300||||北地山口设关，驻卒以防边患。|S43 母版建筑说明|母版系于赵武灵王，约取前300年，确年待考
+defer|645|c_daliang|slot|daliang_01|大梁城||360||||城居原野，车舟四通。若营为国都，须广筑城郭，收聚商贾。|S44|魏徙治大梁在战国，暂取前360年作近似值
+defer|900|c_xianyang|slot|xianyanggong_01|咸阳城||350||||渭水之北可筑冀阙，建宫室，通秦地诸道。|S05|按秦孝公十二年筑冀阙为门槛
+defer|546|c_wuyang2|slot|wuyangcheng_01|武阳城||311||||倚山临水，可为燕地南部重镇。|母版建筑说明|按母版燕下都说明的年代，建城分期待考
+defer|361|c_lingshou|slot|lingshoucheng_01|灵寿城||380||||城依太行东麓，可为中山之固。|S43 母版建筑说明|母版系于中山后期，前380年仅作近似值，确年待考

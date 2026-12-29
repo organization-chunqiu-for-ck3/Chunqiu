@@ -1,0 +1,354 @@
+﻿namespace = cq_royal
+
+cq_royal.0002 = {
+    type = character_event
+    title = cq_royal.0002.t
+    desc = cq_royal.0002.desc
+    theme = realm
+    left_portrait = root
+    trigger = { game_start_date = 3984.12.1 has_title = title:k_zhengguo has_global_variable = cq_in_exile }
+    
+    option = {
+        name = cq_royal.0002.a
+        trigger = { gold >= 12 has_title = title:c_fan5 }
+        remove_short_term_gold = 12 add_character_modifier = { modifier = cq_harbour years = 2 } set_global_variable = cq_provisions debug_log = "CQ_PLOT zheng_supply"
+        ai_chance = { base = 70 modifier = { factor = 0 OR = { cq_case_is_blocked = yes } }
+            modifier = { factor = 1.3 cq_link_loyal = yes }
+            modifier = { factor = 0.8 ai_honor < -25 }
+            modifier = { factor = 0.75 is_at_war = yes }
+        }
+    }
+    option = {
+        name = cq_royal.0002.b
+        
+        add_prestige = -20 debug_log = "CQ_PLOT zheng_neutral"
+        ai_chance = { base = 30 modifier = { factor = 0 OR = { cq_case_is_jin = yes cq_case_is_qin = yes cq_case_is_none = yes cq_case_is_joint = yes } }  }
+    }
+}
+
+cq_royal.0001 = {
+    type = character_event
+    title = cq_royal.0001.t
+    desc = cq_royal.0001.desc
+    theme = realm
+    left_portrait = root
+    trigger = { game_start_date = 3984.12.1 this = character:cq_p_z3 is_alive = yes has_title = title:e_zhoutianzi game_start_date = 3984.12.1 has_global_variable = cq_in_exile NOT = { has_global_variable = cq_returned } NOT = { has_global_variable = cq_awaiting } }
+    immediate = { if = { limit = { has_global_variable = cq_failed } remove_global_variable = cq_failed } if = { limit = { has_global_variable = cq_negotiating } remove_global_variable = cq_negotiating } if = { limit = { has_global_variable = cq_wen_yields } remove_global_variable = cq_wen_yields } if = { limit = { has_global_variable = cq_jin_sent } remove_global_variable = cq_jin_sent } if = { limit = { has_global_variable = cq_qin_sent } remove_global_variable = cq_qin_sent } if = { limit = { has_global_variable = cq_joint } remove_global_variable = cq_joint } if = { limit = { has_global_variable = cq_second_arrival } remove_global_variable = cq_second_arrival } set_global_variable = cq_awaiting trigger_event = { id = cq_royal.0090 days = 85 } set_variable = { name = cq_royal_mission days = 85 }  }
+    option = {
+        name = cq_royal.0001.a
+        
+        title:k_jinguo1.holder ?= { trigger_event = { id = cq_royal.0003 days = 3 } } title:k_qinguo1.holder ?= { trigger_event = { id = cq_royal.0004 days = 3 } } debug_log = "CQ_PLOT call_both"
+        ai_chance = { base = 58 modifier = { factor = 0 OR = { cq_case_is_jin = yes cq_case_is_qin = yes cq_case_is_none = yes cq_case_is_blocked = yes } }  }
+    }
+    option = {
+        name = cq_royal.0001.b
+        trigger = { exists = title:k_jinguo1.holder }
+        title:k_jinguo1.holder ?= { trigger_event = { id = cq_royal.0003 days = 3 } } debug_log = "CQ_PLOT call_jin"
+        ai_chance = { base = 20 modifier = { factor = 0 OR = { cq_case_is_qin = yes cq_case_is_joint = yes } }  }
+    }
+    option = {
+        name = cq_royal.0001.c
+        trigger = { exists = title:k_qinguo1.holder }
+        title:k_qinguo1.holder ?= { trigger_event = { id = cq_royal.0004 days = 3 } } debug_log = "CQ_PLOT call_qin"
+        ai_chance = { base = 17 modifier = { factor = 0 OR = { cq_case_is_jin = yes cq_case_is_none = yes cq_case_is_joint = yes cq_case_is_blocked = yes } }  }
+    }
+    option = {
+        name = cq_royal.0001.d
+        trigger = { gold >= 75 is_imprisoned = no }
+        remove_short_term_gold = 75 add_prestige = -160 debug_log = "CQ_PLOT self_pact" cq_royal_return = yes
+        ai_chance = { base = 5 modifier = { factor = 0 OR = { cq_case_is_jin = yes cq_case_is_qin = yes cq_case_is_none = yes cq_case_is_joint = yes cq_case_is_blocked = yes } }  }
+    }
+}
+
+cq_royal.0003 = {
+    type = character_event
+    title = cq_royal.0003.t
+    desc = cq_royal.0003.desc
+    theme = realm
+    left_portrait = root
+    trigger = { game_start_date = 3984.12.1 cq_aid_open = yes has_title = title:k_jinguo1 NOT = { has_global_variable = cq_jin_sent } }
+    
+    option = {
+        name = cq_royal.0003.a
+        trigger = { cq_can_lead = yes gold >= 16 }
+        remove_short_term_gold = 16
+            set_global_variable = cq_jin_sent
+            add_character_modifier = { modifier = cq_cavalcade months = 6 }
+            trigger_event = { id = cq_royal.0020 days = 20 }
+            debug_log = "CQ_PLOT jin_march"
+        ai_chance = { base = 48 modifier = { factor = 0 OR = { cq_case_is_none = yes } }
+            modifier = { factor = 1.3 cq_link_loyal = yes }
+            modifier = { factor = 0.8 ai_honor < -25 }
+            modifier = { factor = 0.75 is_at_war = yes }
+        }
+    }
+    option = {
+        name = cq_royal.0003.b
+        trigger = { cq_can_lead = yes gold >= 35 }
+        remove_short_term_gold = 35
+            set_global_variable = cq_jin_sent
+            add_character_modifier = { modifier = cq_cavalcade months = 6 }
+            trigger_event = { id = cq_royal.0020 days = 11 }
+            debug_log = "CQ_PLOT jin_march"
+        ai_chance = { base = 22 modifier = { factor = 0 OR = { cq_case_is_jin = yes cq_case_is_qin = yes cq_case_is_none = yes cq_case_is_joint = yes cq_case_is_blocked = yes } }
+            modifier = { factor = 1.3 cq_link_loyal = yes }
+            modifier = { factor = 0.8 ai_honor < -25 }
+            modifier = { factor = 0.75 is_at_war = yes }
+            modifier = { factor = 1.25 cq_link_ambition = yes ai_boldness > 0 }
+            modifier = { factor = 0.7 gold < 60 }
+        }
+    }
+    option = {
+        name = cq_royal.0003.c
+        
+        add_prestige = -15 debug_log = "CQ_PLOT jin_declines"
+        ai_chance = { base = 30 modifier = { factor = 0 OR = { cq_case_is_jin = yes cq_case_is_qin = yes cq_case_is_joint = yes cq_case_is_blocked = yes } }  }
+    }
+}
+
+cq_royal.0004 = {
+    type = character_event
+    title = cq_royal.0004.t
+    desc = cq_royal.0004.desc
+    theme = realm
+    left_portrait = root
+    trigger = { game_start_date = 3984.12.1 cq_aid_open = yes has_title = title:k_qinguo1 NOT = { has_global_variable = cq_qin_sent } }
+    
+    option = {
+        name = cq_royal.0004.a
+        trigger = { cq_can_lead = yes gold >= 16 }
+        remove_short_term_gold = 16
+            set_global_variable = cq_qin_sent
+            add_character_modifier = { modifier = cq_cavalcade months = 6 }
+            trigger_event = { id = cq_royal.0020 days = 28 }
+            debug_log = "CQ_PLOT qin_march"
+        ai_chance = { base = 48 modifier = { factor = 0 OR = { cq_case_is_none = yes } }
+            modifier = { factor = 1.3 cq_link_loyal = yes }
+            modifier = { factor = 0.8 ai_honor < -25 }
+            modifier = { factor = 0.75 is_at_war = yes }
+        }
+    }
+    option = {
+        name = cq_royal.0004.b
+        trigger = { cq_can_lead = yes gold >= 35 }
+        remove_short_term_gold = 35
+            set_global_variable = cq_qin_sent
+            add_character_modifier = { modifier = cq_cavalcade months = 6 }
+            trigger_event = { id = cq_royal.0020 days = 15 }
+            debug_log = "CQ_PLOT qin_march"
+        ai_chance = { base = 22 modifier = { factor = 0 OR = { cq_case_is_jin = yes cq_case_is_qin = yes cq_case_is_none = yes cq_case_is_joint = yes cq_case_is_blocked = yes } }
+            modifier = { factor = 1.3 cq_link_loyal = yes }
+            modifier = { factor = 0.8 ai_honor < -25 }
+            modifier = { factor = 0.75 is_at_war = yes }
+            modifier = { factor = 1.25 cq_link_ambition = yes ai_boldness > 0 }
+            modifier = { factor = 0.7 gold < 60 }
+        }
+    }
+    option = {
+        name = cq_royal.0004.c
+        
+        add_prestige = -15 debug_log = "CQ_PLOT qin_declines"
+        ai_chance = { base = 30 modifier = { factor = 0 OR = { cq_case_is_jin = yes cq_case_is_qin = yes cq_case_is_joint = yes cq_case_is_blocked = yes } }  }
+    }
+}
+
+cq_royal.0020 = {
+    type = character_event
+    hidden = yes
+    trigger = { game_start_date = 3984.12.1 OR = { has_global_variable = cq_in_exile has_global_variable = cq_returned } }
+    immediate = { 
+        if = {
+            limit = {
+                cq_can_lead = yes
+                character:cq_p_z3 ?= { this = character:cq_p_z3 is_alive = yes has_title = title:e_zhoutianzi }
+                OR = {
+                    AND = { has_title = title:k_jinguo1 has_global_variable = cq_jin_sent }
+                    AND = { has_title = title:k_qinguo1 has_global_variable = cq_qin_sent }
+                }
+            }
+            save_scope_as = cq_first
+            if = {
+                limit = {
+                    cq_aid_open = yes
+                    NOT = { has_global_variable = cq_negotiating }
+                }
+                set_global_variable = cq_negotiating
+                character:cq_p_z3 = {
+                    set_variable = { name = cq_rescuer value = scope:cq_first }
+                    if = {
+                        limit = { character:cq_p_z4 ?= { is_alive = yes has_title = title:c_wen } }
+                        character:cq_p_z4 = { trigger_event = { id = cq_royal.0021 days = 3 } }
+                    }
+                    else = { cq_royal_return = yes }
+                }
+                debug_log = "CQ_PLOT first_arrival"
+            }
+            else_if = {
+                limit = {
+                    OR = { has_global_variable = cq_negotiating has_global_variable = cq_returned }
+                    NOT = { has_global_variable = cq_second_arrival }
+                    character:cq_p_z3 = { NOT = { var:cq_rescuer ?= scope:cq_first } }
+                }
+                set_global_variable = cq_second_arrival set_global_variable = cq_joint
+                add_prestige = 55
+                debug_log = "CQ_PLOT second_arrival"
+                trigger_event = { id = cq_royal.0029 days = 1 }
+            }
+        }
+        else = { debug_log = "CQ_PLOT aid_invalidated" } }
+}
+
+cq_royal.0021 = {
+    type = character_event
+    title = cq_royal.0021.t
+    desc = cq_royal.0021.desc
+    theme = realm
+    left_portrait = root
+    trigger = { game_start_date = 3984.12.1 game_start_date = 3984.12.1 has_global_variable = cq_in_exile NOT = { has_global_variable = cq_returned } this = character:cq_p_z4 has_title = title:c_wen has_global_variable = cq_negotiating }
+    
+    option = {
+        name = cq_royal.0021.a
+        
+        set_global_variable = cq_wen_yields debug_log = "CQ_PLOT dai_submits" character:cq_p_z3 = { trigger_event = { id = cq_royal.0022 days = 2 } }
+        ai_chance = { base = 44 modifier = { factor = 0 OR = { cq_case_is_blocked = yes } } modifier = { factor = 2 has_global_variable = cq_provisions } }
+    }
+    option = {
+        name = cq_royal.0021.b
+        
+        debug_log = "CQ_PLOT dai_defies" character:cq_p_z3 = { trigger_event = { id = cq_royal.0022 days = 2 } }
+        ai_chance = { base = 56 modifier = { factor = 0 OR = { cq_case_is_jin = yes cq_case_is_qin = yes cq_case_is_none = yes cq_case_is_joint = yes } }  }
+    }
+}
+
+cq_royal.0022 = {
+    type = character_event
+    hidden = yes
+    trigger = { game_start_date = 3984.12.1 game_start_date = 3984.12.1 has_global_variable = cq_in_exile NOT = { has_global_variable = cq_returned } this = character:cq_p_z3 is_alive = yes has_title = title:e_zhoutianzi has_global_variable = cq_negotiating }
+    immediate = { 
+        if = {
+            limit = { var:cq_rescuer ?= { cq_can_lead = yes } }
+            if = {
+                limit = { OR = { has_global_variable = cq_wen_yields NOT = { character:cq_p_z4 ?= { is_alive = yes has_title = title:c_wen } } } }
+                cq_royal_return = yes
+            }
+            else = { var:cq_rescuer = { trigger_event = { id = cq_royal.0023 days = 2 } } }
+        }
+        else = { cq_rescue_failed = yes } }
+}
+
+cq_royal.0023 = {
+    type = character_event
+    title = cq_royal.0023.t
+    desc = cq_royal.0023.desc
+    theme = realm
+    left_portrait = root
+    trigger = { game_start_date = 3984.12.1 game_start_date = 3984.12.1 has_global_variable = cq_in_exile NOT = { has_global_variable = cq_returned } cq_can_lead = yes character:cq_p_z3.var:cq_rescuer ?= root has_global_variable = cq_negotiating }
+    
+    option = {
+        name = cq_royal.0023.a
+        trigger = { gold >= 24 }
+        remove_short_term_gold = 24
+            random_list = {
+                55 = {
+                    modifier = { factor = 1.5 has_global_variable = cq_provisions }
+                    modifier = { factor = 1.6 has_global_variable = cq_joint }
+                    modifier = { factor = 1.3 current_military_strength >= 4000 }
+                    set_global_variable = cq_wen_yields debug_log = "CQ_PLOT wen_overcome"
+                    character:cq_p_z3 = { cq_royal_return = yes }
+                }
+                45 = {
+                    add_prestige = -35 debug_log = "CQ_PLOT wen_resists"
+                    character:cq_p_z3 = { cq_rescue_failed = yes }
+                }
+            }
+        ai_chance = { base = 66 modifier = { factor = 0 OR = { cq_case_is_blocked = yes } }
+            modifier = { factor = 1.3 cq_link_loyal = yes }
+            modifier = { factor = 0.8 ai_honor < -25 }
+            modifier = { factor = 0.75 is_at_war = yes }
+            modifier = { factor = 0.75 ai_boldness < 0 }
+            modifier = { factor = 0.8 gold < 48 }
+        }
+    }
+    option = {
+        name = cq_royal.0023.b
+        
+        debug_log = "CQ_PLOT aid_withdraws" character:cq_p_z3 = { cq_rescue_failed = yes }
+        ai_chance = { base = 34 modifier = { factor = 0 OR = { cq_case_is_jin = yes cq_case_is_qin = yes cq_case_is_none = yes cq_case_is_joint = yes } }  }
+    }
+}
+
+cq_royal.0029 = {
+    type = character_event
+    title = cq_royal.0029.t
+    desc = cq_royal.0029.desc
+    theme = realm
+    left_portrait = root
+    trigger = { game_start_date = 3984.12.1  }
+    
+    option = {
+        name = cq_royal.0029.a
+        
+        
+        ai_chance = { base = 1  }
+    }
+}
+
+cq_royal.0030 = {
+    type = character_event
+    title = cq_royal.0030.t
+    desc = cq_royal.0030.desc
+    theme = realm
+    left_portrait = root
+    trigger = { game_start_date = 3984.12.1 this = character:cq_p_z3 is_alive = yes has_title = title:e_zhoutianzi has_global_variable = cq_returned }
+    
+    option = {
+        name = cq_royal.0030.a
+        
+        
+        ai_chance = { base = 1  }
+    }
+}
+
+cq_royal.0031 = {
+    type = character_event
+    title = cq_royal.0031.t
+    desc = cq_royal.0031.desc
+    theme = realm
+    left_portrait = root
+    trigger = { game_start_date = 3984.12.1 this = character:cq_p_z3 is_alive = yes has_title = title:e_zhoutianzi has_global_variable = cq_in_exile }
+    
+    option = {
+        name = cq_royal.0031.a
+        
+        
+        ai_chance = { base = 1  }
+    }
+}
+
+cq_royal.0032 = {
+    type = character_event
+    title = cq_royal.0032.t
+    desc = cq_royal.0032.desc
+    theme = realm
+    left_portrait = root
+    trigger = { game_start_date = 3984.12.1 this = character:cq_p_z3 is_alive = yes has_title = title:e_zhoutianzi has_global_variable = cq_returned }
+    
+    option = {
+        name = cq_royal.0032.a
+        
+        
+        ai_chance = { base = 1  }
+    }
+}
+
+cq_royal.0090 = {
+    type = character_event
+    hidden = yes
+    trigger = { game_start_date = 3984.12.1 this = character:cq_p_z3 is_alive = yes has_title = title:e_zhoutianzi cq_aid_open = yes }
+    immediate = { 
+        if = {
+            limit = { NOT = { character:cq_p_z4 ?= { is_alive = yes has_title = title:c_wen } } is_imprisoned = no }
+            cq_royal_return = yes
+        }
+        else = { cq_rescue_failed = yes } }
+}

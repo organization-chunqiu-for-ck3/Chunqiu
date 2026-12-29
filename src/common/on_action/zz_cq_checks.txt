@@ -1,0 +1,647 @@
+﻿on_game_start = { on_actions = { cq_636_checks } }
+cq_636_checks = {
+    effect = {
+        if = {
+            limit = { game_start_date = 3984.12.1 }
+            if = {
+                limit = {
+                    exists = character:cq_p_z3 character:cq_p_z3 = { is_alive = yes has_title = title:e_zhoutianzi }
+                }
+                debug_log = "CQ_PROOF ruler_zhou PASS"
+            }
+            else = { debug_log = "CQ_PROOF ruler_zhou FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_z3 character:cq_p_z3 = { is_alive = yes capital_county = title:c_wangcheng }
+                }
+                debug_log = "CQ_PROOF seat_zhou PASS"
+            }
+            else = { debug_log = "CQ_PROOF seat_zhou FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_j8 character:cq_p_j8 = { is_alive = yes has_title = title:k_jinguo1 }
+                }
+                debug_log = "CQ_PROOF ruler_jin PASS"
+            }
+            else = { debug_log = "CQ_PROOF ruler_jin FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_j8 character:cq_p_j8 = { is_alive = yes capital_county = title:c_jiang }
+                }
+                debug_log = "CQ_PROOF seat_jin PASS"
+            }
+            else = { debug_log = "CQ_PROOF seat_jin FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_p4 character:cq_p_p4 = { is_alive = yes has_title = title:k_qinguo1 }
+                }
+                debug_log = "CQ_PROOF ruler_qin PASS"
+            }
+            else = { debug_log = "CQ_PROOF ruler_qin FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_p4 character:cq_p_p4 = { is_alive = yes capital_county = title:c_guo }
+                }
+                debug_log = "CQ_PROOF seat_qin PASS"
+            }
+            else = { debug_log = "CQ_PROOF seat_qin FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_n6 character:cq_p_n6 = { is_alive = yes has_title = title:k_zhengguo }
+                }
+                debug_log = "CQ_PROOF ruler_zheng PASS"
+            }
+            else = { debug_log = "CQ_PROOF ruler_zheng FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_n6 character:cq_p_n6 = { is_alive = yes capital_county = title:c_xinzheng }
+                }
+                debug_log = "CQ_PROOF seat_zheng PASS"
+            }
+            else = { debug_log = "CQ_PROOF seat_zheng FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_z3 character:cq_p_z3 = { is_alive = yes has_title = title:e_zhoutianzi has_title = title:k_zhouguo2 }
+                    NOT = { exists = title:e_zhoutianzi1.holder }
+                }
+                debug_log = "CQ_PROOF sole_tianzi PASS"
+            }
+            else = { debug_log = "CQ_PROOF sole_tianzi FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_z4 character:cq_p_z4 = { is_alive = yes has_title = title:c_wen }
+                }
+                debug_log = "CQ_PROOF wen_dai PASS"
+            }
+            else = { debug_log = "CQ_PROOF wen_dai FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_z3 character:cq_p_z3 = { is_alive = yes has_title = title:c_yuan2 has_title = title:c_yangfang has_title = title:c_cuanmao }
+                }
+                debug_log = "CQ_PROOF royal_towns PASS"
+            }
+            else = { debug_log = "CQ_PROOF royal_towns FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_j8 character:cq_p_j8 = { is_alive = yes NOR = { has_title = title:c_wen has_title = title:c_yuan2 has_title = title:c_yangfang has_title = title:c_cuanmao } }
+                    exists = title:c_wen.holder title:c_wen.holder = { NOT = { is_vassal_or_below_of = character:cq_p_j8 } }
+                    exists = title:c_yuan2.holder title:c_yuan2.holder = { NOT = { is_vassal_or_below_of = character:cq_p_j8 } }
+                    exists = title:c_yangfang.holder title:c_yangfang.holder = { NOT = { is_vassal_or_below_of = character:cq_p_j8 } }
+                    exists = title:c_cuanmao.holder title:c_cuanmao.holder = { NOT = { is_vassal_or_below_of = character:cq_p_j8 } }
+                }
+                debug_log = "CQ_PROOF jin_no_four_towns PASS"
+            }
+            else = { debug_log = "CQ_PROOF jin_no_four_towns FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_p4 character:cq_p_p4 = { is_alive = yes has_title = title:b_888_0 capital_barony = title:b_888_0 }
+                }
+                debug_log = "CQ_PROOF yong_barony PASS"
+            }
+            else = { debug_log = "CQ_PROOF yong_barony FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_j13 character:cq_p_j13 = { is_alive = no  }
+                }
+                debug_log = "CQ_PROOF huai_dead PASS"
+            }
+            else = { debug_log = "CQ_PROOF huai_dead FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_z3 character:cq_p_z3 = { is_alive = yes has_title = title:e_zhoutianzi has_title = title:c_wangcheng }
+                }
+                debug_log = "CQ_PROOF capital_e_zhoutianzi PASS"
+            }
+            else = { debug_log = "CQ_PROOF capital_e_zhoutianzi FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_j8 character:cq_p_j8 = { is_alive = yes has_title = title:k_jinguo1 has_title = title:c_jiang }
+                }
+                debug_log = "CQ_PROOF capital_k_jinguo1 PASS"
+            }
+            else = { debug_log = "CQ_PROOF capital_k_jinguo1 FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_p4 character:cq_p_p4 = { is_alive = yes has_title = title:k_qinguo1 has_title = title:c_guo }
+                }
+                debug_log = "CQ_PROOF capital_k_qinguo1 PASS"
+            }
+            else = { debug_log = "CQ_PROOF capital_k_qinguo1 FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_n6 character:cq_p_n6 = { is_alive = yes has_title = title:k_zhengguo has_title = title:c_xinzheng }
+                }
+                debug_log = "CQ_PROOF capital_k_zhengguo PASS"
+            }
+            else = { debug_log = "CQ_PROOF capital_k_zhengguo FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_r3 character:cq_p_r3 = { is_alive = yes has_title = title:k_chuguo1 has_title = title:c_yan6 }
+                }
+                debug_log = "CQ_PROOF capital_k_chuguo1 PASS"
+            }
+            else = { debug_log = "CQ_PROOF capital_k_chuguo1 FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_l11 character:cq_p_l11 = { is_alive = yes has_title = title:k_luguo has_title = title:c_qufu }
+                }
+                debug_log = "CQ_PROOF capital_k_luguo PASS"
+            }
+            else = { debug_log = "CQ_PROOF capital_k_luguo FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_q13 character:cq_p_q13 = { is_alive = yes has_title = title:k_qiguo has_title = title:c_linzi }
+                }
+                debug_log = "CQ_PROOF capital_k_qiguo PASS"
+            }
+            else = { debug_log = "CQ_PROOF capital_k_qiguo FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_s4 character:cq_p_s4 = { is_alive = yes has_title = title:k_songguo has_title = title:c_shangqiu }
+                }
+                debug_log = "CQ_PROOF capital_k_songguo PASS"
+            }
+            else = { debug_log = "CQ_PROOF capital_k_songguo FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_v4 character:cq_p_v4 = { is_alive = yes has_title = title:k_weiguo has_title = title:c_chuqiu1 }
+                }
+                debug_log = "CQ_PROOF capital_k_weiguo PASS"
+            }
+            else = { debug_log = "CQ_PROOF capital_k_weiguo FAIL" }
+            if = {
+                limit = {
+                    exists = character:chenguom6 character:chenguom6 = { is_alive = yes has_title = title:k_chenguo has_title = title:c_wanqiu }
+                }
+                debug_log = "CQ_PROOF capital_k_chenguo PASS"
+            }
+            else = { debug_log = "CQ_PROOF capital_k_chenguo FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_a3 character:cq_p_a3 = { is_alive = yes has_title = title:k_caiguo has_title = title:c_shangcai }
+                }
+                debug_log = "CQ_PROOF capital_k_caiguo PASS"
+            }
+            else = { debug_log = "CQ_PROOF capital_k_caiguo FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_o2 character:cq_p_o2 = { is_alive = yes has_title = title:k_caoguo has_title = title:c_tao3 }
+                }
+                debug_log = "CQ_PROOF capital_k_caoguo PASS"
+            }
+            else = { debug_log = "CQ_PROOF capital_k_caoguo FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_y2 character:cq_p_y2 = { is_alive = yes has_title = title:k_yanguo1 has_title = title:c_ji11 }
+                }
+                debug_log = "CQ_PROOF capital_k_yanguo1 PASS"
+            }
+            else = { debug_log = "CQ_PROOF capital_k_yanguo1 FAIL" }
+            if = {
+                limit = {
+                    exists = title:k_xingguo.holder
+                    title:k_xingguo.holder = { is_alive = yes has_title = title:c_yiyi }
+                }
+                debug_log = "CQ_PROOF xing_alive PASS"
+            }
+            else = { debug_log = "CQ_PROOF xing_alive FAIL" }
+            if = {
+                limit = {
+                    exists = title:k_huaguo1.holder
+                    title:k_huaguo1.holder = { is_alive = yes has_title = title:c_houshi }
+                }
+                debug_log = "CQ_PROOF capital_k_huaguo1 PASS"
+            }
+            else = { debug_log = "CQ_PROOF capital_k_huaguo1 FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_xu1 character:cq_p_xu1 = { is_alive = yes has_title = title:k_xuguo1 has_title = title:c_xu3 }
+                }
+                debug_log = "CQ_PROOF capital_k_xuguo1 PASS"
+            }
+            else = { debug_log = "CQ_PROOF capital_k_xuguo1 FAIL" }
+            if = {
+                limit = {
+                    exists = title:k_juguo.holder
+                    title:k_juguo.holder = { is_alive = yes has_title = title:c_ju }
+                }
+                debug_log = "CQ_PROOF capital_k_juguo PASS"
+            }
+            else = { debug_log = "CQ_PROOF capital_k_juguo FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_zhu1 character:cq_p_zhu1 = { is_alive = yes has_title = title:k_zhuguo3 has_title = title:c_zhu2 }
+                }
+                debug_log = "CQ_PROOF capital_k_zhuguo3 PASS"
+            }
+            else = { debug_log = "CQ_PROOF capital_k_zhuguo3 FAIL" }
+            if = {
+                limit = {
+                    exists = title:k_niguo.holder
+                    title:k_niguo.holder = { is_alive = yes has_title = title:c_ni }
+                }
+                debug_log = "CQ_PROOF capital_k_niguo PASS"
+            }
+            else = { debug_log = "CQ_PROOF capital_k_niguo FAIL" }
+            if = {
+                limit = {
+                    exists = title:k_tenguo.holder
+                    title:k_tenguo.holder = { is_alive = yes has_title = title:c_ten }
+                }
+                debug_log = "CQ_PROOF capital_k_tenguo PASS"
+            }
+            else = { debug_log = "CQ_PROOF capital_k_tenguo FAIL" }
+            if = {
+                limit = {
+                    exists = title:k_xueguo.holder
+                    title:k_xueguo.holder = { is_alive = yes has_title = title:c_xue }
+                }
+                debug_log = "CQ_PROOF capital_k_xueguo PASS"
+            }
+            else = { debug_log = "CQ_PROOF capital_k_xueguo FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_qi1 character:cq_p_qi1 = { is_alive = yes has_title = title:k_qiguo1 has_title = title:c_yuanling }
+                }
+                debug_log = "CQ_PROOF capital_k_qiguo1 PASS"
+            }
+            else = { debug_log = "CQ_PROOF capital_k_qiguo1 FAIL" }
+            if = {
+                limit = {
+                    exists = title:k_dunguo1.holder
+                    title:k_dunguo1.holder = { is_alive = yes has_title = title:c_dun }
+                }
+                debug_log = "CQ_PROOF capital_k_dunguo1 PASS"
+            }
+            else = { debug_log = "CQ_PROOF capital_k_dunguo1 FAIL" }
+            if = {
+                limit = {
+                    exists = title:k_suiguo1.holder
+                    title:k_suiguo1.holder = { is_alive = yes has_title = title:c_sui2 }
+                }
+                debug_log = "CQ_PROOF capital_k_suiguo1 PASS"
+            }
+            else = { debug_log = "CQ_PROOF capital_k_suiguo1 FAIL" }
+            if = {
+                limit = {
+                    exists = title:k_jiangguo1.holder
+                    title:k_jiangguo1.holder = { is_alive = yes has_title = title:c_jiang1 }
+                }
+                debug_log = "CQ_PROOF capital_k_jiangguo1 PASS"
+            }
+            else = { debug_log = "CQ_PROOF capital_k_jiangguo1 FAIL" }
+            if = {
+                limit = {
+                    exists = title:k_xuguo.holder
+                    title:k_xuguo.holder = { is_alive = yes has_title = title:c_xu }
+                }
+                debug_log = "CQ_PROOF capital_k_xuguo PASS"
+            }
+            else = { debug_log = "CQ_PROOF capital_k_xuguo FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_z3 character:cq_p_z3 = { is_alive = yes father = character:cq_p_z1 }
+                }
+                debug_log = "CQ_PROOF parents_z3 PASS"
+            }
+            else = { debug_log = "CQ_PROOF parents_z3 FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_z4 character:cq_p_z4 = { is_alive = yes father = character:cq_p_z1 mother = character:cq_p_z2 }
+                }
+                debug_log = "CQ_PROOF parents_z4 PASS"
+            }
+            else = { debug_log = "CQ_PROOF parents_z4 FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_j8 character:cq_p_j8 = { is_alive = yes father = character:cq_p_j1 mother = character:cq_p_j3 }
+                }
+                debug_log = "CQ_PROOF parents_j8 PASS"
+            }
+            else = { debug_log = "CQ_PROOF parents_j8 FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_j16 character:cq_p_j16 = { is_alive = yes father = character:cq_p_j8 mother = character:cq_p_j15 }
+                }
+                debug_log = "CQ_PROOF parents_j16 PASS"
+            }
+            else = { debug_log = "CQ_PROOF parents_j16 FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_j31 character:cq_p_j31 = { is_alive = yes father = character:cq_p_j28 mother = character:cq_p_j29 }
+                }
+                debug_log = "CQ_PROOF parents_j31 PASS"
+            }
+            else = { debug_log = "CQ_PROOF parents_j31 FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_p5 character:cq_p_p5 = { is_alive = yes father = character:cq_p_j1 mother = character:cq_p_j2 }
+                }
+                debug_log = "CQ_PROOF parents_p5 PASS"
+            }
+            else = { debug_log = "CQ_PROOF parents_p5 FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_n9 character:cq_p_n9 = { is_alive = yes father = character:cq_p_n6 mother = character:cq_p_n8 }
+                }
+                debug_log = "CQ_PROOF parents_n9 PASS"
+            }
+            else = { debug_log = "CQ_PROOF parents_n9 FAIL" }
+            if = {
+                limit = {
+                    exists = character:han4143 character:han4143 = { is_alive = yes father = character:han4142 mother = character:cq_p_r8 }
+                }
+                debug_log = "CQ_PROOF parents_r9 PASS"
+            }
+            else = { debug_log = "CQ_PROOF parents_r9 FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_q13 character:cq_p_q13 = { is_alive = yes father = character:cq_p_q2 mother = character:cq_p_q7 }
+                }
+                debug_log = "CQ_PROOF parents_q13 PASS"
+            }
+            else = { debug_log = "CQ_PROOF parents_q13 FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_xu1 character:cq_p_xu1 = { is_alive = yes father = character:cq_p_xu0 }
+                    exists = character:cq_p_xu0 character:cq_p_xu0 = { is_alive = no  }
+                }
+                debug_log = "CQ_PROOF parents_xu1 PASS"
+            }
+            else = { debug_log = "CQ_PROOF parents_xu1 FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_zhu1 character:cq_p_zhu1 = { is_alive = yes father = character:cq_p_zhu0 }
+                    exists = character:cq_p_zhu0 character:cq_p_zhu0 = { is_alive = no  }
+                }
+                debug_log = "CQ_PROOF parents_zhu1 PASS"
+            }
+            else = { debug_log = "CQ_PROOF parents_zhu1 FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_j15 character:cq_p_j15 = { is_alive = yes  }
+                    exists = character:cq_p_j8 character:cq_p_j8 = { is_alive = yes is_spouse_of = character:cq_p_j15 }
+                }
+                debug_log = "CQ_PROOF spouses_j8_j15 PASS"
+            }
+            else = { debug_log = "CQ_PROOF spouses_j8_j15 FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_p5 character:cq_p_p5 = { is_alive = yes  }
+                    exists = character:cq_p_p4 character:cq_p_p4 = { is_alive = yes is_spouse_of = character:cq_p_p5 }
+                }
+                debug_log = "CQ_PROOF spouses_p4_p5 PASS"
+            }
+            else = { debug_log = "CQ_PROOF spouses_p4_p5 FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_j29 character:cq_p_j29 = { is_alive = yes  }
+                    exists = character:cq_p_j28 character:cq_p_j28 = { is_alive = yes is_spouse_of = character:cq_p_j29 }
+                }
+                debug_log = "CQ_PROOF spouses_j28_j29 PASS"
+            }
+            else = { debug_log = "CQ_PROOF spouses_j28_j29 FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_o5 character:cq_p_o5 = { is_alive = yes  }
+                    exists = character:cq_p_o4 character:cq_p_o4 = { is_alive = yes is_spouse_of = character:cq_p_o5 }
+                }
+                debug_log = "CQ_PROOF spouses_o4_o5 PASS"
+            }
+            else = { debug_log = "CQ_PROOF spouses_o4_o5 FAIL" }
+            if = {
+                limit = {
+                    title:d_dengshi.holder ?= character:cq_office_local_d_dengshi
+                    character:cq_office_local_d_dengshi = { is_alive = yes liege ?= title:k_chuguo1.holder }
+                    title:c_deng1.holder ?= character:cq_office_local_d_dengshi
+                    title:c_fanying.holder ?= character:cq_office_local_d_dengshi
+                    title:c_zan.holder ?= character:cq_office_local_d_dengshi
+                }
+                debug_log = "CQ_PROOF domain_d_dengshi PASS"
+            }
+            else = { debug_log = "CQ_PROOF domain_d_dengshi FAIL" }
+            if = {
+                limit = {
+                    title:d_gengshi.holder ?= character:cq_office_local_d_gengshi
+                    character:cq_office_local_d_gengshi = { is_alive = yes liege ?= title:k_jinguo1.holder }
+                    title:c_fukui.holder ?= character:cq_office_local_d_gengshi
+                    title:c_geng1.holder ?= character:cq_office_local_d_gengshi
+                    title:c_jinyin.holder ?= character:cq_office_local_d_gengshi
+                }
+                debug_log = "CQ_PROOF domain_d_gengshi PASS"
+            }
+            else = { debug_log = "CQ_PROOF domain_d_gengshi FAIL" }
+            if = {
+                limit = {
+                    title:d_guoshi3.holder ?= character:cq_office_local_d_guoshi3
+                    character:cq_office_local_d_guoshi3 = { is_alive = yes liege ?= title:k_zhengguo.holder }
+                    title:c_dongguo.holder ?= character:cq_office_local_d_guoshi3
+                    title:c_zhi1.holder ?= character:cq_office_local_d_guoshi3
+                }
+                debug_log = "CQ_PROOF domain_d_guoshi3 PASS"
+            }
+            else = { debug_log = "CQ_PROOF domain_d_guoshi3 FAIL" }
+            if = {
+                limit = {
+                    title:d_huangshi1.holder ?= character:cq_office_local_d_huangshi1
+                    character:cq_office_local_d_huangshi1 = { is_alive = yes liege ?= title:k_chuguo1.holder }
+                    title:c_huang6.holder ?= character:cq_office_local_d_huangshi1
+                    title:c_huangtuguan.holder ?= character:cq_office_local_d_huangshi1
+                    title:c_queling.holder ?= character:cq_office_local_d_huangshi1
+                }
+                debug_log = "CQ_PROOF domain_d_huangshi1 PASS"
+            }
+            else = { debug_log = "CQ_PROOF domain_d_huangshi1 FAIL" }
+            if = {
+                limit = {
+                    title:d_huoshi.holder ?= character:cq_office_local_d_huoshi
+                    character:cq_office_local_d_huoshi = { is_alive = yes liege ?= title:k_jinguo1.holder }
+                    title:c_huo.holder ?= character:cq_office_local_d_huoshi
+                    title:c_pingzhou1.holder ?= character:cq_office_local_d_huoshi
+                    title:c_yin4.holder ?= character:cq_office_local_d_huoshi
+                }
+                debug_log = "CQ_PROOF domain_d_huoshi PASS"
+            }
+            else = { debug_log = "CQ_PROOF domain_d_huoshi FAIL" }
+            if = {
+                limit = {
+                    title:d_jishi.holder ?= character:cq_office_local_d_jishi
+                    character:cq_office_local_d_jishi = { is_alive = yes liege ?= title:k_qiguo.holder }
+                    title:c_ji.holder ?= character:cq_office_local_d_jishi
+                    title:c_liuquan.holder ?= character:cq_office_local_d_jishi
+                    title:c_shouguang.holder ?= character:cq_office_local_d_jishi
+                }
+                debug_log = "CQ_PROOF domain_d_jishi PASS"
+            }
+            else = { debug_log = "CQ_PROOF domain_d_jishi FAIL" }
+            if = {
+                limit = {
+                    title:d_kuaishi.holder ?= character:cq_office_781
+                    character:cq_office_781 = { is_alive = yes liege ?= title:k_zhengguo.holder }
+                    title:c_jing.holder ?= character:cq_office_781
+                    title:c_kuai.holder ?= character:cq_office_781
+                }
+                debug_log = "CQ_PROOF domain_d_kuaishi PASS"
+            }
+            else = { debug_log = "CQ_PROOF domain_d_kuaishi FAIL" }
+            if = {
+                limit = {
+                    title:d_liangshi.holder ?= character:cq_office_local_d_liangshi
+                    character:cq_office_local_d_liangshi = { is_alive = yes liege ?= title:k_qinguo1.holder }
+                    title:c_guyang1.holder ?= character:cq_office_local_d_liangshi
+                    title:c_shaoliang.holder ?= character:cq_office_local_d_liangshi
+                    title:c_xinli.holder ?= character:cq_office_local_d_liangshi
+                }
+                debug_log = "CQ_PROOF domain_d_liangshi PASS"
+            }
+            else = { debug_log = "CQ_PROOF domain_d_liangshi FAIL" }
+            if = {
+                limit = {
+                    title:d_nanshenshi.holder ?= character:cq_office_local_d_nanshenshi
+                    character:cq_office_local_d_nanshenshi = { is_alive = yes liege ?= title:k_chuguo1.holder }
+                    title:c_li16.holder ?= character:cq_office_local_d_nanshenshi
+                    title:c_sheng1.holder ?= character:cq_office_local_d_nanshenshi
+                    title:c_wan1.holder ?= character:cq_office_local_d_nanshenshi
+                }
+                debug_log = "CQ_PROOF domain_d_nanshenshi PASS"
+            }
+            else = { debug_log = "CQ_PROOF domain_d_nanshenshi FAIL" }
+            if = {
+                limit = {
+                    title:d_quanshi.holder ?= character:cq_office_local_d_quanshi
+                    character:cq_office_local_d_quanshi = { is_alive = yes liege ?= title:k_chuguo1.holder }
+                    title:c_nachu.holder ?= character:cq_office_local_d_quanshi
+                    title:c_quan3.holder ?= character:cq_office_local_d_quanshi
+                }
+                debug_log = "CQ_PROOF domain_d_quanshi PASS"
+            }
+            else = { debug_log = "CQ_PROOF domain_d_quanshi FAIL" }
+            if = {
+                limit = {
+                    title:d_ruishi.holder ?= character:cq_office_local_d_ruishi
+                    character:cq_office_local_d_ruishi = { is_alive = yes liege ?= title:k_qinguo1.holder }
+                    title:c_long3.holder ?= character:cq_office_local_d_ruishi
+                    title:c_longmen.holder ?= character:cq_office_local_d_ruishi
+                    title:c_rui.holder ?= character:cq_office_local_d_ruishi
+                }
+                debug_log = "CQ_PROOF domain_d_ruishi PASS"
+            }
+            else = { debug_log = "CQ_PROOF domain_d_ruishi FAIL" }
+            if = {
+                limit = {
+                    title:d_suishi.holder ?= character:cq_office_721
+                    character:cq_office_721 = { is_alive = yes liege ?= title:k_qiguo.holder }
+                    title:c_sui.holder ?= character:cq_office_721
+                }
+                debug_log = "CQ_PROOF domain_d_suishi PASS"
+            }
+            else = { debug_log = "CQ_PROOF domain_d_suishi FAIL" }
+            if = {
+                limit = {
+                    title:d_tanshi.holder ?= character:cq_office_local_d_tanshi
+                    character:cq_office_local_d_tanshi = { is_alive = yes liege ?= title:k_qiguo.holder }
+                    title:c_bao.holder ?= character:cq_office_local_d_tanshi
+                    title:c_lixia.holder ?= character:cq_office_local_d_tanshi
+                    title:c_tan.holder ?= character:cq_office_local_d_tanshi
+                }
+                debug_log = "CQ_PROOF domain_d_tanshi PASS"
+            }
+            else = { debug_log = "CQ_PROOF domain_d_tanshi FAIL" }
+            if = {
+                limit = {
+                    title:d_weishi1.holder ?= character:cq_p_j35
+                    character:cq_p_j35 = { is_alive = yes liege ?= title:k_jinguo1.holder }
+                    title:c_doujin.holder ?= character:cq_p_j35
+                    title:c_jima.holder ?= character:cq_p_j35
+                    title:c_wei2.holder ?= character:cq_p_j35
+                }
+                debug_log = "CQ_PROOF domain_d_weishi1 PASS"
+            }
+            else = { debug_log = "CQ_PROOF domain_d_weishi1 FAIL" }
+            if = {
+                limit = {
+                    title:d_xianshi.holder ?= character:cq_office_local_d_xianshi
+                    character:cq_office_local_d_xianshi = { is_alive = yes liege ?= title:k_chuguo1.holder }
+                    title:c_xian3.holder ?= character:cq_office_local_d_xianshi
+                    title:c_xiyang2.holder ?= character:cq_office_local_d_xianshi
+                }
+                debug_log = "CQ_PROOF domain_d_xianshi PASS"
+            }
+            else = { debug_log = "CQ_PROOF domain_d_xianshi FAIL" }
+            if = {
+                limit = {
+                    title:d_xiguoshi1.holder ?= character:cq_office_local_d_xiguoshi1
+                    character:cq_office_local_d_xiguoshi1 = { is_alive = yes liege ?= title:k_jinguo1.holder }
+                    title:c_shangyang.holder ?= character:cq_office_local_d_xiguoshi1
+                    title:c_shen2.holder ?= character:cq_office_local_d_xiguoshi1
+                }
+                debug_log = "CQ_PROOF domain_d_xiguoshi1 PASS"
+            }
+            else = { debug_log = "CQ_PROOF domain_d_xiguoshi1 FAIL" }
+            if = {
+                limit = {
+                    title:d_xishi.holder ?= character:cq_office_local_d_xishi
+                    character:cq_office_local_d_xishi = { is_alive = yes liege ?= title:k_chuguo1.holder }
+                    title:c_li15.holder ?= character:cq_office_local_d_xishi
+                    title:c_xi3.holder ?= character:cq_office_local_d_xishi
+                }
+                debug_log = "CQ_PROOF domain_d_xishi PASS"
+            }
+            else = { debug_log = "CQ_PROOF domain_d_xishi FAIL" }
+            if = {
+                limit = {
+                    title:d_yushi1.holder ?= character:cq_office_726
+                    character:cq_office_726 = { is_alive = yes liege ?= title:k_jinguo1.holder }
+                    title:c_dianling.holder ?= character:cq_office_726
+                    title:c_yu5.holder ?= character:cq_office_726
+                }
+                debug_log = "CQ_PROOF domain_d_yushi1 PASS"
+            }
+            else = { debug_log = "CQ_PROOF domain_d_yushi1 FAIL" }
+            if = {
+                limit = {
+                    title:c_jiushuai.holder ?= character:cq_office_local_c_jiushuai
+                    character:cq_office_local_c_jiushuai = { liege ?= title:k_jinguo1.holder has_government = tribal_government }
+                }
+                debug_log = "CQ_PROOF outpost_c_jiushuai PASS"
+            }
+            else = { debug_log = "CQ_PROOF outpost_c_jiushuai FAIL" }
+            if = {
+                limit = {
+                    title:c_pu2.holder ?= character:cq_office_local_c_pu2
+                    character:cq_office_local_c_pu2 = { liege ?= title:k_jinguo1.holder has_government = tribal_government }
+                }
+                debug_log = "CQ_PROOF outpost_c_pu2 PASS"
+            }
+            else = { debug_log = "CQ_PROOF outpost_c_pu2 FAIL" }
+            if = {
+                limit = {
+                    title:c_anding1.holder ?= character:cq_office_561
+                }
+                debug_log = "CQ_PROOF liege_c_anding1 PASS"
+            }
+            else = { debug_log = "CQ_PROOF liege_c_anding1 FAIL" }
+            if = {
+                limit = {
+                    title:c_tang3.holder ?= character:cq_p_z3
+                }
+                debug_log = "CQ_PROOF liege_c_tang3 PASS"
+            }
+            else = { debug_log = "CQ_PROOF liege_c_tang3 FAIL" }
+            if = {
+                limit = {
+                    title:c_yin1.holder ?= character:cq_p_z3
+                }
+                debug_log = "CQ_PROOF liege_c_yin1 PASS"
+            }
+            else = { debug_log = "CQ_PROOF liege_c_yin1 FAIL" }
+            if = {
+                limit = {
+                    exists = character:cq_p_z14 character:cq_p_z14 = { is_alive = yes father = character:cq_p_z3 dynasty = character:cq_p_z3.dynasty }
+                }
+                debug_log = "CQ_PROOF royal_son PASS"
+            }
+            else = { debug_log = "CQ_PROOF royal_son FAIL" }
+        }
+    }
+}

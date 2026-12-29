@@ -1,0 +1,13 @@
+﻿b_888_0 = {
+	3984.11.30 = {
+		effect = { set_capital_barony = yes }
+		holder = cq_p_p4
+	}
+}
+c_boyang = {
+	3984.11.30 = {
+		holder = cq_office_250
+		liege = d_yeshi
+		government = feudal_admin_government
+	}
+}

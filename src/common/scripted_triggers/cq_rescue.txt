@@ -1,0 +1,2 @@
+﻿cq_rescue_enabled = { always = no }
+cq_rescue_external = { always = no }

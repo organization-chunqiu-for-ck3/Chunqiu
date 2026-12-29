@@ -1,0 +1,4 @@
+﻿cq_east_test_detour = { always = no }
+cq_east_test_open = { always = no }
+cq_east_test_settle = { always = no }
+cq_east_test_decline = { always = no }

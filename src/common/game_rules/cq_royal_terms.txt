@@ -1,0 +1,6 @@
+﻿cq_royal_terms = {
+    categories = { Rosa }
+    default = cq_new_lords_low
+    cq_new_lords_low = { }
+    cq_new_lords_standard = { }
+}

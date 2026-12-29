@@ -1,0 +1,7 @@
+﻿l_simp_chinese:
+ rule_cq_royal_terms:0 "列国志 · 新君兵役"
+ rule_cq_royal_terms_desc:0 "前636年冬开局后，周王直属的诸侯新受国君之位，应当怎样向王室出兵？开局时原有诸侯的约定照旧。"
+ setting_cq_new_lords_low:0 "新君轻役"
+ setting_cq_new_lords_low_desc:0 "新君若直属周王，契约允许更改，赋税和兵役又都为普通档，便将兵役降至低档。赋税不变。每人只审议一次，日后仍可另议。"
+ setting_cq_new_lords_standard:0 "沿用原约"
+ setting_cq_new_lords_standard_desc:0 "新君沿用继位或受封后的原有契约。诸侯扩张或频繁易主时，周王有机会获得更多兵力。"

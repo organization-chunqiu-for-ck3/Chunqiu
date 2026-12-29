@@ -1,0 +1,6 @@
+﻿cq_case_is_jin = { always = no }
+cq_case_is_qin = { always = no }
+cq_case_is_none = { always = no }
+cq_case_is_joint = { always = no }
+cq_case_is_blocked = { always = no }
+cq_case_force_grant = { always = no }

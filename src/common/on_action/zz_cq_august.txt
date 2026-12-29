@@ -1,0 +1,13 @@
+﻿on_game_start_after_lobby = { on_actions = { cq_august_opening } }
+cq_august_opening = {
+    trigger = { game_start_date = 3984.12.1 current_date = 3984.12.1 }
+    effect = {
+        title:e_zhoutianzi.holder ?= { trigger_event = cq_august.0001 }
+    }
+}
+
+on_title_gain = { on_actions = { cq_august_accession } }
+cq_august_accession = {
+    trigger = { game_start_date = 3984.12.1 scope:title ?= title:e_zhoutianzi }
+    effect = { trigger_event = { id = cq_august.0001 days = 1 } }
+}

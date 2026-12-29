@@ -1,0 +1,25 @@
+﻿cq_east_xing_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_invite_knights.dds" }
+    desc = cq_east_xing_decision_desc
+    selection_tooltip = cq_east_xing_decision_tooltip
+    confirm_text = cq_east_xing_decision_confirm
+    decision_group_type = courtier
+    ai_check_interval = 6
+    is_shown = { game_start_date = 3984.12.1 current_date >= 3985.1.1 has_title = title:k_weiguo title:k_weiguo = { NOT = { has_variable = cq_east_xing_sent } } cq_east_xing_pair = yes }
+    is_valid = { cq_east_xing_ready = yes }
+    effect = { cq_east_begin_xing = yes }
+    ai_will_do = { base = 70 }
+}
+
+cq_east_song_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_invite_knights.dds" }
+    desc = cq_east_song_decision_desc
+    selection_tooltip = cq_east_song_decision_tooltip
+    confirm_text = cq_east_song_decision_confirm
+    decision_group_type = courtier
+    ai_check_interval = 6
+    is_shown = { game_start_date = 3984.12.1 current_date >= 3987.1.1 has_title = title:k_chuguo1 title:k_chuguo1 = { NOT = { has_variable = cq_east_song_sent } } cq_east_song_pair = yes }
+    is_valid = { cq_east_song_ready = yes }
+    effect = { cq_east_begin_song = yes }
+    ai_will_do = { base = 70 }
+}

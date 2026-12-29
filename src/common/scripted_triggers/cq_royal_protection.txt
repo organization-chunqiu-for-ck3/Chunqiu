@@ -1,0 +1,1 @@
+﻿cq_royal_protected = { always = no }

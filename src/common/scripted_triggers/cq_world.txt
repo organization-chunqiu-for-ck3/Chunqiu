@@ -1,0 +1,14 @@
+﻿cq_world_seat = { always = no }
+cq_world_chair_live = { always = no }
+cq_link_loyal = { always = no }
+cq_link_ambition = { always = no }
+cq_link_frontier = { always = no }
+cq_link_neutral = { always = no }
+cq_link_recognized = { always = no }
+cq_link_approved = { always = no }
+cq_link_member = { always = no }
+cq_link_chair = { always = no }
+cq_link_leader = { always = no }
+cq_link_overlord = { always = no }
+cq_link_active = { always = no }
+cq_link_guarantor = { always = no }

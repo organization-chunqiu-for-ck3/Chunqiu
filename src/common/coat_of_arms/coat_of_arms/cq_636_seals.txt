@@ -1,0 +1,48 @@
+﻿c_wen = {
+    pattern = "pattern_solid.dds"
+    color1 = rgb { 106 56 99 }
+    color2 = rgb { 250 237 198 }
+    colored_emblem = {
+        texture = "max_coa_321.dds"
+        color1 = rgb { 250 237 198 }
+        color2 = rgb { 250 237 198 }
+        color3 = rgb { 250 237 198 }
+        instance = { scale = { 0.69 0.69 } }
+    }
+}
+d_weishi1 = {
+    pattern = "pattern_solid.dds"
+    color1 = rgb { 135 54 30 }
+    color2 = rgb { 250 237 198 }
+    colored_emblem = {
+        texture = "ce_seal_name_wei_9b4f.dds"
+        color1 = rgb { 250 237 198 }
+        color2 = rgb { 250 237 198 }
+        color3 = rgb { 250 237 198 }
+        instance = { scale = { 0.69 0.69 } }
+    }
+}
+cq_lineage_j35 = {
+    pattern = "pattern_solid.dds"
+    color1 = rgb { 135 54 30 }
+    color2 = rgb { 250 237 198 }
+    colored_emblem = {
+        texture = "ce_seal_name_wei_9b4f.dds"
+        color1 = rgb { 250 237 198 }
+        color2 = rgb { 250 237 198 }
+        color3 = rgb { 250 237 198 }
+        instance = { scale = { 0.69 0.69 } }
+    }
+}
+c_weiying = {
+    pattern = "pattern_solid.dds"
+    color1 = rgb { 29 83 101 }
+    color2 = rgb { 250 237 198 }
+    colored_emblem = {
+        texture = "max_official_coa_553.dds"
+        color1 = rgb { 250 237 198 }
+        color2 = rgb { 250 237 198 }
+        color3 = rgb { 250 237 198 }
+        instance = { scale = { 0.69 0.69 } }
+    }
+}

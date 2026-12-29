@@ -1,0 +1,9 @@
+﻿cq_east_walls = { levy_size = 0.25 all_tax_mult = -0.15 }
+
+cq_east_siege = { levy_size = -0.25 all_tax_mult = -0.35 }
+
+cq_east_relief = { all_tax_mult = -0.10 }
+
+cq_east_passage = { all_tax_mult = -0.12 }
+
+cq_east_carts = { all_tax_mult = -0.12 levy_size = -0.10 }

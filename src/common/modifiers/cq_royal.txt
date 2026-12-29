@@ -1,0 +1,5 @@
+﻿cq_exile = { monthly_prestige = -0.4 domain_tax_mult = -0.2 }
+cq_harbour = { monthly_prestige = 0.25 monthly_income_mult = -0.03 }
+cq_cavalcade = { martial = 1 monthly_income_mult = -0.04 }
+cq_return_honour = { monthly_prestige = 0.25 direct_vassal_opinion = 3 }
+cq_frustrated = { monthly_prestige = -0.25 }

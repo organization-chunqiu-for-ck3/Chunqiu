@@ -1,0 +1,71 @@
+﻿cq_wang_gate_1 = {
+    type_icon = "regular_buildings/barracks.dds"
+    cost_gold = 45
+    construction_time = 240
+    district_level_requirement = 2
+    can_construct_potential = {
+        game_start_date = 3984.12.1
+        this = province:793
+    }
+    can_construct = {
+        building_requirement_non_tribal = yes
+        culture = { has_innovation = innovation_battlements }
+        has_building_or_higher = castle_garrison_1
+    }
+    province_modifier = { garrison_size = 0.08 hostile_raid_time = 0.05 }
+    ai_value = { base = 8 }
+}
+
+cq_jiang_granary_1 = {
+    type_icon = "regular_buildings/court.dds"
+    cost_gold = 40
+    construction_time = 210
+    district_level_requirement = 2
+    can_construct_potential = {
+        game_start_date = 3984.12.1
+        this = province:1034
+    }
+    can_construct = {
+        building_requirement_non_tribal = yes
+        culture = { has_innovation = innovation_manorialism }
+        has_building_or_higher = castle_court_1
+    }
+    province_modifier = { monthly_civic_tax = 0.06 supply_limit = 250 }
+    ai_value = { base = 8 }
+}
+
+cq_zheng_market_1 = {
+    type_icon = "regular_buildings/citadel.dds"
+    cost_gold = 50
+    construction_time = 270
+    district_level_requirement = 2
+    can_construct_potential = {
+        game_start_date = 3984.12.1
+        this = province:635
+    }
+    can_construct = {
+        building_requirement_non_tribal = yes
+        culture = { has_innovation = innovation_craft_ordinances }
+        has_building_or_higher = castle_citadel_1
+    }
+    province_modifier = { monthly_artisan_tax = 0.10 monthly_control_change_when_below_baseline_add = 0.03 }
+    ai_value = { base = 8 }
+}
+
+cq_tong_stables_1 = {
+    type_icon = "holding_buildings/castle_training_grounds.dds"
+    cost_gold = 35
+    construction_time = 180
+    district_level_requirement = 2
+    can_construct_potential = {
+        game_start_date = 3984.12.1
+        this = province:1022
+    }
+    can_construct = {
+        building_requirement_non_tribal = yes
+        culture = { has_innovation = innovation_caballeros }
+        has_building_or_higher = castle_training_grounds_1
+    }
+    province_modifier = { stationed_maa_toughness_mult = 0.04 supply_limit = 100 }
+    ai_value = { base = 8 }
+}

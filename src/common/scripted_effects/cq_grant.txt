@@ -1,0 +1,257 @@
+﻿cq_grant_finish = {
+    if = {
+        limit = {
+            game_start_date = 3984.12.1
+            has_global_variable = cq_grant_pending
+            NOT = { has_global_variable = cq_grant_finished }
+        }
+        set_global_variable = { name = cq_grant_finished value = 1 }
+        remove_global_variable = cq_grant_pending
+        debug_log = "CQ_PLOT grant finished"
+    }
+}
+
+cq_grant_settle = {
+    if = {
+        limit = { cq_grant_ready = yes }
+        scope:cq_grant_king.capital_county = { save_scope_as = cq_grant_king_seat }
+        scope:cq_grant_savior.capital_county = { save_scope_as = cq_grant_savior_seat }
+        scope:cq_grant_savior.capital_barony = { save_scope_as = cq_grant_barony }
+        title:c_wen = {
+        if = {
+            limit = { exists = scope:cq_grant_offer_c_wen cq_grant_available = yes }
+            add_to_list = cq_grant_accepted
+        }
+        else = { debug_log = "CQ_PLOT grant skip c_wen" }
+    }
+title:c_cuanmao = {
+        if = {
+            limit = { exists = scope:cq_grant_offer_c_cuanmao cq_grant_available = yes }
+            add_to_list = cq_grant_accepted
+        }
+        else = { debug_log = "CQ_PLOT grant skip c_cuanmao" }
+    }
+        if = {
+            limit = { exists = scope:cq_grant_petition }
+            title:c_yangfang = {
+        if = {
+            limit = { exists = scope:cq_grant_offer_c_yangfang cq_grant_available = yes }
+            if = {
+            limit = { cq_case_force_grant = yes scope:cq_grant_savior = { is_ai = yes } }
+            add_to_list = cq_grant_accepted
+        }
+        else_if = {
+            limit = { exists = scope:cq_grant_provisions }
+            random_list = {
+                80 = { add_to_list = cq_grant_accepted }
+                20 = { add_to_list = cq_grant_refused }
+            }
+        }
+        else = {
+            random_list = {
+                35 = { add_to_list = cq_grant_accepted }
+                65 = { add_to_list = cq_grant_refused }
+            }
+        }
+        }
+        else = { debug_log = "CQ_PLOT grant skip c_yangfang" }
+    }
+title:c_yuan2 = {
+        if = {
+            limit = { exists = scope:cq_grant_offer_c_yuan2 cq_grant_available = yes }
+            if = {
+            limit = { cq_case_force_grant = yes scope:cq_grant_savior = { is_ai = yes } }
+            add_to_list = cq_grant_accepted
+        }
+        else_if = {
+            limit = { exists = scope:cq_grant_provisions }
+            random_list = {
+                60 = { add_to_list = cq_grant_accepted }
+                40 = { add_to_list = cq_grant_refused }
+            }
+        }
+        else = {
+            random_list = {
+                80 = { add_to_list = cq_grant_accepted }
+                20 = { add_to_list = cq_grant_refused }
+            }
+        }
+        }
+        else = { debug_log = "CQ_PLOT grant skip c_yuan2" }
+    }
+        }
+        every_in_list = {
+            list = cq_grant_refused
+            if = { limit = { this = title:c_yangfang } debug_log = "CQ_PLOT grant refused c_yangfang" scope:cq_grant_king = {
+            if = {
+                limit = { is_ai = no }
+                send_interface_message = { type = event_generic_neutral title = cq_grant_refused_c_yangfang }
+            }
+        }
+scope:cq_grant_savior = {
+            if = {
+                limit = { is_ai = no }
+                send_interface_message = { type = event_generic_neutral title = cq_grant_refused_c_yangfang }
+            }
+        } }
+if = { limit = { this = title:c_yuan2 } debug_log = "CQ_PLOT grant refused c_yuan2" scope:cq_grant_king = {
+            if = {
+                limit = { is_ai = no }
+                send_interface_message = { type = event_generic_neutral title = cq_grant_refused_c_yuan2 }
+            }
+        }
+scope:cq_grant_savior = {
+            if = {
+                limit = { is_ai = no }
+                send_interface_message = { type = event_generic_neutral title = cq_grant_refused_c_yuan2 }
+            }
+        } }
+        }
+        if = {
+            limit = { any_in_list = { list = cq_grant_accepted always = yes } }
+            create_title_and_vassal_change = {
+                type = granted
+                add_claim_on_loss = no
+                save_scope_as = cq_grant_transfer
+            }
+            every_in_list = {
+                list = cq_grant_accepted
+                limit = { cq_grant_available = yes }
+                change_title_holder = { holder = scope:cq_grant_savior change = scope:cq_grant_transfer }
+            }
+            resolve_title_and_vassal_change = scope:cq_grant_transfer
+            every_in_list = {
+                list = cq_grant_accepted
+                if = {
+        limit = { this = title:c_wen }
+        if = {
+            limit = { holder ?= scope:cq_grant_savior }
+            debug_log = "CQ_PLOT grant received c_wen"
+            scope:cq_grant_king = {
+            if = {
+                limit = { is_ai = no }
+                send_interface_message = { type = event_generic_neutral title = cq_grant_received_c_wen }
+            }
+        }
+scope:cq_grant_savior = {
+            if = {
+                limit = { is_ai = no }
+                send_interface_message = { type = event_generic_neutral title = cq_grant_received_c_wen }
+            }
+        }
+        }
+        else = { debug_log = "CQ_PLOT grant transfer_failed c_wen" }
+    }
+if = {
+        limit = { this = title:c_cuanmao }
+        if = {
+            limit = { holder ?= scope:cq_grant_savior }
+            debug_log = "CQ_PLOT grant received c_cuanmao"
+            scope:cq_grant_king = {
+            if = {
+                limit = { is_ai = no }
+                send_interface_message = { type = event_generic_neutral title = cq_grant_received_c_cuanmao }
+            }
+        }
+scope:cq_grant_savior = {
+            if = {
+                limit = { is_ai = no }
+                send_interface_message = { type = event_generic_neutral title = cq_grant_received_c_cuanmao }
+            }
+        }
+        }
+        else = { debug_log = "CQ_PLOT grant transfer_failed c_cuanmao" }
+    }
+if = {
+        limit = { this = title:c_yangfang }
+        if = {
+            limit = { holder ?= scope:cq_grant_savior }
+            debug_log = "CQ_PLOT grant received c_yangfang"
+            scope:cq_grant_king = {
+            if = {
+                limit = { is_ai = no }
+                send_interface_message = { type = event_generic_neutral title = cq_grant_received_c_yangfang }
+            }
+        }
+scope:cq_grant_savior = {
+            if = {
+                limit = { is_ai = no }
+                send_interface_message = { type = event_generic_neutral title = cq_grant_received_c_yangfang }
+            }
+        }
+        }
+        else = { debug_log = "CQ_PLOT grant transfer_failed c_yangfang" }
+    }
+if = {
+        limit = { this = title:c_yuan2 }
+        if = {
+            limit = { holder ?= scope:cq_grant_savior }
+            debug_log = "CQ_PLOT grant received c_yuan2"
+            scope:cq_grant_king = {
+            if = {
+                limit = { is_ai = no }
+                send_interface_message = { type = event_generic_neutral title = cq_grant_received_c_yuan2 }
+            }
+        }
+scope:cq_grant_savior = {
+            if = {
+                limit = { is_ai = no }
+                send_interface_message = { type = event_generic_neutral title = cq_grant_received_c_yuan2 }
+            }
+        }
+        }
+        else = { debug_log = "CQ_PLOT grant transfer_failed c_yuan2" }
+    }
+            }
+            # Only repair a direct bond that existed immediately before this batch.
+            if = {
+                limit = {
+                    scope:cq_grant_king = { is_alive = yes has_title = title:e_zhoutianzi }
+                    scope:cq_grant_savior = {
+                        is_alive = yes is_independent_ruler = yes
+                        has_title = scope:cq_grant_crown
+                        primary_title.tier = tier_kingdom
+                    }
+                }
+                create_title_and_vassal_change = { type = swear_fealty save_scope_as = cq_grant_bond }
+                scope:cq_grant_savior = {
+                    change_liege = { liege = scope:cq_grant_king change = scope:cq_grant_bond }
+                }
+                resolve_title_and_vassal_change = scope:cq_grant_bond
+            }
+            scope:cq_grant_king = {
+        if = {
+            limit = {
+                is_alive = yes
+                scope:cq_grant_king_seat.holder ?= scope:cq_grant_king
+                NOT = { capital_county = scope:cq_grant_king_seat }
+            }
+            set_realm_capital = scope:cq_grant_king_seat
+        }
+    }
+            scope:cq_grant_savior = {
+        if = {
+            limit = {
+                is_alive = yes
+                scope:cq_grant_savior_seat.holder ?= scope:cq_grant_savior
+                NOT = { capital_county = scope:cq_grant_savior_seat }
+            }
+            set_realm_capital = scope:cq_grant_savior_seat
+        }
+    }
+            if = {
+                limit = {
+                    cq_grant_ready = yes
+                    scope:cq_grant_king.capital_county = scope:cq_grant_king_seat
+                    scope:cq_grant_savior.capital_county = scope:cq_grant_savior_seat
+                    scope:cq_grant_savior.capital_barony = scope:cq_grant_barony
+                }
+                debug_log = "CQ_PLOT grant seats_and_liege PASS"
+            }
+            else = { debug_log = "CQ_PLOT grant seats_and_liege FAIL" }
+        }
+        else = { debug_log = "CQ_PLOT grant no_accepted_land" }
+    }
+    else = { debug_log = "CQ_PLOT grant canceled" }
+    cq_grant_finish = yes
+}

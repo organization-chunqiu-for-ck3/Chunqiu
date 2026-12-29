@@ -1,0 +1,1 @@
+﻿cq_power_recall_cost = { value = 0 }

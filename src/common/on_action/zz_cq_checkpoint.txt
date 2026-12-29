@@ -1,0 +1,8 @@
+﻿on_game_start = { on_actions = { cq_map_loaded } }
+cq_map_loaded = {
+  effect = {
+    debug_log = "CQ_CHECKPOINT map_v10"
+    if = { limit = { game_start_date = 3984.12.1 } debug_log = "CQ_CHECKPOINT date=3984.12.1" }
+    if = { limit = { game_start_date = 3850.1.1 } debug_log = "CQ_CHECKPOINT date=3850.1.1" }
+  }
+}

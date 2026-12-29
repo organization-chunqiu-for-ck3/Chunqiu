@@ -1,0 +1,151 @@
+﻿namespace = cq_grant
+
+cq_grant.0001 = {
+    type = character_event
+    title = cq_grant.0001.t
+    desc = cq_grant.0001.desc
+    theme = realm
+    left_portrait = root
+    trigger = {
+        cq_grant_open = yes
+        NOT = { has_global_variable = cq_grant_pending }
+    }
+    immediate = {
+        set_global_variable = { name = cq_grant_pending value = 1 }
+        save_scope_as = cq_grant_king
+        set_variable = { name = cq_grant_party value = 1 days = 150 }
+        trigger_event = { on_action = cq_grant_timeout days = 120 }
+        if = {
+            limit = { exists = var:cq_rescuer }
+            var:cq_rescuer = {
+                save_scope_as = cq_grant_savior
+                if = {
+                    limit = { is_alive = yes }
+                    set_variable = { name = cq_grant_party value = 1 days = 150 }
+                    if = {
+                        limit = { has_title = title:k_jinguo1 }
+                        title:k_jinguo1 = { save_scope_as = cq_grant_crown }
+                    }
+                    else_if = {
+                        limit = { has_title = title:k_qinguo1 }
+                        title:k_qinguo1 = { save_scope_as = cq_grant_crown }
+                    }
+                }
+            }
+        }
+        title:c_wen = {
+            if = { limit = { cq_grant_available = yes } save_scope_as = cq_grant_offer_c_wen }
+        }
+        title:c_cuanmao = {
+            if = { limit = { cq_grant_available = yes } save_scope_as = cq_grant_offer_c_cuanmao }
+        }
+        title:c_yangfang = {
+            if = { limit = { cq_grant_available = yes } save_scope_as = cq_grant_offer_c_yangfang }
+        }
+        title:c_yuan2 = {
+            if = { limit = { cq_grant_available = yes } save_scope_as = cq_grant_offer_c_yuan2 }
+        }
+        debug_log = "CQ_PLOT grant opened"
+    }
+    option = {
+        name = cq_grant.0001.all
+        trigger = { cq_grant_ready = yes OR = { cq_grant_core = yes cq_grant_disputed = yes } }
+        custom_tooltip = cq_grant_all_tt
+        hidden_effect = {
+            debug_log = "CQ_PLOT grant full"
+            if = {
+                limit = { cq_grant_ready = yes cq_grant_disputed = yes }
+                scope:cq_grant_savior = { trigger_event = cq_grant.0002 }
+            }
+            else = { cq_grant_settle = yes }
+        }
+        ai_chance = { base = 55 }
+    }
+    option = {
+        name = cq_grant.0001.some
+        trigger = { cq_grant_ready = yes cq_grant_core = yes }
+        custom_tooltip = cq_grant_some_tt
+        hidden_effect = {
+            debug_log = "CQ_PLOT grant partial"
+            cq_grant_settle = yes
+        }
+        ai_chance = { base = 30 modifier = { factor = 0 cq_case_force_grant = yes } }
+    }
+    option = {
+        name = cq_grant.0001.none
+        custom_tooltip = cq_grant_none_tt
+        hidden_effect = {
+            if = {
+                limit = { cq_grant_ready = yes }
+                scope:cq_grant_savior = { add_prestige = 40 }
+                scope:cq_grant_king = {
+            if = {
+                limit = { is_ai = no }
+                send_interface_message = { type = event_generic_neutral title = cq_grant_honor }
+            }
+        }
+scope:cq_grant_savior = {
+            if = {
+                limit = { is_ai = no }
+                send_interface_message = { type = event_generic_neutral title = cq_grant_honor }
+            }
+        }
+            }
+            debug_log = "CQ_PLOT grant no_land"
+            cq_grant_finish = yes
+        }
+        ai_chance = {
+            base = 15
+            modifier = {
+                factor = 0
+                cq_case_force_grant = yes
+                cq_grant_ready = yes
+                OR = { cq_grant_core = yes cq_grant_disputed = yes }
+            }
+        }
+    }
+}
+
+cq_grant.0002 = {
+    type = character_event
+    title = cq_grant.0002.t
+    desc = cq_grant.0002.desc
+    theme = realm
+    left_portrait = root
+    trigger = { cq_grant_open = yes has_global_variable = cq_grant_pending this = scope:cq_grant_savior }
+    option = {
+        name = cq_grant.0002.a
+        trigger = { cq_grant_ready = yes cq_grant_disputed = yes gold >= 15 }
+        custom_tooltip = cq_grant_provisions_tt
+        hidden_effect = {
+            if = {
+                limit = { cq_grant_ready = yes cq_grant_disputed = yes gold >= 15 }
+                remove_short_term_gold = 15
+                save_scope_as = cq_grant_petition
+                save_scope_as = cq_grant_provisions
+                debug_log = "CQ_PLOT grant provisions"
+            }
+            cq_grant_settle = yes
+        }
+        ai_chance = { base = 40 modifier = { factor = 0 cq_case_force_grant = yes } }
+    }
+    option = {
+        name = cq_grant.0002.b
+        custom_tooltip = cq_grant_retreat_tt
+        hidden_effect = {
+            save_scope_as = cq_grant_petition
+            debug_log = "CQ_PLOT grant withdraw"
+            cq_grant_settle = yes
+        }
+        ai_chance = { base = 50 }
+    }
+    option = {
+        name = cq_grant.0002.c
+        custom_tooltip = cq_grant_some_tt
+        hidden_effect = {
+            debug_log = "CQ_PLOT grant waive"
+            cq_grant_settle = yes
+        }
+        ai_chance = { base = 10 modifier = { factor = 0 cq_case_force_grant = yes } }
+    }
+}

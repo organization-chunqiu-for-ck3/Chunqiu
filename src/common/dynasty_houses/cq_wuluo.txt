@@ -1,0 +1,4 @@
+﻿cq_house_wuluo_wu = {
+    name = "dynn_baijia250"
+    dynasty = xin623
+}

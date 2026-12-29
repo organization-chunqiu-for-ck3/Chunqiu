@@ -1,0 +1,3 @@
+﻿cq_world_return_signal = { }
+cq_link_reward = { }
+cq_link_call = { }

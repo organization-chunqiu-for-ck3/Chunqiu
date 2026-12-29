@@ -1,0 +1,9 @@
+﻿l_simp_chinese:
+ rule_cq_local_heir:0 "列国志 · 小国宗支"
+ rule_cq_local_heir_desc:0 "前636年冬开局，开局诸侯和暂代邑主遇到继承空缺时，如何延续公室？"
+ setting_cq_local_branch:0 "旁支备继"
+ setting_cq_local_branch_desc:0 "开局国君或暂代邑主若直属周王，且国位或封邑将归异宗周王，先寻本廷同家族成年男子，无人时才补一名推演旁支。后来改隶的也适用。正常顺位优先。每人只补一次，原备继者仍合格时可再备继。"
+ setting_cq_local_original:0 "沿用原顺位"
+ setting_cq_local_original_desc:0 "不补旁支。没有合法继承人时，国号、封地和军队可能一同归入领主名下。"
+ cq_local_collateral:0 "推演旁支"
+ cq_local_collateral_desc:0 "此人是为开局世系不详的公室补入的同族旁支。亲属辈分无考，未补写父子关系。该标记没有数值效果。"

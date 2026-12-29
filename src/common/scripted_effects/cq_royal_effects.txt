@@ -1,0 +1,60 @@
+﻿cq_end_refuge = {
+    if = {
+        limit = { location = province:1612 should_in_default_location_trigger = yes }
+        set_location_to_default = yes
+    }
+    if = { limit = { has_variable = cq_refuge_site } remove_variable = cq_refuge_site }
+    if = { limit = { has_character_modifier = cq_exile } remove_character_modifier = cq_exile }
+}
+cq_rescue_failed = {
+    if = { limit = { has_global_variable = cq_awaiting } remove_global_variable = cq_awaiting }
+    if = { limit = { has_global_variable = cq_negotiating } remove_global_variable = cq_negotiating }
+    set_global_variable = cq_failed
+    if = {
+        limit = { exists = var:cq_rescuer }
+        var:cq_rescuer ?= {
+            if = {
+                limit = { is_alive = yes }
+                add_character_modifier = { modifier = cq_frustrated months = 12 }
+            }
+        }
+        remove_variable = cq_rescuer
+    }
+    debug_log = "CQ_PLOT no_restoration"
+    trigger_event = { id = cq_royal.0031 days = 1 }
+}
+cq_royal_return = {
+    if = {
+        limit = { game_start_date = 3984.12.1 has_global_variable = cq_in_exile NOT = { has_global_variable = cq_returned } this = character:cq_p_z3 is_alive = yes has_title = title:e_zhoutianzi is_imprisoned = no }
+        save_scope_as = cq_restored_king
+        if = {
+            limit = { character:cq_p_z4 ?= { is_alive = yes has_title = title:c_wen } has_global_variable = cq_wen_yields }
+            create_title_and_vassal_change = { type = granted save_scope_as = cq_wen_transfer add_claim_on_loss = no }
+            title:c_wen = { change_title_holder = { holder = scope:cq_restored_king change = scope:cq_wen_transfer } }
+            resolve_title_and_vassal_change = scope:cq_wen_transfer
+            if = { limit = { has_title = title:c_wen } debug_log = "CQ_PLOT wen_returned" }
+        }
+        cq_end_refuge = yes
+        if = { limit = { has_global_variable = cq_in_exile } remove_global_variable = cq_in_exile } if = { limit = { has_global_variable = cq_failed } remove_global_variable = cq_failed } if = { limit = { has_global_variable = cq_awaiting } remove_global_variable = cq_awaiting } if = { limit = { has_global_variable = cq_negotiating } remove_global_variable = cq_negotiating }
+        set_global_variable = cq_returned
+        add_prestige = 120
+        debug_log = "CQ_PLOT king_returned"
+        cq_world_return_signal = yes
+        if = {
+            limit = { var:cq_rescuer ?= { cq_eligible_aid = yes } }
+            var:cq_rescuer = {
+                add_prestige = 160
+                add_character_modifier = { modifier = cq_return_honour years = 4 }
+                if = { limit = { has_title = title:k_jinguo1 } debug_log = "CQ_PLOT saviour_jin" }
+                else = { debug_log = "CQ_PLOT saviour_qin" }
+            }
+            trigger_event = { id = cq_royal.0030 days = 1 }
+            trigger_event = { id = cq_grant.0001 days = 3 }
+        }
+        else = {
+            set_global_variable = { name = cq_grant_finished value = 1 }
+            debug_log = "CQ_PLOT self_return"
+            trigger_event = { id = cq_royal.0032 days = 1 }
+        }
+    }
+}

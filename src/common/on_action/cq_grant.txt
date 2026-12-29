@@ -1,0 +1,26 @@
+﻿on_death = { on_actions = { cq_grant_party_lost } }
+cq_grant_party_lost = {
+    trigger = {
+        cq_grant_open = yes
+        OR = {
+            AND = { has_variable = cq_grant_party has_global_variable = cq_grant_pending }
+            # The king can die between restoration and the scheduled audience.
+            has_variable = cq_rescuer
+        }
+    }
+    effect = {
+        debug_log = "CQ_PLOT grant death"
+        if = {
+            limit = { NOT = { has_global_variable = cq_grant_pending } }
+            set_global_variable = { name = cq_grant_pending value = 1 }
+        }
+        cq_grant_finish = yes
+    }
+}
+cq_grant_timeout = {
+    trigger = { game_start_date = 3984.12.1 has_global_variable = cq_grant_pending }
+    effect = {
+        debug_log = "CQ_PLOT grant timeout"
+        cq_grant_finish = yes
+    }
+}

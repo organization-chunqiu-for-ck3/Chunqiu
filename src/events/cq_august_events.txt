@@ -1,0 +1,18 @@
+﻿namespace = cq_august
+
+cq_august.0001 = {
+    type = character_event
+    hidden = yes
+    trigger = { game_start_date = 3984.12.1 }
+    immediate = {
+        if = {
+            limit = {
+                is_alive = yes
+                has_title = title:e_zhoutianzi
+                NOT = { has_trait = august }
+            }
+            add_trait = august
+            debug_log = "CQ_AUGUST granted"
+        }
+    }
+}

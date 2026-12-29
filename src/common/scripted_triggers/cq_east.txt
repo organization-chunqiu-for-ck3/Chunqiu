@@ -1,0 +1,47 @@
+﻿cq_east_xing_pair = {
+    exists = title:k_weiguo.holder title:k_weiguo.holder = { is_alive = yes is_imprisoned = no has_primary_title = title:k_weiguo has_title = title:c_chuqiu1 } exists = title:k_xingguo.holder title:k_xingguo.holder = { is_alive = yes is_imprisoned = no has_primary_title = title:k_xingguo has_title = title:c_yiyi }
+    title:k_weiguo.holder = { NOR = { is_allied_to = title:k_xingguo.holder has_truce = title:k_xingguo.holder is_at_war_with = title:k_xingguo.holder } }
+}
+
+cq_east_song_pair = {
+    exists = title:k_chuguo1.holder title:k_chuguo1.holder = { is_alive = yes is_imprisoned = no has_primary_title = title:k_chuguo1 has_title = title:c_yan6 } exists = title:k_songguo.holder title:k_songguo.holder = { is_alive = yes is_imprisoned = no has_primary_title = title:k_songguo has_title = title:c_shangqiu }
+    title:k_chuguo1.holder = { NOR = { is_allied_to = title:k_songguo.holder has_truce = title:k_songguo.holder } }
+}
+
+cq_east_can_help = {
+    exists = title:k_jinguo1.holder title:k_jinguo1.holder = { is_alive = yes is_imprisoned = no has_primary_title = title:k_jinguo1 has_title = title:c_jiang }
+    title:k_jinguo1.holder = { NOR = { is_allied_to = title:k_chuguo1.holder has_truce = title:k_chuguo1.holder is_at_war_with = title:k_songguo.holder } }
+}
+
+cq_east_xing_pending = {
+    cq_east_xing_pair = yes title:k_weiguo = { has_variable = cq_east_xing_sent }
+}
+
+cq_east_blockade = {
+    cq_east_song_pair = yes title:k_chuguo1 = { has_variable = cq_east_song_sent }
+    title:c_shangqiu = { has_county_modifier = cq_east_siege }
+}
+
+cq_east_aid = {
+    cq_east_blockade = yes cq_east_can_help = yes
+}
+
+cq_east_has_carts = {
+    cq_east_cao_road = yes title:c_tao3 = { has_county_modifier = cq_east_carts }
+}
+
+cq_east_wei_road = {
+    exists = title:k_weiguo.holder title:k_weiguo.holder = { is_alive = yes is_imprisoned = no has_primary_title = title:k_weiguo has_title = title:c_chuqiu1 } title:k_weiguo.holder = { NOT = { is_at_war_with = title:k_jinguo1.holder } }
+}
+
+cq_east_cao_road = {
+    exists = title:k_caoguo.holder title:k_caoguo.holder = { is_alive = yes is_imprisoned = no has_primary_title = title:k_caoguo has_title = title:c_tao3 } title:k_caoguo.holder = { NOT = { is_at_war_with = title:k_jinguo1.holder } }
+}
+
+cq_east_xing_ready = {
+    game_start_date = 3984.12.1 has_title = title:k_weiguo title:k_weiguo = { NOT = { has_variable = cq_east_xing_sent } } cq_east_xing_pair = yes gold >= 6
+}
+
+cq_east_song_ready = {
+    game_start_date = 3984.12.1 has_title = title:k_chuguo1 title:k_chuguo1 = { NOT = { has_variable = cq_east_song_sent } } cq_east_song_pair = yes gold >= 24
+}
