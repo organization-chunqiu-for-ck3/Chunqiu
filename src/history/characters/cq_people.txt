@@ -1,4 +1,5 @@
 ﻿cq_p_z1 = {
+    father = cq_link_zhou_xi # cq636_bridge
     name = cq_name_z1
     culture = zhou
     rite = xizhouli
@@ -94,6 +95,7 @@ cq_p_z13 = {
 }
 
 cq_p_j0 = {
+    father = han138 # cq636_bridge
     name = cq_name_j0
     culture = jin
     rite = xizhouli
@@ -308,6 +310,7 @@ cq_p_j19 = {
 }
 
 cq_p_j23 = {
+    father = cq_link_hu_father # cq636_bridge
     name = cq_name_j23
     culture = jin
     rite = xizhouli
@@ -340,6 +343,7 @@ cq_p_j25 = {
 
 cq_p_j26 = {
     trait = DM_Xing_Ying # cq636_link
+    father = cq_link_zhao_father # cq636_bridge
     name = cq_name_j26
     culture = jin
     rite = xizhouli
@@ -407,6 +411,7 @@ cq_p_j31 = {
 
 cq_p_j35 = {
     trait = DM_Xing_Ji # cq636_link
+    father = cq_link_wei_mangji # cq636_bridge
     name = cq_name_j35
     culture = jin
     rite = xizhouli
@@ -415,6 +420,7 @@ cq_p_j35 = {
 }
 
 cq_p_j37 = {
+    father = cq_link_xian_you # cq636_bridge
     name = cq_name_j37
     culture = jin
     rite = xizhouli
@@ -426,6 +432,7 @@ cq_p_j37 = {
 }
 
 cq_p_j38 = {
+    father = cq_link_xi_bao # cq636_bridge
     name = cq_name_j38
     culture = jin
     rite = xizhouli
@@ -451,6 +458,7 @@ cq_p_j40 = {
 }
 
 cq_p_j41 = {
+    father = cq_link_xi_bao # cq636_bridge
     name = cq_name_j41
     culture = jin
     rite = xizhouli
@@ -478,6 +486,7 @@ cq_p_b1 = {
 }
 
 cq_p_p1 = {
+    father = cq_link_qin_ning # cq636_bridge
     name = cq_name_p1
     culture = qin
     rite = xizhouli
@@ -918,6 +927,7 @@ cq_p_l12 = {
 }
 
 cq_p_l13 = {
+    father = cq_link_zang_ping # cq636_bridge
     name = cq_name_l13
     culture = lu
     rite = xizhouli
@@ -927,12 +937,13 @@ cq_p_l13 = {
 }
 
 cq_p_v1 = {
+    father = han191 # cq636_bridge
     name = cq_name_v1
     culture = zhou
     rite = xizhouli
     dynasty_house = house_baijia12
     trait = DM_Xing_Ji
-    3899.1.1 = { birth = yes }
+    3873.1.1 = { birth = yes }
     3955.6.1 = { death = yes }
 }
 
@@ -983,12 +994,14 @@ cq_p_v5 = {
 }
 
 cq_p_v8 = {
+    father = han191 # cq636_bridge
+    mother = cq_p_v2 # cq636_bridge
     name = cq_name_v8
     culture = zhou
     rite = xizhouli
     dynasty_house = house_baijia12
     trait = DM_Xing_Ji
-    3909.1.1 = { birth = yes }
+    3906.1.1 = { birth = yes }
     3951.6.1 = { death = yes }
 }
 
@@ -1014,6 +1027,7 @@ cq_p_v10 = {
 }
 
 cq_p_s1 = {
+    father = cq_link_song_zhuang # cq636_bridge
     name = cq_name_s1
     culture = song
     rite = songli
@@ -1136,6 +1150,7 @@ cq_p_r8 = {
 }
 
 cq_p_r10 = {
+    father = cq_link_cheng_father # cq636_bridge
     name = cq_name_r10
     culture = chu
     rite = chuwu
@@ -1260,6 +1275,7 @@ cq_p_n13 = {
 }
 
 cq_p_a1 = {
+    father = han334 # cq636_bridge
     name = cq_name_a1
     culture = zhou
     rite = xizhouli
@@ -1304,6 +1320,7 @@ cq_p_a4 = {
 }
 
 cq_p_o1 = {
+    father = cq_link_cao_xi # cq636_bridge
     name = cq_name_o1
     culture = zhou
     rite = xizhouli
@@ -1355,6 +1372,7 @@ cq_p_o5 = {
 }
 
 cq_p_y1 = {
+    father = cq_link_yan_huan # cq636_bridge
     name = cq_name_y1
     culture = yan
     rite = yan_rite
@@ -1377,12 +1395,13 @@ cq_p_y2 = {
 }
 
 cq_p_xu0 = {
+    father = han1154 # cq636_bridge
     name = cq_name_xu0
     culture = zhou
     rite = xizhouli
     dynasty_house = house_baijia20
     trait = DM_Xing_Jiang
-    3915.1.1 = { birth = yes }
+    3893.1.1 = { birth = yes }
     3964.6.1 = { death = yes }
 }
 
@@ -1399,6 +1418,7 @@ cq_p_xu1 = {
 }
 
 cq_p_zhu0 = {
+    father = cq_link_zhu_ke # cq636_bridge
     name = cq_name_zhu0
     culture = lu
     rite = xizhouli

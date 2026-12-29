@@ -1,0 +1,31 @@
+id|name|target|scope|strength|refs|basis
+C1|鄾本邑随邓|k_chuguo1|c_you3|较强推定|JZ LZ.6 G1|桓九为邓南鄙，邓亡后推归楚，不自动含烝野和黎丘。
+C2|宜城罗地改属|k_chuguo1|k_luoguo|地域推定|LH.13 SJ28 SJ34 SJ38 HH HN G1|楚文王徙罗有后世记录，旧地五县作近似。此处鄀是宜城方向，绝不含商密的鄀国。
+C3|南吕只取核心|k_chuguo1|c_lv4|尺度对照|LR HBL LC.7|南吕与楚有从属线索。用本邑测试接界，不能把附庸直接折成占领，更不能割蔡境吕或西吕。
+C3a|南吕朝贡楚|k_chuguo1|k_nanlvguo|朝贡关系|LR HBL LC.7|朝贡是对从属线索的推演。两国合看只用于检查毗邻，楚仍为六片，吕保有本国国号、五县和朝议。
+C3b|南吕整组改隶|k_chuguo1|k_nanlvguo|范围上限|LR HBL LC.7|同一轮廓的另一种解释。全组改隶将取消南吕独立王号，成王时不能确证。
+C4|罗地及鄾本邑|k_chuguo1|k_luoguo c_you3|地域推定|JZ LZ.6 SJ34 HN|只演算旧罗区域和鄾本邑，不增加吕、卢。须检查鄾剩余领地。
+C5|旧罗及邓南鄙两组|k_chuguo1|k_luoguo k_youguo1|范围上限|JZ LZ.6 SJ34 HN LD.4|把烝野、黎丘视作邓南鄙是较弱假设。检验两整组上限，不是逐县确证。
+C6|仅补最短通道|k_chuguo1|c_ruo c_lan2 c_you3 c_liqiu c_zhengye|反例|JZ G1 LD.4|故意取能连通的五县。不能由此证明蓝、黎丘等必属楚，且留有罗国。
+J1|蒲与二屈|k_jinguo1|c_nanqu1 c_beiqu|邑有据|LZ.28 GYJ LX.5 S39 G1|晋边邑有据，按南北屈落图，二屈的读法与具体位置仍有异说。
+J2|荀故地|k_jinguo1|k_xunguo2|地域推定|SJ06 ZJ|临汾、长修方向荀城。非猗氏区郇，三县整组是近似。
+J3|稷接耿|k_jinguo1|c_ji8|晚证对照|LD.15 SJ06|宣十五晋治兵于稷较晚，不能单凭这一条填上前636晋地。
+J4|韩与冀|k_jinguo1|c_han3 c_ji12|地域推定|S45 LH.3 GJ5|核韩原食邑和晋地冀，非天水冀。韩原位置有争议，不能沿用战场推定全境。
+J5|杨故地|k_jinguo1|k_yangguo1|晚证对照|LA.29 LX.16|襄二十九追述晋并扬等，年份不定。不能据此直接把整个杨国归晋。
+Q1|上邽、天水冀和杜|k_qinguo1|c_gui1 c_ji13 c_du|邑有据|S05 Qin|秦武公设县。第四处关中郑是彤县内的852号据点，另测，未纳入本案。
+Q2|以彤整县代郑|k_qinguo1|c_tong1|尺度对照|S05 Qin|母版郑为彤县内一处，整县转手仅测影响，不能当作秦取彤全境。
+Q3|西垂、平阳|k_qinguo1|c_xichui c_pingyang2|地域推定|S05 Qin QL|旧居有据，具体时段、平阳地望及整县边界有不确定性。
+Q4|汧源、汧|k_qinguo1|c_qianyuan c_qian2|地域推定|S05 QL TP|陇县有春秋早期秦贵族墓，文献载秦沿汧水东进。两县归秦为地理近似，竝本邑保留。
+Q5|西部诸点合查|k_qinguo1|c_gui1 c_ji13 c_du c_xichui c_pingyang2 c_qianyuan c_qian2|综合对照|S05 Qin QL TP|合并Q1、Q3、Q4，另查新增飞地，不能因为碎片增加就删去有据秦邑。
+Q6|河西两县|k_qinguo1|c_yuanli c_shen3|反例|LX.15 LX.24 S05 G1|只按王城至梁芮的短路取元里、莘。会盟、灭梁芮都未说明两县逐一交割。
+A1|郚与郱鄑同核|k_qiguo|c_wu|邑有据|LZ.1 JZ7 G1|庄元郚为纪邑，杜注齐徙民取地。此为朱虚附近郚，非鲁郚。前636仍属齐是延续推断。
+A2|平陵连谭|k_qiguo|c_pingling|反例|LZ.10 G1 HH|谭在平陵西，不能证明平陵必属齐或只需一县。整个过国的位置和存续另审。
+A3|嬴|k_qiguo|c_ying|地望推定|LH.3 G1|桓三会嬴，杜注齐邑。不能因嬴而将长勺、龟阴一带全拨齐。
+Z1|郑语中的补|k_zhengguo|k_buguo1|地域推定|ZY S42 LZ.14 G1|郑语列补，韦注武公取十邑。大陵的地望有疑，不足以逐县落实补国轮廓。
+Z2|新密|k_zhengguo|c_yangcheng1|地望推定|LX.6 G1|僖六所围新密与郑有关。图上密是否恰合新密仍须定位，不能整组并密。
+Z3|补与华合查|k_zhengguo|k_buguo1 k_huaguo|范围上限|ZY S42 LY.1 G1|四部丛刊本末邑作莘。不能无条件取华并将琐等全部划入。
+W1|原伯据原|k_yuanguo1|c_yuan2|权属分层|LY.11 LX.24 LX.25|只测原伯保有原邑时的辖县分布，王室名义上权、下年赐田与地方降服均须另做。
+Y1|幽都连蓟|k_yanguo1|c_youdu|反例|S34 G1|只能证明地图接界。无前636割幽都的直接凭据，先审蓟都假设。
+X1|夷仪按旧地另定位|k_nieguo|c_yiyi|迁都对照|LX.1 G1|只测撤去聊城候选县、返还聂组的影响，不等于已找到邢台方向的城址。
+K1|鲁之菟裘|k_luguo|c_tuqiu|邑有据|LY.11|鲁隐公拟在菟裘养老可作鲁属线索。以后是否转手及精确地点另核。
+K2|杞与淳于|k_qiguo1|c_chunyu|地望推定|LH.5 LX.14 G1|杞并淳于为推测，不据此全并州地。

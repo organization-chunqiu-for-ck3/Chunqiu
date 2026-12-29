@@ -1,0 +1,31 @@
+﻿on_game_start_after_lobby = { on_actions = { cq_nanlv_terms } }
+cq_nanlv_terms = {
+    trigger = { game_start_date = 3984.12.1 current_date = 3984.12.1 }
+    effect = {
+        title:k_nanlvguo.holder ?= {
+            if = {
+                limit = {
+                    primary_title = title:k_nanlvguo
+                    is_independent_ruler = yes
+                    is_tributary = no
+                    title:k_chuguo1.holder ?= {
+                        primary_title = title:k_chuguo1
+                        is_independent_ruler = yes
+                    }
+                }
+                start_tributary = {
+                    contract_group = tributary_subjugated
+                    suzerain = title:k_chuguo1.holder
+                }
+                if = {
+                    limit = {
+                        is_tributary_of = title:k_chuguo1.holder
+                        has_subject_contract_group = tributary_subjugated
+                    }
+                    tributary_contract_set_obligation_level = { type = default_tributary_taxes level = 1 }
+                    tributary_contract_set_obligation_level = { type = default_tributary_prestige level = 0 }
+                }
+            }
+        }
+    }
+}

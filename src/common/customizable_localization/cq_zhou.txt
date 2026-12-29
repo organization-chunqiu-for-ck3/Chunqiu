@@ -1,0 +1,16 @@
+﻿cq_zhou_title = {
+    type = character
+    text = {
+        trigger = { title:e_zhoutianzi.holder ?= { cq_zhou_master = yes } }
+        localization_key = cq_zhou_master_title
+    }
+    text = {
+        trigger = { NOT = { exists = title:e_zhoutianzi.holder } }
+        localization_key = cq_zhou_vacant_title
+    }
+    text = {
+        trigger = { has_global_variable = cq_in_exile }
+        localization_key = cq_zhou_exile_title
+    }
+    text = { localization_key = cq_zhou_court_title }
+}

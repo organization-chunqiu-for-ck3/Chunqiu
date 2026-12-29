@@ -1,0 +1,16 @@
+id|name|father|birth|death|model|grade|refs|note|mother
+cq_link_zhao_father||yingxingzhaoshi13|754|693|cq_p_j26|D|S43 母版 baguo.txt|《赵世家》记叔带至赵夙五世。按首尾合计五世，取母版叔带、麟、丰一支，第四世名、年代及具体父子关系均拟制。|
+cq_p_j26||cq_link_zhao_father||||D|S43|赵夙为叔带后裔有据，父亲及所取支序拟制。保留共孟、赵衰一支。|
+cq_link_hu_grandfather||jixinghushi7|763|705|cq_p_j23|D|LZ.28 母版 darong.txt|按大戎狐氏出身选母版同氏一支，作为狐突祖父。名、世次、父子及生卒均拟制。|
+cq_link_hu_father||cq_link_hu_grandfather|739|681|cq_p_j23|D|LM.2 LX.23|据狐突从军年代及生年补父辈。名字、父子及生卒均拟制。|
+cq_p_j23||cq_link_hu_father||||D|S39 LX.23|狐突之父拟制。毛、偃为其子有据，不据舅称增补狐姬父亲。|
+cq_link_xian_you|先友||708|648|cq_p_j37|B|LM.2|先友为太子申生车右，前660年与狐突同车。生卒按从军年代推定，先氏上世无据。|
+cq_p_j37||cq_link_xian_you||||D|LM.2 LX.27 S39|先友、先轸均见晋国军中，同氏而父系未详，拟为父子，不上攀晋公室。|
+cq_link_xi_ancestor||han135|751|696|cq_p_j38|D|《春秋大事表》晋公族 母版 jinguo1.txt|郤氏有晋公族之说，取母版晋文侯子旁支。姓名、生卒、支序及具体父子拟制。|
+cq_link_xi_bao|郤豹|cq_link_xi_ancestor|714|651|cq_p_j38|D|《国语·晋语一》韦昭注|郤叔虎名豹，郤芮之父。郤豹的父亲为拟制，生卒据献公时任事推定。|
+cq_p_j41||cq_link_xi_bao||||A|《国语·晋语一》韦昭注 《说文解字》郤字段注|郤芮为郤叔虎子。|
+cq_p_j38||cq_link_xi_bao||||D|LX.27 S39|郤縠为晋卿有据，亲属世次未明。按同氏与年岁拟为郤豹子、郤芮兄。|
+cq_link_zang_ping|瓶|han82|742|681|cq_p_l13|B|《古今图书集成·氏族典》卷300引《春秋臣传》|伯氏瓶，臧哀伯达之子、臧文仲辰之父。生卒按上下世距推定。|
+cq_p_l13||cq_link_zang_ping||||B|《古今图书集成·氏族典》卷300引《春秋臣传》|臧文仲取哀伯之孙、伯氏瓶之子说，沿哀伯、僖伯上接鲁孝公。|
+cq_link_cheng_father||han4142|721|661|cq_p_r10|D|《国语·晋语》韦昭注 《春秋分记·世谱七》|韦昭称子玉为若敖曾孙，另有斗伯比子说。取曾孙说，借母版伯比一支补一代。此人、名、年代和支序均拟制。|
+cq_p_r10||cq_link_cheng_father||||D|《国语·晋语》韦昭注 LX.28|成得臣属若敖族。按曾孙说拟接，具体父亲无据，不将成氏并入斗氏。|

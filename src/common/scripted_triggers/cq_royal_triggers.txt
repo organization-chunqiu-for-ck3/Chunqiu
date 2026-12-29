@@ -1,6 +1,6 @@
 ﻿cq_eligible_aid = { is_alive = yes is_landed = yes is_imprisoned = no
     OR = { has_title = title:k_jinguo1 has_title = title:k_qinguo1 }
-    is_vassal_of = character:cq_p_z3
+    cq_zhou_may_answer = { KING = character:cq_p_z3 }
     NOT = { is_at_war_with = character:cq_p_z3 } }
 cq_aid_open = { game_start_date = 3984.12.1 has_global_variable = cq_in_exile NOT = { has_global_variable = cq_returned } has_global_variable = cq_awaiting }
 cq_can_lead = {

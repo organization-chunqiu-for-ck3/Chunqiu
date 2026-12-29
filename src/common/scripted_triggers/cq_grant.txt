@@ -25,7 +25,7 @@ cq_grant_ready = {
         is_imprisoned = no
         exists = capital_county
         exists = capital_barony
-        is_vassal_of = scope:cq_grant_king
+        cq_zhou_may_answer = { KING = scope:cq_grant_king }
         NOT = { is_at_war_with = scope:cq_grant_king }
         has_title = scope:cq_grant_crown
     }

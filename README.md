@@ -6,6 +6,14 @@
 
 人物有史实与推拟之分。查阅 [人物与亲缘表](reference/households.csv) 中的 `grade`、`source`、`named_by` 和 `kin_source`，可追溯姓名和亲属关系的依据。另见 [史料索引](reference/sources.psv) 和 [开局正统性](reference/cq_legitimacy.psv)。
 
+前770与前636之间的谱系接续可查阅[周室与主要公室](reference/cq_bridge_core.psv)、[其他公室](reference/cq_bridge_other.psv)和[卿族](reference/cq_bridge_ministers.psv)。表中保留推定、拟制和资料冲突的说明。[疆域考证](reference/cq_636_border_reviews.psv)与[备选调整](reference/cq_636_border_tests.psv)可供查阅，备选方案不会自动写入地图。
+
+### 奉周与实际隶属
+
+独立诸侯可通过朝觐行宾服礼。奉周后仍自掌国政，不向周王交常税或提供征召兵，也不会因此自动参战。若战败后周王成为直属领主，赋税和兵役随本国政体与封臣契约结算。只割让一县不会让整个国家成为封臣。
+
+南吕保留国号，开局向楚国纳贡，采用低档贡税、零威望贡赋。它与周王室的[礼制宾服](src/common/subject_contracts/contracts/cq_zhou.txt)分开处理。
+
 想先体验历史事件，只需加载母版和本剧本。另两个模块可按玩法选装。
 
 ## 依赖与加载顺序
@@ -20,7 +28,7 @@
 
 卿族政治与局势可以分别启用，同时启用可让霸主救援接入朝议、军书和战后贡献结算。完整组合中，局势要排在卿族政治之后。
 
-请为拆分版新建播放集和新存档。避免与旧整合版同时加载。[大梦春秋 V3 Fix](https://github.com/organization-chunqiu-for-ck3/Chunqiu-fix) 面向前770年剧本，与本套件有同路径文件，请放在另一播放集。
+请将所选模块一起更新，为拆分版新建播放集和新存档。不要同时启用《春秋列国志（BC636）》整合版。前770年开局沿用母版的卿议与局势，推进到前636年也不会切换制度。两个开局共用汉地地图。[大梦春秋 V3 Fix](https://github.com/organization-chunqiu-for-ck3/Chunqiu-fix) 面向前770年剧本，与本套件有同路径文件，请放在另一播放集。
 
 ## 构建与安装
 
@@ -30,7 +38,7 @@
 python -B build.py
 ```
 
-构建器读取已安装的 CK3 和工坊母版，校验上游文件，在本地复原 752 项差量，输出共 865 个模块文件。若未找到 Steam 库，可将下例路径换成本机实际目录。
+构建器读取已安装的 CK3 和工坊母版，校验上游文件，在本地复原 767 项差量，输出共 886 个模块文件。若未找到 Steam 库，可将下例路径换成本机实际目录。
 
 ```powershell
 python -B build.py --parent "E:/Steam/steamapps/workshop/content/1158310/3828404105" --game "E:/Steam/steamapps/common/Crusader Kings III/game"

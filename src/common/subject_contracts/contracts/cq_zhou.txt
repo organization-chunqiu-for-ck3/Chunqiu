@@ -1,0 +1,16 @@
+﻿cq_zhou_rites = {
+    display_mode = radiobutton
+    obligation_levels = {
+        cq_zhou_binfu = {
+            position = { 0 0 }
+            default = yes
+            flag = DM_chaogong_binfu
+            tax = 0
+            levies = 0
+            prestige = 0
+            piety = 0
+            herd = 0
+            barter_goods = 0
+        }
+    }
+}

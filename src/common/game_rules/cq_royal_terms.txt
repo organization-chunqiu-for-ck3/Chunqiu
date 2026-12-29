@@ -1,6 +1,1 @@
-﻿cq_royal_terms = {
-    categories = { Rosa }
-    default = cq_new_lords_low
-    cq_new_lords_low = { }
-    cq_new_lords_standard = { }
-}
+﻿# Independent princes owe no dues. Direct vassals keep their native contract.

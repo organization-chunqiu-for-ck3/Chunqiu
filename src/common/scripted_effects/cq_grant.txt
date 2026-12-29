@@ -109,6 +109,13 @@ scope:cq_grant_savior = {
         }
         if = {
             limit = { any_in_list = { list = cq_grant_accepted always = yes } }
+            scope:cq_grant_savior = {
+                if = { limit = { is_vassal_of = scope:cq_grant_king } save_scope_as = cq_grant_prior_vassal }
+                else = {
+                    save_scope_as = cq_grant_prior_free
+                    if = { limit = { is_tributary_of = scope:cq_grant_king } save_scope_as = cq_grant_prior_guest }
+                }
+            }
             create_title_and_vassal_change = {
                 type = granted
                 add_claim_on_loss = no
@@ -206,6 +213,7 @@ scope:cq_grant_savior = {
             # Only repair a direct bond that existed immediately before this batch.
             if = {
                 limit = {
+                    scope:cq_grant_prior_vassal ?= scope:cq_grant_savior
                     scope:cq_grant_king = { is_alive = yes has_title = title:e_zhoutianzi }
                     scope:cq_grant_savior = {
                         is_alive = yes is_independent_ruler = yes
@@ -218,6 +226,22 @@ scope:cq_grant_savior = {
                     change_liege = { liege = scope:cq_grant_king change = scope:cq_grant_bond }
                 }
                 resolve_title_and_vassal_change = scope:cq_grant_bond
+            }
+            if = {
+                limit = {
+                    scope:cq_grant_prior_free ?= scope:cq_grant_savior
+                    scope:cq_grant_savior = {
+                        is_alive = yes has_title = scope:cq_grant_crown
+                        is_vassal_of = scope:cq_grant_king
+                    }
+                }
+                create_title_and_vassal_change = { type = independency save_scope_as = cq_grant_release add_claim_on_loss = no }
+                scope:cq_grant_savior = { becomes_independent = { change = scope:cq_grant_release } }
+                resolve_title_and_vassal_change = scope:cq_grant_release
+            }
+            if = {
+                limit = { scope:cq_grant_prior_guest ?= scope:cq_grant_savior }
+                scope:cq_grant_savior = { cq_zhou_enter_ritual = { KING = scope:cq_grant_king } }
             }
             scope:cq_grant_king = {
         if = {
@@ -242,6 +266,14 @@ scope:cq_grant_savior = {
             if = {
                 limit = {
                     cq_grant_ready = yes
+                    OR = {
+                        AND = { scope:cq_grant_prior_free ?= scope:cq_grant_savior scope:cq_grant_savior = { this = top_liege } }
+                        AND = { scope:cq_grant_prior_vassal ?= scope:cq_grant_savior scope:cq_grant_savior = { is_vassal_of = scope:cq_grant_king } }
+                    }
+                    trigger_if = {
+                        limit = { exists = scope:cq_grant_prior_guest }
+                        scope:cq_grant_savior = { is_tributary_of = scope:cq_grant_king }
+                    }
                     scope:cq_grant_king.capital_county = scope:cq_grant_king_seat
                     scope:cq_grant_savior.capital_county = scope:cq_grant_savior_seat
                     scope:cq_grant_savior.capital_barony = scope:cq_grant_barony

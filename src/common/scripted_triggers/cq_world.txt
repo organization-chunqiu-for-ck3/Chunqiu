@@ -1,5 +1,6 @@
 ﻿cq_world_seat = { always = no }
 cq_world_chair_live = { always = no }
+cq_world_king_present = { always = no }
 cq_link_loyal = { always = no }
 cq_link_ambition = { always = no }
 cq_link_frontier = { always = no }

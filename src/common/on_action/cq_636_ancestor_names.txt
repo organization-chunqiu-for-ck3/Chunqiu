@@ -1,0 +1,73 @@
+﻿on_game_start_after_lobby = { on_actions = { cq_636_ancestor_names } }
+cq_636_ancestor_names = {
+    trigger = { game_start_date = 3984.12.1 }
+    effect = {
+        character:aboguof1 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_aboguof1 } }
+        character:chenguom2 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_chenguom2 } }
+        character:chuyunguof28 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_chuyunguof28 } }
+        character:daoyuguof35 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_daoyuguof35 } }
+        character:fengxingf42 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf42 } }
+        character:fengxingf43 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf43 } }
+        character:fengxingf44 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf44 } }
+        character:fengxingf45 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf45 } }
+        character:fengxingf46 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf46 } }
+        character:fengxingf47 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf47 } }
+        character:fengxingf48 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf48 } }
+        character:fengxingf49 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf49 } }
+        character:fengxingf50 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf50 } }
+        character:fengxingf51 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf51 } }
+        character:fengxingf52 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf52 } }
+        character:fengxingf53 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf53 } }
+        character:fengxingf54 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf54 } }
+        character:fengxingf55 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf55 } }
+        character:fengxingf56 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf56 } }
+        character:fengxingf57 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf57 } }
+        character:fengxingf58 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf58 } }
+        character:fengxingf59 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf59 } }
+        character:fengxingf60 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf60 } }
+        character:fengxingf61 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf61 } }
+        character:fengxingf62 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf62 } }
+        character:fengxingf63 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf63 } }
+        character:fengxingf64 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf64 } }
+        character:fengxingf65 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf65 } }
+        character:fengxingf66 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf66 } }
+        character:fengxingf67 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf67 } }
+        character:fengxingf68 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf68 } }
+        character:fengxingf69 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf69 } }
+        character:fengxingf70 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf70 } }
+        character:fengxingf71 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf71 } }
+        character:fengxingf72 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf72 } }
+        character:fengxingf73 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf73 } }
+        character:fengxingf74 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf74 } }
+        character:fengxingf75 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf75 } }
+        character:fengxingf76 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf76 } }
+        character:fengxingf77 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf77 } }
+        character:fengxingf78 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf78 } }
+        character:fengxingf79 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf79 } }
+        character:fengxingf80 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf80 } }
+        character:fengxingf81 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf81 } }
+        character:fengxingf82 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf82 } }
+        character:fengxingf83 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf83 } }
+        character:fengxingf84 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf84 } }
+        character:fengxingf85 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf85 } }
+        character:fengxingf86 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf86 } }
+        character:fengxingf87 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf87 } }
+        character:fengxingf88 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf88 } }
+        character:fengxingf89 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf89 } }
+        character:fengxingf90 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf90 } }
+        character:fengxingf91 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf91 } }
+        character:fengxingf92 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf92 } }
+        character:fengxingf93 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_fengxingf93 } }
+        character:han1637 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_han1637 } }
+        character:han252 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_han252 } }
+        character:han4274 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_han4274 } }
+        character:huoguo2f100 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_huoguo2f100 } }
+        character:huoguo2f101 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_huoguo2f101 } }
+        character:huoguo2f99 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_huoguo2f99 } }
+        character:jiangxingf102 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_jiangxingf102 } }
+        character:jixingf104 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_jixingf104 } }
+        character:jixingf105 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_jixingf105 } }
+        character:woguof149 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_woguof149 } }
+        character:yishiguof163 ?= { if = { limit = { is_alive = no } change_first_name = cq_past_yishiguof163 } }
+    }
+}

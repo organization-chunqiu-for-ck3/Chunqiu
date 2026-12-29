@@ -1,0 +1,21 @@
+﻿# Scope is the ruler paying a visit or receiving recognition. Never displace a suzerain.
+cq_zhou_enter_ritual = {
+    if = {
+        limit = {
+            cq_zhou_may_answer = { KING = $KING$ }
+            this = top_liege
+            is_tributary = no
+        }
+        start_tributary = {
+            contract_group = cq_zhou_ritual
+            suzerain = $KING$
+        }
+    }
+}
+
+cq_zhou_refresh = {
+    if = {
+        limit = { game_start_date = 3984.12.1 exists = situation:dynastic_cycle }
+        title:e_zhoutianzi.holder ?= { recalculate_participant_group = situation:dynastic_cycle }
+    }
+}

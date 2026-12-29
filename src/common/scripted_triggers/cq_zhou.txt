@@ -1,0 +1,44 @@
+﻿# In the 636 bookmark a royal title is hereditary. Presidency is conditional.
+cq_zhou_master = {
+    game_start_date = 3984.12.1
+    has_title = title:e_zhoutianzi
+    has_global_variable = cq_world_phase
+    global_var:cq_world_phase = 0
+    cq_world_king_present = yes
+}
+
+# A foreign tributary or a foreign subject is not at the disposal of the Zhou court.
+# Independent rulers need no prior pledge to come to the king's aid.
+cq_zhou_may_answer = {
+    game_start_date = 3984.12.1
+    $KING$ ?= { is_alive = yes has_title = title:e_zhoutianzi }
+    is_alive = yes
+    is_landed = yes
+    highest_held_title_tier = tier_kingdom
+    NOT = { this = $KING$ }
+    NOT = { is_at_war_with = $KING$ }
+    OR = {
+        is_vassal_of = $KING$
+        AND = {
+            this = top_liege
+            OR = { is_tributary = no is_tributary_of = $KING$ }
+        }
+    }
+}
+
+cq_zhou_guest = {
+    game_start_date = 3984.12.1
+    exists = title:e_zhoutianzi.holder
+    this = top_liege
+    is_tributary_of = title:e_zhoutianzi.holder
+    has_subject_contract_group = cq_zhou_ritual
+}
+
+# Presentation only. Kingdoms held under the crown use their government contract.
+cq_zhou_direct_prince = {
+    game_start_date = 3984.12.1
+    is_alive = yes
+    is_landed = yes
+    highest_held_title_tier = tier_kingdom
+    liege ?= { has_title = title:e_zhoutianzi }
+}

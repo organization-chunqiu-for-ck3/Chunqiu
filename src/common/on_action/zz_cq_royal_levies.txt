@@ -1,48 +1,10 @@
-﻿on_title_gain = { on_actions = { cq_new_royal_vassal } }
-cq_new_royal_vassal = {
+﻿# Only refresh the royal role on accession. There is no custom vassal levy rule.
+on_title_gain = { on_actions = { cq_zhou_on_accession } }
+cq_zhou_on_accession = {
     trigger = {
         game_start_date = 3984.12.1
-        current_date > 3984.12.1
-        has_game_rule = cq_new_lords_low
-        scope:title ?= { tier = tier_kingdom }
+        scope:title ?= title:e_zhoutianzi
         is_alive = yes
-        NOT = { has_variable = cq_levy_reviewed }
     }
-    effect = {
-        trigger_event = { on_action = cq_review_royal_levies days = 1 }
-    }
-}
-cq_review_royal_levies = {
-    trigger = {
-        game_start_date = 3984.12.1
-        is_alive = yes
-        is_landed = yes
-        has_government = feudal_admin_government
-        primary_title.tier = tier_kingdom
-        scope:title ?= { holder ?= root }
-        exists = title:e_zhoutianzi.holder
-        is_vassal_of = title:e_zhoutianzi.holder
-        liege ?= title:e_zhoutianzi.holder
-        NOT = { has_variable = cq_levy_reviewed }
-    }
-    effect = {
-        set_variable = cq_levy_reviewed
-        if = {
-            limit = {
-                vassal_contract_can_be_modified_trigger = yes
-                vassal_contract_obligation_level:feudal_government_levies = 2
-                vassal_contract_obligation_level:feudal_government_taxes = 2
-            }
-            vassal_contract_set_obligation_level = { type = feudal_government_levies level = 1 }
-            if = {
-                limit = {
-                    vassal_contract_obligation_level:feudal_government_levies = 1
-                    vassal_contract_obligation_level:feudal_government_taxes = 2
-                }
-                debug_log = "CQ_CONTRACT low"
-            }
-            else = { debug_log = "CQ_CONTRACT FAIL" }
-        }
-        else = { debug_log = "CQ_CONTRACT unchanged" }
-    }
+    effect = { cq_zhou_refresh = yes }
 }
