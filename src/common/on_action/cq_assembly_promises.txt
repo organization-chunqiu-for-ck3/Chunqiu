@@ -97,7 +97,7 @@ cq_asm_promise_check = {
 on_leave_court = { on_actions = { cq_asm_delegate_moved } }
 on_vassal_change = { on_actions = { cq_asm_delegate_moved } }
 cq_asm_delegate_moved = {
-    trigger = { has_variable = cq_asm_owed_by }
+    trigger = { game_start_date = 3984.12.1  has_variable = cq_asm_owed_by }
     effect = {
         var:cq_asm_owed_by.holder ?= {
             trigger_event = { on_action = cq_asm_review_promises days = 1 }
@@ -107,7 +107,7 @@ cq_asm_delegate_moved = {
 
 on_death = { on_actions = { cq_asm_delegate_died cq_war_identity_lost cq_land_identity_lost } }
 cq_asm_delegate_died = {
-    trigger = { has_variable = cq_asm_owed_by }
+    trigger = { game_start_date = 3984.12.1  has_variable = cq_asm_owed_by }
     effect = {
         var:cq_asm_owed_by ?= {
             if = {
@@ -120,7 +120,7 @@ cq_asm_delegate_died = {
 
 on_title_gain = { on_actions = { cq_asm_pledge_title_changed cq_land_changed } }
 cq_asm_pledge_title_changed = {
-    trigger = {
+    trigger = { game_start_date = 3984.12.1
         scope:title ?= {
             OR = { has_variable = cq_asm_promise_county has_variable = cq_asm_pledged_by }
         }
@@ -186,7 +186,7 @@ on_war_invalidated = { on_actions = { cq_war_finished } }
 on_primary_title_change = { on_actions = { cq_war_identity_lost cq_land_identity_lost } }
 
 cq_war_started = {
-    trigger = {
+    trigger = { game_start_date = 3984.12.1
         exists = scope:war
         OR = {
             scope:attacker ?= { has_variable = cq_war_approved }
@@ -211,12 +211,13 @@ cq_war_started = {
 }
 
 cq_war_joined = {
-    trigger = { has_variable = cq_war_active }
+    trigger = { game_start_date = 3984.12.1  has_variable = cq_war_active }
     effect = { cq_war_pause = yes }
 }
 
 # The primary attacker is root. A different defender requires a new vote.
 cq_war_transferred = {
+    trigger = { game_start_date = 3984.12.1 }
     effect = {
         if = { limit = { var:cq_war_active ?= scope:war } cq_war_release = yes }
         scope:defender ?= {
@@ -228,7 +229,7 @@ cq_war_transferred = {
 # A peace effect can kill a participant before CK3 removes them from the
 # roster. Death handles their mandate. Dead characters no longer own variables.
 cq_war_finished = {
-    trigger = { scope:war ?= { any_war_participant = { is_alive = yes has_variable = cq_war_active } } }
+    trigger = { game_start_date = 3984.12.1  scope:war ?= { any_war_participant = { is_alive = yes has_variable = cq_war_active } } }
     effect = {
         scope:war = {
             save_temporary_scope_as = cq_war_closing
@@ -244,7 +245,7 @@ cq_war_finished = {
 # A ruler may be the target of several independent grants. Invalidate only
 # those issued against that ruler, without mutating the list during iteration.
 cq_war_identity_lost = {
-    trigger = { OR = { has_variable = cq_war_approved has_variable_list = cq_war_against } }
+    trigger = { game_start_date = 3984.12.1  OR = { has_variable = cq_war_approved has_variable_list = cq_war_against } }
     effect = {
         if = { limit = { has_variable = cq_war_approved } cq_war_release = yes }
         every_in_list = {
@@ -259,7 +260,7 @@ cq_war_identity_lost = {
 # Appended to the existing title hook. The first change of this county
 # consumes the authorization, including inheritance or a different grant.
 cq_land_changed = {
-    trigger = { scope:title ?= { has_variable = cq_land_issuer } }
+    trigger = { game_start_date = 3984.12.1  scope:title ?= { has_variable = cq_land_issuer } }
     effect = {
         scope:title.var:cq_land_issuer ?= {
             save_temporary_scope_as = cq_land_king
@@ -322,7 +323,7 @@ cq_land_changed = {
 }
 
 cq_land_identity_lost = {
-    trigger = { has_variable = cq_land_pending_topic }
+    trigger = { game_start_date = 3984.12.1  has_variable = cq_land_pending_topic }
     effect = { cq_land_release = yes }
 }
 
@@ -330,7 +331,7 @@ cq_land_identity_lost = {
 # effect. Give only the threatened households below 100 their own decision.
 on_war_started = { on_actions = { cq_relief_small_defense } }
 cq_relief_small_defense = {
-    trigger = {
+    trigger = { game_start_date = 3984.12.1
         exists = scope:war
         scope:defender ?= { any_character_war = { this ?= scope:war cq_wt_special = no } }
         scope:defender ?= {

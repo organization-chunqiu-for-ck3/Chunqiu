@@ -11,27 +11,27 @@ character:cq_p_l11 = { trigger_event = { on_action = cq_court_l13 } }
     }
 }
 cq_court_j25 = {
-    trigger = { has_title = title:k_jinguo1 }
+    trigger = { game_start_date = 3984.12.1  has_title = title:k_jinguo1 }
     effect = { cq_appoint_j25 = yes }
 }
 cq_court_j28 = {
-    trigger = { has_title = title:k_jinguo1 }
+    trigger = { game_start_date = 3984.12.1  has_title = title:k_jinguo1 }
     effect = { cq_appoint_j28 = yes }
 }
 cq_court_r10 = {
-    trigger = { has_title = title:k_chuguo1 }
+    trigger = { game_start_date = 3984.12.1  has_title = title:k_chuguo1 }
     effect = { cq_appoint_r10 = yes }
 }
 cq_court_z7 = {
-    trigger = { has_title = title:e_zhoutianzi }
+    trigger = { game_start_date = 3984.12.1  has_title = title:e_zhoutianzi }
     effect = { cq_appoint_z7 = yes }
 }
 cq_court_n7 = {
-    trigger = { has_title = title:k_zhengguo }
+    trigger = { game_start_date = 3984.12.1  has_title = title:k_zhengguo }
     effect = { cq_appoint_n7 = yes }
 }
 cq_court_l13 = {
-    trigger = { has_title = title:k_luguo }
+    trigger = { game_start_date = 3984.12.1  has_title = title:k_luguo }
     effect = { cq_appoint_l13 = yes }
 }
 yearly_global_pulse = { on_actions = { cq_annual_court } }

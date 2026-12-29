@@ -7,7 +7,7 @@
     send_name = cq_petition_send
     auto_accept = yes
     is_available = { cq_service_person_trigger = yes }
-    is_shown = {
+    is_shown = { game_start_date = 3984.12.1
         scope:recipient = { cq_service_lord_trigger = yes }
         scope:actor = { this != scope:recipient liege_or_court_owner ?= scope:recipient }
     }
@@ -39,7 +39,7 @@ cq_petition_house_interaction = {
     send_name = cq_petition_send
     auto_accept = yes
     is_available = { cq_service_person_trigger = yes }
-    is_shown = {
+    is_shown = { game_start_date = 3984.12.1
         scope:recipient = { cq_service_lord_trigger = yes }
         scope:actor = { this != scope:recipient liege_or_court_owner ?= scope:recipient }
     }
@@ -80,7 +80,7 @@ cq_petition_county_interaction = {
         scope:target ?= { cq_petition_county_safe_trigger = { LORD = scope:recipient } }
     }
     is_available = { cq_service_person_trigger = yes }
-    is_shown = {
+    is_shown = { game_start_date = 3984.12.1
         scope:recipient = { cq_service_lord_trigger = yes }
         scope:actor = { this != scope:recipient liege_or_court_owner ?= scope:recipient }
     }

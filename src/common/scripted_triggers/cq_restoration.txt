@@ -1,0 +1,100 @@
+﻿# House scope. The historical home is NOT the current top liege.
+cq_rf_memory = {
+    game_start_date = 3984.12.1
+    has_game_rule = cq_assembly_on
+    exists = var:cq_rf_home
+    has_variable = cq_rf_heat
+    var:cq_rf_heat > 0
+}
+
+cq_rf_active = {
+    cq_rf_memory = yes
+    NOT = { has_variable = cq_rf_restored }
+}
+
+cq_rf_against = {
+    cq_rf_active = yes
+    var:cq_rf_host ?= $CROWN$
+}
+
+# Either a distinct former state, or a prior generation of this very house.
+# A captive of another court retains the original cause, even after 40 years.
+cq_rf_can_lose = {
+    OR = {
+        NOT = { exists = var:cq_rf_home }
+        var:cq_rf_home ?= $HOME$
+        has_variable = cq_rf_restored
+    }
+}
+
+# The court, not the current liege's name, identifies the state. A former
+# tribute payer or a later overlord never inherits the order to resist.
+cq_rf_declines = {
+    house ?= {
+        cq_rf_against = { CROWN = $LORD$.primary_title }
+        has_variable = cq_rf_fresh
+    }
+}
+
+# No claims to other houses' title-shaped estates or religious offices.
+cq_rf_territorial = {
+    is_noble_family_title = no
+    is_landless_type_title = no
+    is_head_of_faith = no
+    is_holy_order = no
+    is_mercenary_company = no
+    OR = {
+        tier = tier_kingdom
+        AND = { tier < tier_kingdom is_titular = no }
+    }
+}
+
+# A revolt concerns exactly one lost crown. No attack on a new overlord or
+# on an independent ruler who has already recovered the displaced throne.
+cq_rf_has_cause = {
+    game_start_date = 3984.12.1
+    has_game_rule = cq_assembly_on
+    is_alive = yes
+    is_landed = yes
+    highest_held_title_tier < tier_kingdom
+    cq_rn_has_land = yes
+    exists = liege
+    save_temporary_scope_as = cq_rf_subject
+    house ?= {
+        cq_rf_against = { CROWN = scope:cq_rf_subject.liege.primary_title }
+        var:cq_rf_host.holder ?= scope:cq_rf_subject.liege
+        var:cq_rf_home ?= {
+            tier = tier_kingdom
+            OR = {
+                NOT = { exists = holder }
+                holder ?= scope:cq_rf_subject.liege
+            }
+        }
+    }
+}
+
+cq_rf_fit = {
+    is_adult = yes
+    is_imprisoned = no
+    is_incapable = no
+    is_at_war = no
+    current_military_strength > 0
+    NOT = { has_truce = liege }
+    NOT = { is_allied_to = liege }
+}
+
+cq_rf_can_rise = {
+    cq_rf_has_cause = yes
+    cq_rf_fit = yes
+    has_strong_claim_on = house.var:cq_rf_home
+    house.var:cq_rf_home = { NOT = { has_variable = cq_rf_rearming } }
+    save_temporary_scope_as = cq_rf_candidate
+    liege = {
+        NOT = {
+            any_character_war = {
+                using_cb = cq_rf_uprising
+                primary_attacker.house.var:cq_rf_home ?= scope:cq_rf_candidate.house.var:cq_rf_home
+            }
+        }
+    }
+}

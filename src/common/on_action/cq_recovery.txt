@@ -19,7 +19,7 @@ cq_recovery_join = {
 
 on_war_won_attacker = { on_actions = { cq_recovery_victory } }
 cq_recovery_victory = {
-    trigger = { scope:war ?= { cq_recovery_eligible = yes } }
+    trigger = { game_start_date = 3984.12.1  scope:war ?= { cq_recovery_eligible = yes } }
     effect = {
         scope:war = { cq_power_clear = yes }
         scope:attacker = {

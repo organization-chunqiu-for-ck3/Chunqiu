@@ -25,7 +25,7 @@
         primary_title = { NOT = { has_variable = cq_vote_open } }
     }
 
-	is_shown = {
+	is_shown = { game_start_date = 3984.12.1
         scope:recipient = { cq_decree_representative = yes }
     }
 

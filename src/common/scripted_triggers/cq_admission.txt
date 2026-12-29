@@ -1,0 +1,119 @@
+﻿# A conquest penalty belongs to one dynasty house and one crown. Check
+# the actual domestic seat, never a shared surname or a tributary's court.
+cq_admit_pending = {
+    is_target_in_variable_list = { name = cq_conquest_realms target = $LORD$.primary_title }
+    cq_asm_house_active_trigger = { LORD = $LORD$ }
+}
+
+# The petitioner must personally belong to the affected house and its
+# domestic assembly. No sovereign can sign, proxy, or select another house.
+cq_admit_origin = {
+    exists = $LORD$
+    $LORD$ ?= { cq_asm_lord_trigger = yes }
+    cq_asm_local_active_person_trigger = { LORD = $LORD$ }
+    house ?= { cq_admit_pending = { LORD = $LORD$ } }
+}
+cq_admit_available = {
+    game_start_date = 3984.12.1
+    has_game_rule = cq_assembly_on
+    highest_held_title_tier < tier_kingdom
+    house ?= { has_variable_list = cq_conquest_realms }
+    save_temporary_scope_as = cq_rf_asker
+    OR = {
+        cq_admit_origin = { LORD = scope:cq_rf_asker.liege }
+        cq_admit_origin = { LORD = scope:cq_rf_asker.employer }
+        cq_admit_origin = { LORD = scope:cq_rf_asker.liege.liege }
+        cq_admit_origin = { LORD = scope:cq_rf_asker.liege.liege.liege }
+    }
+}
+
+cq_admit_window = {
+    cq_asm_lord_trigger = yes
+    cq_motion_lord_funds = yes
+    NOT = { primary_title = { has_variable = cq_vote_open } }
+}
+
+cq_admit_ready = {
+    cq_admit_origin = { LORD = $LORD$ }
+    is_imprisoned = no
+    is_incapable = no
+    NOT = { is_at_war_with = $LORD$ }
+    house = { NOT = { has_variable = cq_rf_retry } }
+    $LORD$ ?= {
+        cq_admit_window = yes
+        NOT = { primary_title = { has_variable = cq_rf_waiting } }
+    }
+    trigger_if = {
+        limit = { is_ai = yes }
+        NOT = { $LORD$.primary_title ?= { has_variable = cq_rf_ai_pause } }
+    }
+}
+
+cq_admit_decision_ready = {
+    cq_admit_available = yes
+    save_temporary_scope_as = cq_rf_asker
+    OR = {
+        cq_admit_ready = { LORD = scope:cq_rf_asker.liege }
+        cq_admit_ready = { LORD = scope:cq_rf_asker.employer }
+        cq_admit_ready = { LORD = scope:cq_rf_asker.liege.liege }
+        cq_admit_ready = { LORD = scope:cq_rf_asker.liege.liege.liege }
+    }
+}
+
+# The seal, petitioner, lord, crown, house and serial must all agree. A late
+# response cannot sponsor a different family or inherit a successor's court.
+cq_admit_pair = {
+    this ?= scope:cq_asm_lord
+    primary_title ?= scope:cq_asm_realm
+    cq_asm_lord_trigger = yes
+    exists = scope:cq_rf_id
+    scope:cq_admit_speaker ?= {
+        house ?= scope:cq_admit_house
+        cq_admit_origin = { LORD = scope:cq_asm_lord }
+        NOT = { is_at_war_with = scope:cq_asm_lord }
+    }
+    scope:cq_admit_house ?= {
+        var:cq_rf_issuer ?= scope:cq_admit_speaker
+        var:cq_rf_serial ?= scope:cq_rf_id
+        var:cq_rf_address ?= scope:cq_asm_lord
+        var:cq_rf_jurisdiction ?= scope:cq_asm_realm
+    }
+}
+
+cq_admit_can_submit = {
+    cq_admit_window = yes
+    cq_admit_pair = yes
+    primary_title = { var:cq_rf_waiting ?= scope:cq_admit_house }
+}
+
+cq_admit_vote_valid = {
+    trigger_if = {
+        limit = { scope:cq_asm_topic ?= flag:admit_house }
+        scope:cq_asm_lord ?= { cq_admit_pair = yes }
+        scope:cq_asm_realm ?= {
+            var:cq_vote_admit_house ?= scope:cq_admit_house
+            var:cq_rf_ballot_serial ?= scope:cq_rf_id
+        }
+    }
+}
+
+cq_admit_row = {
+    is_ai = no
+    cq_panel_same_realm = yes
+    this != var:cq_panel_lord
+    is_target_in_variable_list = { name = cq_panel_houses target = scope:recipient }
+    scope:recipient.house ?= house
+    save_temporary_scope_as = cq_rf_asker
+    cq_admit_origin = { LORD = scope:cq_rf_asker.var:cq_panel_lord }
+}
+
+cq_admit_readable = {
+    cq_panel_same_realm = yes
+    var:cq_panel_realm ?= {
+        exists = var:cq_admit_last_house
+        has_variable = cq_admit_last_id
+        has_variable = cq_admit_last_yes
+        has_variable = cq_admit_last_no
+        has_variable = cq_admit_last_result
+    }
+}

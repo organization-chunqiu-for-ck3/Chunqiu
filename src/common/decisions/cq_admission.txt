@@ -1,0 +1,18 @@
+﻿cq_admit_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds" }
+    desc = cq_admit_decision_desc
+    selection_tooltip = cq_admit_decision_tooltip
+    confirm_text = cq_admit_decision_confirm
+    decision_group_type = courtier
+    ai_check_interval = 36
+    is_shown = { cq_admit_available = yes }
+    is_valid = { custom_tooltip = { text = cq_admit.ready cq_admit_decision_ready = yes } }
+    effect = { cq_admit_ask = yes }
+    ai_will_do = {
+        base = 35
+        modifier = {
+            factor = 0.1
+            house ?= { has_variable = cq_rf_fresh }
+        }
+    }
+}

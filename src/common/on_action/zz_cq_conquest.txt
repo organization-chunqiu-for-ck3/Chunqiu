@@ -28,6 +28,7 @@ cq_conquest_record = {
             set_variable = { name = cq_conquest_crown value = scope:cq_record_defender.primary_title }
             set_variable = { name = cq_conquest_ruler value = scope:cq_record_defender }
             set_variable = { name = cq_conquest_victor value = scope:cq_record_attacker.primary_title }
+            cq_rf_capture = yes
             if = {
                 limit = { scope:cq_record_defender.house = { NOT = { cq_asm_house_active_trigger = { LORD = scope:cq_record_attacker } } } }
                 add_to_variable_list = { name = cq_conquest_people target = scope:cq_record_defender }
@@ -64,6 +65,7 @@ cq_conquest_settle = {
     }
     effect = {
         scope:war = {
+            cq_rf_commit_map = yes
             every_in_list = {
                 variable = cq_conquest_people
                 limit = {
@@ -75,6 +77,7 @@ cq_conquest_settle = {
                     cq_asm_local_member_trigger = { LORD = scope:attacker }
                 }
                 house = {
+                    cq_rf_displaced = yes
                     if = {
                         limit = {
                             NOT = {
@@ -88,6 +91,7 @@ cq_conquest_settle = {
                 }
             }
         }
+        title:e_zhoutianzi = { cq_rf_connect_new = yes }
     }
 }
 

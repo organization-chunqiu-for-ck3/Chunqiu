@@ -73,7 +73,7 @@
         is_ai = yes
         has_variable = cq_recall_order
     }
-    is_shown = {
+    is_shown = { game_start_date = 3984.12.1
 		scope:actor = {
             is_ai = yes
             this ?= scope:puppet_or_actor

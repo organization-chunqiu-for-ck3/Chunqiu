@@ -9,7 +9,7 @@ cq_service_nominate_interaction = {
     custom_character_sort = { merit }
     auto_accept = yes
     is_available = { cq_service_person_trigger = yes }
-    is_shown = {
+    is_shown = { game_start_date = 3984.12.1
         scope:recipient = { cq_service_lord_trigger = yes }
         scope:actor = { cq_service_presenter_trigger = { LORD = scope:recipient } }
     }
@@ -64,7 +64,7 @@ cq_service_review_interaction = {
     send_name = cq_service_review_send
     auto_accept = yes
     is_available = { cq_service_lord_trigger = yes }
-    is_shown = {
+    is_shown = { game_start_date = 3984.12.1
         scope:recipient = { cq_service_person_trigger = yes liege_or_court_owner ?= scope:actor }
     }
     on_accept = {

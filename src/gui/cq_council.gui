@@ -1165,7 +1165,14 @@ window = {
                     layoutpolicy_vertical = expanding
                     widget = {
                         size = { 572 54 }
-                        cq_caption = { position = { 4 8 } size = { 395 38 } text = "cq_panel.roll_help" }
+                        cq_caption = { position = { 4 8 } size = { 269 38 } text = "cq_panel.roll_help" }
+                        button_standard = {
+                            name = "cq_admit_history"
+                            position = { 279 8 } size = { 126 38 }
+                            text = "cq_admit.history"
+                            visible = "[GetScriptedGui('cq_admit_history').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                            onclick = "[GetScriptedGui('cq_admit_history').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                        }
                         button_standard = {
                             position = { 410 8 } size = { 155 38 }
                             text = "cq_panel.sort_hi" tooltip = "cq_panel.sort_tt"
@@ -1286,8 +1293,18 @@ types CqCouncilTypes {
         }
         cq_caption = {
             position = { 391 7 } size = { 154 34 } default_format = "#P"
-            visible = "[ObjectsEqual(Character.GetHouse,GetPlayer.GetHouse)]"
+            visible = "[And(ObjectsEqual(Character.GetHouse,GetPlayer.GetHouse),Not(GetScriptedGui('cq_admit_request').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('recipient',Character.MakeScope).End)))]"
             text = "cq_panel.own"
+        }
+        button_standard = {
+            name = "cq_admit_request"
+            position = { 390 5 } size = { 157 34 }
+            text = "cq_admit.row"
+            tooltip = "cq_admit_decision_tooltip"
+            visible = "[GetScriptedGui('cq_admit_request').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('recipient',Character.MakeScope).End)]"
+            enabled = "[GetScriptedGui('cq_admit_request').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('recipient',Character.MakeScope).End)]"
+            onclick = "[GetScriptedGui('cq_admit_request').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('recipient',Character.MakeScope).End)]"
+            onclick = "[GetVariableSystem.Clear('cq_panel_tab')]"
         }
         cq_caption = { position = { 185 38 } size = { 215 32 } text = "cq_panel.delegate" }
         widget = {

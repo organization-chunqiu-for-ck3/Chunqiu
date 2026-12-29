@@ -1,0 +1,4 @@
+﻿# The active generation and the individual pair determine the exact amount.
+# Expiry is an outer bound only. Each step replaces the preceding amount.
+cq_rf_loss = { opinion = -100 years = 42 stacking = no decaying = no }
+cq_rf_kin = { opinion = 100 years = 42 stacking = no decaying = no }

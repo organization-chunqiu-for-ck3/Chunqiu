@@ -524,6 +524,7 @@ cq_assembly.0092 = {
     type = character_event
     hidden = yes
     trigger = {
+        trigger_if = { limit = { scope:cq_asm_topic ?= flag:admit_house } cq_admit_can_submit = yes }
         cq_asm_lord_trigger = yes
         cq_motion_can_open = yes
         NOT = { primary_title = { has_variable = cq_vote_open } }
@@ -557,6 +558,7 @@ cq_assembly.0004 = {
     title = cq_assembly.0004.t
     trigger = { cq_ballot_can_vote = yes }
     desc = {
+        triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:admit_house } desc = cq_admit.issue }
         triggered_desc = { trigger = { scope:cq_asm_topic ?= flag:expedition NOR = { scope:cq_rescue_request ?= 1 scope:cq_wt_call ?= 1 } } desc = cq_assembly.0003.topic_expedition }
         triggered_desc = { trigger = { scope:cq_rescue_request ?= 1 exists = scope:cq_rescue_defender } desc = cq_rescue.issue }
         triggered_desc = { trigger = { scope:cq_wt_call ?= 1 exists = scope:cq_wt_war } desc = cq_wt.issue }

@@ -1,0 +1,137 @@
+﻿cq_admit_ask = {
+    if = {
+        limit = { cq_admit_decision_ready = yes }
+        save_scope_as = cq_admit_speaker
+        if = {
+            limit = { cq_admit_ready = { LORD = scope:cq_admit_speaker.liege } }
+            liege = { save_scope_as = cq_asm_lord }
+        }
+        else_if = {
+            limit = { cq_admit_ready = { LORD = scope:cq_admit_speaker.employer } }
+            employer = { save_scope_as = cq_asm_lord }
+        }
+        else_if = {
+            limit = { cq_admit_ready = { LORD = scope:cq_admit_speaker.liege.liege } }
+            liege.liege = { save_scope_as = cq_asm_lord }
+        }
+        else = { liege.liege.liege = { save_scope_as = cq_asm_lord } }
+        cq_admit_seal = yes
+    }
+}
+
+cq_admit_seal = {
+    if = {
+        limit = {
+            this ?= scope:cq_admit_speaker
+            cq_admit_ready = { LORD = scope:cq_asm_lord }
+        }
+        scope:cq_asm_lord.primary_title = { save_scope_as = cq_asm_realm }
+        house = {
+            save_scope_as = cq_admit_house
+            if = {
+                limit = { NOT = { has_variable = cq_rf_serial } }
+                set_variable = { name = cq_rf_serial value = 0 }
+            }
+            change_variable = { name = cq_rf_serial add = 1 }
+            save_scope_value_as = { name = cq_rf_id value = var:cq_rf_serial }
+            set_variable = { name = cq_rf_issuer value = scope:cq_admit_speaker days = 300 }
+            set_variable = { name = cq_rf_address value = scope:cq_asm_lord days = 300 }
+            set_variable = { name = cq_rf_jurisdiction value = scope:cq_asm_realm days = 300 }
+            set_variable = { name = cq_rf_retry years = 2 }
+            save_scope_value_as = { name = cq_admit_before value = cq_asm_house_weight }
+            save_scope_value_as = { name = cq_admit_after value = cq_conquest_base_weight }
+        }
+        scope:cq_asm_realm = { set_variable = { name = cq_rf_waiting value = scope:cq_admit_house days = 90 } }
+        if = {
+            limit = { is_ai = yes }
+            scope:cq_asm_realm = { set_variable = { name = cq_rf_ai_pause months = 6 } }
+        }
+        scope:cq_asm_lord = {
+            if = { limit = { is_ai = yes } cq_admit_submit = yes }
+            else = { trigger_event = cq_admission.0001 }
+        }
+    }
+}
+
+cq_admit_submit = {
+    if = {
+        limit = { cq_admit_can_submit = yes }
+        save_scope_value_as = { name = cq_asm_topic value = flag:admit_house }
+        trigger_event = cq_assembly.0092
+    }
+}
+
+cq_admit_withdraw = {
+    if = {
+        limit = {
+            this ?= scope:cq_asm_lord
+            scope:cq_admit_house ?= { var:cq_rf_serial ?= scope:cq_rf_id }
+            scope:cq_asm_realm ?= { var:cq_rf_waiting ?= scope:cq_admit_house }
+        }
+        scope:cq_asm_realm = { remove_variable = cq_rf_waiting }
+        scope:cq_admit_house = {
+            remove_variable = cq_rf_issuer
+            remove_variable = cq_rf_address
+            remove_variable = cq_rf_jurisdiction
+        }
+        scope:cq_admit_speaker ?= {
+            if = {
+                limit = { is_ai = no }
+                send_interface_message = { type = event_generic_neutral title = cq_admit.declined }
+            }
+        }
+    }
+}
+
+# Run after the last tally, while the candidate still votes at 30%.
+# No royal override, mandate, grant of land, levy, or unrelated precedent.
+cq_admit_resolve = {
+    if = {
+        limit = {
+            this ?= scope:cq_asm_lord
+            scope:cq_asm_topic ?= flag:admit_house
+            cq_ballot_live = { PHASE = 3 }
+            cq_admit_vote_valid = yes
+            primary_title = { var:cq_motion_settled_id ?= scope:cq_vote_id }
+        }
+        if = {
+            limit = { scope:cq_asm_sup_w > scope:cq_asm_opp_w scope:cq_asm_sup_w > 0 }
+            scope:cq_admit_house = {
+                remove_list_variable = { name = cq_conquest_realms target = scope:cq_asm_realm }
+            }
+            save_scope_value_as = { name = cq_ruling value = flag:passed }
+        }
+        else = { save_scope_value_as = { name = cq_ruling value = flag:deferred } }
+        primary_title = {
+            set_variable = { name = cq_admit_last_house value = scope:cq_admit_house }
+            set_variable = { name = cq_admit_last_result value = scope:cq_ruling }
+            set_variable = { name = cq_admit_last_id value = scope:cq_vote_id }
+            set_variable = { name = cq_admit_last_yes value = scope:cq_asm_sup_w }
+            set_variable = { name = cq_admit_last_no value = scope:cq_asm_opp_w }
+            every_in_list = {
+                variable = cq_vote_players
+                limit = { is_ai = no cq_asm_local_member_trigger = { LORD = scope:cq_asm_lord } }
+                trigger_event = cq_admission.0002
+            }
+            cq_ballot_reset = yes
+        }
+        if = { limit = { is_ai = no } trigger_event = cq_admission.0002 }
+    }
+}
+
+# Expiration cannot cancel a later case or free a house in a different court.
+cq_admit_cancel = {
+    if = {
+        limit = {
+            this ?= scope:cq_asm_lord
+            scope:cq_asm_topic ?= flag:admit_house
+            cq_ballot_current = yes
+            primary_title = { var:cq_vote_phase ?= 0 }
+        }
+        primary_title = { cq_ballot_reset = yes }
+        if = {
+            limit = { is_ai = no }
+            send_interface_message = { type = event_generic_neutral title = cq_admit.cancelled }
+        }
+    }
+}

@@ -58,7 +58,7 @@ cq_rn_changed_service = {
 
 # Never modify a vassal chain inside an outstanding title transfer.
 cq_rn_return = {
-    trigger = {
+    trigger = { game_start_date = 3984.12.1
         is_alive = yes
         cq_rn_only_family = yes
         primary_title ?= scope:cq_rn_title

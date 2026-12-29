@@ -82,6 +82,7 @@ cq_ballot_current = {
 }
 
 cq_ballot_can_vote = {
+    cq_admit_vote_valid = yes
     is_ai = no
     cq_ballot_current = yes
     cq_war_vote_valid = yes
@@ -1279,6 +1280,7 @@ cq_relief_local = {
 
 # Both at invitation and at response. The builder rebinds native scope:target to this war only.
 cq_relief_eligible = {
+    NOT = { cq_rf_declines = { LORD = scope:cq_relief_lord } }
     exists = scope:dm_war_call_war
     exists = scope:cq_relief_enemy
     cq_relief_local = yes

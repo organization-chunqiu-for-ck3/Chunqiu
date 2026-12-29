@@ -1,7 +1,7 @@
 ﻿# Synchronous war receipts. Never attach liability to the next war or heir.
 on_war_started = { on_actions = { cq_power_open } }
 cq_power_open = {
-    trigger = {
+    trigger = { game_start_date = 3984.12.1
         scope:attacker ?= { cq_power_direct_war = { FOE = scope:defender WAR = scope:war } }
     }
     effect = {
@@ -27,13 +27,13 @@ cq_power_open = {
 
 on_war_transferred = { on_actions = { cq_power_transfer } }
 cq_power_transfer = {
-    trigger = { scope:war ?= { has_variable = cq_power_king } }
+    trigger = { game_start_date = 3984.12.1  scope:war ?= { has_variable = cq_power_king } }
     effect = { scope:war = { cq_power_clear = yes } }
 }
 
 on_war_won_defender = { on_actions = { cq_power_defeat } }
 cq_power_defeat = {
-    trigger = {
+    trigger = { game_start_date = 3984.12.1
         scope:war ?= {
             cq_power_live_war = yes
             var:cq_power_king ?= scope:attacker

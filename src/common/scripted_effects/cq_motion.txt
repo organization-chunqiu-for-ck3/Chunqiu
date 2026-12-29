@@ -57,7 +57,11 @@ cq_motion_opinions = {
         }
         primary_title = {
             set_variable = { name = cq_motion_settled_id value = scope:cq_vote_id days = 150 }
-            var:cq_motion_author = { save_temporary_scope_as = cq_motion_source }
+            if = {
+                limit = { scope:cq_asm_topic ?= flag:admit_house }
+                scope:cq_admit_speaker = { save_temporary_scope_as = cq_motion_source }
+            }
+            else = { var:cq_motion_author = { save_temporary_scope_as = cq_motion_source } }
         }
         every_in_list = {
             list = cq_motion_yes_reps

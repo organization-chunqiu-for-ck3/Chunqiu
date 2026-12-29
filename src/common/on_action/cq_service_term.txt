@@ -1,7 +1,7 @@
 ﻿# Check the original appointer and the actual seat. The waiting variable prevents
 # an old delayed callback from paying a fresh appointment after a switch.
 cq_service_first_year = {
-    trigger = {
+    trigger = { game_start_date = 3984.12.1
         cq_service_person_trigger = yes
         exists = var:cq_service_term_lord
         NOT = { has_variable = cq_service_wait }

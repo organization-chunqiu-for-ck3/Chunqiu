@@ -9,7 +9,7 @@ cq_assembly_canvass_interaction = {
     custom_character_sort = { merit }
     use_diplomatic_range = no
     auto_accept = yes
-    is_shown = {
+    is_shown = { game_start_date = 3984.12.1
         scope:actor = { is_ai = no cq_service_presenter_trigger = { LORD = scope:recipient } }
         scope:recipient = { cq_asm_lord_trigger = yes cq_service_lord_trigger = yes }
     }

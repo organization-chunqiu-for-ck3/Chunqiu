@@ -2,7 +2,7 @@
 # the former primary title and the real designated primary heir before death.
 on_death = { on_actions = { cq_tz_last_will } }
 cq_tz_last_will = {
-    trigger = {
+    trigger = { game_start_date = 3984.12.1
         cq_tz_realm = yes
         exists = designated_heir
         primary_heir ?= designated_heir
@@ -36,5 +36,6 @@ cq_tz_succeeded = {
     }
 }
 cq_tz_next_day = {
+    trigger = { game_start_date = 3984.12.1 }
     effect = { cq_tz_confirm = yes }
 }

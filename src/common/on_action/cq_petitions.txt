@@ -2,7 +2,7 @@
 # court a single yearly chance to surface a voluntary AI petition.
 yearly_playable_pulse = { on_actions = { cq_petition_year } }
 cq_petition_year = {
-    trigger = { cq_service_lord_trigger = yes }
+    trigger = { game_start_date = 3984.12.1  cq_service_lord_trigger = yes }
     effect = {
         random = {
             chance = 35

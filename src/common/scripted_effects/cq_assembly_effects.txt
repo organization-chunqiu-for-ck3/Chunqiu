@@ -267,6 +267,26 @@ cq_asm_evaluate = {
                     change_local_variable = { name = cq_interest_native add = cq_office_personal }
                     set_local_variable = { name = cq_interest_stake value = cq_interest_office_stake }
                 }
+                else_if = {
+                    limit = { scope:cq_asm_topic ?= flag:admit_house }
+                    set_local_variable = { name = cq_interest_native value = 0 }
+                    set_local_variable = { name = cq_interest_stake value = 0 }
+                    if = {
+                        limit = { house ?= scope:cq_admit_house }
+                        set_local_variable = { name = cq_interest_stake value = 25 }
+                    }
+                    else_if = {
+                        limit = { scope:cq_admit_speaker ?= { is_alive = yes } }
+                        if = {
+                            limit = { opinion = { target = scope:cq_admit_speaker value >= 50 } }
+                            set_local_variable = { name = cq_interest_stake value = 15 }
+                        }
+                        else_if = {
+                            limit = { opinion = { target = scope:cq_admit_speaker value <= -50 } }
+                            set_local_variable = { name = cq_interest_stake value = -15 }
+                        }
+                    }
+                }
                 else = {
                     set_local_variable = { name = cq_interest_native value = 0 }
                     set_local_variable = { name = cq_interest_stake value = 0 }
@@ -284,6 +304,7 @@ cq_asm_evaluate = {
                 limit = { local_var:cq_has_breach = 1 }
                 change_local_variable = { name = cq_interest_common add = -25 }
             }
+            cq_rf_oppose = yes
             set_local_variable = { name = cq_interest_topic value = local_var:cq_interest_native }
             change_local_variable = { name = cq_interest_topic add = local_var:cq_interest_stake }
             set_local_variable = { name = cq_st value = local_var:cq_interest_common }
@@ -542,6 +563,12 @@ cq_ballot_enroll = {
         set_variable = { name = cq_vote_open value = scope:cq_asm_lord days = 150 }
         set_variable = { name = cq_vote_topic value = scope:cq_asm_topic days = 150 }
         if = {
+            limit = { scope:cq_asm_topic ?= flag:admit_house }
+            set_variable = { name = cq_vote_admit_house value = scope:cq_admit_house days = 150 }
+            remove_variable = cq_rf_waiting
+            set_variable = { name = cq_rf_ballot_serial value = scope:cq_rf_id days = 150 }
+        }
+        if = {
             limit = { scope:cq_asm_topic ?= flag:expedition }
             set_variable = { name = cq_vote_target value = scope:cq_war_target days = 150 }
             set_variable = { name = cq_vote_war_title value = scope:cq_war_title days = 150 }
@@ -605,6 +632,8 @@ cq_ballot_enroll = {
 
 # Title scope. The monotone sequence deliberately survives cleanup.
 cq_ballot_reset = {
+    remove_variable = cq_vote_admit_house
+    remove_variable = cq_rf_ballot_serial
     remove_variable = cq_motion_author
     remove_variable = cq_motion_paid_id
     remove_variable = cq_motion_settled_id
@@ -749,12 +778,17 @@ cq_ballot_record = {
 
 cq_ballot_close = {
     if = {
+        limit = { scope:cq_asm_topic ?= flag:admit_house cq_admit_vote_valid = no }
+        cq_admit_cancel = yes
+    }
+    else_if = {
         limit = { cq_war_vote_valid = yes cq_land_vote_valid = yes cq_office_vote_valid = yes }
         cq_asm_evaluate = yes
         cq_motion_opinions = yes
         cq_ballot_publish = yes
         primary_title = { set_variable = { name = cq_vote_phase value = 3 days = 150 } }
-        trigger_event = cq_assembly.0003
+        if = { limit = { scope:cq_asm_topic ?= flag:admit_house } cq_admit_resolve = yes }
+        else = { trigger_event = cq_assembly.0003 }
     }
     else_if = { limit = { scope:cq_asm_topic ?= flag:expedition } cq_war_cancel = yes }
     else_if = { limit = { scope:cq_asm_topic ?= flag:command } cq_office_cancel = yes }

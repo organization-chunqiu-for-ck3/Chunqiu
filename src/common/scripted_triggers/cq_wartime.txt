@@ -40,6 +40,7 @@ cq_wt_special = {
 # emergency. A tributary, a family estate with no troops, an existing
 # participant or a lord fighting this sovereign is never attached here.
 cq_wt_warrior = {
+    NOT = { cq_rf_declines = { LORD = scope:cq_relief_lord } }
     is_ruler = yes
     OR = { is_landed = yes any_held_title = { is_noble_family_title = yes } }
     is_imprisoned = no

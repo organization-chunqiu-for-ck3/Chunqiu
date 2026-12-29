@@ -12,7 +12,7 @@ cq_assembly_grant_fief_interaction = {
     target_type = title
     target_filter = actor_domain_titles
     show_all_targets = no
-    is_shown = {
+    is_shown = { game_start_date = 3984.12.1
         scope:actor = { is_ai = no cq_asm_lord_trigger = yes }
         scope:recipient = { cq_asm_local_member_trigger = { LORD = scope:actor }  }
     }
@@ -53,7 +53,7 @@ cq_assembly_revoke_fief_interaction = {
     target_type = title
     target_filter = recipient_domain_titles
     show_all_targets = no
-    is_shown = {
+    is_shown = { game_start_date = 3984.12.1
         scope:actor = { is_ai = no cq_asm_lord_trigger = yes }
         scope:recipient = { cq_asm_local_member_trigger = { LORD = scope:actor } liege ?= scope:actor any_held_county = { always = yes }  }
     }

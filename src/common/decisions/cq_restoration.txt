@@ -1,0 +1,22 @@
+﻿cq_rf_rise_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds" }
+    desc = cq_rf_rise_decision_desc
+    selection_tooltip = cq_rf_rise_decision_tooltip
+    confirm_text = cq_rf_rise_decision_confirm
+    decision_group_type = major
+    ai_check_interval = 24
+    is_shown = { cq_rf_has_cause = yes }
+    is_valid = {
+        custom_tooltip = { text = cq_rf.can_rise cq_rf_can_rise = yes }
+    }
+    effect = { cq_rf_raise = yes }
+    # An opportunity is much more attractive than a blind attack on a great
+    # power at full strength. Never force a human to fight another's revolt.
+    ai_will_do = {
+        base = 1
+        modifier = { add = 7 liege = { is_at_war = yes } }
+        modifier = { add = 18 liege = { current_military_strength < { value = max_military_strength multiply = 0.5 } } }
+        modifier = { add = 24 current_military_strength >= { value = liege.current_military_strength multiply = 0.45 } }
+        modifier = { factor = 0.25 house = { NOT = { has_variable = cq_rf_fresh } } }
+    }
+}
