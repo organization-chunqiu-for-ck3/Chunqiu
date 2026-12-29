@@ -12,6 +12,22 @@ cq_world.0001 = {
         }
         desc = cq_world.counts
         first_valid = {
+            triggered_desc = { trigger = { scope:cq_world_reader = { cq_zhou_master = yes } } desc = cq_zhou_master_status }
+            triggered_desc = { trigger = { scope:cq_world_reader = { has_title = title:e_zhoutianzi } } desc = cq_zhou_court_status }
+            triggered_desc = { trigger = { scope:cq_world_reader = { cq_zhou_direct_prince = yes } } desc = cq_zhou_direct_status }
+            triggered_desc = { trigger = { scope:cq_world_reader = { cq_zhou_guest = yes } } desc = cq_zhou_guest_status }
+            triggered_desc = {
+                trigger = {
+                    scope:cq_world_reader = {
+                        highest_held_title_tier = tier_kingdom
+                        this = top_liege
+                        is_tributary = no
+                    }
+                }
+                desc = cq_zhou_free_status
+            }
+        }
+        first_valid = {
             triggered_desc = { trigger = { scope:cq_world_reader = { has_title = title:e_zhoutianzi } } desc = cq_stance_rank_king }
             triggered_desc = { trigger = { scope:cq_world_reader = { var:cq_stance ?= flag:cq_loyal } } desc = cq_stance_rank_loyal }
             triggered_desc = { trigger = { scope:cq_world_reader = { var:cq_stance ?= flag:cq_frontier } } desc = cq_stance_rank_frontier }

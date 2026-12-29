@@ -165,6 +165,7 @@ cq_world_review = {
         if = {
             limit = { global_var:cq_world_years >= 2 }
             set_global_variable = { name = cq_world_phase value = local_var:cq_world_wanted }
+            cq_zhou_refresh = yes
             set_global_variable = { name = cq_world_years value = 0 }
             situation:cq_league = {
                 if = {

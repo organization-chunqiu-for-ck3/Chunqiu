@@ -7,6 +7,12 @@
 
 诸夏与非诸夏之间的兼并按方向判断，进入礼崩乐坏后停止兼并扣分。可在 [开局诸夏名册](reference/cq_huayi.psv)、[局势定义](src/common/situation/situations) 和 [事件结算](src/common/scripted_effects/cq_world_signals.txt) 查看配置。
 
+### 何时能由天子主持会盟
+
+「诸侯争霸」阶段，王室权威至少 70、天下秩序至少 60，且天子还都并能亲政，连续两次年议满足条件后才能转入「政出天子」。[局势切换](src/common/scripted_effects/cq_world.txt)会同步刷新天子的身份。
+
+「观天下之势」会区分王室、直属封臣、奉周和未奉周的独立诸侯。即便天子主持会盟，独立诸侯也保留财赋和军队。
+
 ## 依赖与加载顺序
 
 适用于 CK3 1.21.2 和 [《大梦春秋III》](https://steamcommunity.com/sharedfiles/filedetails/?id=3828404105) 1.21.2.1。请把母版放在播放集最上方，再按下表从上到下启用所选模块。
@@ -19,7 +25,7 @@
 
 卿族政治与局势可以分别启用，同时启用可让霸主救援接入朝议、军书和战后贡献结算。完整组合中，局势要排在卿族政治之后。
 
-请为拆分版新建播放集和新存档。避免与旧整合版同时加载。[大梦春秋 V3 Fix](https://github.com/organization-chunqiu-for-ck3/Chunqiu-fix) 面向前770年剧本，与本套件有同路径文件，请放在另一播放集。
+请将所选模块一起更新，为拆分版新建播放集和新存档。不要同时启用《春秋列国志（BC636）》整合版。前770年开局沿用母版的卿议与局势，推进到前636年也不会切换制度。两个开局共用汉地地图。[大梦春秋 V3 Fix](https://github.com/organization-chunqiu-for-ck3/Chunqiu-fix) 面向前770年剧本，与本套件有同路径文件，请放在另一播放集。
 
 ## 构建与安装
 
