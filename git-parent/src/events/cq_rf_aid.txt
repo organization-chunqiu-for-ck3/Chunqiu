@@ -1,0 +1,37 @@
+﻿namespace = cq_rf_aid
+cq_rf_aid.0001 = {
+    type = character_event
+    hidden = yes
+    trigger = {
+        cq_rf_leading = yes
+        scope:war ?= scope:cq_rf_battle
+    }
+    immediate = { cq_rf_seek_aid = yes }
+}
+
+# CK3 may seed the previous vassal choice just after clearing the slot.
+# Consult the parent AI scores from a fresh character root after accession.
+cq_rf_aid.0002 = {
+    type = character_event
+    hidden = yes
+    trigger = {
+        is_ai = yes
+        is_house_head = yes
+        cq_rf_crowned = yes
+        dm_aspiration_guojun_trigger = yes
+        house = {
+            has_variable = cq_rf_restored
+            NOR = {
+                has_house_aspiration_parameter = dm_aspiration_wangdao
+                has_house_aspiration_parameter = dm_aspiration_badao
+            }
+        }
+    }
+    immediate = {
+        if = {
+            limit = { dm_aspiration_badao_ai_score > dm_aspiration_wangdao_ai_score }
+            house = { set_house_aspiration = { type = dm_aspiration_badao } }
+        }
+        else = { house = { set_house_aspiration = { type = dm_aspiration_wangdao } } }
+    }
+}

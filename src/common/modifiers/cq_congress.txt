@@ -1,0 +1,5 @@
+﻿cq_muster = { levy_size = -0.05 }
+cq_guarded = { levy_size = 0.1 monthly_income_mult = 0.05 }
+cq_discredit = { monthly_prestige = -0.35 direct_vassal_opinion = -4 }
+cq_first_lord = { monthly_prestige = 0.65 diplomacy = 1 }
+cq_king_sanction = { monthly_prestige = 0.25 }

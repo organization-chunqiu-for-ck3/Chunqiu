@@ -1,0 +1,54 @@
+﻿cq_stance_royal_hostility = {
+    OR = {
+        is_at_war_with = title:e_zhoutianzi.holder
+        is_imprisoned_by = title:e_zhoutianzi.holder
+        has_relation_rival = title:e_zhoutianzi.holder
+        has_relation_nemesis = title:e_zhoutianzi.holder
+        has_relation_bully = title:e_zhoutianzi.holder
+        has_relation_victim = title:e_zhoutianzi.holder
+        house_has_feud_relation_with_trigger = { TARGET = title:e_zhoutianzi.holder }
+    }
+}
+
+cq_stance_outside_crown = {
+    is_alive = yes
+    is_landed = yes
+    NOT = { has_title = title:e_zhoutianzi }
+    primary_title ?= {
+        tier >= tier_kingdom
+        is_landless_type_title = no
+        NOT = { has_variable = cq_huayi_recognized }
+    }
+}
+
+cq_stance_exposed_border = {
+    any_held_county = {
+        is_noble_family_title = no
+        is_landless_type_title = no
+        is_titular = no
+        any_neighboring_county = {
+            holder ?= {
+                OR = {
+                    cq_stance_border_ruler = yes
+                    AND = {
+                        highest_held_title_tier < tier_kingdom
+                        liege ?= {
+                            OR = {
+                                cq_stance_border_ruler = yes
+                                AND = {
+                                    highest_held_title_tier < tier_kingdom
+                                    liege ?= { cq_stance_border_ruler = yes }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+cq_stance_border_ruler = {
+    cq_stance_outside_crown = yes
+    NOT = { is_allied_to = scope:cq_stance_prince }
+}

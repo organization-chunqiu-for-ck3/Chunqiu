@@ -1,0 +1,105 @@
+﻿cq_league = {
+    is_unique = yes
+    window = situation
+    gui_window_name = "window_cq_league"
+    situation_decisions = { cq_stance_decision cq_restore_decision cq_world_ledger_decision }
+    gui_participation_window_name = "window_situation_participation"
+    situation_group_type = major
+    map_mode = participant_groups
+    illustration = "gfx/interface/illustrations/event_story/tgp_dynastic_cycle_stability.dds"
+    icon = { reference = "gfx/interface/icons/situation_types/dynastic_cycle.dds" }
+    sub_regions = {
+        cq_league_domain = {
+            geographical_regions = { cq_domain }
+            center_province = 793
+            icon = "gfx/interface/icons/situation_types/dynastic_cycle.dds"
+        }
+    }
+    participant_groups = {
+        cq_tianzi = {
+            icon = "gfx/interface/icons/dynastic_cycle/dynastic_cycle_group_emperor.dds"
+            map_color = { 213 166 57 }
+            auto_add_rulers = yes
+            auto_add_landless_rulers = no
+            require_capital_in_sub_region = yes
+            is_character_valid = {
+                is_alive = yes
+                is_landed = yes
+                cq_world_seat = yes
+                has_title = title:e_zhoutianzi
+            }
+        }
+        cq_stance_loyal = {
+            icon = "gfx/interface/icons/dynastic_cycle/dynastic_cycle_group_pro.dds"
+            map_color = { 118 78 166 }
+            auto_add_rulers = yes
+            auto_add_landless_rulers = no
+            require_capital_in_sub_region = yes
+            is_character_valid = {
+                cq_world_seat = yes
+                NOT = { has_title = title:e_zhoutianzi }
+                var:cq_stance ?= flag:cq_loyal
+            }
+        }
+        cq_stance_frontier = {
+            icon = "gfx/interface/icons/dynastic_cycle/dynastic_cycle_group_advance.dds"
+            map_color = { 49 129 117 }
+            auto_add_rulers = yes
+            auto_add_landless_rulers = no
+            require_capital_in_sub_region = yes
+            is_character_valid = {
+                cq_world_seat = yes
+                NOT = { has_title = title:e_zhoutianzi }
+                var:cq_stance ?= flag:cq_frontier
+            }
+        }
+        cq_stance_ambition = {
+            icon = "gfx/interface/icons/dynastic_cycle/dynastic_cycle_group_expand.dds"
+            map_color = { 163 60 41 }
+            auto_add_rulers = yes
+            auto_add_landless_rulers = no
+            require_capital_in_sub_region = yes
+            is_character_valid = {
+                cq_world_seat = yes
+                NOT = { has_title = title:e_zhoutianzi }
+                var:cq_stance ?= flag:cq_ambition
+            }
+        }
+        cq_stance_neutral = {
+            icon = "gfx/interface/icons/dynastic_cycle/dynastic_cycle_group_unaligned.dds"
+            map_color = { 97 111 138 }
+            auto_add_rulers = yes
+            auto_add_landless_rulers = no
+            require_capital_in_sub_region = yes
+            is_character_valid = {
+                cq_world_seat = yes
+                NOT = { has_title = title:e_zhoutianzi }
+                
+            }
+            on_join = {
+                if = {
+                    limit = { is_ai = yes NOT = { has_variable = cq_stance } }
+                    trigger_event = { on_action = cq_stance_entry days = 1 }
+                }
+            }
+        }
+    }
+    start_phase = cq_contest
+    phases = {
+        cq_royal_rule = {
+            icon = "gfx/interface/icons/dynastic_cycle/dynastic_cycle_phase_advancement.dds"
+            illustration = "gfx/interface/illustrations/event_story/tgp_dynastic_cycle_stability.dds"
+            future_phases = { cq_contest = { } cq_disorder = { } }
+        }
+        cq_contest = {
+            icon = "gfx/interface/icons/dynastic_cycle/dynastic_cycle_phase_expansion.dds"
+            illustration = "gfx/interface/illustrations/event_story/tgp_dynastic_cycle_consolidation.dds"
+            future_phases = { cq_royal_rule = { } cq_disorder = { } }
+        }
+        cq_disorder = {
+            icon = "gfx/interface/icons/dynastic_cycle/dynastic_cycle_phase_instability.dds"
+            illustration = "gfx/interface/illustrations/event_story/tgp_dynastic_cycle_corruption.dds"
+            future_phases = { cq_contest = { } }
+        }
+    }
+}

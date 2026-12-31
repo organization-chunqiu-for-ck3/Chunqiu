@@ -1,0 +1,89 @@
+﻿# The register shows individual positions and collective seats separately.
+cq_rn_record = {
+    if = {
+        limit = {
+            has_game_rule = cq_assembly_on
+            liege_or_court_owner ?= { primary_title ?= { tier >= tier_kingdom } }
+            exists = house
+        }
+        liege_or_court_owner = { save_scope_as = cq_rn_view }
+        if = {
+            limit = {
+                is_councillor_of = scope:cq_rn_view
+                NOT = { has_council_position = councillor_spouse }
+            }
+            save_scope_value_as = { name = cq_rn_job value = flag:minister }
+        }
+        else_if = {
+            limit = { employer ?= scope:cq_rn_view has_any_court_position = yes }
+            save_scope_value_as = { name = cq_rn_job value = flag:court }
+        }
+        else = { save_scope_value_as = { name = cq_rn_job value = flag:none } }
+        if = {
+            limit = { cq_rn_has_land = yes }
+            save_scope_value_as = { name = cq_rn_base value = flag:land }
+        }
+        else_if = {
+            limit = { cq_rn_admitted = { LORD = scope:cq_rn_view } }
+            save_scope_value_as = { name = cq_rn_base value = flag:patent }
+        }
+        else_if = {
+            limit = { any_held_title = { is_noble_family_title = yes } }
+            save_scope_value_as = { name = cq_rn_base value = flag:estate }
+        }
+        else = { save_scope_value_as = { name = cq_rn_base value = flag:person } }
+        if = {
+            limit = { house = { cq_asm_house_active_trigger = { LORD = scope:cq_rn_view } } }
+            save_scope_value_as = { name = cq_rn_access value = flag:represented }
+        }
+        else = { save_scope_value_as = { name = cq_rn_access value = flag:unseated } }
+    }
+}
+
+cq_rn_pair = {
+    if = {
+        limit = {
+            has_character_flag = cq_rn_displaced
+            exists = var:cq_rn_former
+            NOT = { has_character_flag = cq_rn_scheduled }
+        }
+        var:cq_rn_former = { save_scope_as = cq_rn_country }
+        primary_title = { save_scope_as = cq_rn_title }
+        house = { save_scope_as = cq_rn_house }
+        liege = { save_scope_as = cq_rn_superior }
+        add_character_flag = { flag = cq_rn_scheduled days = 2 }
+        trigger_event = { on_action = cq_rn_return days = 1 }
+    }
+}
+
+# Called by the verified success branch of a petition to establish a family.
+# Name both the title and the branch. No personal score or post passes to an heir.
+cq_rn_recognise = {
+    if = {
+        limit = { liege ?= $LORD$ exists = house }
+        save_scope_as = cq_rn_grantee
+        every_held_title = {
+            limit = { is_noble_family_title = yes }
+            set_variable = { name = cq_rn_patent value = $LORD$.primary_title }
+            set_variable = { name = cq_rn_branch value = scope:cq_rn_grantee.house }
+        }
+    }
+}
+
+# Both native notifications describe the same previous liege. A title
+# transaction may fire just one. Schedule at most one next-day transfer.
+cq_rn_previous_kingdom = {
+    if = {
+        limit = { scope:old_liege = { cq_rn_lord = yes } }
+        set_variable = { name = cq_rn_former value = scope:old_liege.primary_title days = 1 }
+    }
+    else_if = {
+        limit = { scope:old_liege.liege ?= { cq_rn_lord = yes } }
+        set_variable = { name = cq_rn_former value = scope:old_liege.liege.primary_title days = 1 }
+    }
+    else_if = {
+        limit = { scope:old_liege.liege.liege ?= { cq_rn_lord = yes } }
+        set_variable = { name = cq_rn_former value = scope:old_liege.liege.liege.primary_title days = 1 }
+    }
+    cq_rn_pair = yes
+}

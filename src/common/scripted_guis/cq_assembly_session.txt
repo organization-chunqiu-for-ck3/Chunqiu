@@ -1,0 +1,830 @@
+﻿cq_h_view = {
+    scope = character
+    is_shown = { cq_panel_same_realm = yes var:cq_panel_lord ?= { cq_h_active = yes } }
+}
+cq_h_is_collecting = {
+    scope = character
+    is_shown = { cq_panel_same_realm = yes var:cq_panel_lord ?= { cq_h_collecting = yes } }
+}
+cq_h_week_used = {
+    scope = character
+    is_shown = { cq_h_participant = yes cq_h_spent = yes }
+}
+cq_h_voter = {
+    scope = character
+    is_shown = { cq_h_can_vote = yes }
+}
+cq_h_rank_1 = {
+    scope = character
+    is_shown = {
+        cq_panel_same_realm = yes
+        var:cq_panel_lord ?= {
+            OR = { has_variable = cq_h_open has_variable = cq_h_last }
+            has_variable = cq_h_size var:cq_h_size >= 1
+        }
+    }
+}
+cq_h_rank_2 = {
+    scope = character
+    is_shown = {
+        cq_panel_same_realm = yes
+        var:cq_panel_lord ?= {
+            OR = { has_variable = cq_h_open has_variable = cq_h_last }
+            has_variable = cq_h_size var:cq_h_size >= 2
+        }
+    }
+}
+cq_h_rank_3 = {
+    scope = character
+    is_shown = {
+        cq_panel_same_realm = yes
+        var:cq_panel_lord ?= {
+            OR = { has_variable = cq_h_open has_variable = cq_h_last }
+            has_variable = cq_h_size var:cq_h_size >= 3
+        }
+    }
+}
+
+# A human king files only his current explicit selection. The normal
+# officer / county / country selectors remain the sole source of targets.
+cq_h_file_expedition = {
+    scope = character
+    is_valid = {
+        cq_panel_same_realm = yes this ?= var:cq_panel_lord
+        cq_h_collecting = yes
+        has_variable = cq_panel_expedition_valid
+        NOR = { cq_war_has_mandate = yes has_character_modifier = cq_asm_mandate_expedition }
+    }
+    effect = {
+        if = {
+            limit = { cq_h_collecting = yes this ?= var:cq_panel_lord has_variable = cq_panel_expedition_valid }
+            save_scope_as = cq_asm_lord
+            primary_title = { save_scope_as = cq_asm_realm }
+            save_scope_as = cq_h_from
+            cq_war_suggest = yes
+            save_scope_value_as = { name = cq_asm_topic value = flag:expedition }
+            cq_h_post = yes
+        }
+    }
+}
+cq_h_file_command = {
+    scope = character
+    is_valid = {
+        cq_panel_same_realm = yes this ?= var:cq_panel_lord
+        cq_h_collecting = yes
+        has_variable = cq_panel_command_valid
+        NOT = { has_character_modifier = cq_asm_mandate_command }
+    }
+    effect = {
+        if = {
+            limit = { cq_h_collecting = yes this ?= var:cq_panel_lord has_variable = cq_panel_command_valid }
+            save_scope_as = cq_asm_lord
+            primary_title = { save_scope_as = cq_asm_realm }
+            save_scope_as = cq_h_from
+            cq_office_suggest = yes
+            save_scope_value_as = { name = cq_asm_topic value = flag:command }
+            cq_h_post = yes
+        }
+    }
+}
+cq_h_file_grant_fief = {
+    scope = character
+    is_valid = {
+        cq_panel_same_realm = yes this ?= var:cq_panel_lord
+        cq_h_collecting = yes
+        has_variable = cq_panel_grant_fief_valid
+        NOR = { has_variable = cq_land_pending_topic has_character_modifier = cq_asm_mandate_fiefs }
+    }
+    effect = {
+        if = {
+            limit = { cq_h_collecting = yes this ?= var:cq_panel_lord has_variable = cq_panel_grant_fief_valid }
+            save_scope_as = cq_asm_lord
+            primary_title = { save_scope_as = cq_asm_realm }
+            save_scope_as = cq_h_from
+            cq_land_suggest = yes
+            save_scope_value_as = { name = cq_asm_topic value = flag:grant_fief }
+            cq_h_post = yes
+        }
+    }
+}
+cq_h_file_revoke_fief = {
+    scope = character
+    is_valid = {
+        cq_panel_same_realm = yes this ?= var:cq_panel_lord
+        cq_h_collecting = yes
+        has_variable = cq_panel_revoke_fief_valid
+        NOR = { has_variable = cq_land_pending_topic has_character_modifier = cq_asm_mandate_fiefs }
+    }
+    effect = {
+        if = {
+            limit = { cq_h_collecting = yes this ?= var:cq_panel_lord has_variable = cq_panel_revoke_fief_valid }
+            save_scope_as = cq_asm_lord
+            primary_title = { save_scope_as = cq_asm_realm }
+            save_scope_as = cq_h_from
+            cq_land_suggest = yes
+            save_scope_value_as = { name = cq_asm_topic value = flag:revoke_fief }
+            cq_h_post = yes
+        }
+    }
+}
+
+cq_h_order_1 = {
+    scope = character
+    is_valid = {
+        cq_panel_same_realm = yes this ?= var:cq_panel_lord
+        cq_h_collecting = yes has_variable = cq_h_1_topic
+    }
+    effect = {
+        if = {
+            limit = { cq_h_collecting = yes has_variable = cq_h_1_topic this ?= var:cq_panel_lord }
+            if = { limit = { has_variable = cq_h_1_order } cq_h_unseat = { N = 1 } }
+            else = { cq_h_seat = { N = 1 } }
+        }
+    }
+}
+
+cq_h_second_1 = {
+    scope = character
+    is_valid = {
+        cq_panel_same_realm = yes
+        this != var:cq_panel_lord
+        cq_war_petition_delegate = { LORD = scope:cq_panel_user.var:cq_panel_lord }
+        var:cq_panel_lord ?= {
+            cq_h_collecting = yes has_variable = cq_h_1_topic
+            NOT = { var:cq_h_1_branch ?= scope:cq_panel_user.house }
+            NOT = { is_target_in_variable_list = { name = cq_h_seconds target = scope:cq_panel_user.house } }
+            NOT = { is_target_in_variable_list = { name = cq_h_1_backers target = scope:cq_panel_user.house } }
+        }
+    }
+    effect = {
+        save_scope_as = cq_h_from
+        var:cq_panel_lord = {
+            if = {
+                limit = {
+                    cq_h_collecting = yes has_variable = cq_h_1_topic
+                    NOT = { is_target_in_variable_list = { name = cq_h_seconds target = scope:cq_h_from.house } }
+                }
+                cq_h_back = { N = 1 }
+                if = {
+                    limit = { scope:cq_h_filed ?= 2 }
+                    add_to_variable_list = { name = cq_h_seconds target = scope:cq_h_from.house }
+                }
+            }
+        }
+    }
+}
+cq_h_order_2 = {
+    scope = character
+    is_valid = {
+        cq_panel_same_realm = yes this ?= var:cq_panel_lord
+        cq_h_collecting = yes has_variable = cq_h_2_topic
+    }
+    effect = {
+        if = {
+            limit = { cq_h_collecting = yes has_variable = cq_h_2_topic this ?= var:cq_panel_lord }
+            if = { limit = { has_variable = cq_h_2_order } cq_h_unseat = { N = 2 } }
+            else = { cq_h_seat = { N = 2 } }
+        }
+    }
+}
+
+cq_h_second_2 = {
+    scope = character
+    is_valid = {
+        cq_panel_same_realm = yes
+        this != var:cq_panel_lord
+        cq_war_petition_delegate = { LORD = scope:cq_panel_user.var:cq_panel_lord }
+        var:cq_panel_lord ?= {
+            cq_h_collecting = yes has_variable = cq_h_2_topic
+            NOT = { var:cq_h_2_branch ?= scope:cq_panel_user.house }
+            NOT = { is_target_in_variable_list = { name = cq_h_seconds target = scope:cq_panel_user.house } }
+            NOT = { is_target_in_variable_list = { name = cq_h_2_backers target = scope:cq_panel_user.house } }
+        }
+    }
+    effect = {
+        save_scope_as = cq_h_from
+        var:cq_panel_lord = {
+            if = {
+                limit = {
+                    cq_h_collecting = yes has_variable = cq_h_2_topic
+                    NOT = { is_target_in_variable_list = { name = cq_h_seconds target = scope:cq_h_from.house } }
+                }
+                cq_h_back = { N = 2 }
+                if = {
+                    limit = { scope:cq_h_filed ?= 2 }
+                    add_to_variable_list = { name = cq_h_seconds target = scope:cq_h_from.house }
+                }
+            }
+        }
+    }
+}
+cq_h_order_3 = {
+    scope = character
+    is_valid = {
+        cq_panel_same_realm = yes this ?= var:cq_panel_lord
+        cq_h_collecting = yes has_variable = cq_h_3_topic
+    }
+    effect = {
+        if = {
+            limit = { cq_h_collecting = yes has_variable = cq_h_3_topic this ?= var:cq_panel_lord }
+            if = { limit = { has_variable = cq_h_3_order } cq_h_unseat = { N = 3 } }
+            else = { cq_h_seat = { N = 3 } }
+        }
+    }
+}
+
+cq_h_second_3 = {
+    scope = character
+    is_valid = {
+        cq_panel_same_realm = yes
+        this != var:cq_panel_lord
+        cq_war_petition_delegate = { LORD = scope:cq_panel_user.var:cq_panel_lord }
+        var:cq_panel_lord ?= {
+            cq_h_collecting = yes has_variable = cq_h_3_topic
+            NOT = { var:cq_h_3_branch ?= scope:cq_panel_user.house }
+            NOT = { is_target_in_variable_list = { name = cq_h_seconds target = scope:cq_panel_user.house } }
+            NOT = { is_target_in_variable_list = { name = cq_h_3_backers target = scope:cq_panel_user.house } }
+        }
+    }
+    effect = {
+        save_scope_as = cq_h_from
+        var:cq_panel_lord = {
+            if = {
+                limit = {
+                    cq_h_collecting = yes has_variable = cq_h_3_topic
+                    NOT = { is_target_in_variable_list = { name = cq_h_seconds target = scope:cq_h_from.house } }
+                }
+                cq_h_back = { N = 3 }
+                if = {
+                    limit = { scope:cq_h_filed ?= 2 }
+                    add_to_variable_list = { name = cq_h_seconds target = scope:cq_h_from.house }
+                }
+            }
+        }
+    }
+}
+cq_h_order_4 = {
+    scope = character
+    is_valid = {
+        cq_panel_same_realm = yes this ?= var:cq_panel_lord
+        cq_h_collecting = yes has_variable = cq_h_4_topic
+    }
+    effect = {
+        if = {
+            limit = { cq_h_collecting = yes has_variable = cq_h_4_topic this ?= var:cq_panel_lord }
+            if = { limit = { has_variable = cq_h_4_order } cq_h_unseat = { N = 4 } }
+            else = { cq_h_seat = { N = 4 } }
+        }
+    }
+}
+
+cq_h_second_4 = {
+    scope = character
+    is_valid = {
+        cq_panel_same_realm = yes
+        this != var:cq_panel_lord
+        cq_war_petition_delegate = { LORD = scope:cq_panel_user.var:cq_panel_lord }
+        var:cq_panel_lord ?= {
+            cq_h_collecting = yes has_variable = cq_h_4_topic
+            NOT = { var:cq_h_4_branch ?= scope:cq_panel_user.house }
+            NOT = { is_target_in_variable_list = { name = cq_h_seconds target = scope:cq_panel_user.house } }
+            NOT = { is_target_in_variable_list = { name = cq_h_4_backers target = scope:cq_panel_user.house } }
+        }
+    }
+    effect = {
+        save_scope_as = cq_h_from
+        var:cq_panel_lord = {
+            if = {
+                limit = {
+                    cq_h_collecting = yes has_variable = cq_h_4_topic
+                    NOT = { is_target_in_variable_list = { name = cq_h_seconds target = scope:cq_h_from.house } }
+                }
+                cq_h_back = { N = 4 }
+                if = {
+                    limit = { scope:cq_h_filed ?= 2 }
+                    add_to_variable_list = { name = cq_h_seconds target = scope:cq_h_from.house }
+                }
+            }
+        }
+    }
+}
+cq_h_order_5 = {
+    scope = character
+    is_valid = {
+        cq_panel_same_realm = yes this ?= var:cq_panel_lord
+        cq_h_collecting = yes has_variable = cq_h_5_topic
+    }
+    effect = {
+        if = {
+            limit = { cq_h_collecting = yes has_variable = cq_h_5_topic this ?= var:cq_panel_lord }
+            if = { limit = { has_variable = cq_h_5_order } cq_h_unseat = { N = 5 } }
+            else = { cq_h_seat = { N = 5 } }
+        }
+    }
+}
+
+cq_h_second_5 = {
+    scope = character
+    is_valid = {
+        cq_panel_same_realm = yes
+        this != var:cq_panel_lord
+        cq_war_petition_delegate = { LORD = scope:cq_panel_user.var:cq_panel_lord }
+        var:cq_panel_lord ?= {
+            cq_h_collecting = yes has_variable = cq_h_5_topic
+            NOT = { var:cq_h_5_branch ?= scope:cq_panel_user.house }
+            NOT = { is_target_in_variable_list = { name = cq_h_seconds target = scope:cq_panel_user.house } }
+            NOT = { is_target_in_variable_list = { name = cq_h_5_backers target = scope:cq_panel_user.house } }
+        }
+    }
+    effect = {
+        save_scope_as = cq_h_from
+        var:cq_panel_lord = {
+            if = {
+                limit = {
+                    cq_h_collecting = yes has_variable = cq_h_5_topic
+                    NOT = { is_target_in_variable_list = { name = cq_h_seconds target = scope:cq_h_from.house } }
+                }
+                cq_h_back = { N = 5 }
+                if = {
+                    limit = { scope:cq_h_filed ?= 2 }
+                    add_to_variable_list = { name = cq_h_seconds target = scope:cq_h_from.house }
+                }
+            }
+        }
+    }
+}
+cq_h_order_6 = {
+    scope = character
+    is_valid = {
+        cq_panel_same_realm = yes this ?= var:cq_panel_lord
+        cq_h_collecting = yes has_variable = cq_h_6_topic
+    }
+    effect = {
+        if = {
+            limit = { cq_h_collecting = yes has_variable = cq_h_6_topic this ?= var:cq_panel_lord }
+            if = { limit = { has_variable = cq_h_6_order } cq_h_unseat = { N = 6 } }
+            else = { cq_h_seat = { N = 6 } }
+        }
+    }
+}
+
+cq_h_second_6 = {
+    scope = character
+    is_valid = {
+        cq_panel_same_realm = yes
+        this != var:cq_panel_lord
+        cq_war_petition_delegate = { LORD = scope:cq_panel_user.var:cq_panel_lord }
+        var:cq_panel_lord ?= {
+            cq_h_collecting = yes has_variable = cq_h_6_topic
+            NOT = { var:cq_h_6_branch ?= scope:cq_panel_user.house }
+            NOT = { is_target_in_variable_list = { name = cq_h_seconds target = scope:cq_panel_user.house } }
+            NOT = { is_target_in_variable_list = { name = cq_h_6_backers target = scope:cq_panel_user.house } }
+        }
+    }
+    effect = {
+        save_scope_as = cq_h_from
+        var:cq_panel_lord = {
+            if = {
+                limit = {
+                    cq_h_collecting = yes has_variable = cq_h_6_topic
+                    NOT = { is_target_in_variable_list = { name = cq_h_seconds target = scope:cq_h_from.house } }
+                }
+                cq_h_back = { N = 6 }
+                if = {
+                    limit = { scope:cq_h_filed ?= 2 }
+                    add_to_variable_list = { name = cq_h_seconds target = scope:cq_h_from.house }
+                }
+            }
+        }
+    }
+}
+cq_h_order_7 = {
+    scope = character
+    is_valid = {
+        cq_panel_same_realm = yes this ?= var:cq_panel_lord
+        cq_h_collecting = yes has_variable = cq_h_7_topic
+    }
+    effect = {
+        if = {
+            limit = { cq_h_collecting = yes has_variable = cq_h_7_topic this ?= var:cq_panel_lord }
+            if = { limit = { has_variable = cq_h_7_order } cq_h_unseat = { N = 7 } }
+            else = { cq_h_seat = { N = 7 } }
+        }
+    }
+}
+
+cq_h_second_7 = {
+    scope = character
+    is_valid = {
+        cq_panel_same_realm = yes
+        this != var:cq_panel_lord
+        cq_war_petition_delegate = { LORD = scope:cq_panel_user.var:cq_panel_lord }
+        var:cq_panel_lord ?= {
+            cq_h_collecting = yes has_variable = cq_h_7_topic
+            NOT = { var:cq_h_7_branch ?= scope:cq_panel_user.house }
+            NOT = { is_target_in_variable_list = { name = cq_h_seconds target = scope:cq_panel_user.house } }
+            NOT = { is_target_in_variable_list = { name = cq_h_7_backers target = scope:cq_panel_user.house } }
+        }
+    }
+    effect = {
+        save_scope_as = cq_h_from
+        var:cq_panel_lord = {
+            if = {
+                limit = {
+                    cq_h_collecting = yes has_variable = cq_h_7_topic
+                    NOT = { is_target_in_variable_list = { name = cq_h_seconds target = scope:cq_h_from.house } }
+                }
+                cq_h_back = { N = 7 }
+                if = {
+                    limit = { scope:cq_h_filed ?= 2 }
+                    add_to_variable_list = { name = cq_h_seconds target = scope:cq_h_from.house }
+                }
+            }
+        }
+    }
+}
+cq_h_order_8 = {
+    scope = character
+    is_valid = {
+        cq_panel_same_realm = yes this ?= var:cq_panel_lord
+        cq_h_collecting = yes has_variable = cq_h_8_topic
+    }
+    effect = {
+        if = {
+            limit = { cq_h_collecting = yes has_variable = cq_h_8_topic this ?= var:cq_panel_lord }
+            if = { limit = { has_variable = cq_h_8_order } cq_h_unseat = { N = 8 } }
+            else = { cq_h_seat = { N = 8 } }
+        }
+    }
+}
+
+cq_h_second_8 = {
+    scope = character
+    is_valid = {
+        cq_panel_same_realm = yes
+        this != var:cq_panel_lord
+        cq_war_petition_delegate = { LORD = scope:cq_panel_user.var:cq_panel_lord }
+        var:cq_panel_lord ?= {
+            cq_h_collecting = yes has_variable = cq_h_8_topic
+            NOT = { var:cq_h_8_branch ?= scope:cq_panel_user.house }
+            NOT = { is_target_in_variable_list = { name = cq_h_seconds target = scope:cq_panel_user.house } }
+            NOT = { is_target_in_variable_list = { name = cq_h_8_backers target = scope:cq_panel_user.house } }
+        }
+    }
+    effect = {
+        save_scope_as = cq_h_from
+        var:cq_panel_lord = {
+            if = {
+                limit = {
+                    cq_h_collecting = yes has_variable = cq_h_8_topic
+                    NOT = { is_target_in_variable_list = { name = cq_h_seconds target = scope:cq_h_from.house } }
+                }
+                cq_h_back = { N = 8 }
+                if = {
+                    limit = { scope:cq_h_filed ?= 2 }
+                    add_to_variable_list = { name = cq_h_seconds target = scope:cq_h_from.house }
+                }
+            }
+        }
+    }
+}
+cq_h_order_9 = {
+    scope = character
+    is_valid = {
+        cq_panel_same_realm = yes this ?= var:cq_panel_lord
+        cq_h_collecting = yes has_variable = cq_h_9_topic
+    }
+    effect = {
+        if = {
+            limit = { cq_h_collecting = yes has_variable = cq_h_9_topic this ?= var:cq_panel_lord }
+            if = { limit = { has_variable = cq_h_9_order } cq_h_unseat = { N = 9 } }
+            else = { cq_h_seat = { N = 9 } }
+        }
+    }
+}
+
+cq_h_second_9 = {
+    scope = character
+    is_valid = {
+        cq_panel_same_realm = yes
+        this != var:cq_panel_lord
+        cq_war_petition_delegate = { LORD = scope:cq_panel_user.var:cq_panel_lord }
+        var:cq_panel_lord ?= {
+            cq_h_collecting = yes has_variable = cq_h_9_topic
+            NOT = { var:cq_h_9_branch ?= scope:cq_panel_user.house }
+            NOT = { is_target_in_variable_list = { name = cq_h_seconds target = scope:cq_panel_user.house } }
+            NOT = { is_target_in_variable_list = { name = cq_h_9_backers target = scope:cq_panel_user.house } }
+        }
+    }
+    effect = {
+        save_scope_as = cq_h_from
+        var:cq_panel_lord = {
+            if = {
+                limit = {
+                    cq_h_collecting = yes has_variable = cq_h_9_topic
+                    NOT = { is_target_in_variable_list = { name = cq_h_seconds target = scope:cq_h_from.house } }
+                }
+                cq_h_back = { N = 9 }
+                if = {
+                    limit = { scope:cq_h_filed ?= 2 }
+                    add_to_variable_list = { name = cq_h_seconds target = scope:cq_h_from.house }
+                }
+            }
+        }
+    }
+}
+cq_h_order_10 = {
+    scope = character
+    is_valid = {
+        cq_panel_same_realm = yes this ?= var:cq_panel_lord
+        cq_h_collecting = yes has_variable = cq_h_10_topic
+    }
+    effect = {
+        if = {
+            limit = { cq_h_collecting = yes has_variable = cq_h_10_topic this ?= var:cq_panel_lord }
+            if = { limit = { has_variable = cq_h_10_order } cq_h_unseat = { N = 10 } }
+            else = { cq_h_seat = { N = 10 } }
+        }
+    }
+}
+
+cq_h_second_10 = {
+    scope = character
+    is_valid = {
+        cq_panel_same_realm = yes
+        this != var:cq_panel_lord
+        cq_war_petition_delegate = { LORD = scope:cq_panel_user.var:cq_panel_lord }
+        var:cq_panel_lord ?= {
+            cq_h_collecting = yes has_variable = cq_h_10_topic
+            NOT = { var:cq_h_10_branch ?= scope:cq_panel_user.house }
+            NOT = { is_target_in_variable_list = { name = cq_h_seconds target = scope:cq_panel_user.house } }
+            NOT = { is_target_in_variable_list = { name = cq_h_10_backers target = scope:cq_panel_user.house } }
+        }
+    }
+    effect = {
+        save_scope_as = cq_h_from
+        var:cq_panel_lord = {
+            if = {
+                limit = {
+                    cq_h_collecting = yes has_variable = cq_h_10_topic
+                    NOT = { is_target_in_variable_list = { name = cq_h_seconds target = scope:cq_h_from.house } }
+                }
+                cq_h_back = { N = 10 }
+                if = {
+                    limit = { scope:cq_h_filed ?= 2 }
+                    add_to_variable_list = { name = cq_h_seconds target = scope:cq_h_from.house }
+                }
+            }
+        }
+    }
+}
+cq_h_order_11 = {
+    scope = character
+    is_valid = {
+        cq_panel_same_realm = yes this ?= var:cq_panel_lord
+        cq_h_collecting = yes has_variable = cq_h_11_topic
+    }
+    effect = {
+        if = {
+            limit = { cq_h_collecting = yes has_variable = cq_h_11_topic this ?= var:cq_panel_lord }
+            if = { limit = { has_variable = cq_h_11_order } cq_h_unseat = { N = 11 } }
+            else = { cq_h_seat = { N = 11 } }
+        }
+    }
+}
+
+cq_h_second_11 = {
+    scope = character
+    is_valid = {
+        cq_panel_same_realm = yes
+        this != var:cq_panel_lord
+        cq_war_petition_delegate = { LORD = scope:cq_panel_user.var:cq_panel_lord }
+        var:cq_panel_lord ?= {
+            cq_h_collecting = yes has_variable = cq_h_11_topic
+            NOT = { var:cq_h_11_branch ?= scope:cq_panel_user.house }
+            NOT = { is_target_in_variable_list = { name = cq_h_seconds target = scope:cq_panel_user.house } }
+            NOT = { is_target_in_variable_list = { name = cq_h_11_backers target = scope:cq_panel_user.house } }
+        }
+    }
+    effect = {
+        save_scope_as = cq_h_from
+        var:cq_panel_lord = {
+            if = {
+                limit = {
+                    cq_h_collecting = yes has_variable = cq_h_11_topic
+                    NOT = { is_target_in_variable_list = { name = cq_h_seconds target = scope:cq_h_from.house } }
+                }
+                cq_h_back = { N = 11 }
+                if = {
+                    limit = { scope:cq_h_filed ?= 2 }
+                    add_to_variable_list = { name = cq_h_seconds target = scope:cq_h_from.house }
+                }
+            }
+        }
+    }
+}
+cq_h_order_12 = {
+    scope = character
+    is_valid = {
+        cq_panel_same_realm = yes this ?= var:cq_panel_lord
+        cq_h_collecting = yes has_variable = cq_h_12_topic
+    }
+    effect = {
+        if = {
+            limit = { cq_h_collecting = yes has_variable = cq_h_12_topic this ?= var:cq_panel_lord }
+            if = { limit = { has_variable = cq_h_12_order } cq_h_unseat = { N = 12 } }
+            else = { cq_h_seat = { N = 12 } }
+        }
+    }
+}
+
+cq_h_second_12 = {
+    scope = character
+    is_valid = {
+        cq_panel_same_realm = yes
+        this != var:cq_panel_lord
+        cq_war_petition_delegate = { LORD = scope:cq_panel_user.var:cq_panel_lord }
+        var:cq_panel_lord ?= {
+            cq_h_collecting = yes has_variable = cq_h_12_topic
+            NOT = { var:cq_h_12_branch ?= scope:cq_panel_user.house }
+            NOT = { is_target_in_variable_list = { name = cq_h_seconds target = scope:cq_panel_user.house } }
+            NOT = { is_target_in_variable_list = { name = cq_h_12_backers target = scope:cq_panel_user.house } }
+        }
+    }
+    effect = {
+        save_scope_as = cq_h_from
+        var:cq_panel_lord = {
+            if = {
+                limit = {
+                    cq_h_collecting = yes has_variable = cq_h_12_topic
+                    NOT = { is_target_in_variable_list = { name = cq_h_seconds target = scope:cq_h_from.house } }
+                }
+                cq_h_back = { N = 12 }
+                if = {
+                    limit = { scope:cq_h_filed ?= 2 }
+                    add_to_variable_list = { name = cq_h_seconds target = scope:cq_h_from.house }
+                }
+            }
+        }
+    }
+}
+cq_h_order_13 = {
+    scope = character
+    is_valid = {
+        cq_panel_same_realm = yes this ?= var:cq_panel_lord
+        cq_h_collecting = yes has_variable = cq_h_13_topic
+    }
+    effect = {
+        if = {
+            limit = { cq_h_collecting = yes has_variable = cq_h_13_topic this ?= var:cq_panel_lord }
+            if = { limit = { has_variable = cq_h_13_order } cq_h_unseat = { N = 13 } }
+            else = { cq_h_seat = { N = 13 } }
+        }
+    }
+}
+
+cq_h_second_13 = {
+    scope = character
+    is_valid = {
+        cq_panel_same_realm = yes
+        this != var:cq_panel_lord
+        cq_war_petition_delegate = { LORD = scope:cq_panel_user.var:cq_panel_lord }
+        var:cq_panel_lord ?= {
+            cq_h_collecting = yes has_variable = cq_h_13_topic
+            NOT = { var:cq_h_13_branch ?= scope:cq_panel_user.house }
+            NOT = { is_target_in_variable_list = { name = cq_h_seconds target = scope:cq_panel_user.house } }
+            NOT = { is_target_in_variable_list = { name = cq_h_13_backers target = scope:cq_panel_user.house } }
+        }
+    }
+    effect = {
+        save_scope_as = cq_h_from
+        var:cq_panel_lord = {
+            if = {
+                limit = {
+                    cq_h_collecting = yes has_variable = cq_h_13_topic
+                    NOT = { is_target_in_variable_list = { name = cq_h_seconds target = scope:cq_h_from.house } }
+                }
+                cq_h_back = { N = 13 }
+                if = {
+                    limit = { scope:cq_h_filed ?= 2 }
+                    add_to_variable_list = { name = cq_h_seconds target = scope:cq_h_from.house }
+                }
+            }
+        }
+    }
+}
+
+cq_h_act_plus = {
+    scope = character
+    saved_scopes = { cq_h_listener }
+    is_valid = {
+        cq_h_can_speak = yes
+        NOT = { scope:cq_h_listener.var:cq_h_plus ?= var:cq_panel_lord.var:cq_h_stage }
+
+    }
+    effect = {
+        if = {
+            limit = {
+                cq_h_can_speak = yes
+                NOT = { scope:cq_h_listener.var:cq_h_plus ?= var:cq_panel_lord.var:cq_h_stage }
+
+            }
+            save_scope_value_as = { name = cq_h_price value = 0 }
+            cq_h_speak = { SIDE = plus SIGN = 1 MOVE = 12 }
+        }
+    }
+}
+cq_h_act_minus = {
+    scope = character
+    saved_scopes = { cq_h_listener }
+    is_valid = {
+        cq_h_can_speak = yes
+        NOT = { scope:cq_h_listener.var:cq_h_minus ?= var:cq_panel_lord.var:cq_h_stage }
+
+    }
+    effect = {
+        if = {
+            limit = {
+                cq_h_can_speak = yes
+                NOT = { scope:cq_h_listener.var:cq_h_minus ?= var:cq_panel_lord.var:cq_h_stage }
+
+            }
+            save_scope_value_as = { name = cq_h_price value = 0 }
+            cq_h_speak = { SIDE = minus SIGN = -1 MOVE = -12 }
+        }
+    }
+}
+cq_h_act_buy = {
+    scope = character
+    saved_scopes = { cq_h_listener }
+    is_valid = {
+        cq_h_can_speak = yes
+        NOT = { scope:cq_h_listener.var:cq_h_plus ?= var:cq_panel_lord.var:cq_h_stage }
+        var:cq_panel_lord.var:cq_h_stage ?= 2 gold >= 20 scope:cq_h_listener = { NOT = { has_variable = cq_h_kin } cq_h_accept_plus = yes }
+    }
+    effect = {
+        if = {
+            limit = {
+                cq_h_can_speak = yes
+                NOT = { scope:cq_h_listener.var:cq_h_plus ?= var:cq_panel_lord.var:cq_h_stage }
+                var:cq_panel_lord.var:cq_h_stage ?= 2 gold >= 20 scope:cq_h_listener = { NOT = { has_variable = cq_h_kin } cq_h_accept_plus = yes }
+            }
+            save_scope_value_as = { name = cq_h_price value = 1 }
+            cq_h_speak = { SIDE = plus SIGN = 1 MOVE = 12 }
+        }
+    }
+}
+cq_h_act_block = {
+    scope = character
+    saved_scopes = { cq_h_listener }
+    is_valid = {
+        cq_h_can_speak = yes
+        NOT = { scope:cq_h_listener.var:cq_h_minus ?= var:cq_panel_lord.var:cq_h_stage }
+        var:cq_panel_lord.var:cq_h_stage ?= 2 gold >= 20 scope:cq_h_listener = { NOT = { has_variable = cq_h_kin } cq_h_accept_minus = yes }
+    }
+    effect = {
+        if = {
+            limit = {
+                cq_h_can_speak = yes
+                NOT = { scope:cq_h_listener.var:cq_h_minus ?= var:cq_panel_lord.var:cq_h_stage }
+                var:cq_panel_lord.var:cq_h_stage ?= 2 gold >= 20 scope:cq_h_listener = { NOT = { has_variable = cq_h_kin } cq_h_accept_minus = yes }
+            }
+            save_scope_value_as = { name = cq_h_price value = 1 }
+            cq_h_speak = { SIDE = minus SIGN = -1 MOVE = -12 }
+        }
+    }
+}
+
+cq_h_vote_for = {
+    scope = character
+    is_valid = { cq_h_can_vote = yes }
+    effect = {
+        if = {
+            limit = { cq_h_can_vote = yes }
+            save_scope_value_as = { name = cq_h_choice value = 1 }
+            cq_h_cast = yes
+        }
+    }
+}
+cq_h_vote_against = {
+    scope = character
+    is_valid = { cq_h_can_vote = yes }
+    effect = {
+        if = {
+            limit = { cq_h_can_vote = yes }
+            save_scope_value_as = { name = cq_h_choice value = -1 }
+            cq_h_cast = yes
+        }
+    }
+}
+cq_h_vote_abstain = {
+    scope = character
+    is_valid = { cq_h_can_vote = yes }
+    effect = {
+        if = {
+            limit = { cq_h_can_vote = yes }
+            save_scope_value_as = { name = cq_h_choice value = 0 }
+            cq_h_cast = yes
+        }
+    }
+}

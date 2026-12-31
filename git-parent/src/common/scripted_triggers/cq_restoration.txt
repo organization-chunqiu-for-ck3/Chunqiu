@@ -1,0 +1,228 @@
+﻿# House scope. The historical home is NOT the current top liege.
+cq_rf_memory = {
+    game_start_date = 3984.12.1
+    has_game_rule = cq_assembly_on
+    exists = var:cq_rf_home
+    has_variable = cq_rf_heat
+    var:cq_rf_heat > 0
+}
+
+cq_rf_active = {
+    cq_rf_memory = yes
+    NOR = { has_variable = cq_rf_restored has_variable = cq_rf_normalized }
+}
+
+# The loss date belongs to the house, even if its head dies or it is admitted.
+cq_rf_locked = {
+    cq_rf_active = yes
+    has_variable = cq_rf_fresh
+}
+
+# The engine may clear the aspiration cooldown on relanding or succession.
+# All ordinary choices and requests use the original family's deadline.
+cq_rf_ordinary_open = {
+    cq_rf_locked = no
+}
+
+# Character scope. Only actual displaced vassals need a tribal way back
+# to the Git parent's five ordinary choices after the lock is lifted.
+cq_rf_tribal_ruler = {
+    game_start_date = 3984.12.1
+    has_game_rule = cq_assembly_on
+    has_government = tribal_government
+    highest_held_title_tier >= tier_kingdom
+    house ?= { exists = var:cq_rf_home }
+}
+
+cq_rf_crowned = {
+    game_start_date = 3984.12.1
+    has_game_rule = cq_assembly_on
+    is_independent_ruler = yes
+    highest_held_title_tier >= tier_kingdom
+    exists = house.var:cq_rf_home
+    house.var:cq_rf_home.holder ?= this
+}
+
+cq_rf_exile_locked = {
+    cq_rf_locked = yes
+    NOT = { has_house_aspiration_parameter = cq_rf_restore }
+}
+
+cq_rf_uses_vassal_aspirations = {
+    OR = {
+        has_government = feudal_admin_government
+        AND = {
+            game_start_date = 3984.12.1
+            has_game_rule = cq_assembly_on
+            has_government = tribal_government
+            highest_held_title_tier < tier_kingdom
+            house ?= { exists = var:cq_rf_home }
+        }
+    }
+}
+
+cq_rf_against = {
+    cq_rf_active = yes
+    var:cq_rf_host ?= $CROWN$
+}
+
+# Either a distinct former state, or a prior generation of this very house.
+# A captive of another court retains the original cause, even after 40 years.
+cq_rf_can_lose = {
+    OR = {
+        NOT = { exists = var:cq_rf_home }
+        var:cq_rf_home ?= $HOME$
+        has_variable = cq_rf_restored
+    }
+}
+
+# The court, not the current liege's name, identifies the state. A former
+# tribute payer or a later overlord never inherits the order to resist.
+cq_rf_declines = {
+    house ?= {
+        cq_rf_against = { CROWN = $LORD$.primary_title }
+        has_variable = cq_rf_fresh
+    }
+}
+
+# No claims to other houses' title-shaped estates or religious offices.
+cq_rf_territorial = {
+    is_noble_family_title = no
+    is_landless_type_title = no
+    is_head_of_faith = no
+    is_holy_order = no
+    is_mercenary_company = no
+    OR = {
+        tier = tier_kingdom
+        AND = { tier < tier_kingdom is_titular = no }
+    }
+}
+
+# War scope. Always read the side on which the original conqueror
+# actually fights, including wars where the conqueror joined as an ally.
+cq_rf_losing = {
+    OR = {
+        AND = { is_attacker = $RULER$ attacker_war_score <= -20 }
+        AND = { is_defender = $RULER$ defender_war_score <= -20 }
+    }
+}
+
+cq_rf_long_loss = {
+    is_target_in_variable_list = { name = cq_rf_low target = $RULER$.primary_title }
+    NOT = { is_target_in_variable_list = { name = cq_rf_quarter target = $RULER$.primary_title } }
+    cq_rf_losing = { RULER = $RULER$ }
+}
+
+# A revolt concerns exactly one lost crown. No attack on a new overlord or
+# on an independent ruler who has already recovered the displaced throne.
+cq_rf_has_cause = {
+    game_start_date = 3984.12.1
+    has_game_rule = cq_assembly_on
+    is_alive = yes
+    is_landed = yes
+    highest_held_title_tier < tier_kingdom
+    cq_rn_has_land = yes
+    exists = liege
+    save_temporary_scope_as = cq_rf_subject
+    house ?= {
+        cq_rf_against = { CROWN = scope:cq_rf_subject.liege.primary_title }
+        var:cq_rf_host.holder ?= scope:cq_rf_subject.liege
+        var:cq_rf_home ?= {
+            tier = tier_kingdom
+            OR = {
+                NOT = { exists = holder }
+                holder ?= scope:cq_rf_subject.liege
+            }
+        }
+    }
+}
+
+cq_rf_fit = {
+    cq_pp_recovering = no
+    is_adult = yes
+    is_imprisoned = no
+    is_incapable = no
+    is_at_war = no
+    current_military_strength > 0
+    NOT = { has_truce = liege }
+    NOT = { is_allied_to = liege }
+}
+
+cq_rf_can_rise = {
+    cq_rf_has_cause = yes
+    cq_rf_fit = yes
+    has_strong_claim_on = house.var:cq_rf_home
+    house.var:cq_rf_home = { NOT = { has_variable = cq_rf_rearming } }
+    save_temporary_scope_as = cq_rf_candidate
+    liege = {
+        NOT = {
+            any_character_war = {
+                using_cb = cq_rf_uprising
+                primary_attacker.house.var:cq_rf_home ?= scope:cq_rf_candidate.house.var:cq_rf_home
+            }
+        }
+    }
+}
+
+# Only vassals of the original conqueror may be signatories. A foreign ally
+# may help in the war but cannot be awarded a kingdom in its settlement.
+cq_rf_can_support = {
+    cq_rf_has_cause = yes
+    cq_rf_fit = yes
+    has_strong_claim_on = house.var:cq_rf_home
+    this != $CAPTAIN$
+    liege ?= $CAPTAIN$.liege
+    NOT = { is_at_war_with = $CAPTAIN$ }
+    NOT = { house ?= { is_target_in_variable_list = { name = cq_rf_enemies target = $CAPTAIN$.house } } }
+    NOT = { $CAPTAIN$.house ?= { is_target_in_variable_list = { name = cq_rf_enemies target = prev.house } } }
+}
+
+cq_rf_volunteer = {
+    cq_rf_can_support = { CAPTAIN = $CAPTAIN$ }
+    OR = {
+        house.var:cq_rf_home ?= $CAPTAIN$.house.var:cq_rf_home
+        house.var:cq_rf_home = { NOT = { has_variable = cq_rf_rearming } }
+        $BATTLE$ ?= { is_target_in_variable_list = { name = cq_rf_banners target = prev.house.var:cq_rf_home } }
+    }
+    $BATTLE$ ?= {
+        primary_attacker ?= $CAPTAIN$
+        primary_defender ?= prev.liege
+        NOT = { is_participant = prev }
+    }
+}
+
+cq_rf_leading = {
+    game_start_date = 3984.12.1
+    has_game_rule = cq_assembly_on
+    cq_rf_has_cause = yes
+    save_temporary_scope_as = cq_rf_command
+    any_character_war = {
+        primary_attacker ?= scope:cq_rf_command
+        primary_defender ?= scope:cq_rf_command.liege
+        has_variable = cq_rf_joint
+        save_temporary_scope_as = cq_rf_battle
+    }
+}
+
+cq_rf_can_pay = {
+    is_alive = yes
+    is_adult = yes
+    is_imprisoned = no
+    is_incapable = no
+    is_independent_ruler = yes
+    highest_held_title_tier >= tier_kingdom
+    gold >= 50
+    NOT = { has_character_flag = cq_rf_subsidy_sent }
+    this != $CAPTAIN$
+    this != $CAPTAIN$.liege
+    NOT = { is_allied_to = $CAPTAIN$.liege }
+    NOT = { is_at_war_with = $CAPTAIN$ }
+    NOT = { is_tributary_of = $CAPTAIN$.liege }
+    $BATTLE$ ?= {
+        has_variable = cq_rf_joint
+        primary_attacker ?= $CAPTAIN$
+        primary_defender ?= $CAPTAIN$.liege
+        NOT = { is_participant = prev }
+        NOT = { has_variable = cq_rf_subsidised }
+    }
+}

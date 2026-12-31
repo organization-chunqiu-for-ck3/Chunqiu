@@ -1,0 +1,24 @@
+﻿cq_seats_councillor = {
+    save_scope_as = new_minister
+    if = {
+        limit = {
+            exists = scope:councillor_liege
+            scope:councillor_liege = {
+                this != scope:new_minister
+                tgp_has_access_to_ministry_trigger = yes
+            }
+            NOT = { exists = scope:swapped_position }
+        }
+        if = {
+            limit = {
+                NOT = { any_character_situation = { situation_type = dynastic_cycle } }
+                top_liege ?= { any_character_situation = { situation_type = dynastic_cycle } }
+            }
+            situation:dynastic_cycle ?= { add_manual_participant = prev }
+        }
+        if = {
+            limit = { NOT = { has_character_modifier = minister_scheme_slots_modifier } }
+            add_character_modifier = minister_scheme_slots_modifier
+        }
+    }
+}

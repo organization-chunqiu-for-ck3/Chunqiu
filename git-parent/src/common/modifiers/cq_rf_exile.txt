@@ -1,0 +1,4 @@
+﻿cq_rf_exile = { martial = 2 intrigue = 2 ai_boldness = 15 }
+cq_rf_exile_head = { army_maintenance_mult = -0.10 }
+
+cq_pp_stipend = { icon = stewardship_negative monthly_income_mult = -0.20 }

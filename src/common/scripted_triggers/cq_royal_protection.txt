@@ -1,1 +1,78 @@
-﻿cq_royal_protected = { always = no }
+﻿# Character scope is the recipient, even if a regent acts on behalf of the liege.
+# Cover every title of a direct prince, not only the title selected by the AI.
+cq_royal_protected = {
+    game_start_date = 3984.12.1
+    highest_held_title_tier = tier_kingdom
+    liege ?= title:e_zhoutianzi.holder
+}
+
+# Prisoners who lost a revolt. A claim, a sinful trait, white peace or being
+# captured in another war does not by itself establish this combination.
+cq_royal_prisoner = {
+    this ?= title:e_zhoutianzi.holder
+    scope:recipient ?= {
+        cq_royal_protected = yes
+        is_imprisoned_by = scope:actor
+        cq_world_country = yes
+    }
+    this ?= scope:actor
+}
+
+cq_royal_defeat = {
+    has_revoke_title_reason = scope:recipient
+    has_opinion_modifier = { modifier = vassal_lost_faction_revolt_war target = scope:recipient }
+}
+
+cq_royal_law = {
+    has_realm_law_flag = title_revocation_allowed
+    scope:recipient = {
+        NOT = { vassal_contract_has_flag = vassal_contract_cannot_revoke_titles }
+        NOT = { has_character_flag = titles_protected }
+        NOT = { has_strong_hook = scope:actor }
+        NOT = { this ?= scope:actor.diarch }
+        NOT = { has_character_flag = is_being_tortured }
+        NOT = { has_character_flag = is_currently_being_purged }
+        DM_WHSZ_yan_unlocked_trigger = yes
+    }
+}
+
+# A prince may hold several kingdoms. Protect every crown in the same succession.
+cq_royal_successor = {
+    scope:recipient = {
+        NOT = {
+            any_held_title = {
+                tier = tier_kingdom
+                NOT = {
+                    current_heir ?= {
+                        is_alive = yes
+                        this != scope:actor
+                        this != scope:recipient
+                        OR = {
+                            is_landed = no
+                            AND = { highest_held_title_tier < tier_kingdom top_liege ?= scope:actor }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+cq_royal_mandate = {
+    cq_world_signals_active = yes
+    cq_world_king_present = yes
+    exists = situation:cq_league
+    OR = { global_var:cq_world_phase ?= 0 global_var:cq_world_phase ?= 1 }
+    global_var:cq_world_authority >= 50
+    global_var:cq_world_order >= 40
+}
+
+# Keep the expensive member scan last. Never call it from title enumeration.
+cq_royal_verdict = {
+    cq_royal_prisoner = yes
+    custom_tooltip = { text = cq_royal.defeat cq_royal_defeat = yes }
+    custom_tooltip = { text = cq_royal.law cq_royal_law = yes }
+    custom_tooltip = { text = cq_royal.succession cq_royal_successor = yes }
+    custom_tooltip = { text = cq_royal.world cq_royal_mandate = yes }
+    custom_tooltip = { text = cq_royal.assent cq_royal_margin > 0 }
+}

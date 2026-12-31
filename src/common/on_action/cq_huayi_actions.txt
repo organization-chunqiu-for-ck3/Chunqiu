@@ -1,0 +1,52 @@
+﻿# Follow the vanilla anointment request in yearly_on_actions.txt. Select at
+# most one willing AI petitioner per authority, then run the same interaction
+# players see. No artificial acceptance or per-country monthly pulse.
+yearly_playable_pulse = { on_actions = { cq_huayi_audience } }
+cq_huayi_audience = {
+    trigger = { game_start_date = 3984.12.1 
+        current_date >= 3985.12.1
+        cq_huayi_authority = yes
+        is_imprisoned = no
+    }
+    effect = {
+        random = {
+            chance = 20
+            save_scope_as = cq_huayi_receiver
+            situation:cq_huayi = {
+                random_situation_participant = {
+                    limit = {
+                        is_ai = yes
+                        is_at_war = no
+                        cq_huayi_candidate = yes
+                        cq_huayi_free = yes
+                        NOT = { has_relation_rival = scope:cq_huayi_receiver }
+                        is_character_interaction_valid = {
+                            interaction = cq_huayi_request_interaction
+                            recipient = scope:cq_huayi_receiver
+                        }
+                        OR = {
+                            scope:cq_huayi_receiver = { is_ai = no }
+                            is_character_interaction_potentially_accepted = {
+                                interaction = cq_huayi_request_interaction
+                                recipient = scope:cq_huayi_receiver
+                            }
+                        }
+                    }
+                    weight = {
+                        base = 1
+                        modifier = { add = 4 has_character_modifier = cq_return_honour }
+                        modifier = { add = 3 has_variable = cq_served }
+                        modifier = { add = 3 is_allied_to = scope:cq_huayi_receiver }
+                        modifier = { add = 2 has_relation_friend = scope:cq_huayi_receiver }
+                    }
+                    run_interaction = {
+                        interaction = cq_huayi_request_interaction
+                        actor = this
+                        recipient = scope:cq_huayi_receiver
+                        send_threshold = maybe
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,38 @@
+﻿# Local preparation only. No request is sent to the foreign ruler.
+cq_assembly_war_target_interaction = {
+    icon = scroll_scales
+    category = interaction_category_diplomacy
+    desc = cq_assembly_war_target_interaction_desc
+    interface_priority = 46
+    common_interaction = no
+    ignores_pending_interaction_block = yes
+    use_diplomatic_range = no
+    auto_accept = yes
+    is_shown = { game_start_date = 3984.12.1 
+        scope:actor = { is_ai = no cq_asm_lord_trigger = yes }
+        scope:recipient = { cq_war_country = { LORD = scope:actor } }
+    }
+    is_valid_showing_failures_only = {
+        custom_tooltip = { text = cq_war.eligible cq_war_target_available = yes }
+    }
+    on_accept = { cq_war_choice_preview = yes }
+}
+
+# Selecting a foreign ruler here addresses neither that ruler nor the
+# highest liege. Only a domestic delegate may submit this private draft.
+cq_assembly_war_petition_interaction = {
+    icon = scroll_scales
+    category = interaction_category_diplomacy
+    desc = cq_assembly_war_petition_interaction_desc
+    send_name = cq_war.preview
+    interface_priority = 46
+    common_interaction = no
+    ignores_pending_interaction_block = yes
+    use_diplomatic_range = no
+    auto_accept = yes
+    is_shown = { game_start_date = 3984.12.1 
+        scope:recipient = { cq_war_country = { LORD = scope:actor } }
+        cq_war_petition_available = yes
+    }
+    on_accept = { cq_war_choice_preview = yes }
+}

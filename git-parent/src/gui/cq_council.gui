@@ -1,0 +1,2072 @@
+﻿# The only registered window. The launcher is a government tab in the main HUD.
+window = {
+    name = "cq_council"
+    parentanchor = top|right
+    widgetanchor = top|right
+    position = { -53 0 }
+    size = { 614 100% }
+    layer = windows_layer
+    movable = no
+    alwaystransparent = yes
+    visible = "[And(GetPlayer.IsValid,And(GetVariableSystem.Exists('cq_panel_tab'),And(IsDefaultGUIMode,Not(Or(IsObserver,Or(IsPauseMenuShown,Or(IsRightWindowOpen,IsGameViewOpen('barbershop'))))))))]"
+    margin_widget = {
+        size = { 100% 100% }
+        margin_top = 54
+        margin_bottom = 84
+        visible = "[And(GetPlayer.MakeScope.Var('cq_panel_lord').IsSet,GetScriptedGui('cq_panel_show_current').IsShown(GuiScope.AddScope('actor',GetPlayer.MakeScope).End))]"
+        widget = {
+            name = "cq_panel_surface"
+            size = { 100% 100% }
+            # Match the outliner. Only the visible panel blocks the map, never the HUD margins.
+            alwaystransparent = no
+            filter_mouse = all
+            using = Window_Background
+            using = Window_Decoration_Frontend_Flat
+            vbox = {
+                margin = { 12 8 }
+                header_pattern = {
+                    layoutpolicy_horizontal = expanding
+                    blockoverride "header_text" { text = "cq_panel.title" }
+                    blockoverride "button_close" { onclick = "[GetVariableSystem.Clear('cq_panel_tab')]" }
+                }
+                hbox = {
+                    layoutpolicy_horizontal = expanding
+                    button_tab = {
+                        name = "cq_panel_tab_overview"
+                        onclick = "[GetVariableSystem.Set('cq_panel_tab','overview')]"
+                        down = "[GetVariableSystem.HasValue('cq_panel_tab','overview')]"
+                        blockoverride "tab_label" { text = "cq_panel.overview" }
+                        blockoverride "icon_visible" {}
+                        blockoverride "tab_icon" {
+                            texture = "gfx/interface/icons/flat_icons/outliner.dds"
+                            down = "[GetVariableSystem.HasValue('cq_panel_tab','overview')]"
+                        }
+                    }
+                    button_tab = {
+                        name = "cq_panel_tab_assembly"
+                        onclick = "[GetVariableSystem.Set('cq_panel_tab','assembly')]"
+                        down = "[GetVariableSystem.HasValue('cq_panel_tab','assembly')]"
+                        blockoverride "tab_label" { text = "cq_panel.assembly" }
+                        blockoverride "icon_visible" {}
+                        blockoverride "tab_icon" {
+                            texture = "gfx/interface/icons/flat_icons/council.dds"
+                            down = "[GetVariableSystem.HasValue('cq_panel_tab','assembly')]"
+                        }
+                    }
+                    button_tab = {
+                        name = "cq_panel_tab_hall"
+                        onclick = "[GetVariableSystem.Set('cq_panel_tab','hall')]"
+                        down = "[GetVariableSystem.HasValue('cq_panel_tab','hall')]"
+                        blockoverride "tab_label" { text = "cq_h.tab" }
+                        blockoverride "icon_visible" {}
+                        blockoverride "tab_icon" {
+                            texture = "gfx/interface/icons/flat_icons/council.dds"
+                            down = "[GetVariableSystem.HasValue('cq_panel_tab','hall')]"
+                        }
+                    }
+                    button_tab = {
+                        name = "cq_panel_tab_houses"
+                        onclick = "[GetVariableSystem.Set('cq_panel_tab','houses')]"
+                        down = "[GetVariableSystem.HasValue('cq_panel_tab','houses')]"
+                        blockoverride "tab_label" { text = "cq_panel.houses" }
+                        blockoverride "icon_visible" {}
+                        blockoverride "tab_icon" {
+                            texture = "gfx/interface/icons/flat_icons/multiple_people.dds"
+                            down = "[GetVariableSystem.HasValue('cq_panel_tab','houses')]"
+                        }
+                    }
+                }
+                widget = {
+                    size = { 576 51 }
+                    background = { using = Background_Area_Dark }
+                    cq_caption = {
+                        position = { 14 7 } size = { 307 36 }
+                        text = "cq_panel.summary" tooltip = "cq_panel.weight_tt"
+                        visible = "[Not(And(GetVariableSystem.HasValue('cq_panel_tab','hall'),GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_open').IsSet))]"
+                    }
+                    cq_caption = {
+                        position = { 14 7 } size = { 307 36 }
+                        datacontext = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char]"
+                        text = "cq_h.summary" tooltip = "cq_panel.weight_tt"
+                        visible = "[And(GetVariableSystem.HasValue('cq_panel_tab','hall'),GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_open').IsSet)]"
+                    }
+                    cq_caption = {
+                        position = { 321 7 } size = { 147 36 }
+                        text = "cq_panel.mine"
+                        visible = "[GetPlayer.MakeScope.Var('cq_panel_mine').IsSet]"
+                    }
+                    cq_caption = {
+                        position = { 321 7 } size = { 147 36 }
+                        text = "cq_panel.crown"
+                        visible = "[And(Not(GetPlayer.MakeScope.Var('cq_panel_mine').IsSet),Not(GetScriptedGui('cq_wt_request').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+                    }
+                    button_standard = {
+                        name = "cq_wt_request"
+                        position = { 321 7 } size = { 147 36 }
+                        text = "cq_wt_call_decision"
+                        tooltip = "cq_wt_call_decision_tooltip"
+                        visible = "[GetScriptedGui('cq_wt_request').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                        enabled = "[GetScriptedGui('cq_wt_request').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                        onclick = "[GetScriptedGui('cq_wt_request').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                        onclick = "[GetVariableSystem.Clear('cq_panel_tab')]"
+                    }
+                    button_standard = {
+                        position = { 468 7 } size = { 94 36 }
+                        text = "cq_panel.refresh" tooltip = "cq_panel.refresh_tt"
+                        onclick = "[GetScriptedGui('cq_panel_refresh').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                        onclick = "[GetVariableSystem.Clear('cq_panel_case')]"
+                        visible = "[Or(GetVariableSystem.HasValue('cq_panel_tab','overview'),Or(GetVariableSystem.HasValue('cq_panel_tab','assembly'),GetVariableSystem.HasValue('cq_panel_tab','houses')))]"
+                    }
+                }
+                scrollbox = {
+                    layoutpolicy_horizontal = expanding
+                    layoutpolicy_vertical = expanding
+                    scrollbarpolicy_horizontal = always_off
+                    visible = "[GetVariableSystem.HasValue('cq_panel_tab','overview')]"
+                    blockoverride "scrollbox_content" {
+                        vbox = {
+                            layoutpolicy_horizontal = expanding
+                            spacing = 5
+                            widget = {
+                                size = { 556 142 }
+                                background = { using = Background_Area_Dark }
+                                icon = {
+                                    size = { 556 142 }
+                                    texture = "gfx/interface/illustrations/event_scenes/tgp_chinese_corridor_day.dds"
+                                    alpha = 0.32
+                                    alwaystransparent = yes
+                                }
+                                portrait_head_small = {
+                                    position = { 20 25 } parentanchor = top|left
+                                    datacontext = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char]"
+                                    blockoverride "coa" {}
+                                }
+                                cq_caption = {
+                                    position = { 127 30 } size = { 396 42 }
+                                    datacontext = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char]"
+                                    using = Font_Size_Big
+                                    text = "cq_panel.lord"
+                                }
+                                cq_caption = {
+                                    position = { 129 75 } size = { 386 36 }
+                                    visible = "[GetPlayer.MakeScope.Var('cq_panel_chief').IsSet]"
+                                    datacontext = "[GetPlayer.MakeScope.Var('cq_panel_chief').Char]"
+                                    text = "cq_panel.chief"
+                                }
+                                cq_caption = {
+                                    position = { 129 75 } size = { 386 36 }
+                                    visible = "[Not(GetPlayer.MakeScope.Var('cq_panel_chief').IsSet)]"
+                                    text = "cq_panel.vacant"
+                                }
+                            }
+                            widget = {
+                                size = { 556 50 }
+                                background = { using = Background_Area }
+                                cq_caption = {
+                                    position = { 18 7 } size = { 361 36 }
+                                    datacontext = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char]"
+                                    text = "cq_panel.royal_offices"
+                                    tooltip = "cq_panel.royal_tt"
+                                }
+                                button_standard = {
+                                    name = "cq_open_yutu"
+                                    position = { 387 5 } size = { 157 40 }
+                                    text = "DM_YP_title"
+                                    tooltip = "cq_panel.royal_tt"
+                                    onclick = "[GetVariableSystem.Clear('DM_Menu_open')]"
+                                    onclick = "[GetVariableSystem.Set('DM_YP_open','yes')]"
+                                }
+                            }
+                            cq_center = { size = { 556 36 } text = "cq_panel.power" tooltip = "cq_panel.rules_tt" }
+                            widget = {
+                                size = { 556 48 }
+                                background = { using = Background_Area }
+                                cq_caption = { position = { 18 6 } size = { 88 36 } text = "cq_panel.command" }
+                                cq_caption = { position = { 115 6 } size = { 285 36 } text = "cq_panel.track_command" tooltip = "cq_panel.rules_tt" }
+                                cq_caption = { position = { 411 6 } size = { 138 36 } text = "cq_panel.net_command" tooltip = "cq_panel.drift" }
+                            }
+                            widget = {
+                                size = { 556 48 }
+                                background = { using = Background_Area }
+                                cq_caption = { position = { 18 6 } size = { 88 36 } text = "cq_panel.expedition" }
+                                cq_caption = { position = { 115 6 } size = { 285 36 } text = "cq_panel.track_expedition" tooltip = "cq_panel.rules_tt" }
+                                cq_caption = { position = { 411 6 } size = { 138 36 } text = "cq_panel.net_expedition" tooltip = "cq_panel.drift" }
+                            }
+                            widget = {
+                                size = { 556 48 }
+                                background = { using = Background_Area }
+                                cq_caption = { position = { 18 6 } size = { 88 36 } text = "cq_panel.revoke_fief" }
+                                cq_caption = { position = { 115 6 } size = { 285 36 } text = "cq_panel.track_revoke_fief" tooltip = "cq_panel.rules_tt" }
+                                cq_caption = { position = { 411 6 } size = { 138 36 } text = "cq_panel.net_revoke_fief" tooltip = "cq_panel.drift" }
+                            }
+                            cq_center = {
+                                size = { 556 36 }
+                                text = "cq_panel.leading"
+                                visible = "[GetPlayer.MakeScope.Var('cq_panel_first').IsSet]"
+                            }
+                            widget = {
+                                size = { 556 96 }
+                                visible = "[GetPlayer.MakeScope.Var('cq_panel_first').IsSet]"
+                                background = { using = Background_Area_Dark }
+                                coa_house_small = {
+                                    parentanchor = top|left position = { 14 16 }
+                                    datacontext = "[GetPlayer.MakeScope.Var('cq_panel_first').Char.GetHouse]"
+                                }
+                                cq_caption = {
+                                    position = { 90 28 } size = { 324 40 } text = "cq_panel.first"
+                                    datacontext = "[GetPlayer.MakeScope.Var('cq_panel_first').Char]"
+                                }
+                                cq_caption = { position = { 430 28 } size = { 118 40 } text = "cq_panel.first_pts" }
+                            }
+                            cq_center = {
+                                size = { 556 45 }
+                                text = "cq_panel.empty"
+                                visible = "[Not(GetPlayer.MakeScope.Var('cq_panel_first').IsSet)]"
+                            }
+                            hbox = {
+                                spacing = 10
+                                button_standard = {
+                                    size = { 268 42 } text = "cq_panel.to_assembly"
+                                    onclick = "[GetVariableSystem.Set('cq_panel_tab','assembly')]"
+                                }
+                                button_standard = {
+                                    size = { 268 42 } text = "cq_panel.to_roll"
+                                    onclick = "[GetVariableSystem.Set('cq_panel_tab','houses')]"
+                                }
+                            }
+                            expand = {}
+                        }
+                    }
+                }
+                vbox = {
+                    layoutpolicy_horizontal = expanding
+                    layoutpolicy_vertical = expanding
+                    visible = "[GetVariableSystem.HasValue('cq_panel_tab','assembly')]"
+                    hbox = {
+                        visible = "[Not(GetPlayer.MakeScope.Var('cq_panel_open').IsSet)]"
+                        cq_center = { size = { 566 44 } text = "cq_panel.forecast" tooltip = "cq_panel.forecast_tt" }
+                    }
+                    cq_center = {
+                        size = { 570 40 } text = "cq_panel.pending"
+                        visible = "[GetPlayer.MakeScope.Var('cq_panel_open').IsSet]"
+                    }
+                    widget = {
+                        size = { 572 46 }
+                        visible = "[Not(GetPlayer.MakeScope.Var('cq_panel_open').IsSet)]"
+                        button_standard = {
+                            name = "cq_panel_pick_expedition"
+                            size = { 452 44 }
+                            enabled = "[GetPlayer.MakeScope.Var('cq_panel_expedition_valid').IsSet]"
+                            down = "[And(GetPlayer.MakeScope.Var('cq_panel_expedition_valid').IsSet,Or(GetVariableSystem.HasValue('cq_panel_case','expedition'),And(Not(GetVariableSystem.Exists('cq_panel_case')),GetPlayer.MakeScope.Var('cq_panel_expedition_valid').IsSet)))]"
+                            onclick = "[GetVariableSystem.Set('cq_panel_case','expedition')]"
+                            tooltip = "cq_panel.forecast_tt"
+                            button_icon = {
+                                position = { 10 6 } size = { 32 32 }
+                                texture = "gfx/interface/icons/flat_icons/declare_war.dds"
+                                alwaystransparent = yes
+                            }
+                            cq_caption = { position = { 52 4 } size = { 67 36 } text = "cq_panel.expedition" alwaystransparent = yes }
+                            cq_caption = {
+                                position = { 113 4 } size = { 249 36 }
+                                text = "cq_panel.expedition_who" alwaystransparent = yes
+                                visible = "[GetPlayer.MakeScope.Var('cq_panel_expedition_valid').IsSet]"
+                            }
+                            cq_caption = {
+                                position = { 113 4 } size = { 249 36 }
+                                text = "cq_panel.choose_expedition" alwaystransparent = yes default_format = "#low"
+                                visible = "[Not(GetPlayer.MakeScope.Var('cq_panel_expedition_valid').IsSet)]"
+                            }
+                            cq_center = {
+                                position = { 365 4 } size = { 82 36 } alwaystransparent = yes
+                                text = "cq_panel.expedition_ok"
+                                visible = "[And(GetPlayer.MakeScope.Var('cq_panel_expedition_pct').IsSet,GetPlayer.MakeScope.Var('cq_panel_expedition_pass').IsSet)]"
+                            }
+                            cq_center = {
+                                position = { 365 4 } size = { 82 36 } alwaystransparent = yes
+                                text = "cq_panel.expedition_fail"
+                                visible = "[And(GetPlayer.MakeScope.Var('cq_panel_expedition_pct').IsSet,Not(GetPlayer.MakeScope.Var('cq_panel_expedition_pass').IsSet))]"
+                            }
+                            cq_center = {
+                                position = { 365 4 } size = { 82 36 } alwaystransparent = yes
+                                text = "cq_panel.no_pct"
+                                visible = "[Not(GetPlayer.MakeScope.Var('cq_panel_expedition_pct').IsSet)]"
+                            }
+                        }
+                        button_standard = {
+                            position = { 455 0 } size = { 117 44 }
+                            text = "cq_panel.pick_expedition" tooltip = "cq_panel.tip_expedition"
+                            enabled = "[GetScriptedGui('cq_panel_targets').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                            onclick = "[GetScriptedGui('cq_panel_targets').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" 
+                            onclick = "[GetVariableSystem.Set('cq_panel_tab','targets')]"
+                        }
+                    }
+                    widget = {
+                        size = { 572 46 }
+                        visible = "[Not(GetPlayer.MakeScope.Var('cq_panel_open').IsSet)]"
+                        button_standard = {
+                            name = "cq_panel_pick_command"
+                            size = { 452 44 }
+                            enabled = "[GetPlayer.MakeScope.Var('cq_panel_command_valid').IsSet]"
+                            down = "[And(GetPlayer.MakeScope.Var('cq_panel_command_valid').IsSet,Or(GetVariableSystem.HasValue('cq_panel_case','command'),And(Not(GetVariableSystem.Exists('cq_panel_case')),And(Not(GetPlayer.MakeScope.Var('cq_panel_expedition_valid').IsSet),GetPlayer.MakeScope.Var('cq_panel_command_valid').IsSet))))]"
+                            onclick = "[GetVariableSystem.Set('cq_panel_case','command')]"
+                            tooltip = "cq_panel.forecast_tt"
+                            button_icon = {
+                                position = { 10 6 } size = { 32 32 }
+                                texture = "gfx/interface/icons/flat_icons/council.dds"
+                                alwaystransparent = yes
+                            }
+                            cq_caption = { position = { 52 4 } size = { 67 36 } text = "cq_panel.command" alwaystransparent = yes }
+                            cq_caption = {
+                                position = { 113 4 } size = { 249 36 }
+                                datacontext = "[GetPlayer.MakeScope.Var('cq_panel_command_person').Char]" text = "cq_panel.command_who" alwaystransparent = yes
+                                visible = "[GetPlayer.MakeScope.Var('cq_panel_command_valid').IsSet]"
+                            }
+                            cq_caption = {
+                                position = { 113 4 } size = { 249 36 }
+                                text = "cq_panel.choose_command" alwaystransparent = yes default_format = "#low"
+                                visible = "[Not(GetPlayer.MakeScope.Var('cq_panel_command_valid').IsSet)]"
+                            }
+                            cq_center = {
+                                position = { 365 4 } size = { 82 36 } alwaystransparent = yes
+                                text = "cq_panel.command_ok"
+                                visible = "[And(GetPlayer.MakeScope.Var('cq_panel_command_pct').IsSet,GetPlayer.MakeScope.Var('cq_panel_command_pass').IsSet)]"
+                            }
+                            cq_center = {
+                                position = { 365 4 } size = { 82 36 } alwaystransparent = yes
+                                text = "cq_panel.command_fail"
+                                visible = "[And(GetPlayer.MakeScope.Var('cq_panel_command_pct').IsSet,Not(GetPlayer.MakeScope.Var('cq_panel_command_pass').IsSet))]"
+                            }
+                            cq_center = {
+                                position = { 365 4 } size = { 82 36 } alwaystransparent = yes
+                                text = "cq_panel.no_pct"
+                                visible = "[Not(GetPlayer.MakeScope.Var('cq_panel_command_pct').IsSet)]"
+                            }
+                        }
+                        button_standard = {
+                            position = { 455 0 } size = { 117 44 }
+                            text = "cq_panel.pick_command" tooltip = "cq_panel.tip_command"
+                            
+                            onclick = "[GetVariableSystem.Set('cq_panel_tab','command_first')]"
+                        }
+                    }
+                    widget = {
+                        size = { 572 46 }
+                        visible = "[Not(GetPlayer.MakeScope.Var('cq_panel_open').IsSet)]"
+                        button_standard = {
+                            name = "cq_panel_pick_grant_fief"
+                            size = { 452 44 }
+                            enabled = "[GetPlayer.MakeScope.Var('cq_panel_grant_fief_valid').IsSet]"
+                            down = "[And(GetPlayer.MakeScope.Var('cq_panel_grant_fief_valid').IsSet,Or(GetVariableSystem.HasValue('cq_panel_case','grant_fief'),And(Not(GetVariableSystem.Exists('cq_panel_case')),And(Not(GetPlayer.MakeScope.Var('cq_panel_command_valid').IsSet),And(Not(GetPlayer.MakeScope.Var('cq_panel_expedition_valid').IsSet),GetPlayer.MakeScope.Var('cq_panel_grant_fief_valid').IsSet)))))]"
+                            onclick = "[GetVariableSystem.Set('cq_panel_case','grant_fief')]"
+                            tooltip = "cq_panel.forecast_tt"
+                            button_icon = {
+                                position = { 10 6 } size = { 32 32 }
+                                texture = "gfx/interface/icons/flat_icons/county_crown.dds"
+                                alwaystransparent = yes
+                            }
+                            cq_caption = { position = { 52 4 } size = { 67 36 } text = "cq_panel.grant_fief" alwaystransparent = yes }
+                            cq_caption = {
+                                position = { 113 4 } size = { 249 36 }
+                                datacontext = "[GetPlayer.MakeScope.Var('cq_panel_grant_fief_person').Char]" text = "cq_panel.grant_fief_who" alwaystransparent = yes
+                                visible = "[GetPlayer.MakeScope.Var('cq_panel_grant_fief_valid').IsSet]"
+                            }
+                            cq_caption = {
+                                position = { 113 4 } size = { 249 36 }
+                                text = "cq_panel.choose_grant_fief" alwaystransparent = yes default_format = "#low"
+                                visible = "[Not(GetPlayer.MakeScope.Var('cq_panel_grant_fief_valid').IsSet)]"
+                            }
+                            cq_center = {
+                                position = { 365 4 } size = { 82 36 } alwaystransparent = yes
+                                text = "cq_panel.grant_fief_ok"
+                                visible = "[And(GetPlayer.MakeScope.Var('cq_panel_grant_fief_pct').IsSet,GetPlayer.MakeScope.Var('cq_panel_grant_fief_pass').IsSet)]"
+                            }
+                            cq_center = {
+                                position = { 365 4 } size = { 82 36 } alwaystransparent = yes
+                                text = "cq_panel.grant_fief_fail"
+                                visible = "[And(GetPlayer.MakeScope.Var('cq_panel_grant_fief_pct').IsSet,Not(GetPlayer.MakeScope.Var('cq_panel_grant_fief_pass').IsSet))]"
+                            }
+                            cq_center = {
+                                position = { 365 4 } size = { 82 36 } alwaystransparent = yes
+                                text = "cq_panel.no_pct"
+                                visible = "[Not(GetPlayer.MakeScope.Var('cq_panel_grant_fief_pct').IsSet)]"
+                            }
+                        }
+                        button_standard = {
+                            position = { 455 0 } size = { 117 44 }
+                            text = "cq_panel.pick_grant_fief" tooltip = "cq_panel.tip_grant_fief"
+                            enabled = "[GetScriptedGui('cq_pick_grant_fief').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                            onclick = "[GetScriptedGui('cq_pick_grant_fief').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" 
+                            onclick = "[GetVariableSystem.Set('cq_panel_tab','grant_fief_first')]"
+                        }
+                    }
+                    widget = {
+                        size = { 572 46 }
+                        visible = "[Not(GetPlayer.MakeScope.Var('cq_panel_open').IsSet)]"
+                        button_standard = {
+                            name = "cq_panel_pick_revoke_fief"
+                            size = { 452 44 }
+                            enabled = "[GetPlayer.MakeScope.Var('cq_panel_revoke_fief_valid').IsSet]"
+                            down = "[And(GetPlayer.MakeScope.Var('cq_panel_revoke_fief_valid').IsSet,Or(GetVariableSystem.HasValue('cq_panel_case','revoke_fief'),And(Not(GetVariableSystem.Exists('cq_panel_case')),And(Not(GetPlayer.MakeScope.Var('cq_panel_grant_fief_valid').IsSet),And(Not(GetPlayer.MakeScope.Var('cq_panel_command_valid').IsSet),And(Not(GetPlayer.MakeScope.Var('cq_panel_expedition_valid').IsSet),GetPlayer.MakeScope.Var('cq_panel_revoke_fief_valid').IsSet))))))]"
+                            onclick = "[GetVariableSystem.Set('cq_panel_case','revoke_fief')]"
+                            tooltip = "cq_panel.forecast_tt"
+                            button_icon = {
+                                position = { 10 6 } size = { 32 32 }
+                                texture = "gfx/interface/icons/flat_icons/civic_liberties_revoke.dds"
+                                alwaystransparent = yes
+                            }
+                            cq_caption = { position = { 52 4 } size = { 67 36 } text = "cq_panel.revoke_fief" alwaystransparent = yes }
+                            cq_caption = {
+                                position = { 113 4 } size = { 249 36 }
+                                datacontext = "[GetPlayer.MakeScope.Var('cq_panel_revoke_fief_person').Char]" text = "cq_panel.revoke_fief_who" alwaystransparent = yes
+                                visible = "[GetPlayer.MakeScope.Var('cq_panel_revoke_fief_valid').IsSet]"
+                            }
+                            cq_caption = {
+                                position = { 113 4 } size = { 249 36 }
+                                text = "cq_panel.choose_revoke_fief" alwaystransparent = yes default_format = "#low"
+                                visible = "[Not(GetPlayer.MakeScope.Var('cq_panel_revoke_fief_valid').IsSet)]"
+                            }
+                            cq_center = {
+                                position = { 365 4 } size = { 82 36 } alwaystransparent = yes
+                                text = "cq_panel.revoke_fief_ok"
+                                visible = "[And(GetPlayer.MakeScope.Var('cq_panel_revoke_fief_pct').IsSet,GetPlayer.MakeScope.Var('cq_panel_revoke_fief_pass').IsSet)]"
+                            }
+                            cq_center = {
+                                position = { 365 4 } size = { 82 36 } alwaystransparent = yes
+                                text = "cq_panel.revoke_fief_fail"
+                                visible = "[And(GetPlayer.MakeScope.Var('cq_panel_revoke_fief_pct').IsSet,Not(GetPlayer.MakeScope.Var('cq_panel_revoke_fief_pass').IsSet))]"
+                            }
+                            cq_center = {
+                                position = { 365 4 } size = { 82 36 } alwaystransparent = yes
+                                text = "cq_panel.no_pct"
+                                visible = "[Not(GetPlayer.MakeScope.Var('cq_panel_revoke_fief_pct').IsSet)]"
+                            }
+                        }
+                        button_standard = {
+                            position = { 455 0 } size = { 117 44 }
+                            text = "cq_panel.pick_revoke_fief" tooltip = "cq_panel.tip_revoke_fief"
+                            enabled = "[GetScriptedGui('cq_pick_revoke_fief').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                            onclick = "[GetScriptedGui('cq_pick_revoke_fief').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" 
+                            onclick = "[GetVariableSystem.Set('cq_panel_tab','revoke_fief_first')]"
+                        }
+                    }
+                    vbox = {
+                        name = "cq_panel_detail_expedition"
+                        visible = "[And(GetPlayer.MakeScope.Var('cq_panel_expedition_valid').IsSet,Or(GetVariableSystem.HasValue('cq_panel_case','expedition'),And(Not(GetVariableSystem.Exists('cq_panel_case')),GetPlayer.MakeScope.Var('cq_panel_expedition_valid').IsSet)))]"
+                        layoutpolicy_vertical = expanding
+                        layoutpolicy_horizontal = expanding
+                        widget = {
+                            size = { 566 20 }
+                            background = { using = Background_Area_Dark }
+                            hbox = {
+                                margin = { 3 3 }
+                                widget = {
+                                    size = { 0 14 }
+                                    layoutpolicy_horizontal = expanding
+                                    layoutstretchfactor_horizontal = "[FixedPointToInt(GetPlayer.MakeScope.Var('cq_panel_expedition_sup').GetValue)]"
+                                    visible = "[GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('cq_panel_expedition_sup').GetValue,'(CFixedPoint)0')]"
+                                    background = { texture = "gfx/interface/colors/white.dds" color = { 0.29 0.63 0.39 0.85 } }
+                                    tooltip = "cq_panel.expedition_yes_tt"
+                                }
+                                widget = {
+                                    size = { 0 14 }
+                                    layoutpolicy_horizontal = expanding
+                                    layoutstretchfactor_horizontal = "[FixedPointToInt(GetPlayer.MakeScope.Var('cq_panel_expedition_neu').GetValue)]"
+                                    visible = "[GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('cq_panel_expedition_neu').GetValue,'(CFixedPoint)0')]"
+                                    background = { texture = "gfx/interface/colors/white.dds" color = { 0.47 0.46 0.43 0.85 } }
+                                    tooltip = "cq_panel.expedition_neutral"
+                                }
+                                widget = {
+                                    size = { 0 14 }
+                                    layoutpolicy_horizontal = expanding
+                                    layoutstretchfactor_horizontal = "[FixedPointToInt(GetPlayer.MakeScope.Var('cq_panel_expedition_opp').GetValue)]"
+                                    visible = "[GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('cq_panel_expedition_opp').GetValue,'(CFixedPoint)0')]"
+                                    background = { texture = "gfx/interface/colors/white.dds" color = { 0.78 0.27 0.23 0.85 } }
+                                    tooltip = "cq_panel.expedition_no_tt"
+                                }
+                            }
+                        }
+                        hbox = {
+                            spacing = 8
+                            cq_center = { size = { 150 32 } text = "cq_panel.expedition_neutral" }
+                            
+                        }
+                        hbox = {
+                            layoutpolicy_horizontal = expanding
+                            layoutpolicy_vertical = expanding
+                            spacing = 6
+                            vbox = {
+                                layoutpolicy_horizontal = expanding
+                                layoutstretchfactor_horizontal = 1
+                                layoutpolicy_vertical = expanding
+                                background = { using = Background_Area_Dark }
+                                cq_center = {
+                                    size = { 272 38 }
+                                    text = "cq_panel.expedition_yes"
+                                    tooltip = "cq_panel.expedition_yes_tt"
+                                }
+                                cq_center = {
+                                    size = { 272 40 } text = "cq_panel.empty_side" default_format = "#low"
+                                    visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('cq_panel_expedition_yes'))]"
+                                }
+                                scrollbox = {
+                                    layoutpolicy_horizontal = expanding
+                                    layoutpolicy_vertical = expanding
+                                    scrollbarpolicy_horizontal = always_off
+                                    blockoverride "scrollbox_content" {
+                                        fixedgridbox = {
+                                            layoutpolicy_horizontal = expanding
+                                            datamodel_wrap = 1
+                                            addcolumn = 254
+                                            addrow = 103
+                                            flipdirection = yes
+                                            datamodel = "[GetPlayer.MakeScope.GetList('cq_panel_expedition_yes')]"
+                                            item = { cq_panel_delegate = { datacontext = "[Scope.Char]" } }
+                                        }
+                                    }
+                                }
+                            }
+                            vbox = {
+                                layoutpolicy_horizontal = expanding
+                                layoutstretchfactor_horizontal = 1
+                                layoutpolicy_vertical = expanding
+                                background = { using = Background_Area_Dark }
+                                cq_center = {
+                                    size = { 272 38 }
+                                    text = "cq_panel.expedition_no"
+                                    tooltip = "cq_panel.expedition_no_tt"
+                                }
+                                cq_center = {
+                                    size = { 272 40 } text = "cq_panel.empty_side" default_format = "#low"
+                                    visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('cq_panel_expedition_no'))]"
+                                }
+                                scrollbox = {
+                                    layoutpolicy_horizontal = expanding
+                                    layoutpolicy_vertical = expanding
+                                    scrollbarpolicy_horizontal = always_off
+                                    blockoverride "scrollbox_content" {
+                                        fixedgridbox = {
+                                            layoutpolicy_horizontal = expanding
+                                            datamodel_wrap = 1
+                                            addcolumn = 254
+                                            addrow = 103
+                                            flipdirection = yes
+                                            datamodel = "[GetPlayer.MakeScope.GetList('cq_panel_expedition_no')]"
+                                            item = { cq_panel_delegate = { datacontext = "[Scope.Char]" } }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    vbox = {
+                        name = "cq_panel_detail_command"
+                        visible = "[And(GetPlayer.MakeScope.Var('cq_panel_command_valid').IsSet,Or(GetVariableSystem.HasValue('cq_panel_case','command'),And(Not(GetVariableSystem.Exists('cq_panel_case')),And(Not(GetPlayer.MakeScope.Var('cq_panel_expedition_valid').IsSet),GetPlayer.MakeScope.Var('cq_panel_command_valid').IsSet))))]"
+                        layoutpolicy_vertical = expanding
+                        layoutpolicy_horizontal = expanding
+                        widget = {
+                            size = { 566 20 }
+                            background = { using = Background_Area_Dark }
+                            hbox = {
+                                margin = { 3 3 }
+                                widget = {
+                                    size = { 0 14 }
+                                    layoutpolicy_horizontal = expanding
+                                    layoutstretchfactor_horizontal = "[FixedPointToInt(GetPlayer.MakeScope.Var('cq_panel_command_sup').GetValue)]"
+                                    visible = "[GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('cq_panel_command_sup').GetValue,'(CFixedPoint)0')]"
+                                    background = { texture = "gfx/interface/colors/white.dds" color = { 0.29 0.63 0.39 0.85 } }
+                                    tooltip = "cq_panel.command_yes_tt"
+                                }
+                                widget = {
+                                    size = { 0 14 }
+                                    layoutpolicy_horizontal = expanding
+                                    layoutstretchfactor_horizontal = "[FixedPointToInt(GetPlayer.MakeScope.Var('cq_panel_command_neu').GetValue)]"
+                                    visible = "[GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('cq_panel_command_neu').GetValue,'(CFixedPoint)0')]"
+                                    background = { texture = "gfx/interface/colors/white.dds" color = { 0.47 0.46 0.43 0.85 } }
+                                    tooltip = "cq_panel.command_neutral"
+                                }
+                                widget = {
+                                    size = { 0 14 }
+                                    layoutpolicy_horizontal = expanding
+                                    layoutstretchfactor_horizontal = "[FixedPointToInt(GetPlayer.MakeScope.Var('cq_panel_command_opp').GetValue)]"
+                                    visible = "[GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('cq_panel_command_opp').GetValue,'(CFixedPoint)0')]"
+                                    background = { texture = "gfx/interface/colors/white.dds" color = { 0.78 0.27 0.23 0.85 } }
+                                    tooltip = "cq_panel.command_no_tt"
+                                }
+                            }
+                        }
+                        hbox = {
+                            spacing = 8
+                            cq_center = { size = { 150 32 } text = "cq_panel.command_neutral" }
+                            cq_center = { size = { 205 36 } datacontext = "[GetPlayer.MakeScope.Var('cq_panel_command_old').Char]" text = "cq_panel.incumbent" visible = "[GetPlayer.MakeScope.Var('cq_panel_command_old').IsSet]" }button_standard = {
+                                size = { 192 38 } text = "cq_panel.submit" tooltip = "cq_motion.peer_cost"
+                                visible = "[Not(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char))]"
+                                enabled = "[GetScriptedGui('cq_peer_command').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                onclick = "[GetScriptedGui('cq_peer_command').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                onclick = "[GetVariableSystem.Set('cq_panel_tab','hall')]"
+                            }
+                        }
+                        hbox = {
+                            layoutpolicy_horizontal = expanding
+                            layoutpolicy_vertical = expanding
+                            spacing = 6
+                            vbox = {
+                                layoutpolicy_horizontal = expanding
+                                layoutstretchfactor_horizontal = 1
+                                layoutpolicy_vertical = expanding
+                                background = { using = Background_Area_Dark }
+                                cq_center = {
+                                    size = { 272 38 }
+                                    text = "cq_panel.command_yes"
+                                    tooltip = "cq_panel.command_yes_tt"
+                                }
+                                cq_center = {
+                                    size = { 272 40 } text = "cq_panel.empty_side" default_format = "#low"
+                                    visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('cq_panel_command_yes'))]"
+                                }
+                                scrollbox = {
+                                    layoutpolicy_horizontal = expanding
+                                    layoutpolicy_vertical = expanding
+                                    scrollbarpolicy_horizontal = always_off
+                                    blockoverride "scrollbox_content" {
+                                        fixedgridbox = {
+                                            layoutpolicy_horizontal = expanding
+                                            datamodel_wrap = 1
+                                            addcolumn = 254
+                                            addrow = 103
+                                            flipdirection = yes
+                                            datamodel = "[GetPlayer.MakeScope.GetList('cq_panel_command_yes')]"
+                                            item = { cq_panel_delegate = { datacontext = "[Scope.Char]" } }
+                                        }
+                                    }
+                                }
+                            }
+                            vbox = {
+                                layoutpolicy_horizontal = expanding
+                                layoutstretchfactor_horizontal = 1
+                                layoutpolicy_vertical = expanding
+                                background = { using = Background_Area_Dark }
+                                cq_center = {
+                                    size = { 272 38 }
+                                    text = "cq_panel.command_no"
+                                    tooltip = "cq_panel.command_no_tt"
+                                }
+                                cq_center = {
+                                    size = { 272 40 } text = "cq_panel.empty_side" default_format = "#low"
+                                    visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('cq_panel_command_no'))]"
+                                }
+                                scrollbox = {
+                                    layoutpolicy_horizontal = expanding
+                                    layoutpolicy_vertical = expanding
+                                    scrollbarpolicy_horizontal = always_off
+                                    blockoverride "scrollbox_content" {
+                                        fixedgridbox = {
+                                            layoutpolicy_horizontal = expanding
+                                            datamodel_wrap = 1
+                                            addcolumn = 254
+                                            addrow = 103
+                                            flipdirection = yes
+                                            datamodel = "[GetPlayer.MakeScope.GetList('cq_panel_command_no')]"
+                                            item = { cq_panel_delegate = { datacontext = "[Scope.Char]" } }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    vbox = {
+                        name = "cq_panel_detail_grant_fief"
+                        visible = "[And(GetPlayer.MakeScope.Var('cq_panel_grant_fief_valid').IsSet,Or(GetVariableSystem.HasValue('cq_panel_case','grant_fief'),And(Not(GetVariableSystem.Exists('cq_panel_case')),And(Not(GetPlayer.MakeScope.Var('cq_panel_command_valid').IsSet),And(Not(GetPlayer.MakeScope.Var('cq_panel_expedition_valid').IsSet),GetPlayer.MakeScope.Var('cq_panel_grant_fief_valid').IsSet)))))]"
+                        layoutpolicy_vertical = expanding
+                        layoutpolicy_horizontal = expanding
+                        widget = {
+                            size = { 566 20 }
+                            background = { using = Background_Area_Dark }
+                            hbox = {
+                                margin = { 3 3 }
+                                widget = {
+                                    size = { 0 14 }
+                                    layoutpolicy_horizontal = expanding
+                                    layoutstretchfactor_horizontal = "[FixedPointToInt(GetPlayer.MakeScope.Var('cq_panel_grant_fief_sup').GetValue)]"
+                                    visible = "[GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('cq_panel_grant_fief_sup').GetValue,'(CFixedPoint)0')]"
+                                    background = { texture = "gfx/interface/colors/white.dds" color = { 0.29 0.63 0.39 0.85 } }
+                                    tooltip = "cq_panel.grant_fief_yes_tt"
+                                }
+                                widget = {
+                                    size = { 0 14 }
+                                    layoutpolicy_horizontal = expanding
+                                    layoutstretchfactor_horizontal = "[FixedPointToInt(GetPlayer.MakeScope.Var('cq_panel_grant_fief_neu').GetValue)]"
+                                    visible = "[GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('cq_panel_grant_fief_neu').GetValue,'(CFixedPoint)0')]"
+                                    background = { texture = "gfx/interface/colors/white.dds" color = { 0.47 0.46 0.43 0.85 } }
+                                    tooltip = "cq_panel.grant_fief_neutral"
+                                }
+                                widget = {
+                                    size = { 0 14 }
+                                    layoutpolicy_horizontal = expanding
+                                    layoutstretchfactor_horizontal = "[FixedPointToInt(GetPlayer.MakeScope.Var('cq_panel_grant_fief_opp').GetValue)]"
+                                    visible = "[GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('cq_panel_grant_fief_opp').GetValue,'(CFixedPoint)0')]"
+                                    background = { texture = "gfx/interface/colors/white.dds" color = { 0.78 0.27 0.23 0.85 } }
+                                    tooltip = "cq_panel.grant_fief_no_tt"
+                                }
+                            }
+                        }
+                        hbox = {
+                            spacing = 8
+                            cq_center = { size = { 150 32 } text = "cq_panel.grant_fief_neutral" }
+                            button_standard = {
+                                size = { 192 38 } text = "cq_panel.submit" tooltip = "cq_motion.peer_cost"
+                                visible = "[Not(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char))]"
+                                enabled = "[GetScriptedGui('cq_peer_grant_fief').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                onclick = "[GetScriptedGui('cq_peer_grant_fief').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                onclick = "[GetVariableSystem.Set('cq_panel_tab','hall')]"
+                            }
+                        }
+                        hbox = {
+                            layoutpolicy_horizontal = expanding
+                            layoutpolicy_vertical = expanding
+                            spacing = 6
+                            vbox = {
+                                layoutpolicy_horizontal = expanding
+                                layoutstretchfactor_horizontal = 1
+                                layoutpolicy_vertical = expanding
+                                background = { using = Background_Area_Dark }
+                                cq_center = {
+                                    size = { 272 38 }
+                                    text = "cq_panel.grant_fief_yes"
+                                    tooltip = "cq_panel.grant_fief_yes_tt"
+                                }
+                                cq_center = {
+                                    size = { 272 40 } text = "cq_panel.empty_side" default_format = "#low"
+                                    visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('cq_panel_grant_fief_yes'))]"
+                                }
+                                scrollbox = {
+                                    layoutpolicy_horizontal = expanding
+                                    layoutpolicy_vertical = expanding
+                                    scrollbarpolicy_horizontal = always_off
+                                    blockoverride "scrollbox_content" {
+                                        fixedgridbox = {
+                                            layoutpolicy_horizontal = expanding
+                                            datamodel_wrap = 1
+                                            addcolumn = 254
+                                            addrow = 103
+                                            flipdirection = yes
+                                            datamodel = "[GetPlayer.MakeScope.GetList('cq_panel_grant_fief_yes')]"
+                                            item = { cq_panel_delegate = { datacontext = "[Scope.Char]" } }
+                                        }
+                                    }
+                                }
+                            }
+                            vbox = {
+                                layoutpolicy_horizontal = expanding
+                                layoutstretchfactor_horizontal = 1
+                                layoutpolicy_vertical = expanding
+                                background = { using = Background_Area_Dark }
+                                cq_center = {
+                                    size = { 272 38 }
+                                    text = "cq_panel.grant_fief_no"
+                                    tooltip = "cq_panel.grant_fief_no_tt"
+                                }
+                                cq_center = {
+                                    size = { 272 40 } text = "cq_panel.empty_side" default_format = "#low"
+                                    visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('cq_panel_grant_fief_no'))]"
+                                }
+                                scrollbox = {
+                                    layoutpolicy_horizontal = expanding
+                                    layoutpolicy_vertical = expanding
+                                    scrollbarpolicy_horizontal = always_off
+                                    blockoverride "scrollbox_content" {
+                                        fixedgridbox = {
+                                            layoutpolicy_horizontal = expanding
+                                            datamodel_wrap = 1
+                                            addcolumn = 254
+                                            addrow = 103
+                                            flipdirection = yes
+                                            datamodel = "[GetPlayer.MakeScope.GetList('cq_panel_grant_fief_no')]"
+                                            item = { cq_panel_delegate = { datacontext = "[Scope.Char]" } }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    vbox = {
+                        name = "cq_panel_detail_revoke_fief"
+                        visible = "[And(GetPlayer.MakeScope.Var('cq_panel_revoke_fief_valid').IsSet,Or(GetVariableSystem.HasValue('cq_panel_case','revoke_fief'),And(Not(GetVariableSystem.Exists('cq_panel_case')),And(Not(GetPlayer.MakeScope.Var('cq_panel_grant_fief_valid').IsSet),And(Not(GetPlayer.MakeScope.Var('cq_panel_command_valid').IsSet),And(Not(GetPlayer.MakeScope.Var('cq_panel_expedition_valid').IsSet),GetPlayer.MakeScope.Var('cq_panel_revoke_fief_valid').IsSet))))))]"
+                        layoutpolicy_vertical = expanding
+                        layoutpolicy_horizontal = expanding
+                        widget = {
+                            size = { 566 20 }
+                            background = { using = Background_Area_Dark }
+                            hbox = {
+                                margin = { 3 3 }
+                                widget = {
+                                    size = { 0 14 }
+                                    layoutpolicy_horizontal = expanding
+                                    layoutstretchfactor_horizontal = "[FixedPointToInt(GetPlayer.MakeScope.Var('cq_panel_revoke_fief_sup').GetValue)]"
+                                    visible = "[GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('cq_panel_revoke_fief_sup').GetValue,'(CFixedPoint)0')]"
+                                    background = { texture = "gfx/interface/colors/white.dds" color = { 0.29 0.63 0.39 0.85 } }
+                                    tooltip = "cq_panel.revoke_fief_yes_tt"
+                                }
+                                widget = {
+                                    size = { 0 14 }
+                                    layoutpolicy_horizontal = expanding
+                                    layoutstretchfactor_horizontal = "[FixedPointToInt(GetPlayer.MakeScope.Var('cq_panel_revoke_fief_neu').GetValue)]"
+                                    visible = "[GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('cq_panel_revoke_fief_neu').GetValue,'(CFixedPoint)0')]"
+                                    background = { texture = "gfx/interface/colors/white.dds" color = { 0.47 0.46 0.43 0.85 } }
+                                    tooltip = "cq_panel.revoke_fief_neutral"
+                                }
+                                widget = {
+                                    size = { 0 14 }
+                                    layoutpolicy_horizontal = expanding
+                                    layoutstretchfactor_horizontal = "[FixedPointToInt(GetPlayer.MakeScope.Var('cq_panel_revoke_fief_opp').GetValue)]"
+                                    visible = "[GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('cq_panel_revoke_fief_opp').GetValue,'(CFixedPoint)0')]"
+                                    background = { texture = "gfx/interface/colors/white.dds" color = { 0.78 0.27 0.23 0.85 } }
+                                    tooltip = "cq_panel.revoke_fief_no_tt"
+                                }
+                            }
+                        }
+                        hbox = {
+                            spacing = 8
+                            cq_center = { size = { 150 32 } text = "cq_panel.revoke_fief_neutral" }
+                            button_standard = {
+                                size = { 192 38 } text = "cq_panel.submit" tooltip = "cq_motion.peer_cost"
+                                visible = "[Not(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char))]"
+                                enabled = "[GetScriptedGui('cq_peer_revoke_fief').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                onclick = "[GetScriptedGui('cq_peer_revoke_fief').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                onclick = "[GetVariableSystem.Set('cq_panel_tab','hall')]"
+                            }
+                        }
+                        hbox = {
+                            layoutpolicy_horizontal = expanding
+                            layoutpolicy_vertical = expanding
+                            spacing = 6
+                            vbox = {
+                                layoutpolicy_horizontal = expanding
+                                layoutstretchfactor_horizontal = 1
+                                layoutpolicy_vertical = expanding
+                                background = { using = Background_Area_Dark }
+                                cq_center = {
+                                    size = { 272 38 }
+                                    text = "cq_panel.revoke_fief_yes"
+                                    tooltip = "cq_panel.revoke_fief_yes_tt"
+                                }
+                                cq_center = {
+                                    size = { 272 40 } text = "cq_panel.empty_side" default_format = "#low"
+                                    visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('cq_panel_revoke_fief_yes'))]"
+                                }
+                                scrollbox = {
+                                    layoutpolicy_horizontal = expanding
+                                    layoutpolicy_vertical = expanding
+                                    scrollbarpolicy_horizontal = always_off
+                                    blockoverride "scrollbox_content" {
+                                        fixedgridbox = {
+                                            layoutpolicy_horizontal = expanding
+                                            datamodel_wrap = 1
+                                            addcolumn = 254
+                                            addrow = 103
+                                            flipdirection = yes
+                                            datamodel = "[GetPlayer.MakeScope.GetList('cq_panel_revoke_fief_yes')]"
+                                            item = { cq_panel_delegate = { datacontext = "[Scope.Char]" } }
+                                        }
+                                    }
+                                }
+                            }
+                            vbox = {
+                                layoutpolicy_horizontal = expanding
+                                layoutstretchfactor_horizontal = 1
+                                layoutpolicy_vertical = expanding
+                                background = { using = Background_Area_Dark }
+                                cq_center = {
+                                    size = { 272 38 }
+                                    text = "cq_panel.revoke_fief_no"
+                                    tooltip = "cq_panel.revoke_fief_no_tt"
+                                }
+                                cq_center = {
+                                    size = { 272 40 } text = "cq_panel.empty_side" default_format = "#low"
+                                    visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('cq_panel_revoke_fief_no'))]"
+                                }
+                                scrollbox = {
+                                    layoutpolicy_horizontal = expanding
+                                    layoutpolicy_vertical = expanding
+                                    scrollbarpolicy_horizontal = always_off
+                                    blockoverride "scrollbox_content" {
+                                        fixedgridbox = {
+                                            layoutpolicy_horizontal = expanding
+                                            datamodel_wrap = 1
+                                            addcolumn = 254
+                                            addrow = 103
+                                            flipdirection = yes
+                                            datamodel = "[GetPlayer.MakeScope.GetList('cq_panel_revoke_fief_no')]"
+                                            item = { cq_panel_delegate = { datacontext = "[Scope.Char]" } }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    cq_center = {
+                        size = { 570 70 }
+                        visible = "[And(And(And(And(Not(GetPlayer.MakeScope.Var('cq_panel_open').IsSet),Not(GetPlayer.MakeScope.Var('cq_panel_expedition_valid').IsSet)),Not(GetPlayer.MakeScope.Var('cq_panel_command_valid').IsSet)),Not(GetPlayer.MakeScope.Var('cq_panel_grant_fief_valid').IsSet)),Not(GetPlayer.MakeScope.Var('cq_panel_revoke_fief_valid').IsSet))]"
+                        text = "cq_panel.none"
+                    }
+                    expand = { visible = "[Or(And(And(And(And(Not(GetPlayer.MakeScope.Var('cq_panel_open').IsSet),Not(GetPlayer.MakeScope.Var('cq_panel_expedition_valid').IsSet)),Not(GetPlayer.MakeScope.Var('cq_panel_command_valid').IsSet)),Not(GetPlayer.MakeScope.Var('cq_panel_grant_fief_valid').IsSet)),Not(GetPlayer.MakeScope.Var('cq_panel_revoke_fief_valid').IsSet)),GetPlayer.MakeScope.Var('cq_panel_open').IsSet)]" }
+                }
+                vbox = {
+                    visible = "[GetVariableSystem.HasValue('cq_panel_tab','command_first')]"
+                    layoutpolicy_horizontal = expanding
+                    layoutpolicy_vertical = expanding
+                    spacing = 10
+                    cq_center = { size = { 560 60 } text = "cq_panel.command_first" }
+                    button_standard = {
+                        size = { 530 60 } text = "cq_panel.post_marshal" tooltip = "cq_panel.tip_command"
+                        enabled = "[GetScriptedGui('cq_pick_command_marshal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                        onclick = "[GetScriptedGui('cq_pick_command_marshal').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                        onclick = "[GetVariableSystem.Set('cq_panel_tab','command_second')]"
+                    }
+                    button_standard = {
+                        size = { 530 60 } text = "cq_panel.post_steward" tooltip = "cq_panel.tip_command"
+                        enabled = "[GetScriptedGui('cq_pick_command_steward').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                        onclick = "[GetScriptedGui('cq_pick_command_steward').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                        onclick = "[GetVariableSystem.Set('cq_panel_tab','command_second')]"
+                    }
+                    button_standard = {
+                        size = { 530 60 } text = "cq_panel.post_chancellor" tooltip = "cq_panel.tip_command"
+                        enabled = "[GetScriptedGui('cq_pick_command_chancellor').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                        onclick = "[GetScriptedGui('cq_pick_command_chancellor').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                        onclick = "[GetVariableSystem.Set('cq_panel_tab','command_second')]"
+                    }
+                    button_standard = {
+                        size = { 530 60 } text = "cq_panel.post_spymaster" tooltip = "cq_panel.tip_command"
+                        enabled = "[GetScriptedGui('cq_pick_command_spymaster').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                        onclick = "[GetScriptedGui('cq_pick_command_spymaster').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                        onclick = "[GetVariableSystem.Set('cq_panel_tab','command_second')]"
+                    }
+                    cq_center = { size = { 560 56 } text = "cq_panel.disabled_role" }
+                    button_standard = {
+                        size = { 185 42 } text = "cq_panel.return"
+                        onclick = "[GetVariableSystem.Set('cq_panel_tab','assembly')]"
+                    }
+                    expand = {}
+                }
+                vbox = {
+                    visible = "[GetVariableSystem.HasValue('cq_panel_tab','command_second')]"
+                    layoutpolicy_horizontal = expanding
+                    layoutpolicy_vertical = expanding
+                    hbox = {
+                        cq_caption = { size = { 405 54 } text = "cq_panel.command_second" }
+                        button_standard = {
+                            size = { 154 38 } text = "cq_panel.return"
+                            onclick = "[GetVariableSystem.Set('cq_panel_tab','assembly')]"
+                        }
+                    }
+                    cq_center = {
+                        size = { 560 60 } text = "cq_panel.unavailable"
+                        visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('cq_pick_command_second'))]"
+                    }
+                    scrollbox = {
+                        layoutpolicy_vertical = expanding
+                        layoutpolicy_horizontal = expanding
+                        scrollbarpolicy_horizontal = always_off
+                        blockoverride "scrollbox_content" {
+                            fixedgridbox = {
+                                layoutpolicy_horizontal = expanding
+                                datamodel_wrap = 1
+                                addcolumn = 553
+                                addrow = 100
+                                flipdirection = yes
+                                datamodel = "[GetPlayer.MakeScope.GetList('cq_pick_command_second')]"
+                                item = {
+                                    widget = {
+                                        size = { 550 98 }
+                                        background = { using = Background_Area }
+                                        portrait_head_small = {
+                                            parentanchor = top|left position = { 10 5 }
+                                            datacontext = "[Scope.Char]" blockoverride "coa" {}
+                                        }
+                                        cq_caption = { position = { 115 10 } size = { 259 40 } datacontext = "[Scope.Char]" text = "cq_panel.candidate" default_format = "#high" }
+                                        cq_caption = { position = { 115 48 } size = { 259 38 } datacontext = "[Scope.Char]" text = "cq_panel.skills" }
+                                        button_standard = {
+                                            position = { 381 27 } size = { 151 44 } text = "cq_panel.choose"
+                                            enabled = "[GetScriptedGui('cq_pick_command_finish').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('second',Scope.Char.MakeScope).End)]"
+                                            onclick = "[GetScriptedGui('cq_pick_command_finish').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('second',Scope.Char.MakeScope).End)]"
+                                            onclick = "[GetVariableSystem.Set('cq_panel_case','command')]"
+                                            onclick = "[GetVariableSystem.Set('cq_panel_tab','assembly')]" 
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                vbox = {
+                    visible = "[GetVariableSystem.HasValue('cq_panel_tab','grant_fief_first')]"
+                    layoutpolicy_horizontal = expanding
+                    layoutpolicy_vertical = expanding
+                    hbox = {
+                        cq_caption = { size = { 405 54 } text = "cq_panel.grant_fief_first" }
+                        button_standard = {
+                            size = { 154 38 } text = "cq_panel.return"
+                            onclick = "[GetVariableSystem.Set('cq_panel_tab','assembly')]"
+                        }
+                    }
+                    cq_center = {
+                        size = { 560 60 } text = "cq_panel.unavailable"
+                        visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('cq_pick_grant_fief_first'))]"
+                    }
+                    scrollbox = {
+                        layoutpolicy_vertical = expanding
+                        layoutpolicy_horizontal = expanding
+                        scrollbarpolicy_horizontal = always_off
+                        blockoverride "scrollbox_content" {
+                            fixedgridbox = {
+                                layoutpolicy_horizontal = expanding
+                                datamodel_wrap = 1
+                                addcolumn = 553
+                                addrow = 100
+                                flipdirection = yes
+                                datamodel = "[GetPlayer.MakeScope.GetList('cq_pick_grant_fief_first')]"
+                                item = {
+                                    widget = {
+                                        size = { 550 98 }
+                                        background = { using = Background_Area }
+                                        portrait_head_small = {
+                                            parentanchor = top|left position = { 10 5 }
+                                            datacontext = "[Scope.Title.GetHolder]" blockoverride "coa" {}
+                                        }
+                                        cq_caption = { position = { 115 10 } size = { 259 40 } datacontext = "[Scope.Title.GetHolder]" text = "cq_panel.county" default_format = "#high" }
+                                        cq_caption = { position = { 115 48 } size = { 259 38 } datacontext = "[Scope.Title.GetHolder]" text = "cq_panel.county_sub" }
+                                        button_standard = {
+                                            position = { 381 27 } size = { 151 44 } text = "cq_panel.next"
+                                            enabled = "[GetScriptedGui('cq_pick_grant_fief_choose').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('first',Scope.Title.MakeScope).End)]"
+                                            onclick = "[GetScriptedGui('cq_pick_grant_fief_choose').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('first',Scope.Title.MakeScope).End)]"
+                                            onclick = "[GetVariableSystem.Set('cq_panel_tab','grant_fief_second')]" 
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                vbox = {
+                    visible = "[GetVariableSystem.HasValue('cq_panel_tab','grant_fief_second')]"
+                    layoutpolicy_horizontal = expanding
+                    layoutpolicy_vertical = expanding
+                    hbox = {
+                        cq_caption = { size = { 405 54 } text = "cq_panel.grant_fief_second" }
+                        button_standard = {
+                            size = { 154 38 } text = "cq_panel.return"
+                            onclick = "[GetVariableSystem.Set('cq_panel_tab','assembly')]"
+                        }
+                    }
+                    cq_center = {
+                        size = { 560 60 } text = "cq_panel.unavailable"
+                        visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('cq_pick_grant_fief_second'))]"
+                    }
+                    scrollbox = {
+                        layoutpolicy_vertical = expanding
+                        layoutpolicy_horizontal = expanding
+                        scrollbarpolicy_horizontal = always_off
+                        blockoverride "scrollbox_content" {
+                            fixedgridbox = {
+                                layoutpolicy_horizontal = expanding
+                                datamodel_wrap = 1
+                                addcolumn = 553
+                                addrow = 100
+                                flipdirection = yes
+                                datamodel = "[GetPlayer.MakeScope.GetList('cq_pick_grant_fief_second')]"
+                                item = {
+                                    widget = {
+                                        size = { 550 98 }
+                                        background = { using = Background_Area }
+                                        portrait_head_small = {
+                                            parentanchor = top|left position = { 10 5 }
+                                            datacontext = "[Scope.Char]" blockoverride "coa" {}
+                                        }
+                                        cq_caption = { position = { 115 10 } size = { 259 40 } datacontext = "[Scope.Char]" text = "cq_panel.candidate" default_format = "#high" }
+                                        cq_caption = { position = { 115 48 } size = { 259 38 } datacontext = "[Scope.Char]" text = "cq_panel.candidate_sub" }
+                                        button_standard = {
+                                            position = { 381 27 } size = { 151 44 } text = "cq_panel.choose"
+                                            enabled = "[GetScriptedGui('cq_pick_grant_fief_finish').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('second',Scope.Char.MakeScope).End)]"
+                                            onclick = "[GetScriptedGui('cq_pick_grant_fief_finish').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('second',Scope.Char.MakeScope).End)]"
+                                            onclick = "[GetVariableSystem.Set('cq_panel_case','grant_fief')]"
+                                            onclick = "[GetVariableSystem.Set('cq_panel_tab','assembly')]" 
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                vbox = {
+                    visible = "[GetVariableSystem.HasValue('cq_panel_tab','revoke_fief_first')]"
+                    layoutpolicy_horizontal = expanding
+                    layoutpolicy_vertical = expanding
+                    hbox = {
+                        cq_caption = { size = { 405 54 } text = "cq_panel.revoke_fief_first" }
+                        button_standard = {
+                            size = { 154 38 } text = "cq_panel.return"
+                            onclick = "[GetVariableSystem.Set('cq_panel_tab','assembly')]"
+                        }
+                    }
+                    cq_center = {
+                        size = { 560 60 } text = "cq_panel.unavailable"
+                        visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('cq_pick_revoke_fief_first'))]"
+                    }
+                    scrollbox = {
+                        layoutpolicy_vertical = expanding
+                        layoutpolicy_horizontal = expanding
+                        scrollbarpolicy_horizontal = always_off
+                        blockoverride "scrollbox_content" {
+                            fixedgridbox = {
+                                layoutpolicy_horizontal = expanding
+                                datamodel_wrap = 1
+                                addcolumn = 553
+                                addrow = 100
+                                flipdirection = yes
+                                datamodel = "[GetPlayer.MakeScope.GetList('cq_pick_revoke_fief_first')]"
+                                item = {
+                                    widget = {
+                                        size = { 550 98 }
+                                        background = { using = Background_Area }
+                                        portrait_head_small = {
+                                            parentanchor = top|left position = { 10 5 }
+                                            datacontext = "[Scope.Title.GetHolder]" blockoverride "coa" {}
+                                        }
+                                        cq_caption = { position = { 115 10 } size = { 259 40 } datacontext = "[Scope.Title.GetHolder]" text = "cq_panel.county" default_format = "#high" }
+                                        cq_caption = { position = { 115 48 } size = { 259 38 } datacontext = "[Scope.Title.GetHolder]" text = "cq_panel.county_sub" }
+                                        button_standard = {
+                                            position = { 381 27 } size = { 151 44 } text = "cq_panel.choose"
+                                            enabled = "[GetScriptedGui('cq_pick_revoke_fief_choose').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('first',Scope.Title.MakeScope).End)]"
+                                            onclick = "[GetScriptedGui('cq_pick_revoke_fief_choose').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('first',Scope.Title.MakeScope).End)]"
+                                            onclick = "[GetVariableSystem.Set('cq_panel_case','revoke_fief')]"
+                                            onclick = "[GetVariableSystem.Set('cq_panel_tab','assembly')]" 
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                vbox = {
+                    visible = "[GetVariableSystem.HasValue('cq_panel_tab','targets')]"
+                    layoutpolicy_horizontal = expanding
+                    layoutpolicy_vertical = expanding
+                    hbox = {
+                        cq_caption = { size = { 402 54 } text = "cq_panel.foes" tooltip = "cq_panel.targets_tt" }
+                        button_standard = {
+                            size = { 154 38 } text = "cq_panel.return"
+                            onclick = "[GetVariableSystem.Set('cq_panel_tab','assembly')]"
+                        }
+                    }
+                    cq_center = {
+                        size = { 560 60 } text = "cq_panel.no_foes"
+                        visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('cq_panel_foes'))]"
+                    }
+                    scrollbox = {
+                        layoutpolicy_vertical = expanding
+                        layoutpolicy_horizontal = expanding
+                        scrollbarpolicy_horizontal = always_off
+                        blockoverride "scrollbox_content" {
+                            fixedgridbox = {
+                                layoutpolicy_horizontal = expanding
+                                datamodel_wrap = 1
+                                addcolumn = 553
+                                addrow = 100
+                                flipdirection = yes
+                                datamodel = "[GetPlayer.MakeScope.GetList('cq_panel_foes')]"
+                                item = {
+                                    widget = {
+                                        datacontext = "[Scope.Char]"
+                                        size = { 550 98 }
+                                        background = { using = Background_Area }
+                                        portrait_head_small = { parentanchor = top|left position = { 10 5 } blockoverride "coa" {} }
+                                        cq_caption = { position = { 116 12 } size = { 263 38 } text = "cq_panel.foe" default_format = "#high" }
+                                        cq_caption = { position = { 116 50 } size = { 263 36 } text = "cq_panel.foe_lord" }
+                                        button_standard = {
+                                            position = { 381 27 } size = { 151 44 } text = "cq_panel.choose" tooltip = "cq_panel.targets_tt"
+                                            enabled = "[GetScriptedGui('cq_panel_choose').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('recipient',Character.MakeScope).End)]"
+                                            onclick = "[GetScriptedGui('cq_panel_choose').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('recipient',Character.MakeScope).End)]"
+                                            onclick = "[GetVariableSystem.Set('cq_panel_case','expedition')]"
+                                            onclick = "[GetVariableSystem.Set('cq_panel_tab','assembly')]"
+                                            onclick = "[GetVariableSystem.ClearIf('cq_panel_tab',Not(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char)))]"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                vbox = {
+                    visible = "[GetVariableSystem.HasValue('cq_panel_tab','houses')]"
+                    layoutpolicy_horizontal = expanding
+                    layoutpolicy_vertical = expanding
+                    widget = {
+                        size = { 572 54 }
+                        cq_caption = { position = { 4 8 } size = { 269 38 } text = "cq_panel.roll_help" }
+                        button_standard = {
+                            name = "cq_admit_history"
+                            position = { 279 8 } size = { 126 38 }
+                            text = "cq_admit.history"
+                            visible = "[GetScriptedGui('cq_admit_history').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                            onclick = "[GetScriptedGui('cq_admit_history').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                        }
+                        button_standard = {
+                            position = { 410 8 } size = { 155 38 }
+                            text = "cq_panel.sort_hi" tooltip = "cq_panel.sort_tt"
+                            visible = "[Not(GetVariableSystem.Exists('cq_panel_reverse'))]"
+                            onclick = "[GetVariableSystem.Set('cq_panel_reverse','up')]"
+                        }
+                        button_standard = {
+                            position = { 410 8 } size = { 155 38 }
+                            text = "cq_panel.sort_lo" tooltip = "cq_panel.sort_tt"
+                            visible = "[GetVariableSystem.Exists('cq_panel_reverse')]"
+                            onclick = "[GetVariableSystem.Clear('cq_panel_reverse')]"
+                        }
+                    }
+                    cq_center = {
+                        size = { 565 60 } text = "cq_panel.empty"
+                        visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('cq_panel_houses'))]"
+                    }
+                    scrollbox = {
+                        visible = "[Not(GetVariableSystem.Exists('cq_panel_reverse'))]"
+                        layoutpolicy_vertical = expanding
+                        layoutpolicy_horizontal = expanding
+                        scrollbarpolicy_horizontal = always_off
+                        blockoverride "scrollbox_content" {
+                            fixedgridbox = {
+                                layoutpolicy_horizontal = expanding
+                                datamodel_wrap = 1
+                                addcolumn = 553
+                                addrow = 111
+                                flipdirection = yes
+                                datamodel = "[GetPlayer.MakeScope.GetList('cq_panel_houses')]"
+                                item = { cq_panel_house = { datacontext = "[Scope.Char]" } }
+                            }
+                        }
+                    }
+                    scrollbox = {
+                        visible = "[GetVariableSystem.Exists('cq_panel_reverse')]"
+                        layoutpolicy_vertical = expanding
+                        layoutpolicy_horizontal = expanding
+                        scrollbarpolicy_horizontal = always_off
+                        blockoverride "scrollbox_content" {
+                            fixedgridbox = {
+                                layoutpolicy_horizontal = expanding
+                                datamodel_wrap = 1
+                                addcolumn = 553
+                                addrow = 111
+                                flipdirection = yes
+                                datamodel = "[GetPlayer.MakeScope.GetList('cq_panel_ascending')]"
+                                item = { cq_panel_house = { datacontext = "[Scope.Char]" } }
+                            }
+                        }
+                    }
+                }
+                # A single court surface. All authoritative state lives in script.
+                scrollbox = {
+                    name = "cq_hall_scroll"
+                    layoutpolicy_horizontal = expanding
+                    layoutpolicy_vertical = expanding
+                    scrollbarpolicy_horizontal = always_off
+                    visible = "[GetVariableSystem.HasValue('cq_panel_tab','hall')]"
+                    blockoverride "scrollbox_content" {
+                        vbox = {
+                            layoutpolicy_horizontal = expanding
+                            spacing = 5
+                            widget = {
+                                size = { 556 90 }
+                                background = { using = Background_Area_Dark }
+                                icon = {
+                                    size = { 556 90 }
+                                    texture = "gfx/interface/illustrations/event_scenes/tgp_chinese_corridor_day.dds"
+                                    alpha = 0.24
+                                    alwaystransparent = yes
+                                }
+                                datacontext = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char]"
+                                cq_caption = {
+                                    position = { 17 6 } size = { 390 40 }
+                                    using = Font_Size_Big
+                                    text = "cq_h.head"
+                                    tooltip = "cq_h.schedule"
+                                }
+                                cq_caption = {
+                                    position = { 19 48 } size = { 525 32 }
+                                    visible = "[Not(And(GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet,Not(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char))))]"
+                                    text = "cq_h.tip"
+                                    tooltip = "cq_h.schedule"
+                                }
+                                cq_caption = {
+                                    position = { 19 48 } size = { 525 32 }
+                                    visible = "[And(GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet,Not(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char)))]"
+                                    text = "cq_h.peer_tip"
+                                    tooltip = "cq_h.schedule"
+                                }
+                                button_standard = {
+                                    position = { 405 8 } size = { 138 36 }
+                                    text = "cq_h.draft" tooltip = "cq_h.draft_tt"
+                                    visible = "[Not(GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_open').IsSet)]"
+                                    onclick = "[GetScriptedGui('cq_panel_refresh').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetVariableSystem.Set('cq_panel_tab','assembly')]"
+                                }
+                                cq_center = {
+                                    position = { 398 8 } size = { 143 36 }
+                                    text = "cq_h.rule"
+                                    visible = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_open').IsSet]"
+                                    tooltip = "cq_panel.rules_tt"
+                                }
+                            }
+                            cq_center = {
+                                size = { 550 42 }
+                                visible = "[And(Not(GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_in_session').IsSet),Not(GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_last').IsSet))]"
+                                text = "cq_h.guide"
+                            }
+                            widget = {
+                                visible = "[And(GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet,ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char))]"
+                                size = { 556 47 }
+                                button_standard = {
+                                    position = { 3 3 } size = { 134 40 }
+                                    text = "cq_h.file_expedition" tooltip = "cq_h.file_tt"
+                                    enabled = "[GetScriptedGui('cq_h_file_expedition').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_file_expedition').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                                button_standard = {
+                                    position = { 142 3 } size = { 134 40 }
+                                    text = "cq_h.file_command" tooltip = "cq_h.file_tt"
+                                    enabled = "[GetScriptedGui('cq_h_file_command').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_file_command').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                                button_standard = {
+                                    position = { 281 3 } size = { 134 40 }
+                                    text = "cq_h.file_grant_fief" tooltip = "cq_h.file_tt"
+                                    enabled = "[GetScriptedGui('cq_h_file_grant_fief').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_file_grant_fief').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                                button_standard = {
+                                    position = { 420 3 } size = { 134 40 }
+                                    text = "cq_h.file_revoke_fief" tooltip = "cq_h.file_tt"
+                                    enabled = "[GetScriptedGui('cq_h_file_revoke_fief').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_file_revoke_fief').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                            }
+                            cq_center = {
+                                size = { 550 36 } datacontext = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char]"
+                                visible = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet]"
+                                text = "cq_h.register" tooltip = "cq_h.order_tt"
+                            }
+                            cq_center = {
+                                size = { 550 32 } datacontext = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char]"
+                                visible = "[Or(GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet,GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_open').IsSet)]"
+                                text = "cq_h.outline" tooltip = "cq_h.order_tt"
+                            }
+                            widget = {
+                                size = { 556 85 }
+                                datacontext = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char]"
+                                visible = "[And(GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet,GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_1_topic').IsSet)]"
+                                background = { using = Background_Area }
+                                background = {
+                                    texture = "gfx/interface/colors/gold.dds" alpha = 0.12
+                                    visible = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_1_order').IsSet]"
+                                }
+                                cq_center = {
+                                    position = { 2 4 } size = { 64 75 }
+                                    text = "cq_h.slot_1" tooltip = "cq_h.order_tt"
+                                }
+                                cq_caption = {
+                                    position = { 73 5 } size = { 356 36 }
+                                    text = "cq_h.subject_1" tooltip = "cq_h.detail_1"
+                                }
+                                cq_caption = {
+                                    position = { 73 43 } size = { 357 32 }
+                                    text = "cq_h.author_1" tooltip = "cq_h.detail_1"
+                                }
+                                button_standard = {
+                                    position = { 435 20 } size = { 111 42 }
+                                    text = "cq_h.toggle_1" tooltip = "cq_h.order_tt"
+                                    visible = "[And(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char),GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet)]"
+                                    enabled = "[GetScriptedGui('cq_h_order_1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_order_1').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                                button_standard = {
+                                    position = { 435 20 } size = { 111 42 }
+                                    text = "cq_h.second" tooltip = "cq_h.second_tt"
+                                    visible = "[And(Not(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char)),GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet)]"
+                                    enabled = "[GetScriptedGui('cq_h_second_1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_second_1').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                            }
+                            widget = {
+                                size = { 556 85 }
+                                datacontext = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char]"
+                                visible = "[And(GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet,GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_2_topic').IsSet)]"
+                                background = { using = Background_Area }
+                                background = {
+                                    texture = "gfx/interface/colors/gold.dds" alpha = 0.12
+                                    visible = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_2_order').IsSet]"
+                                }
+                                cq_center = {
+                                    position = { 2 4 } size = { 64 75 }
+                                    text = "cq_h.slot_2" tooltip = "cq_h.order_tt"
+                                }
+                                cq_caption = {
+                                    position = { 73 5 } size = { 356 36 }
+                                    text = "cq_h.subject_2" tooltip = "cq_h.detail_2"
+                                }
+                                cq_caption = {
+                                    position = { 73 43 } size = { 357 32 }
+                                    text = "cq_h.author_2" tooltip = "cq_h.detail_2"
+                                }
+                                button_standard = {
+                                    position = { 435 20 } size = { 111 42 }
+                                    text = "cq_h.toggle_2" tooltip = "cq_h.order_tt"
+                                    visible = "[And(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char),GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet)]"
+                                    enabled = "[GetScriptedGui('cq_h_order_2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_order_2').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                                button_standard = {
+                                    position = { 435 20 } size = { 111 42 }
+                                    text = "cq_h.second" tooltip = "cq_h.second_tt"
+                                    visible = "[And(Not(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char)),GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet)]"
+                                    enabled = "[GetScriptedGui('cq_h_second_2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_second_2').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                            }
+                            widget = {
+                                size = { 556 85 }
+                                datacontext = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char]"
+                                visible = "[And(GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet,GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_3_topic').IsSet)]"
+                                background = { using = Background_Area }
+                                background = {
+                                    texture = "gfx/interface/colors/gold.dds" alpha = 0.12
+                                    visible = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_3_order').IsSet]"
+                                }
+                                cq_center = {
+                                    position = { 2 4 } size = { 64 75 }
+                                    text = "cq_h.slot_3" tooltip = "cq_h.order_tt"
+                                }
+                                cq_caption = {
+                                    position = { 73 5 } size = { 356 36 }
+                                    text = "cq_h.subject_3" tooltip = "cq_h.detail_3"
+                                }
+                                cq_caption = {
+                                    position = { 73 43 } size = { 357 32 }
+                                    text = "cq_h.author_3" tooltip = "cq_h.detail_3"
+                                }
+                                button_standard = {
+                                    position = { 435 20 } size = { 111 42 }
+                                    text = "cq_h.toggle_3" tooltip = "cq_h.order_tt"
+                                    visible = "[And(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char),GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet)]"
+                                    enabled = "[GetScriptedGui('cq_h_order_3').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_order_3').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                                button_standard = {
+                                    position = { 435 20 } size = { 111 42 }
+                                    text = "cq_h.second" tooltip = "cq_h.second_tt"
+                                    visible = "[And(Not(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char)),GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet)]"
+                                    enabled = "[GetScriptedGui('cq_h_second_3').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_second_3').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                            }
+                            widget = {
+                                size = { 556 85 }
+                                datacontext = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char]"
+                                visible = "[And(GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet,GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_4_topic').IsSet)]"
+                                background = { using = Background_Area }
+                                background = {
+                                    texture = "gfx/interface/colors/gold.dds" alpha = 0.12
+                                    visible = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_4_order').IsSet]"
+                                }
+                                cq_center = {
+                                    position = { 2 4 } size = { 64 75 }
+                                    text = "cq_h.slot_4" tooltip = "cq_h.order_tt"
+                                }
+                                cq_caption = {
+                                    position = { 73 5 } size = { 356 36 }
+                                    text = "cq_h.subject_4" tooltip = "cq_h.detail_4"
+                                }
+                                cq_caption = {
+                                    position = { 73 43 } size = { 357 32 }
+                                    text = "cq_h.author_4" tooltip = "cq_h.detail_4"
+                                }
+                                button_standard = {
+                                    position = { 435 20 } size = { 111 42 }
+                                    text = "cq_h.toggle_4" tooltip = "cq_h.order_tt"
+                                    visible = "[And(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char),GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet)]"
+                                    enabled = "[GetScriptedGui('cq_h_order_4').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_order_4').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                                button_standard = {
+                                    position = { 435 20 } size = { 111 42 }
+                                    text = "cq_h.second" tooltip = "cq_h.second_tt"
+                                    visible = "[And(Not(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char)),GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet)]"
+                                    enabled = "[GetScriptedGui('cq_h_second_4').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_second_4').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                            }
+                            widget = {
+                                size = { 556 85 }
+                                datacontext = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char]"
+                                visible = "[And(GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet,GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_5_topic').IsSet)]"
+                                background = { using = Background_Area }
+                                background = {
+                                    texture = "gfx/interface/colors/gold.dds" alpha = 0.12
+                                    visible = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_5_order').IsSet]"
+                                }
+                                cq_center = {
+                                    position = { 2 4 } size = { 64 75 }
+                                    text = "cq_h.slot_5" tooltip = "cq_h.order_tt"
+                                }
+                                cq_caption = {
+                                    position = { 73 5 } size = { 356 36 }
+                                    text = "cq_h.subject_5" tooltip = "cq_h.detail_5"
+                                }
+                                cq_caption = {
+                                    position = { 73 43 } size = { 357 32 }
+                                    text = "cq_h.author_5" tooltip = "cq_h.detail_5"
+                                }
+                                button_standard = {
+                                    position = { 435 20 } size = { 111 42 }
+                                    text = "cq_h.toggle_5" tooltip = "cq_h.order_tt"
+                                    visible = "[And(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char),GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet)]"
+                                    enabled = "[GetScriptedGui('cq_h_order_5').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_order_5').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                                button_standard = {
+                                    position = { 435 20 } size = { 111 42 }
+                                    text = "cq_h.second" tooltip = "cq_h.second_tt"
+                                    visible = "[And(Not(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char)),GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet)]"
+                                    enabled = "[GetScriptedGui('cq_h_second_5').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_second_5').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                            }
+                            widget = {
+                                size = { 556 85 }
+                                datacontext = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char]"
+                                visible = "[And(GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet,GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_6_topic').IsSet)]"
+                                background = { using = Background_Area }
+                                background = {
+                                    texture = "gfx/interface/colors/gold.dds" alpha = 0.12
+                                    visible = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_6_order').IsSet]"
+                                }
+                                cq_center = {
+                                    position = { 2 4 } size = { 64 75 }
+                                    text = "cq_h.slot_6" tooltip = "cq_h.order_tt"
+                                }
+                                cq_caption = {
+                                    position = { 73 5 } size = { 356 36 }
+                                    text = "cq_h.subject_6" tooltip = "cq_h.detail_6"
+                                }
+                                cq_caption = {
+                                    position = { 73 43 } size = { 357 32 }
+                                    text = "cq_h.author_6" tooltip = "cq_h.detail_6"
+                                }
+                                button_standard = {
+                                    position = { 435 20 } size = { 111 42 }
+                                    text = "cq_h.toggle_6" tooltip = "cq_h.order_tt"
+                                    visible = "[And(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char),GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet)]"
+                                    enabled = "[GetScriptedGui('cq_h_order_6').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_order_6').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                                button_standard = {
+                                    position = { 435 20 } size = { 111 42 }
+                                    text = "cq_h.second" tooltip = "cq_h.second_tt"
+                                    visible = "[And(Not(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char)),GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet)]"
+                                    enabled = "[GetScriptedGui('cq_h_second_6').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_second_6').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                            }
+                            widget = {
+                                size = { 556 85 }
+                                datacontext = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char]"
+                                visible = "[And(GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet,GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_7_topic').IsSet)]"
+                                background = { using = Background_Area }
+                                background = {
+                                    texture = "gfx/interface/colors/gold.dds" alpha = 0.12
+                                    visible = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_7_order').IsSet]"
+                                }
+                                cq_center = {
+                                    position = { 2 4 } size = { 64 75 }
+                                    text = "cq_h.slot_7" tooltip = "cq_h.order_tt"
+                                }
+                                cq_caption = {
+                                    position = { 73 5 } size = { 356 36 }
+                                    text = "cq_h.subject_7" tooltip = "cq_h.detail_7"
+                                }
+                                cq_caption = {
+                                    position = { 73 43 } size = { 357 32 }
+                                    text = "cq_h.author_7" tooltip = "cq_h.detail_7"
+                                }
+                                button_standard = {
+                                    position = { 435 20 } size = { 111 42 }
+                                    text = "cq_h.toggle_7" tooltip = "cq_h.order_tt"
+                                    visible = "[And(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char),GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet)]"
+                                    enabled = "[GetScriptedGui('cq_h_order_7').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_order_7').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                                button_standard = {
+                                    position = { 435 20 } size = { 111 42 }
+                                    text = "cq_h.second" tooltip = "cq_h.second_tt"
+                                    visible = "[And(Not(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char)),GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet)]"
+                                    enabled = "[GetScriptedGui('cq_h_second_7').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_second_7').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                            }
+                            widget = {
+                                size = { 556 85 }
+                                datacontext = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char]"
+                                visible = "[And(GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet,GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_8_topic').IsSet)]"
+                                background = { using = Background_Area }
+                                background = {
+                                    texture = "gfx/interface/colors/gold.dds" alpha = 0.12
+                                    visible = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_8_order').IsSet]"
+                                }
+                                cq_center = {
+                                    position = { 2 4 } size = { 64 75 }
+                                    text = "cq_h.slot_8" tooltip = "cq_h.order_tt"
+                                }
+                                cq_caption = {
+                                    position = { 73 5 } size = { 356 36 }
+                                    text = "cq_h.subject_8" tooltip = "cq_h.detail_8"
+                                }
+                                cq_caption = {
+                                    position = { 73 43 } size = { 357 32 }
+                                    text = "cq_h.author_8" tooltip = "cq_h.detail_8"
+                                }
+                                button_standard = {
+                                    position = { 435 20 } size = { 111 42 }
+                                    text = "cq_h.toggle_8" tooltip = "cq_h.order_tt"
+                                    visible = "[And(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char),GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet)]"
+                                    enabled = "[GetScriptedGui('cq_h_order_8').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_order_8').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                                button_standard = {
+                                    position = { 435 20 } size = { 111 42 }
+                                    text = "cq_h.second" tooltip = "cq_h.second_tt"
+                                    visible = "[And(Not(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char)),GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet)]"
+                                    enabled = "[GetScriptedGui('cq_h_second_8').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_second_8').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                            }
+                            widget = {
+                                size = { 556 85 }
+                                datacontext = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char]"
+                                visible = "[And(GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet,GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_9_topic').IsSet)]"
+                                background = { using = Background_Area }
+                                background = {
+                                    texture = "gfx/interface/colors/gold.dds" alpha = 0.12
+                                    visible = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_9_order').IsSet]"
+                                }
+                                cq_center = {
+                                    position = { 2 4 } size = { 64 75 }
+                                    text = "cq_h.slot_9" tooltip = "cq_h.order_tt"
+                                }
+                                cq_caption = {
+                                    position = { 73 5 } size = { 356 36 }
+                                    text = "cq_h.subject_9" tooltip = "cq_h.detail_9"
+                                }
+                                cq_caption = {
+                                    position = { 73 43 } size = { 357 32 }
+                                    text = "cq_h.author_9" tooltip = "cq_h.detail_9"
+                                }
+                                button_standard = {
+                                    position = { 435 20 } size = { 111 42 }
+                                    text = "cq_h.toggle_9" tooltip = "cq_h.order_tt"
+                                    visible = "[And(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char),GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet)]"
+                                    enabled = "[GetScriptedGui('cq_h_order_9').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_order_9').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                                button_standard = {
+                                    position = { 435 20 } size = { 111 42 }
+                                    text = "cq_h.second" tooltip = "cq_h.second_tt"
+                                    visible = "[And(Not(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char)),GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet)]"
+                                    enabled = "[GetScriptedGui('cq_h_second_9').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_second_9').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                            }
+                            widget = {
+                                size = { 556 85 }
+                                datacontext = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char]"
+                                visible = "[And(GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet,GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_10_topic').IsSet)]"
+                                background = { using = Background_Area }
+                                background = {
+                                    texture = "gfx/interface/colors/gold.dds" alpha = 0.12
+                                    visible = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_10_order').IsSet]"
+                                }
+                                cq_center = {
+                                    position = { 2 4 } size = { 64 75 }
+                                    text = "cq_h.slot_10" tooltip = "cq_h.order_tt"
+                                }
+                                cq_caption = {
+                                    position = { 73 5 } size = { 356 36 }
+                                    text = "cq_h.subject_10" tooltip = "cq_h.detail_10"
+                                }
+                                cq_caption = {
+                                    position = { 73 43 } size = { 357 32 }
+                                    text = "cq_h.author_10" tooltip = "cq_h.detail_10"
+                                }
+                                button_standard = {
+                                    position = { 435 20 } size = { 111 42 }
+                                    text = "cq_h.toggle_10" tooltip = "cq_h.order_tt"
+                                    visible = "[And(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char),GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet)]"
+                                    enabled = "[GetScriptedGui('cq_h_order_10').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_order_10').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                                button_standard = {
+                                    position = { 435 20 } size = { 111 42 }
+                                    text = "cq_h.second" tooltip = "cq_h.second_tt"
+                                    visible = "[And(Not(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char)),GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet)]"
+                                    enabled = "[GetScriptedGui('cq_h_second_10').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_second_10').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                            }
+                            widget = {
+                                size = { 556 85 }
+                                datacontext = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char]"
+                                visible = "[And(GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet,GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_11_topic').IsSet)]"
+                                background = { using = Background_Area }
+                                background = {
+                                    texture = "gfx/interface/colors/gold.dds" alpha = 0.12
+                                    visible = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_11_order').IsSet]"
+                                }
+                                cq_center = {
+                                    position = { 2 4 } size = { 64 75 }
+                                    text = "cq_h.slot_11" tooltip = "cq_h.order_tt"
+                                }
+                                cq_caption = {
+                                    position = { 73 5 } size = { 356 36 }
+                                    text = "cq_h.subject_11" tooltip = "cq_h.detail_11"
+                                }
+                                cq_caption = {
+                                    position = { 73 43 } size = { 357 32 }
+                                    text = "cq_h.author_11" tooltip = "cq_h.detail_11"
+                                }
+                                button_standard = {
+                                    position = { 435 20 } size = { 111 42 }
+                                    text = "cq_h.toggle_11" tooltip = "cq_h.order_tt"
+                                    visible = "[And(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char),GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet)]"
+                                    enabled = "[GetScriptedGui('cq_h_order_11').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_order_11').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                                button_standard = {
+                                    position = { 435 20 } size = { 111 42 }
+                                    text = "cq_h.second" tooltip = "cq_h.second_tt"
+                                    visible = "[And(Not(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char)),GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet)]"
+                                    enabled = "[GetScriptedGui('cq_h_second_11').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_second_11').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                            }
+                            widget = {
+                                size = { 556 85 }
+                                datacontext = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char]"
+                                visible = "[And(GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet,GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_12_topic').IsSet)]"
+                                background = { using = Background_Area }
+                                background = {
+                                    texture = "gfx/interface/colors/gold.dds" alpha = 0.12
+                                    visible = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_12_order').IsSet]"
+                                }
+                                cq_center = {
+                                    position = { 2 4 } size = { 64 75 }
+                                    text = "cq_h.slot_12" tooltip = "cq_h.order_tt"
+                                }
+                                cq_caption = {
+                                    position = { 73 5 } size = { 356 36 }
+                                    text = "cq_h.subject_12" tooltip = "cq_h.detail_12"
+                                }
+                                cq_caption = {
+                                    position = { 73 43 } size = { 357 32 }
+                                    text = "cq_h.author_12" tooltip = "cq_h.detail_12"
+                                }
+                                button_standard = {
+                                    position = { 435 20 } size = { 111 42 }
+                                    text = "cq_h.toggle_12" tooltip = "cq_h.order_tt"
+                                    visible = "[And(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char),GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet)]"
+                                    enabled = "[GetScriptedGui('cq_h_order_12').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_order_12').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                                button_standard = {
+                                    position = { 435 20 } size = { 111 42 }
+                                    text = "cq_h.second" tooltip = "cq_h.second_tt"
+                                    visible = "[And(Not(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char)),GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet)]"
+                                    enabled = "[GetScriptedGui('cq_h_second_12').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_second_12').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                            }
+                            widget = {
+                                size = { 556 85 }
+                                datacontext = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char]"
+                                visible = "[And(GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet,GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_13_topic').IsSet)]"
+                                background = { using = Background_Area }
+                                background = {
+                                    texture = "gfx/interface/colors/gold.dds" alpha = 0.12
+                                    visible = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_13_order').IsSet]"
+                                }
+                                cq_center = {
+                                    position = { 2 4 } size = { 64 75 }
+                                    text = "cq_h.slot_13" tooltip = "cq_h.order_tt"
+                                }
+                                cq_caption = {
+                                    position = { 73 5 } size = { 356 36 }
+                                    text = "cq_h.subject_13" tooltip = "cq_h.detail_13"
+                                }
+                                cq_caption = {
+                                    position = { 73 43 } size = { 357 32 }
+                                    text = "cq_h.author_13" tooltip = "cq_h.detail_13"
+                                }
+                                button_standard = {
+                                    position = { 435 20 } size = { 111 42 }
+                                    text = "cq_h.toggle_13" tooltip = "cq_h.order_tt"
+                                    visible = "[And(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char),GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet)]"
+                                    enabled = "[GetScriptedGui('cq_h_order_13').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_order_13').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                                button_standard = {
+                                    position = { 435 20 } size = { 111 42 }
+                                    text = "cq_h.second" tooltip = "cq_h.second_tt"
+                                    visible = "[And(Not(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char)),GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_collect').IsSet)]"
+                                    enabled = "[GetScriptedGui('cq_h_second_13').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_second_13').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                            }
+                            widget = {
+                                size = { 556 82 }
+                                background = { using = Background_Area }
+                                visible = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_open').IsSet]"
+                                datacontext = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char]"
+                                cq_caption = {
+                                    position = { 16 5 } size = { 520 33 }
+                                    text = "cq_h.issue"
+                                    tooltip = "cq_h.issue_tt"
+                                }
+                                cq_caption = {
+                                    position = { 16 42 } size = { 527 34 }
+                                    text = "cq_h.tally" tooltip = "cq_panel.rules_tt"
+                                }
+                            }
+                            cq_center = {
+                                size = { 556 34 }
+                                text = "cq_h.counter_for" visible = "[And(GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_open').IsSet,GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_lobby_for').IsSet)]"
+                            }
+                            cq_center = {
+                                size = { 556 34 }
+                                text = "cq_h.counter_against" visible = "[And(GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_open').IsSet,GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_lobby_against').IsSet)]"
+                            }
+                            cq_center = {
+                                size = { 556 34 }
+                                visible = "[GetScriptedGui('cq_h_voter').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                text = "cq_h.my_vote"
+                            }
+                            widget = {
+                                size = { 556 47 }
+                                visible = "[GetScriptedGui('cq_h_voter').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                button_standard = {
+                                    position = { 4 3 } size = { 178 40 }
+                                    text = "cq_h.cast_for" tooltip = "cq_h.cast_tt"
+                                    enabled = "[GetScriptedGui('cq_h_vote_for').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_vote_for').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                                button_standard = {
+                                    position = { 189 3 } size = { 178 40 }
+                                    text = "cq_h.cast_against" tooltip = "cq_h.cast_tt"
+                                    enabled = "[GetScriptedGui('cq_h_vote_against').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_vote_against').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                                button_standard = {
+                                    position = { 374 3 } size = { 178 40 }
+                                    text = "cq_h.cast_abstain" tooltip = "cq_h.cast_tt"
+                                    enabled = "[GetScriptedGui('cq_h_vote_abstain').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    onclick = "[GetScriptedGui('cq_h_vote_abstain').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                            }
+                            cq_center = {
+                                size = { 555 34 }
+                                text = "cq_h.spent"
+                                visible = "[And(GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_open').IsSet,GetScriptedGui('cq_h_week_used').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+                            }
+                            fixedgridbox = {
+                                layoutpolicy_horizontal = expanding
+                                datamodel_wrap = 1
+                                addcolumn = 553
+                                addrow = 124
+                                flipdirection = yes
+                                visible = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_open').IsSet]"
+                                datamodel = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.GetList('cq_h_reps')]"
+                                item = {
+                                    widget = {
+                                        size = { 553 119 }
+                                        datacontext = "[Scope.Char]"
+                                        background = { using = Background_Area_Dark }
+                                        portrait_head_small = { position = { 9 15 } parentanchor = top|left blockoverride "coa" {} }
+                                        cq_caption = {
+                                            position = { 107 4 } size = { 332 34 }
+                                            text = "cq_h.rep" tooltip = "cq_h.seat_tt"
+                                        }
+                                        cq_center = {
+                                            position = { 432 3 } size = { 119 36 }
+                                            text = "cq_h.ballot" tooltip = "cq_h.seat_tt"
+                                        }
+                                        cq_caption = {
+                                            position = { 107 38 } size = { 438 32 }
+                                            text = "cq_h.stance" tooltip = "cq_h.seat_tt"
+                                        }
+                                        button_standard = {
+                                            position = { 105 74 } size = { 104 37 }
+                                            text = "cq_h.act_plus" tooltip = "cq_h.act_plus_tt"
+                                            enabled = "[GetScriptedGui('cq_h_act_plus').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('cq_h_listener',Character.MakeScope).End)]"
+                                            onclick = "[GetScriptedGui('cq_h_act_plus').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('cq_h_listener',Character.MakeScope).End)]"
+                                        }
+                                        button_standard = {
+                                            position = { 215 74 } size = { 104 37 }
+                                            text = "cq_h.act_minus" tooltip = "cq_h.act_minus_tt"
+                                            enabled = "[GetScriptedGui('cq_h_act_minus').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('cq_h_listener',Character.MakeScope).End)]"
+                                            onclick = "[GetScriptedGui('cq_h_act_minus').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('cq_h_listener',Character.MakeScope).End)]"
+                                        }
+                                        button_standard = {
+                                            position = { 325 74 } size = { 104 37 }
+                                            text = "cq_h.act_buy" tooltip = "cq_h.act_buy_tt"
+                                            enabled = "[GetScriptedGui('cq_h_act_buy').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('cq_h_listener',Character.MakeScope).End)]"
+                                            onclick = "[GetScriptedGui('cq_h_act_buy').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('cq_h_listener',Character.MakeScope).End)]"
+                                        }
+                                        button_standard = {
+                                            position = { 435 74 } size = { 104 37 }
+                                            text = "cq_h.act_block" tooltip = "cq_h.act_block_tt"
+                                            enabled = "[GetScriptedGui('cq_h_act_block').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('cq_h_listener',Character.MakeScope).End)]"
+                                            onclick = "[GetScriptedGui('cq_h_act_block').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('cq_h_listener',Character.MakeScope).End)]"
+                                        }
+                                    }
+                                }
+                            }
+                            cq_center = {
+                                size = { 556 34 }
+                                text = "cq_h.queue"
+                                visible = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_open').IsSet]"
+                            }
+                            widget = {
+                                size = { 556 81 }
+                                visible = "[GetScriptedGui('cq_h_rank_1').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                datacontext = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char]"
+                                background = { using = Background_Area }
+                                cq_caption = { position = { 18 2 } size = { 410 38 } text = "cq_h.line_seat_1" tooltip = "cq_h.detail_seat_1" }
+                                cq_center = { position = { 427 2 } size = { 123 38 } text = "cq_h.result_seat_1" tooltip = "cq_h.detail_seat_1" }
+                                cq_caption = { position = { 18 41 } size = { 525 34 } text = "cq_h.history_seat_1" tooltip = "cq_h.detail_seat_1" }
+                            }
+                            widget = {
+                                size = { 556 81 }
+                                visible = "[GetScriptedGui('cq_h_rank_2').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                datacontext = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char]"
+                                background = { using = Background_Area }
+                                cq_caption = { position = { 18 2 } size = { 410 38 } text = "cq_h.line_seat_2" tooltip = "cq_h.detail_seat_2" }
+                                cq_center = { position = { 427 2 } size = { 123 38 } text = "cq_h.result_seat_2" tooltip = "cq_h.detail_seat_2" }
+                                cq_caption = { position = { 18 41 } size = { 525 34 } text = "cq_h.history_seat_2" tooltip = "cq_h.detail_seat_2" }
+                            }
+                            widget = {
+                                size = { 556 81 }
+                                visible = "[GetScriptedGui('cq_h_rank_3').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                datacontext = "[GetPlayer.MakeScope.Var('cq_panel_lord').Char]"
+                                background = { using = Background_Area }
+                                cq_caption = { position = { 18 2 } size = { 410 38 } text = "cq_h.line_seat_3" tooltip = "cq_h.detail_seat_3" }
+                                cq_center = { position = { 427 2 } size = { 123 38 } text = "cq_h.result_seat_3" tooltip = "cq_h.detail_seat_3" }
+                                cq_caption = { position = { 18 41 } size = { 525 34 } text = "cq_h.history_seat_3" tooltip = "cq_h.detail_seat_3" }
+                            }
+                        }
+                    }
+                }
+                widget = {
+                    size = { 570 52 }
+                    visible = "[And(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char),Not(GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_in_session').IsSet))]"
+                    button_standard = {
+                        position = { 7 6 } size = { 268 42 }
+                        text = "cq_panel.ledger" tooltip = "cq_panel.ledger_tt"
+                        visible = "[Not(GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_in_session').IsSet)]"
+                        onclick = "[GetVariableSystem.Clear('cq_panel_tab')]"
+                        onclick = "[OpenGameViewData('decision_detail',GetDecision('cq_assembly_census_decision'))]"
+                    }
+                    button_standard = {
+                        position = { 295 6 } size = { 268 42 }
+                        visible = "[Not(GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_in_session').IsSet)]"
+                        text = "cq_panel.convene" tooltip = "cq_panel.convene_tt"
+                        onclick = "[GetVariableSystem.Clear('cq_panel_tab')]"
+                        onclick = "[OpenGameViewData('decision_detail',GetDecision('cq_assembly_convene_decision'))]"
+                    }
+                }
+                button_standard = {
+                    size = { 566 40 }
+                    visible = "[And(GetPlayer.MakeScope.Var('cq_panel_lord').Char.MakeScope.Var('cq_h_in_session').IsSet,Not(GetVariableSystem.HasValue('cq_panel_tab','hall')))]"
+                    text = "cq_h.visit" tooltip = "cq_h.visit_tt"
+                    onclick = "[GetVariableSystem.Set('cq_panel_tab','hall')]"
+                }
+                cq_center = {
+                    size = { 570 44 } text = "cq_panel.voter"
+                    visible = "[Not(ObjectsEqual(GetPlayer,GetPlayer.MakeScope.Var('cq_panel_lord').Char))]"
+                }
+            }
+        }
+    }
+}
+
+types CqCouncilTypes {
+    type cq_caption = text_single {
+        parentanchor = top|left
+        using = Font_Size_Medium
+        autoresize = no
+        align = left|vcenter
+    }
+    type cq_center = cq_caption {
+        align = center
+        default_format = "#high"
+    }
+    type cq_panel_delegate = widget {
+        size = { 254 101 }
+        background = { using = Background_Area }
+        portrait_head_small = { parentanchor = top|left position = { 7 6 } blockoverride "coa" {} }
+        coa_house_tiny = {
+            position = { 98 2 } parentanchor = top|left
+            datacontext = "[Character.GetHouse]"
+        }
+        cq_caption = {
+            position = { 144 5 } size = { 107 33 } default_format = "#high"
+            text = "[Character.GetHouse.GetNameNoTooltip]"
+        }
+        cq_caption = { position = { 104 38 } size = { 145 29 } text = "[Character.Custom('DM_view_name')]" }
+        cq_caption = { position = { 104 66 } size = { 141 29 } text = "cq_panel.points" tooltip = "cq_panel.weight_tt" }
+    }
+    type cq_panel_house = widget {
+        size = { 553 108 }
+        background = { using = Background_Area }
+        background = {
+            texture = "gfx/interface/colors/gold.dds" alpha = 0.14
+            visible = "[ObjectsEqual(Character.GetHouse,GetPlayer.GetHouse)]"
+        }
+        coa_house_small = { parentanchor = top|left position = { 10 5 } datacontext = "[Character.GetHouse]" }
+        cq_center = { position = { 1 70 } size = { 84 33 } text = "cq_panel.points" tooltip = "cq_panel.weight_tt" }
+        portrait_head_small = { parentanchor = top|left position = { 87 9 } blockoverride "coa" {} }
+        cq_caption = {
+            position = { 185 7 } size = { 198 34 }
+            default_format = "#high"
+            text = "[Character.GetHouse.GetNameNoTooltip]"
+        }
+        cq_caption = {
+            position = { 391 7 } size = { 154 34 } default_format = "#P"
+            visible = "[And(ObjectsEqual(Character.GetHouse,GetPlayer.GetHouse),Not(GetScriptedGui('cq_admit_request').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('recipient',Character.MakeScope).End)))]"
+            text = "cq_panel.own"
+        }
+        button_standard = {
+            name = "cq_admit_request"
+            position = { 390 5 } size = { 157 34 }
+            text = "cq_admit.row"
+            tooltip = "cq_admit_decision_tooltip"
+            visible = "[GetScriptedGui('cq_admit_request').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('recipient',Character.MakeScope).End)]"
+            enabled = "[GetScriptedGui('cq_admit_request').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('recipient',Character.MakeScope).End)]"
+            onclick = "[GetScriptedGui('cq_admit_request').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('recipient',Character.MakeScope).End)]"
+            onclick = "[GetVariableSystem.Clear('cq_panel_tab')]"
+        }
+        cq_caption = { position = { 185 38 } size = { 215 32 } text = "cq_panel.delegate" }
+        widget = {
+            position = { 401 38 } size = { 148 32 }
+            datacontext = "[Character.GetHouse]"
+            datacontext = "[DynastyHouse.GetHouseAspiration]"
+            visible = "[HouseAspiration.IsValid]"
+            highlight_icon = { position = { 0 3 } size = { 26 26 } texture = "[HouseAspiration.GetSmallIcon]" }
+            cq_caption = { position = { 32 0 } size = { 113 32 } text = "[HouseAspiration.GetName]" }
+        }
+        cq_caption = { position = { 185 70 } size = { 225 31 } text = "cq_panel.people" tooltip = "cq_panel.weight_tt" }
+        cq_caption = { position = { 409 70 } size = { 142 31 } text = "cq_panel.opinion" }
+    }
+}

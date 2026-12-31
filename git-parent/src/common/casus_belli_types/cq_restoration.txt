@@ -1,0 +1,46 @@
+﻿# Deliberate, named internal war. Only the eligible house's decision starts
+# it. The regular claim and independence CBs retain their original outcomes.
+cq_rf_uprising = {
+    icon = independence_faction_war
+    group = independence
+    ai = no
+    target_top_liege_if_outside_realm = no
+    allow_hostages = no
+    allowed_for_character = { scope:attacker = { has_character_flag = cq_rf_calling } }
+    allowed_against_character = { scope:attacker = { liege ?= scope:defender } }
+    on_declaration = { on_declared_war = yes }
+    on_victory_desc = cq_rf.victory
+    on_white_peace_desc = cq_rf.peace
+    on_defeat_desc = cq_rf.defeat
+    on_victory = {
+        on_victory_faction_war_effect = yes
+        scope:attacker = { cq_rf_rebuild = yes }
+    }
+    on_white_peace = { on_white_peace_faction_war_effect = yes }
+    on_defeat = {
+        on_defeat_faction_war_effect = yes
+        scope:defender = { cq_pp_defeat = yes }
+    }
+    should_invalidate = {
+        OR = {
+            NOT = { scope:attacker.liege ?= scope:defender }
+            scope:attacker ?= { cq_rf_has_cause = no }
+        }
+    }
+    on_invalidated_desc = msg_invalidate_war_title
+    check_defender_inheritance_validity = no
+    on_primary_attacker_death = inherit
+    on_primary_defender_death = inherit
+    attacker_allies_inherit = yes
+    defender_allies_inherit = yes
+    transfer_behavior = transfer
+    war_name = cq_rf.war
+    war_name_base = cq_rf.war_base
+    cb_name = cq_rf.cb
+    interface_priority = 123
+    attacker_wargoal_percentage = 0.8
+    max_attacker_score_from_battles = 100
+    max_defender_score_from_battles = 50
+    max_defender_score_from_occupation = 150
+    max_attacker_score_from_occupation = 150
+}

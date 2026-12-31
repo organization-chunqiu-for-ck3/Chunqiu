@@ -1,0 +1,162 @@
+﻿# The king or the acknowledged hegemon may receive a mission from any
+# participant. No prior admission to cq_league is required.
+cq_huayi_request_interaction = {
+    category = interaction_category_diplomacy
+    icon = scroll_scales
+    desc = cq_huayi_request_interaction_desc
+    notification_text = cq_huayi_request_notification
+    greeting = positive
+    interface_priority = 44
+    use_diplomatic_range = no
+    ai_min_reply_days = 4
+    ai_max_reply_days = 9
+    cooldown = { years = 2 }
+    is_available = { cq_huayi_candidate = yes }
+    is_shown = { game_start_date = 3984.12.1 
+        scope:actor = { this != scope:recipient }
+        scope:recipient = { cq_huayi_authority = yes }
+    }
+    is_valid_showing_failures_only = {
+        custom_tooltip = {
+            text = cq_huayi.can_meet
+            scope:actor = { cq_huayi_pair = { PATRON = scope:recipient } }
+        }
+    }
+    can_send = {
+        custom_tooltip = { text = cq_huayi.no_pending scope:actor = { cq_huayi_free = yes } }
+    }
+    on_send = {
+        hidden_effect = { scope:actor = { cq_huayi_submit = { PATRON = scope:recipient } } }
+    }
+    on_accept = {
+        custom_tooltip = cq_huayi.assent
+        hidden_effect = { scope:actor = { cq_huayi_approve = { PATRON = scope:recipient } } }
+    }
+    on_decline = {
+        custom_tooltip = cq_huayi.withheld
+        hidden_effect = { scope:actor = { cq_huayi_decline = { PATRON = scope:recipient } } }
+    }
+    ai_accept = {
+        base = -12
+        # The same asymmetric regard weights as negotiate_alliance_interaction.
+        opinion_modifier = {
+            who = scope:recipient
+            opinion_target = scope:actor
+            multiplier = 0.25
+            min = 0
+            desc = AI_OPINION_REASON
+        }
+        opinion_modifier = {
+            who = scope:recipient
+            opinion_target = scope:actor
+            multiplier = 1
+            max = 0
+            desc = AI_OPINION_REASON
+        }
+        modifier = {
+            add = 12
+            OR = { is_allied_to = scope:actor has_relation_friend = scope:actor }
+            desc = cq_huayi.friends
+        }
+        modifier = {
+            add = -25
+            OR = { has_relation_rival = scope:actor has_relation_nemesis = scope:actor }
+            desc = cq_huayi.rivals
+        }
+        modifier = {
+            add = 5
+            scope:actor = { prestige_level >= 2 }
+            desc = cq_huayi.fame
+        }
+        modifier = {
+            add = 15
+            scope:actor = { has_character_modifier = cq_return_honour }
+            desc = cq_huayi.aid
+        }
+        modifier = {
+            add = 15
+            scope:actor = {
+                has_variable = cq_bound
+                has_variable = cq_served
+                NOT = { has_variable = cq_defaulted }
+            }
+            desc = cq_huayi.service
+        }
+        modifier = {
+            add = -20
+            scope:actor = { has_variable = cq_defaulted }
+            desc = cq_huayi.breach
+        }
+        modifier = {
+            add = 6
+            has_title = title:e_zhoutianzi
+            global_var:cq_world_phase ?= 0
+            desc = cq_huayi.royal
+        }
+        modifier = {
+            add = 6
+            global_var:cq_speaker ?= this
+            has_variable = cq_overlord
+            global_var:cq_world_phase ?= 1
+            desc = cq_huayi.congress
+        }
+        modifier = {
+            add = 5
+            has_global_variable = cq_world_open_rites
+            desc = cq_huayi.open
+        }
+    }
+}
+
+# A human authority can also offer recognition on its own initiative.
+# The recipient can decline. AI courts already see petitions on the annual pulse.
+cq_huayi_invite_interaction = {
+    category = interaction_category_diplomacy
+    icon = scroll_scales
+    desc = cq_huayi_invite_interaction_desc
+    notification_text = cq_huayi_invite_notification
+    greeting = positive
+    interface_priority = 44
+    use_diplomatic_range = no
+    ai_min_reply_days = 4
+    ai_max_reply_days = 9
+    cooldown = { years = 1 }
+    is_available = { is_ai = no cq_huayi_authority = yes }
+    is_shown = { game_start_date = 3984.12.1 
+        scope:recipient = { this != scope:actor cq_huayi_candidate = yes }
+    }
+    is_valid_showing_failures_only = {
+        custom_tooltip = {
+            text = cq_huayi.can_meet
+            scope:recipient = { cq_huayi_pair = { PATRON = scope:actor } }
+        }
+    }
+    can_send = {
+        custom_tooltip = { text = cq_huayi.no_pending scope:recipient = { cq_huayi_free = yes } }
+    }
+    on_send = {
+        hidden_effect = { scope:recipient = { cq_huayi_submit = { PATRON = scope:actor } } }
+    }
+    on_accept = {
+        custom_tooltip = cq_huayi.assent
+        hidden_effect = { scope:recipient = { cq_huayi_approve = { PATRON = scope:actor } } }
+    }
+    on_decline = {
+        custom_tooltip = cq_huayi.withheld
+        hidden_effect = { scope:recipient = { cq_huayi_decline = { PATRON = scope:actor } } }
+    }
+    ai_accept = {
+        base = 15
+        opinion_modifier = {
+            who = scope:recipient
+            opinion_target = scope:actor
+            multiplier = 0.5
+            desc = AI_OPINION_REASON
+        }
+        modifier = {
+            add = -25
+            OR = { has_relation_rival = scope:actor has_relation_nemesis = scope:actor }
+            desc = cq_huayi.rivals
+        }
+    }
+}

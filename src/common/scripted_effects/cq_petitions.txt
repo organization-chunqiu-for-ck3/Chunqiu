@@ -1,0 +1,148 @@
+﻿# A single, non-stacking opinion modifier is the entire political consequence.
+# The parent's dm_council_assembly_approval_value already reads personal opinion.
+cq_petition_close = {
+    remove_variable = cq_petition_pending
+    add_character_flag = { flag = cq_petition_recent years = 3 }
+}
+cq_petition_approved = {
+    scope:cq_person = {
+        cq_petition_close = yes
+        add_opinion = { target = root modifier = cq_petition_granted_opinion }
+        if = {
+            limit = { is_ai = no }
+            send_interface_message = { type = event_generic_neutral title = cq_petition_granted left_icon = root }
+        }
+    }
+    if = {
+        limit = {
+            has_game_rule = cq_assembly_on
+            scope:cq_person = {
+                is_house_head = yes
+                exists = house
+                OR = {
+                    exists = scope:cq_parcel
+                    any_held_title = { is_noble_family_title = yes }
+                }
+            }
+        }
+        cq_asm_record_favor = { HOUSE = scope:cq_person.house }
+    }
+    dm_council_assembly_queue_refresh_effect = yes
+}
+cq_petition_declined = {
+    scope:cq_person = {
+        cq_petition_close = yes
+        add_opinion = { target = root modifier = cq_petition_refused_opinion }
+        if = {
+            limit = { is_ai = no }
+            send_interface_message = { type = event_generic_neutral title = cq_petition_refused left_icon = root }
+        }
+    }
+    if = {
+        limit = {
+            has_game_rule = cq_assembly_on
+            scope:cq_person = {
+                is_house_head = yes
+                exists = house
+                OR = {
+                    exists = scope:cq_parcel
+                    is_councillor_of = root
+                }
+            }
+        }
+        cq_asm_record_grievance = { HOUSE = scope:cq_person.house }
+    }
+    dm_council_assembly_queue_refresh_effect = yes
+}
+cq_petition_lapsed = {
+    if = {
+        limit = {
+            scope:cq_person ?= {
+                is_alive = yes
+                var:cq_petition_pending ?= root
+                var:cq_petition_number = scope:cq_ticket
+            }
+        }
+        scope:cq_person = {
+            remove_variable = cq_petition_pending
+            if = {
+                limit = { is_ai = no }
+                send_interface_message = { type = event_generic_neutral title = cq_petition_lapsed_msg left_icon = root }
+            }
+        }
+    }
+    if = {
+        limit = { is_ai = no }
+        send_interface_message = { type = event_generic_neutral title = cq_petition_lapsed_msg }
+    }
+}
+
+cq_petition_file_office = {
+    if = {
+        limit = {
+            cq_service_lord_trigger = yes
+            this = scope:cq_receiver
+            scope:cq_person ?= {
+                cq_petition_ready_trigger = yes
+                cq_petition_office_trigger = { LORD = scope:cq_receiver }
+            }
+        }
+        scope:cq_person = {
+            if = {
+                limit = { NOT = { has_variable = cq_petition_number } }
+                set_variable = { name = cq_petition_number value = 0 }
+            }
+            change_variable = { name = cq_petition_number add = 1 }
+            save_scope_value_as = { name = cq_ticket value = var:cq_petition_number }
+            set_variable = { name = cq_petition_pending value = scope:cq_receiver days = 90 }
+        }
+        trigger_event = cq_service.0002
+    }
+}
+
+cq_petition_file_house = {
+    if = {
+        limit = {
+            cq_service_lord_trigger = yes
+            this = scope:cq_receiver
+            scope:cq_person ?= {
+                cq_petition_ready_trigger = yes
+                cq_petition_house_trigger = { LORD = scope:cq_receiver }
+            }
+        }
+        scope:cq_person = {
+            if = {
+                limit = { NOT = { has_variable = cq_petition_number } }
+                set_variable = { name = cq_petition_number value = 0 }
+            }
+            change_variable = { name = cq_petition_number add = 1 }
+            save_scope_value_as = { name = cq_ticket value = var:cq_petition_number }
+            set_variable = { name = cq_petition_pending value = scope:cq_receiver days = 90 }
+        }
+        trigger_event = cq_service.0003
+    }
+}
+
+cq_petition_file_county = {
+    if = {
+        limit = {
+            cq_service_lord_trigger = yes
+            this = scope:cq_receiver
+            scope:cq_person ?= {
+                cq_petition_ready_trigger = yes
+                cq_petition_county_trigger = { LORD = scope:cq_receiver }
+            }
+            scope:cq_parcel ?= { cq_petition_county_safe_trigger = { LORD = scope:cq_receiver } }
+        }
+        scope:cq_person = {
+            if = {
+                limit = { NOT = { has_variable = cq_petition_number } }
+                set_variable = { name = cq_petition_number value = 0 }
+            }
+            change_variable = { name = cq_petition_number add = 1 }
+            save_scope_value_as = { name = cq_ticket value = var:cq_petition_number }
+            set_variable = { name = cq_petition_pending value = scope:cq_receiver days = 90 }
+        }
+        trigger_event = cq_service.0004
+    }
+}

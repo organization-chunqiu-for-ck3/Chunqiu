@@ -1,0 +1,34 @@
+﻿cq_royal_depose_interaction = {
+    icon = prison
+    category = interaction_category_prison
+    desc = cq_royal_depose_interaction_desc
+    send_name = cq_royal.send
+    interface_priority = 29
+    use_diplomatic_range = no
+    auto_accept = yes
+    is_available = {
+        game_start_date = 3984.12.1
+        has_title = title:e_zhoutianzi
+        has_prisoners = yes
+    }
+    is_shown = { game_start_date = 3984.12.1  scope:actor = { cq_royal_prisoner = yes } }
+    is_valid_showing_failures_only = { scope:actor = { cq_royal_verdict = yes } }
+    can_send = { scope:actor = { cq_royal_verdict = yes } }
+    on_accept = { scope:actor = { cq_royal_depose = yes } }
+    cooldown = { years = 1 }
+    ai_targets = { ai_recipients = prisoners }
+    ai_frequency = 3
+    ai_will_do = {
+        base = 0
+        modifier = {
+            scope:recipient = { opinion = { target = scope:actor value <= 0 } }
+            scope:actor = { ai_compassion <= 75 ai_greed >= -50 ai_honor <= 50 }
+            add = {
+                value = 100
+                add = scope:actor.ai_greed
+                subtract = scope:actor.ai_honor
+                add = { value = scope:actor.ai_vengefulness min = 0 }
+            }
+        }
+    }
+}

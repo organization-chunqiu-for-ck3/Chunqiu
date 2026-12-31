@@ -1,0 +1,6 @@
+﻿cq_service = {
+    categories = { Rosa }
+    default = cq_service_on
+    cq_service_on = { }
+    cq_service_off = { }
+}

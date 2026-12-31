@@ -1,0 +1,56 @@
+﻿cq_income_distribute = {
+    if = {
+        limit = { game_start_date = 3984.12.1 has_game_rule = cq_assembly_on is_alive = yes is_landed = yes has_government = feudal_admin_government primary_title.tier >= tier_kingdom }
+        save_scope_as = cq_income_lord
+        if = {
+            limit = { cq_asm_lord_trigger = yes }
+            cq_tz_credit_ruler = { RATE = 12 }
+        }
+        every_courtier = { cq_income_member = yes }
+        every_vassal_or_below = { cq_income_member = yes }
+    }
+}
+
+# Admission alone carries a voice, not an office stipend.
+cq_income_member = {
+    if = {
+        limit = {
+            has_government = feudal_admin_government
+            cq_asm_local_active_person_trigger = { LORD = scope:cq_income_lord }
+        }
+        if = {
+            limit = {
+                is_councillor_of = scope:cq_income_lord
+                cq_service_four_posts_trigger = yes
+            }
+            cq_income_credit = { RATE = 12 }
+        }
+        else_if = {
+            limit = { cq_rn_has_land = yes }
+            cq_income_credit = { RATE = 10 }
+        }
+        else_if = {
+            limit = { employer ?= scope:cq_income_lord has_any_court_position = yes }
+            cq_income_credit = { RATE = 6 }
+        }
+    }
+}
+
+# No experience, inheritance, or conversion to administrative government.
+cq_income_credit = {
+    if = {
+        limit = {
+            NOT = { var:cq_income_year ?= current_year }
+            NOT = { government_has_flag = government_has_influence }
+            influence < 100
+        }
+        set_variable = { name = cq_income_year value = current_year years = 2 }
+        change_influence_no_experience = {
+            value = $RATE$
+            if = { limit = { has_trait = Dm_Juewei_GongJue } add = 0.6 }
+            if = { limit = { domicile ?= { has_domicile_building_or_higher = dm_silk_04 } } add = 1.2 }
+            else_if = { limit = { domicile ?= { has_domicile_building_or_higher = dm_silk_01 } } add = 0.6 }
+            max = { value = 100 subtract = influence }
+        }
+    }
+}

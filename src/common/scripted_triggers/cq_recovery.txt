@@ -1,0 +1,42 @@
+﻿# After the last county changes hands the defeated ruler may already
+# have lost the crown. Use the same start-of-war evidence as the world event.
+# A transfer or ratification already cleared the direct expedition record.
+cq_recovery_final_county = {
+    primary_attacker ?= scope:attacker
+    primary_defender ?= scope:defender
+    var:cq_power_realm ?= scope:attacker.primary_title
+    var:cq_world_victim ?= scope:defender
+    var:cq_world_crown ?= var:cq_power_enemy_realm
+    scope:defender ?= { is_alive = yes cq_world_has_land = no }
+    var:cq_world_crown ?= {
+        OR = {
+            NOT = { exists = holder }
+            AND = { holder ?= scope:attacker NOT = { this = scope:attacker.primary_title } }
+        }
+    }
+    var:cq_world_seat.holder ?= {
+        OR = { this = scope:attacker target_is_liege_or_above = scope:attacker }
+    }
+}
+
+# War scope. A public receipt is voided by transfer or ratification.
+cq_recovery_eligible = {
+    OR = { cq_power_live_war = yes cq_recovery_final_county = yes }
+    var:cq_power_level ?= 3
+    var:cq_power_king ?= scope:attacker
+    var:cq_power_foe ?= scope:defender
+    primary_attacker ?= {
+        cq_power_court = yes
+        primary_title = {
+            var:cq_prec_expedition_level ?= 3
+            NOT = { has_variable = cq_recovery_wait }
+        }
+    }
+    NOR = {
+        has_variable = cq_muster_case
+        has_variable = cq_recovery_private
+        any_war_attacker = {
+            cq_asm_local_active_person_trigger = { LORD = scope:attacker }
+        }
+    }
+}

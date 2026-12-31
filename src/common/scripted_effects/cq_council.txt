@@ -1,0 +1,200 @@
+﻿cq_pick_refresh = {
+    save_scope_as = cq_panel_reader
+    var:cq_panel_lord = {
+        save_scope_as = cq_panel_host
+        trigger_event = cq_council.0001
+    }
+}
+
+# Only the requesting player owns a snapshot. Replace it, never append across reads.
+cq_panel_begin = {
+    clear_variable_list = cq_panel_foes
+    remove_variable = cq_panel_head_foe
+    clear_variable_list = cq_panel_houses
+    clear_variable_list = cq_panel_ascending
+    set_variable = { name = cq_panel_lord value = scope:cq_panel_host days = 30 }
+    set_variable = { name = cq_panel_realm value = scope:cq_asm_realm days = 30 }
+    set_variable = { name = cq_panel_count value = 0 days = 30 }
+    set_variable = { name = cq_panel_total value = 0 days = 30 }
+    remove_variable = cq_panel_mine
+    remove_variable = cq_panel_first
+    remove_variable = cq_panel_chief
+    remove_variable = cq_panel_open
+    remove_variable = cq_panel_role
+    remove_variable = cq_panel_command_old
+    if = {
+        limit = { scope:cq_asm_realm = { cq_asm_chief_occupied = yes } }
+        set_variable = { name = cq_panel_chief value = scope:cq_asm_realm.var:cq_asm_chief_minister days = 30 }
+    }
+    set_variable = { name = cq_panel_command_level value = 1 days = 30 }
+    set_variable = { name = cq_panel_command_drift value = 0 days = 30 }
+    if = {
+        limit = { scope:cq_asm_realm = { has_variable = cq_prec_command_level } }
+        set_variable = { name = cq_panel_command_level value = scope:cq_asm_realm.var:cq_prec_command_level days = 30 }
+    }
+    if = {
+        limit = { scope:cq_asm_realm = { has_variable = cq_prec_command_drift } }
+        set_variable = { name = cq_panel_command_drift value = scope:cq_asm_realm.var:cq_prec_command_drift days = 30 }
+    }
+    set_variable = { name = cq_panel_expedition_level value = 1 days = 30 }
+    set_variable = { name = cq_panel_expedition_drift value = 0 days = 30 }
+    if = {
+        limit = { scope:cq_asm_realm = { has_variable = cq_prec_expedition_level } }
+        set_variable = { name = cq_panel_expedition_level value = scope:cq_asm_realm.var:cq_prec_expedition_level days = 30 }
+    }
+    if = {
+        limit = { scope:cq_asm_realm = { has_variable = cq_prec_expedition_drift } }
+        set_variable = { name = cq_panel_expedition_drift value = scope:cq_asm_realm.var:cq_prec_expedition_drift days = 30 }
+    }
+    set_variable = { name = cq_panel_revoke_fief_level value = 1 days = 30 }
+    set_variable = { name = cq_panel_revoke_fief_drift value = 0 days = 30 }
+    if = {
+        limit = { scope:cq_asm_realm = { has_variable = cq_prec_revoke_fief_level } }
+        set_variable = { name = cq_panel_revoke_fief_level value = scope:cq_asm_realm.var:cq_prec_revoke_fief_level days = 30 }
+    }
+    if = {
+        limit = { scope:cq_asm_realm = { has_variable = cq_prec_revoke_fief_drift } }
+        set_variable = { name = cq_panel_revoke_fief_drift value = scope:cq_asm_realm.var:cq_prec_revoke_fief_drift days = 30 }
+    }
+    clear_variable_list = cq_panel_expedition_yes
+    clear_variable_list = cq_panel_expedition_no
+    remove_variable = cq_panel_expedition_valid
+    remove_variable = cq_panel_expedition_pass
+    remove_variable = cq_panel_expedition_pct
+    remove_variable = cq_panel_expedition_sup
+    remove_variable = cq_panel_expedition_opp
+    remove_variable = cq_panel_expedition_neu
+    remove_variable = cq_panel_expedition_title
+    clear_variable_list = cq_panel_command_yes
+    clear_variable_list = cq_panel_command_no
+    remove_variable = cq_panel_command_valid
+    remove_variable = cq_panel_command_pass
+    remove_variable = cq_panel_command_pct
+    remove_variable = cq_panel_command_sup
+    remove_variable = cq_panel_command_opp
+    remove_variable = cq_panel_command_neu
+    remove_variable = cq_panel_command_person
+    clear_variable_list = cq_panel_grant_fief_yes
+    clear_variable_list = cq_panel_grant_fief_no
+    remove_variable = cq_panel_grant_fief_valid
+    remove_variable = cq_panel_grant_fief_pass
+    remove_variable = cq_panel_grant_fief_pct
+    remove_variable = cq_panel_grant_fief_sup
+    remove_variable = cq_panel_grant_fief_opp
+    remove_variable = cq_panel_grant_fief_neu
+    remove_variable = cq_panel_grant_fief_title
+    remove_variable = cq_panel_grant_fief_person
+    clear_variable_list = cq_panel_revoke_fief_yes
+    clear_variable_list = cq_panel_revoke_fief_no
+    remove_variable = cq_panel_revoke_fief_valid
+    remove_variable = cq_panel_revoke_fief_pass
+    remove_variable = cq_panel_revoke_fief_pct
+    remove_variable = cq_panel_revoke_fief_sup
+    remove_variable = cq_panel_revoke_fief_opp
+    remove_variable = cq_panel_revoke_fief_neu
+    remove_variable = cq_panel_revoke_fief_title
+    remove_variable = cq_panel_revoke_fief_person
+}
+
+# Scope is the sovereign, with the same domestic roll as the actual vote.
+cq_panel_roll = {
+    ordered_in_list = {
+        list = cq_asm_houses
+        order_by = cq_asm_house_weight
+        # ordered_in_list otherwise yields a single result, even without position.
+        max = 10000
+        check_range_bounds = no
+        set_local_variable = { name = cq_panel_w value = cq_asm_house_weight }
+        set_local_variable = { name = cq_panel_offices value = 0 }
+        set_local_variable = { name = cq_panel_fiefs value = 0 }
+        every_house_member = {
+            limit = { cq_asm_local_member_trigger = { LORD = scope:cq_asm_lord } }
+            if = {
+                limit = {
+                    OR = {
+                        AND = { is_councillor_of = scope:cq_asm_lord NOT = { has_council_position = councillor_spouse } }
+                        AND = { employer ?= scope:cq_asm_lord has_any_court_position = yes }
+                    }
+                }
+                change_local_variable = { name = cq_panel_offices add = 1 }
+            }
+            if = {
+                limit = { cq_rn_has_land = yes }
+                change_local_variable = { name = cq_panel_fiefs add = 1 }
+            }
+        }
+        ordered_house_member = {
+            limit = { cq_asm_local_member_trigger = { LORD = scope:cq_asm_lord } }
+            order_by = cq_decree_rank
+            position = 0
+            save_temporary_scope_as = cq_panel_rep
+            # A delegate belongs to exactly one domestic court. Never write on
+            # the whole dynasty or reuse any cq_ballot_* display variables.
+            set_variable = { name = cq_panel_weight value = local_var:cq_panel_w days = 31 }
+            set_variable = { name = cq_panel_offices value = local_var:cq_panel_offices days = 31 }
+            set_variable = { name = cq_panel_fiefs value = local_var:cq_panel_fiefs days = 31 }
+            scope:cq_panel_reader = {
+                add_to_variable_list = { name = cq_panel_houses target = scope:cq_panel_rep days = 30 }
+                change_variable = { name = cq_panel_count add = 1 }
+                change_variable = { name = cq_panel_total add = local_var:cq_panel_w }
+                if = {
+                    limit = { NOT = { has_variable = cq_panel_first } }
+                    set_variable = { name = cq_panel_first value = scope:cq_panel_rep days = 30 }
+                }
+                if = {
+                    limit = { house ?= scope:cq_panel_rep.house }
+                    set_variable = { name = cq_panel_mine value = local_var:cq_panel_w days = 30 }
+                }
+            }
+        }
+    }
+    scope:cq_panel_reader = {
+        ordered_in_list = {
+            variable = cq_panel_houses
+            order_by = { value = var:cq_panel_weight multiply = -1 }
+            max = 10000
+            check_range_bounds = no
+            save_temporary_scope_as = cq_panel_rep
+            scope:cq_panel_reader = {
+                add_to_variable_list = { name = cq_panel_ascending target = scope:cq_panel_rep days = 30 }
+            }
+        }
+    }
+}
+
+# Scope is the reader. Counts and lists come from the same evaluation.
+cq_panel_result = {
+    set_variable = { name = cq_panel_$CASE$_valid value = yes days = 30 }
+    set_variable = { name = cq_panel_$CASE$_sup value = scope:cq_asm_sup_w days = 30 }
+    set_variable = { name = cq_panel_$CASE$_opp value = scope:cq_asm_opp_w days = 30 }
+    set_variable = { name = cq_panel_$CASE$_neu value = scope:cq_asm_neu_w days = 30 }
+    if = {
+        limit = { scope:cq_asm_lord = { cq_prec_pass = yes } }
+        set_variable = { name = cq_panel_$CASE$_pass value = yes days = 30 }
+    }
+    set_local_variable = { name = cq_panel_cast value = scope:cq_asm_sup_w }
+    change_local_variable = { name = cq_panel_cast add = scope:cq_asm_opp_w }
+    if = {
+        limit = { local_var:cq_panel_cast > 0 }
+        set_variable = {
+            name = cq_panel_$CASE$_pct days = 30
+            value = { value = scope:cq_asm_sup_w multiply = 100 divide = local_var:cq_panel_cast }
+        }
+    }
+    every_in_list = {
+        variable = cq_panel_houses
+        save_temporary_scope_as = cq_panel_rep
+        if = {
+            limit = { house = { is_in_list = cq_asm_sup_houses } }
+            scope:cq_panel_reader = {
+                add_to_variable_list = { name = cq_panel_$CASE$_yes target = scope:cq_panel_rep days = 30 }
+            }
+        }
+        else_if = {
+            limit = { house = { is_in_list = cq_asm_opp_houses } }
+            scope:cq_panel_reader = {
+                add_to_variable_list = { name = cq_panel_$CASE$_no target = scope:cq_panel_rep days = 30 }
+            }
+        }
+    }
+}

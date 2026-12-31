@@ -1,0 +1,64 @@
+﻿# A ban is a relation between the participating house and the old crown.
+cq_pp_recovering = {
+    house ?= { var:cq_pp_block ?= var:cq_rf_host }
+}
+cq_pp_prisoner = {
+    is_alive = yes
+    is_imprisoned_by = scope:cq_pp_lord
+    var:cq_pp_case ?= scope:cq_pp_number
+    var:cq_pp_judge ?= scope:cq_pp_lord
+    house ?= var:cq_pp_family
+    liege ?= scope:cq_pp_lord
+    house.var:cq_rf_host ?= scope:cq_pp_realm
+    scope:cq_pp_lord.primary_title ?= scope:cq_pp_realm
+}
+cq_pp_chief_valid = {
+    this ?= scope:cq_pp_lord
+    is_alive = yes
+    scope:cq_pp_main ?= { cq_pp_prisoner = yes has_variable = cq_pp_first }
+}
+cq_pp_secondary = {
+    cq_pp_prisoner = yes
+    NOT = { has_variable = cq_pp_first }
+}
+cq_pp_can_pledge = {
+    cq_pp_chief_valid = yes
+    scope:cq_pp_main.primary_title.current_heir ?= {
+        is_alive = yes
+        is_adult = no
+        is_ruler = no
+        is_imprisoned = no
+        is_hostage = no
+        is_travelling = no
+        employer ?= scope:cq_pp_main
+        house ?= scope:cq_pp_main.house
+    }
+}
+cq_pp_fief = {
+    tier = tier_county
+    is_landless_type_title = no
+    is_titular = no
+    is_noble_family_title = no
+}
+cq_pp_spare = {
+    any_held_title = {
+        cq_pp_fief = yes
+        NOT = { this ?= scope:cq_pp_main.capital_county }
+    }
+    any_held_title = { count >= 2 cq_pp_fief = yes }
+}
+cq_pp_case_live = {
+    cq_pp_chief_valid = yes
+    scope:cq_pp_main = {
+        has_variable = cq_pp_repeat
+        any_held_title = { cq_pp_fief = yes }
+    }
+    this ?= scope:cq_asm_lord
+    primary_title ?= scope:cq_asm_realm
+    scope:cq_pp_main.house ?= scope:cq_pp_accused
+}
+cq_pp_can_petition = {
+    cq_pp_case_live = yes
+    cq_motion_peer_window = yes
+    cq_motion_lord_funds = yes
+}

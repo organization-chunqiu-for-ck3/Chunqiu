@@ -1,0 +1,128 @@
+﻿# The same checks apply to a courtier speaking up and a playable vassal.
+cq_petition_ready_trigger = {
+    NOT = { has_character_flag = cq_petition_recent }
+    NOT = { has_variable = cq_petition_pending }
+}
+
+cq_petition_house_trigger = {
+    cq_service_member_trigger = { LORD = $LORD$ }
+    merit >= 60
+    is_councillor_of = $LORD$
+    cq_service_four_posts_trigger = yes
+    OR = {
+        AND = { is_ruler = no is_landed = no }
+        AND = { is_landed = yes highest_held_title_tier >= tier_county liege ?= $LORD$ }
+    }
+    has_domicile = no
+    exists = house
+    is_house_head = yes
+    $LORD$ = { government_allows = noble_families }
+    NOT = { house = { any_house_member = { any_held_title = { is_noble_family_title = yes } } } }
+}
+
+cq_petition_county_trigger = {
+    cq_service_member_trigger = { LORD = $LORD$ }
+    merit >= 120
+    OR = {
+        AND = { is_councillor_of = $LORD$ cq_service_four_posts_trigger = yes }
+        any_held_title = { is_noble_family_title = yes }
+        is_landed = yes
+    }
+    can_be_granted_titles_by = { RULER = $LORD$ }
+    bp2_valid_for_standard_interactions_trigger = yes
+    NOR = {
+        has_trait = devoted
+        has_trait = order_member
+        has_trait = gallivanter
+        has_council_position = councillor_moao
+    }
+    dm_moao_fief_ready_trigger = yes
+    $LORD$ = {
+        exists = capital_county
+        dm_moao_fief_liege_available_trigger = yes
+        any_held_county = { count >= 2 }
+        NOT = { has_character_flag = dm_moao_fief_pending }
+    }
+}
+
+# A direct grant must never take a third party's county.
+cq_petition_county_safe_trigger = {
+    dm_moao_fief_landed_county_trigger = yes
+    is_noble_family_title = no
+    is_leased_out = no
+    NOT = { exists = var:ceremonial_title }
+    holder ?= $LORD$
+    this != $LORD$.primary_title
+    this != $LORD$.capital_county
+    NOT = { any_county_province = { is_occupied = yes } }
+}
+
+cq_petition_ai_candidate_trigger = {
+    is_ai = yes
+    cq_petition_ready_trigger = yes
+    OR = {
+        cq_petition_house_trigger = { LORD = root }
+        cq_petition_office_trigger = { LORD = root }
+        AND = {
+            cq_petition_county_trigger = { LORD = root }
+            root = { any_held_county = { cq_petition_county_safe_trigger = { LORD = root } } }
+        }
+    }
+}
+
+cq_petition_office_trigger = {
+    cq_service_candidate_trigger = { LORD = $LORD$ }
+    OR = {
+        AND = {
+            $LORD$ = { NOT = { exists = cp:councillor_marshal } }
+            cq_service_fit_marshal_trigger = { LORD = $LORD$ }
+            OR = { merit >= 60 martial >= 12 cq_service_referred_trigger = { LORD = $LORD$ } }
+        }
+        AND = {
+            $LORD$ = { NOT = { exists = cp:councillor_steward } }
+            cq_service_fit_steward_trigger = { LORD = $LORD$ }
+            OR = { merit >= 60 stewardship >= 12 cq_service_referred_trigger = { LORD = $LORD$ } }
+        }
+        AND = {
+            $LORD$ = { NOT = { exists = cp:councillor_chancellor } }
+            cq_service_fit_chancellor_trigger = { LORD = $LORD$ }
+            OR = { merit >= 60 diplomacy >= 12 cq_service_referred_trigger = { LORD = $LORD$ } }
+        }
+        AND = {
+            $LORD$ = { NOT = { exists = cp:councillor_spymaster } }
+            cq_service_fit_spymaster_trigger = { LORD = $LORD$ }
+            OR = { merit >= 60 intrigue >= 12 cq_service_referred_trigger = { LORD = $LORD$ } }
+        }
+    }
+}
+
+cq_petition_valid_office_trigger = {
+    cq_service_lord_trigger = yes
+    this = scope:cq_receiver
+    scope:cq_person ?= {
+        var:cq_petition_pending ?= root
+        var:cq_petition_number = scope:cq_ticket
+        cq_petition_office_trigger = { LORD = root }
+    }
+}
+
+cq_petition_valid_house_trigger = {
+    cq_service_lord_trigger = yes
+    this = scope:cq_receiver
+    scope:cq_person ?= {
+        var:cq_petition_pending ?= root
+        var:cq_petition_number = scope:cq_ticket
+        cq_petition_house_trigger = { LORD = root }
+    }
+}
+
+cq_petition_valid_county_trigger = {
+    cq_service_lord_trigger = yes
+    this = scope:cq_receiver
+    scope:cq_person ?= {
+        var:cq_petition_pending ?= root
+        var:cq_petition_number = scope:cq_ticket
+        cq_petition_county_trigger = { LORD = root }
+    }
+    scope:cq_parcel ?= { cq_petition_county_safe_trigger = { LORD = root } }
+}

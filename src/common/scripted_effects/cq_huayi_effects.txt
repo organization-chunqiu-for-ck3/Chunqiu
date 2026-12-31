@@ -1,0 +1,117 @@
+﻿cq_huayi_seed = {
+    if = {
+        limit = { game_start_date = 3984.12.1 NOT = { exists = situation:cq_huayi } }
+        title:e_zhoutianzi ?= { if = { limit = { exists = holder } set_variable = { name = cq_huayi_recognized value = 1 } } }
+        title:k_jinguo1 ?= { if = { limit = { exists = holder } set_variable = { name = cq_huayi_recognized value = 1 } } }
+        title:k_qinguo1 ?= { if = { limit = { exists = holder } set_variable = { name = cq_huayi_recognized value = 1 } } }
+        title:k_zhengguo ?= { if = { limit = { exists = holder } set_variable = { name = cq_huayi_recognized value = 1 } } }
+        title:k_chuguo1 ?= { if = { limit = { exists = holder } set_variable = { name = cq_huayi_recognized value = 1 } } }
+        title:k_luguo ?= { if = { limit = { exists = holder } set_variable = { name = cq_huayi_recognized value = 1 } } }
+        title:k_qiguo ?= { if = { limit = { exists = holder } set_variable = { name = cq_huayi_recognized value = 1 } } }
+        title:k_songguo ?= { if = { limit = { exists = holder } set_variable = { name = cq_huayi_recognized value = 1 } } }
+        title:k_weiguo ?= { if = { limit = { exists = holder } set_variable = { name = cq_huayi_recognized value = 1 } } }
+        title:k_chenguo ?= { if = { limit = { exists = holder } set_variable = { name = cq_huayi_recognized value = 1 } } }
+        title:k_caiguo ?= { if = { limit = { exists = holder } set_variable = { name = cq_huayi_recognized value = 1 } } }
+        title:k_caoguo ?= { if = { limit = { exists = holder } set_variable = { name = cq_huayi_recognized value = 1 } } }
+        title:k_yanguo1 ?= { if = { limit = { exists = holder } set_variable = { name = cq_huayi_recognized value = 1 } } }
+        title:k_xingguo ?= { if = { limit = { exists = holder } set_variable = { name = cq_huayi_recognized value = 1 } } }
+        title:k_xuguo1 ?= { if = { limit = { exists = holder } set_variable = { name = cq_huayi_recognized value = 1 } } }
+        title:k_zhuguo3 ?= { if = { limit = { exists = holder } set_variable = { name = cq_huayi_recognized value = 1 } } }
+        title:k_tenguo ?= { if = { limit = { exists = holder } set_variable = { name = cq_huayi_recognized value = 1 } } }
+        title:k_xueguo ?= { if = { limit = { exists = holder } set_variable = { name = cq_huayi_recognized value = 1 } } }
+        title:k_qiguo1 ?= { if = { limit = { exists = holder } set_variable = { name = cq_huayi_recognized value = 1 } } }
+        title:k_jiangguo1 ?= { if = { limit = { exists = holder } set_variable = { name = cq_huayi_recognized value = 1 } } }
+        title:k_shuguo2 ?= { if = { limit = { exists = holder } set_variable = { name = cq_huayi_recognized value = 1 } } }
+    }
+}
+
+# The applicant is the country seeking recognition, even on an invitation.
+# Native interaction answers may arrive after a succession or a change of
+# primary title. Never substitute the new ruler or his new country.
+cq_huayi_submit = {
+    if = {
+        limit = { cq_huayi_pair = { PATRON = $PATRON$ } cq_huayi_free = yes }
+        set_variable = { name = cq_huayi_application value = primary_title days = 120 }
+        primary_title = {
+            set_variable = { name = cq_huayi_petitioner value = prev days = 120 }
+            set_variable = { name = cq_huayi_patron value = $PATRON$ days = 120 }
+            set_variable = { name = cq_huayi_office value = $PATRON$.primary_title days = 120 }
+        }
+    }
+}
+
+cq_huayi_close = {
+    var:cq_huayi_application = {
+        remove_variable = cq_huayi_petitioner
+        remove_variable = cq_huayi_patron
+        remove_variable = cq_huayi_office
+    }
+    remove_variable = cq_huayi_application
+}
+
+cq_huayi_decline = {
+    if = {
+        limit = { cq_huayi_matches = { PATRON = $PATRON$ } }
+        cq_huayi_close = yes
+    }
+}
+
+# Temporary personal regard, not a country-wide or cultural opinion bonus.
+# Vanilla alliance and the parent mod's marriage scores read these opinions.
+cq_huayi_exchange = {
+    save_scope_as = cq_huayi_peer
+    if = {
+        limit = { global_var:cq_world_phase ?= 2 }
+        add_opinion = { target = scope:cq_huayi_envoy modifier = $MOD$ opinion = $LOW$ }
+        scope:cq_huayi_envoy = {
+            add_opinion = { target = scope:cq_huayi_peer modifier = $MOD$ opinion = $LOW$ }
+        }
+    }
+    else = {
+        add_opinion = { target = scope:cq_huayi_envoy modifier = $MOD$ }
+        scope:cq_huayi_envoy = { add_opinion = { target = scope:cq_huayi_peer modifier = $MOD$ } }
+    }
+}
+
+cq_huayi_approve = {
+    if = {
+        limit = { cq_huayi_matches = { PATRON = $PATRON$ } }
+        if = {
+            limit = {
+                cq_huayi_pair = { PATRON = $PATRON$ }
+                var:cq_huayi_application ?= primary_title
+                primary_title = { var:cq_huayi_office ?= $PATRON$.primary_title }
+            }
+            save_scope_as = cq_huayi_envoy
+            $PATRON$ = { save_scope_as = cq_huayi_host }
+            cq_huayi_close = yes
+            primary_title = {
+                set_variable = { name = cq_huayi_recognized value = 1 }
+                cq_world_recognition = yes
+            }
+            recalculate_participant_group = situation:cq_huayi
+            scope:cq_huayi_host = { cq_huayi_exchange = { MOD = cq_huayi_assent_opinion LOW = 8 } }
+            situation:cq_huayi = {
+                every_situation_participant = {
+                    limit = {
+                        this != scope:cq_huayi_host
+                        this != scope:cq_huayi_envoy
+                        primary_title ?= { has_variable = cq_huayi_recognized }
+                        NOT = { is_at_war_with = scope:cq_huayi_envoy }
+                        OR = {
+                            character_is_realm_neighbor = scope:cq_huayi_envoy
+                            is_allied_to = scope:cq_huayi_envoy
+                            AND = {
+                                scope:cq_huayi_host = { has_variable = cq_overlord }
+                                has_variable = cq_bound
+                                NOT = { has_variable = cq_defaulted }
+                            }
+                        }
+                    }
+                    cq_huayi_exchange = { MOD = cq_huayi_witness_opinion LOW = 4 }
+                }
+            }
+        }
+        else = { cq_huayi_close = yes }
+    }
+}

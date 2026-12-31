@@ -1,0 +1,123 @@
+﻿# Selection is private to the viewer until both role and person are known.
+cq_pick_office_list = {
+    clear_variable_list = cq_pick_command_second
+    save_scope_as = cq_pick_user
+    set_variable = { name = cq_pick_command_role value = flag:$ROLE$ days = 30 }
+    set_variable = { name = cq_pick_cmd_owner value = var:cq_panel_lord days = 30 }
+    set_variable = { name = cq_pick_cmd_realm value = var:cq_panel_realm days = 30 }
+    var:cq_panel_lord = {
+        save_scope_as = cq_pick_owner
+        every_courtier = {
+            limit = { cq_pick_office_name = { ROLE = $ROLE$ SKILL = $SKILL$ } }
+            add_to_temporary_list = cq_pick_office_pool
+        }
+        every_vassal = {
+            limit = { cq_pick_office_name = { ROLE = $ROLE$ SKILL = $SKILL$ } }
+            add_to_temporary_list = cq_pick_office_pool
+        }
+    }
+    ordered_in_list = {
+        list = cq_pick_office_pool
+        order_by = $SKILL$
+        max = 10000
+        check_range_bounds = no
+        save_temporary_scope_as = cq_pick_nominee
+        scope:cq_pick_user = {
+            add_to_variable_list = { name = cq_pick_command_second target = scope:cq_pick_nominee days = 30 }
+        }
+    }
+}
+
+# Snapshot the actual seat with the existing canvass code. On a later
+# refresh or submission, a changed incumbent invalidates the old draft.
+cq_pick_office_choose = {
+    if = {
+        limit = { this = var:cq_panel_lord }
+        cq_office_pin = { ROLE = $ROLE$ PERSON = scope:second }
+    }
+    else = {
+        var:cq_panel_lord = { cq_canvass_init = yes }
+        save_scope_as = cq_asker
+        scope:second = { save_scope_as = cq_office_person }
+        scope:cq_asm_lord = { cq_canvass_capture = { ROLE = $ROLE$ } }
+        set_variable = { name = cq_pick_cmd_lord value = scope:cq_asm_lord days = 30 }
+        set_variable = { name = cq_pick_cmd_home value = scope:cq_asm_realm days = 30 }
+        set_variable = { name = cq_pick_cmd_round value = scope:cq_ask_round days = 30 }
+        set_variable = { name = cq_pick_cmd_person value = scope:cq_office_person days = 30 }
+        set_variable = { name = cq_pick_cmd_house value = scope:cq_office_house days = 30 }
+        set_variable = { name = cq_pick_cmd_role value = flag:$ROLE$ days = 30 }
+        set_variable = { name = cq_pick_cmd_vacant value = scope:cq_office_vacant days = 30 }
+        remove_variable = cq_pick_cmd_old
+        remove_variable = cq_pick_cmd_old_house
+        if = {
+            limit = { exists = scope:cq_office_old }
+            set_variable = { name = cq_pick_cmd_old value = scope:cq_office_old days = 30 }
+        }
+        if = {
+            limit = { exists = scope:cq_office_old_house }
+            set_variable = { name = cq_pick_cmd_old_house value = scope:cq_office_old_house days = 30 }
+        }
+    }
+    clear_variable_list = cq_pick_command_second
+    cq_pick_refresh = yes
+}
+
+# Lord scope. Neither opening a panel nor refreshing an unrelated proposal
+# should run the automatic candidate search or make a new recommendation.
+cq_pick_office_suggest = {
+    cq_office_clear = yes
+    save_scope_as = cq_asm_lord
+    primary_title = { save_scope_as = cq_asm_realm }
+    if = {
+        limit = { this ?= scope:cq_panel_reader has_variable = cq_office_choice_home }
+        cq_office_read_choice = yes
+    }
+    else_if = {
+        limit = {
+            scope:cq_panel_reader ?= {
+                this != scope:cq_asm_lord
+                var:cq_pick_cmd_lord ?= scope:cq_asm_lord
+                var:cq_pick_cmd_home ?= scope:cq_asm_realm
+                has_variable = cq_pick_cmd_round
+                has_variable = cq_pick_cmd_vacant
+                var:cq_pick_cmd_house ?= house
+            }
+        }
+        clear_saved_scope = cq_ask_started
+        scope:cq_panel_reader = {
+            save_scope_as = cq_asker
+            save_scope_as = cq_ask_presenter
+            save_scope_value_as = { name = cq_ask_round value = var:cq_pick_cmd_round }
+            save_scope_value_as = { name = cq_office_vacant value = var:cq_pick_cmd_vacant }
+            var:cq_pick_cmd_person ?= {
+                save_scope_as = cq_office_person
+                save_scope_as = cq_ask_subject
+            }
+            var:cq_pick_cmd_house ?= { save_scope_as = cq_office_house }
+            var:cq_pick_cmd_old ?= { save_scope_as = cq_office_old }
+            var:cq_pick_cmd_old_house ?= { save_scope_as = cq_office_old_house }
+            if = {
+                limit = { var:cq_pick_cmd_role ?= flag:marshal }
+                save_scope_value_as = { name = cq_office_role value = flag:marshal }
+                save_scope_value_as = { name = cq_ask_role value = flag:marshal }
+            }
+            if = {
+                limit = { var:cq_pick_cmd_role ?= flag:steward }
+                save_scope_value_as = { name = cq_office_role value = flag:steward }
+                save_scope_value_as = { name = cq_ask_role value = flag:steward }
+            }
+            if = {
+                limit = { var:cq_pick_cmd_role ?= flag:chancellor }
+                save_scope_value_as = { name = cq_office_role value = flag:chancellor }
+                save_scope_value_as = { name = cq_ask_role value = flag:chancellor }
+            }
+            if = {
+                limit = { var:cq_pick_cmd_role ?= flag:spymaster }
+                save_scope_value_as = { name = cq_office_role value = flag:spymaster }
+                save_scope_value_as = { name = cq_ask_role value = flag:spymaster }
+            }
+        }
+    }
+    if = { limit = { cq_pick_office_valid = yes } cq_office_refresh = yes }
+    else = { cq_office_clear = yes }
+}

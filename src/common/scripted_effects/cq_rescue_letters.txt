@@ -1,0 +1,64 @@
+﻿# Registered secondary defender. The parent AI uses a 1000 strength floor.
+# Own-fief volunteering and emergency replacement calls belong to the client.
+cq_rescue_letters = {
+    if = {
+        limit = {
+            scope:dm_war_call_war ?= {
+                var:cq_rescue_host ?= prev
+                cq_rescue_live = yes
+                NOT = { has_variable = cq_rescue_menu }
+            }
+        }
+        cq_relief_bind = { DEFENSE = 1 ENEMY = primary_attacker }
+        if = {
+            limit = { cq_rescue_call_open = yes }
+            scope:dm_war_call_war = {
+                set_variable = { name = cq_rescue_menu value = 1 }
+                primary_defender = { save_scope_as = cq_rescue_beneficiary }
+            }
+            if = {
+                limit = { is_ai = yes }
+                cq_rescue_dispatch = { THRESHOLD = 1000 }
+            }
+            else_if = {
+                limit = { any_vassal = { cq_rescue_addressee = { THRESHOLD = 100 } } }
+                trigger_event = cq_rescue.0020
+            }
+            else = { debug_log = "CQ_RESCUE no_letters" }
+        }
+    }
+}
+
+# Recheck after a player's choice. The regular letter owns acceptance,
+# refusal, AI scores, expense and the per-war sent/answered lists.
+cq_rescue_dispatch = {
+    if = {
+        limit = { cq_rescue_call_open = yes }
+        scope:dm_war_call_war = { set_variable = { name = cq_rescue_dispatched value = 1 } }
+        debug_log = "CQ_RESCUE dispatch"
+        every_vassal = {
+            limit = { cq_rescue_addressee = { THRESHOLD = $THRESHOLD$ } }
+            cq_relief_invite = { SUMMONED = 1 }
+            debug_log = "CQ_RESCUE letter"
+        }
+    }
+}
+
+# War scope, called only after add_defender in the successful letter option.
+# Refusing and joining later by another route must not count as a reply in arms.
+cq_rescue_record_join = {
+    if = {
+        limit = {
+            has_variable = cq_rescue_host
+            var:cq_rescue_host ?= scope:cq_relief_lord
+            cq_rescue_secondary = yes
+            is_defender = scope:cq_relief_member
+            scope:cq_relief_member ?= { liege ?= scope:cq_relief_lord }
+            is_target_in_variable_list = { name = cq_relief_sent target = scope:cq_relief_member }
+            is_target_in_variable_list = { name = cq_relief_answered target = scope:cq_relief_member }
+            NOT = { is_target_in_variable_list = { name = cq_rescue_joined target = scope:cq_relief_member } }
+        }
+        add_to_variable_list = { name = cq_rescue_joined target = scope:cq_relief_member }
+        debug_log = "CQ_RESCUE joined"
+    }
+}

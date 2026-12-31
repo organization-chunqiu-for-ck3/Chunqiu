@@ -1,0 +1,13 @@
+﻿cq_peer_grant_fief = {
+    scope = character
+    is_shown = { cq_peer_land_visible = { CASE = grant_fief } }
+    is_valid = { cq_peer_land_available = { CASE = grant_fief } }
+    effect = { cq_peer_land_offer = { CASE = grant_fief } }
+}
+
+cq_peer_revoke_fief = {
+    scope = character
+    is_shown = { cq_peer_land_visible = { CASE = revoke_fief } }
+    is_valid = { cq_peer_land_available = { CASE = revoke_fief } }
+    effect = { cq_peer_land_offer = { CASE = revoke_fief } }
+}

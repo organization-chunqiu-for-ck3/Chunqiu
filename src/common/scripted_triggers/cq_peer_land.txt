@@ -1,0 +1,62 @@
+﻿# Player scope. Reuse the war petition's household rank and player eligibility.
+cq_peer_land_visible = {
+    cq_panel_same_realm = yes
+    NOT = { this ?= var:cq_panel_lord }
+    has_variable = cq_panel_$CASE$_valid
+    exists = var:cq_panel_$CASE$_person
+    exists = var:cq_panel_$CASE$_title
+    var:cq_pick_$CASE$_lord ?= var:cq_panel_lord
+    var:cq_pick_$CASE$_realm ?= var:cq_panel_realm
+    var:cq_pick_$CASE$_person ?= var:cq_panel_$CASE$_person
+    var:cq_pick_$CASE$_county ?= var:cq_panel_$CASE$_title
+    var:cq_pick_$CASE$_person ?= { house ?= prev.var:cq_pick_$CASE$_house }
+    cq_war_petition_delegate = { LORD = scope:cq_panel_user.var:cq_panel_lord }
+}
+
+cq_peer_land_available = {
+    cq_peer_land_visible = { CASE = $CASE$ }
+    cq_war_can_pay_delegate = yes
+    NOT = { has_character_flag = cq_peer_land_sent_today }
+    var:cq_panel_lord ?= {
+        primary_title ?= prev.var:cq_panel_realm
+        cq_motion_peer_window = yes
+    }
+}
+
+# Sovereign scope. The sent pair is frozen for the hearing. A new house,
+# change of title holder, loss of eligibility or another vote lapses it.
+cq_peer_land_current = {
+    this ?= scope:cq_asm_lord
+    cq_asm_lord_trigger = yes
+    primary_title ?= scope:cq_asm_realm
+    primary_title = {
+        NOT = { has_variable = cq_vote_open }
+        cq_decree_openings = scope:cq_peer_round
+    }
+    scope:cq_land_presenter ?= {
+        house ?= scope:cq_peer_branch
+        cq_war_petition_delegate = { LORD = scope:cq_asm_lord }
+        cq_war_can_pay_delegate = yes
+    }
+    scope:cq_peer_person ?= { house ?= scope:cq_peer_house }
+    OR = {
+        AND = {
+            scope:cq_asm_topic ?= flag:grant_fief
+            scope:cq_grant_person ?= scope:cq_peer_person
+            scope:cq_grant_county ?= scope:cq_peer_county
+            scope:cq_grant_house ?= scope:cq_peer_house
+        }
+        AND = {
+            scope:cq_asm_topic ?= flag:revoke_fief
+            scope:cq_revoke_person ?= scope:cq_peer_person
+            scope:cq_revoke_county ?= scope:cq_peer_county
+            scope:cq_revoke_house ?= scope:cq_peer_house
+        }
+    }
+    cq_land_pair_valid = yes
+}
+
+cq_peer_land_ready = {
+    cq_peer_land_current = yes
+    cq_motion_peer_window = yes
+}

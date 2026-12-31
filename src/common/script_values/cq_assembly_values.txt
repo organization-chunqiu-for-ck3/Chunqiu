@@ -1,0 +1,1155 @@
+﻿# Dynasty house scope. Expects scope:cq_asm_lord to be set to the realm ruler.
+# Mirrors cq_qing_panel.py weights; NO military strength enters this score.
+# Apply once to the whole house, in the conquering court only. A new head
+# or sovereign does not change the relation between a house and a crown.
+cq_asm_house_weight = {
+    value = cq_conquest_base_weight
+    if = {
+        limit = {
+            game_start_date = 3984.12.1
+            exists = scope:cq_asm_lord.primary_title
+            is_target_in_variable_list = {
+                name = cq_conquest_realms
+                target = scope:cq_asm_lord.primary_title
+            }
+        }
+        multiply = 0.3
+    }
+}
+
+cq_conquest_base_weight = {
+    value = 0
+    every_house_member = {
+        limit = { cq_asm_local_member_trigger = { LORD = scope:cq_asm_lord } }
+        if = {
+            limit = {
+                is_councillor_of = scope:cq_asm_lord
+                NOT = { has_council_position = councillor_spouse }
+            }
+            add = 15
+        }
+        else_if = {
+            limit = {
+                employer ?= scope:cq_asm_lord
+                has_any_court_position = yes
+            }
+            add = 5
+        }
+        if = {
+            limit = {
+                any_held_title = {
+                    tier = tier_duchy
+                    is_titular = no
+                    is_landless_type_title = no
+                }
+            }
+            add = 9
+        }
+        else_if = {
+            limit = {
+                any_held_title = {
+                    tier = tier_county
+                    is_titular = no
+                    is_landless_type_title = no
+                }
+            }
+            add = 6
+        }
+    }
+    house_head ?= {
+        if = {
+            limit = { cq_asm_local_active_person_trigger = { LORD = scope:cq_asm_lord } }
+            if = { limit = { prestige_level >= 2 } add = 10 }
+            if = { limit = { prestige_level >= 3 } add = 10 }
+            if = { limit = { prestige_level >= 4 } add = 10 }
+            if = { limit = { prestige_level >= 5 } add = 10 }
+        }
+    }
+}
+
+# Character scope. Used to pick a house's local representative in a realm.
+cq_asm_rep_rank = {
+    value = 0
+    if = {
+        limit = {
+            is_councillor_of = scope:cq_asm_lord
+            NOT = { has_council_position = councillor_spouse }
+        }
+        add = 100
+    }
+    if = {
+        limit = {
+            any_held_title = {
+                tier = tier_duchy
+                is_titular = no
+                is_landless_type_title = no
+            }
+        }
+        add = 60
+    }
+    else_if = {
+        limit = {
+            any_held_title = {
+                tier = tier_county
+                is_titular = no
+                is_landless_type_title = no
+            }
+        }
+        add = 40
+    }
+    if = { limit = { is_house_head = yes } add = 20 }
+    if = { limit = { any_held_title = { is_noble_family_title = yes } } add = 10 }
+    if = { limit = { employer ?= scope:cq_asm_lord has_any_court_position = yes } add = 5 }
+}
+
+# Raw office/land ranking stays unchanged. Only the ballot gives the local
+# player priority, using the same ranking among multiple human house members.
+cq_decree_rank = {
+    value = cq_asm_rep_rank
+    if = { limit = { is_ai = no } add = 1000 }
+}
+
+# Character interaction. is_shown and on_accept both use the same ordered
+# lookup as voting. A tied lower-priority relative cannot also sell the vote.
+cq_decree_is_delegate = {
+    value = 0
+    house ?= {
+        ordered_house_member = {
+            limit = { cq_asm_local_member_trigger = { LORD = scope:actor } }
+            order_by = cq_decree_rank
+            position = 0
+            check_range_bounds = no
+            if = { limit = { this = scope:recipient } add = 1 }
+        }
+    }
+}
+
+# The first opening creates the counter. An unanswered proposal must never
+# be applied retroactively, even if the prior motion has already been closed.
+cq_decree_openings = {
+    value = 0
+    if = { limit = { has_variable = cq_vote_seq } add = var:cq_vote_seq }
+}
+
+# Support from THIS sovereign only breaks a tie between otherwise eligible
+# houses. Do not increase the votes in the very motion being negotiated.
+cq_decree_nomination_rank = {
+    value = cq_asm_house_weight
+    if = {
+        limit = {
+            is_target_in_variable_list = { name = patrician_house_support_gained target = scope:cq_asm_lord }
+        }
+        add = 0.05
+    }
+}
+
+cq_interest_diplomacy = {
+    value = 0
+    add = republic_caucus_room_approval_value
+    add = {
+        value = ai_law_approval_opinion_value
+        multiply = 0.25
+        desc = DECREE_OPINION_DESC
+    }
+
+    # House relation
+    add = {
+        value = ai_decree_approval_house_relation_value
+        multiply = 0.5
+        desc = DECREE_HOUSE_RELATION_DESC
+    }
+}
+
+cq_interest_native_expedition = {
+    value = 0
+    if = {
+        limit = {
+            house ?= { has_house_aspiration_parameter = republic_commerce }
+        }
+        add = {
+            value = -20
+            desc = REPUBLIC_COMMERCE_AMBITION_DESC
+        }
+    }
+
+    # Vassal stances
+    if = {
+        limit = {
+            is_ruler = yes
+            liege != this
+            has_vassal_stance = glory_hound
+        }
+        add = {
+            value = 20
+            desc = LAW_VASSAL_STANCE_DESC
+        }
+    }
+    if = {
+        limit = {
+            is_ruler = yes
+            liege != this
+            has_vassal_stance = belligerent
+        }
+        add = {
+            value = 10
+            desc = LAW_VASSAL_STANCE_DESC
+        }
+    }
+    if = {
+        limit = {
+            is_ruler = yes
+            liege != this
+            has_vassal_stance = parochial
+        }
+        add = {
+            value = -20
+            desc = LAW_VASSAL_STANCE_DESC
+        }
+    }
+}
+
+cq_interest_native_fiefs = {
+    value = {
+        add = -10
+        desc = LAW_BASE_RELUCTANCE_DESC
+    }
+    add = {
+        value = 0
+        if = {
+            limit = {
+                exists = liege
+                this != liege
+                is_ruler = yes
+                has_vassal_stance = parochial
+            }
+            add = 10
+        }
+        desc = LAW_VASSAL_STANCE_DESC
+    }
+}
+
+cq_interest_native_command = {
+    value = {
+        value = 0
+        desc = LAW_BASE_RELUCTANCE_DESC
+    }
+    if = {
+        limit = {
+            house ?= { has_house_aspiration_parameter = republic_communal }
+        }
+        add = {
+            value = -40
+            desc = REPUBLIC_COMMUNAL_AMBITION_DESC
+        }
+    }
+    if = {
+        limit = { cq_office_wins_seat = yes }
+        add = {
+            value = 30
+            desc = LAW_COUNCILLOR_DESC
+        }
+    }
+    if = { # Family heads who are not councillors greatly oppose
+        limit = { cq_office_loses_seat = yes }
+        add = {
+            value = -50
+            desc = LAW_PATRICIAN_DESC
+        }
+    }
+}
+
+cq_land_revoke_diplomacy = {
+    value = 0
+    add = republic_caucus_room_approval_value
+    add = {
+        value = ai_law_approval_opinion_value
+        multiply = 0.5
+        desc = DECREE_OPINION_DESC
+    }
+
+    # House relation
+    add = {
+        value = ai_decree_approval_house_relation_value
+        multiply = 0.5
+        desc = DECREE_HOUSE_RELATION_DESC
+    }
+}
+
+cq_land_revoke_personal = {
+    value = 0
+    if = {
+        limit = { exists = scope:cq_revoke_person scope:cq_revoke_person ?= { is_alive = yes } }
+        if = {
+            limit = {
+                this = scope:cq_revoke_person
+            }
+            add = {
+                value = -200
+            }
+        }
+        else_if = {
+            limit = {
+                OR = {
+                    is_close_family_of = scope:cq_revoke_person
+                    is_spouse_of = scope:cq_revoke_person
+                }
+            }
+            add = {
+                value = -75
+            }
+        }
+        if = {
+            limit = {
+                NOR = {
+                    this = scope:cq_revoke_person
+                    is_close_family_of = scope:cq_revoke_person
+                    is_spouse_of = scope:cq_revoke_person
+                }
+            }
+            if = {
+                limit = {
+                    is_extended_family_of = scope:cq_revoke_person
+                }
+                add = {
+                    value = -50
+                }
+            }
+            else_if = {
+                limit = {
+                    exists = house
+                    exists = scope:cq_revoke_person.house
+                    house = scope:cq_revoke_person.house
+                }
+                add = {
+                    value = -25
+                }
+            }
+        }
+        if = {
+            limit = {
+                this != scope:cq_revoke_person
+            }
+            add = {
+                value = "opinion(scope:cq_revoke_person)"
+                multiply = -0.5
+            }
+        }
+        if = {
+            limit = {
+                OR = {
+                    has_relation_rival = scope:cq_revoke_person
+                    has_relation_nemesis = scope:cq_revoke_person
+                }
+            }
+            add = {
+                value = 30
+            }
+        }
+        else_if = {
+            limit = {
+                OR = {
+                    has_relation_friend = scope:cq_revoke_person
+                    has_relation_best_friend = scope:cq_revoke_person
+                }
+            }
+            add = {
+                value = -30
+            }
+        }
+        if = {
+            limit = {
+                house_has_feud_relation_with_trigger = { TARGET = scope:cq_revoke_person }
+            }
+            add = {
+                value = 20
+            }
+        }
+        else_if = {
+            limit = {
+                exists = scope:cq_revoke_person.house
+                house ?= {
+                    this != scope:cq_revoke_person.house
+                    has_house_relation_with = scope:cq_revoke_person.house
+                    any_house_relation = {
+                        has_house_relation_level = amity
+                        any_relation_house = { this = scope:cq_revoke_person.house }
+                    }
+                }
+            }
+            add = {
+                value = -20
+            }
+        }
+    }
+}
+
+cq_land_grant_personal = {
+    value = 0
+    if = {
+        limit = { exists = scope:cq_grant_person scope:cq_grant_person ?= { is_alive = yes } }
+        if = {
+            limit = {
+                this = scope:cq_grant_person
+            }
+            add = {
+                value = -200
+            }
+        }
+        else_if = {
+            limit = {
+                OR = {
+                    is_close_family_of = scope:cq_grant_person
+                    is_spouse_of = scope:cq_grant_person
+                }
+            }
+            add = {
+                value = -75
+            }
+        }
+        if = {
+            limit = {
+                NOR = {
+                    this = scope:cq_grant_person
+                    is_close_family_of = scope:cq_grant_person
+                    is_spouse_of = scope:cq_grant_person
+                }
+            }
+            if = {
+                limit = {
+                    is_extended_family_of = scope:cq_grant_person
+                }
+                add = {
+                    value = -50
+                }
+            }
+            else_if = {
+                limit = {
+                    exists = house
+                    exists = scope:cq_grant_person.house
+                    house = scope:cq_grant_person.house
+                }
+                add = {
+                    value = -25
+                }
+            }
+        }
+        if = {
+            limit = {
+                this != scope:cq_grant_person
+            }
+            add = {
+                value = "opinion(scope:cq_grant_person)"
+                multiply = -0.25
+            }
+        }
+        if = {
+            limit = {
+                OR = {
+                    has_relation_rival = scope:cq_grant_person
+                    has_relation_nemesis = scope:cq_grant_person
+                }
+            }
+            add = {
+                value = 30
+            }
+        }
+        else_if = {
+            limit = {
+                OR = {
+                    has_relation_friend = scope:cq_grant_person
+                    has_relation_best_friend = scope:cq_grant_person
+                }
+            }
+            add = {
+                value = -30
+            }
+        }
+        if = {
+            limit = {
+                house_has_feud_relation_with_trigger = { TARGET = scope:cq_grant_person }
+            }
+            add = {
+                value = 20
+            }
+        }
+        else_if = {
+            limit = {
+                exists = scope:cq_grant_person.house
+                house ?= {
+                    this != scope:cq_grant_person.house
+                    has_house_relation_with = scope:cq_grant_person.house
+                    any_house_relation = {
+                        has_house_relation_level = amity
+                        any_relation_house = { this = scope:cq_grant_person.house }
+                    }
+                }
+            }
+            add = {
+                value = -20
+            }
+        }
+    }
+    multiply = -1
+}
+
+cq_land_pledged_revoke = {
+    value = 100
+    if = {
+        limit = { scope:cq_revoke_person ?= { is_alive = yes } }
+        if = {
+            limit = {
+                this != scope:cq_revoke_person
+                OR = {
+                    is_close_family_of = scope:cq_revoke_person
+                    is_spouse_of = scope:cq_revoke_person
+                }
+            }
+            add = -40
+        }
+        if = {
+            limit = {
+                this = scope:cq_revoke_person
+            }
+            add = {
+                value = -200
+            }
+        }
+        else_if = {
+            limit = {
+                OR = {
+                    is_close_family_of = scope:cq_revoke_person
+                    is_spouse_of = scope:cq_revoke_person
+                }
+            }
+            add = {
+                value = -75
+            }
+        }
+    }
+}
+
+cq_office_personal = {
+    value = 0
+    if = {
+        limit = { exists = scope:cq_office_person scope:cq_office_person ?= { is_alive = yes } }
+        if = {
+            limit = {
+                exists = scope:cq_office_person
+                this != scope:cq_office_person
+                opinion = {
+                    target = scope:cq_office_person
+                    value > 0
+                }
+            }
+            add = {
+                value = "opinion(scope:cq_office_person)"
+                multiply = 0.5
+            }
+        }
+        if = {
+            limit = {
+                exists = scope:cq_office_person
+                this != scope:cq_office_person
+                opinion = {
+                    target = scope:cq_office_person
+                    value < 0
+                }
+            }
+            add = {
+                value = "opinion(scope:cq_office_person)"
+                multiply = 0.5
+            }
+        }
+        if = {
+            limit = {
+                exists = scope:cq_office_person.house
+                this != scope:cq_office_person
+                house ?= {
+                    this != scope:cq_office_person.house
+                    any_house_relation = {
+                        OR = {
+                            has_house_relation_level = feud
+                            has_house_relation_level = rivalry
+                            has_house_relation_level = quarrel
+                            has_house_relation_level = cordial
+                            has_house_relation_level = friendly
+                            has_house_relation_level = amity
+                        }
+                        any_relation_house = {
+                            this = scope:cq_office_person.house
+                        }
+                    }
+                }
+            }
+            add = {
+                value = 0
+                house ?= {
+                    every_house_relation = {
+                        limit = {
+                            any_relation_house = {
+                                this = scope:cq_office_person.house
+                            }
+                        }
+                        switch = {
+                            trigger = has_house_relation_level
+                            feud = { add = -25 }
+                            rivalry = { add = -15 }
+                            quarrel = { add = -5 }
+                            cordial = { add = 5 }
+                            friendly = { add = 15 }
+                            amity = { add = 25 }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if = {
+        limit = { exists = scope:cq_office_old scope:cq_office_old ?= { is_alive = yes } }
+        if = {
+            limit = {
+                exists = scope:cq_office_old
+                this != scope:cq_office_old
+                opinion = {
+                    target = scope:cq_office_old
+                    value > 0
+                }
+            }
+            subtract = {
+                value = "opinion(scope:cq_office_old)"
+                multiply = 0.5
+            }
+        }
+        if = {
+            limit = {
+                exists = scope:cq_office_old
+                this != scope:cq_office_old
+                opinion = {
+                    target = scope:cq_office_old
+                    value < 0
+                }
+            }
+            subtract = {
+                value = "opinion(scope:cq_office_old)"
+                multiply = 0.5
+            }
+        }
+        if = {
+            limit = {
+                exists = scope:cq_office_old.house
+                this != scope:cq_office_old
+                house ?= {
+                    this != scope:cq_office_old.house
+                    any_house_relation = {
+                        OR = {
+                            has_house_relation_level = feud
+                            has_house_relation_level = rivalry
+                            has_house_relation_level = quarrel
+                            has_house_relation_level = cordial
+                            has_house_relation_level = friendly
+                            has_house_relation_level = amity
+                        }
+                        any_relation_house = {
+                            this = scope:cq_office_old.house
+                        }
+                    }
+                }
+            }
+            subtract = {
+                value = 0
+                house ?= {
+                    every_house_relation = {
+                        limit = {
+                            any_relation_house = {
+                                this = scope:cq_office_old.house
+                            }
+                        }
+                        switch = {
+                            trigger = has_house_relation_level
+                            feud = { add = -25 }
+                            rivalry = { add = -15 }
+                            quarrel = { add = -5 }
+                            cordial = { add = 5 }
+                            friendly = { add = 15 }
+                            amity = { add = 25 }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+# Representative scope. Native GDP already accounts for rulers' vassal
+# stances. Only a non-ruler uses the existing courtier personality fallback.
+cq_war_personal = {
+    value = 0
+    if = {
+        limit = { is_ruler = no }
+        if = {
+            limit = { OR = { has_trait = craven has_trait = content } }
+            add = -15
+        }
+        else_if = {
+            limit = {
+                OR = {
+                    has_trait = brave
+                    has_trait = ambitious
+                    AND = { is_councillor_of = scope:cq_asm_lord has_council_position = councillor_marshal }
+                }
+            }
+            add = 15
+        }
+    }
+}
+
+# A marriage can also be the source of an alliance. Count the stronger tie once.
+cq_war_ties = {
+    value = 0
+    if = {
+        limit = { exists = scope:cq_war_target scope:cq_war_target = { is_alive = yes } }
+        if = {
+            limit = { cq_war_house_allied = yes }
+            add = -50
+        }
+        else_if = {
+            limit = { cq_war_house_married = yes }
+            add = -25
+        }
+    }
+}
+
+# A real claim takes precedence over exposure on the same frontier.
+cq_war_land = {
+    value = 0
+    if = {
+        limit = { exists = scope:cq_war_target scope:cq_war_target = { is_alive = yes } }
+        if = {
+            limit = { cq_war_house_claim = yes }
+            add = 20
+        }
+        else_if = {
+            limit = { cq_war_house_border = yes }
+            add = -15
+        }
+    }
+}
+
+# Use this total OR sum the three components when recording a vote breakdown.
+cq_interest_war_stake = {
+    value = cq_war_personal
+    add = cq_war_ties
+    add = cq_war_land
+}
+
+# Foreign ruler scope. Adapt the claim preference of suggestion_declare_war.
+cq_war_days_left = { value = var:cq_war_until subtract = current_date min = 1 max = 1095 }
+
+cq_war_priority = {
+    value = 0
+    save_temporary_scope_as = cq_priority_target
+    if = {
+        limit = {
+            scope:cq_war_proposer = {
+                is_ai = yes
+                cq_campaign_stretched = { FOE = scope:cq_priority_target }
+            }
+        }
+        subtract = 1
+    }
+    if = {
+        limit = {
+            scope:cq_war_proposer = {
+                any_claim = {
+                    holder ?= { target_is_same_character_or_above = scope:cq_priority_target }
+                }
+            }
+        }
+        add = 2
+    }
+    if = {
+        limit = {
+            scope:cq_war_proposer = {
+                any_de_jure_claim = {
+                    holder ?= { target_is_same_character_or_above = scope:cq_priority_target }
+                }
+            }
+        }
+        add = 1
+    }
+}
+
+# A local claimant is counted once. Never treat a claim against some
+# other county of this lord as a competing interest in this parcel.
+cq_land_grant_stake = {
+    value = 0
+    if = {
+        limit = { house ?= scope:cq_grant_house }
+        if = {
+            limit = {
+                OR = {
+                    cq_land_house_claim = { COUNTY = scope:cq_grant_county }
+                    scope:cq_grant_person = { cq_land_fit = { COUNTY = scope:cq_grant_county } }
+                }
+            }
+            add = 15
+        }
+    }
+    else_if = {
+        limit = { cq_land_house_claim = { COUNTY = scope:cq_grant_county } }
+        add = -30
+    }
+}
+
+cq_land_revoke_stake = {
+    value = 0
+    if = {
+        limit = {
+            NOT = { house ?= scope:cq_revoke_house }
+            cq_land_house_claim = { COUNTY = scope:cq_revoke_county }
+        }
+        add = 20
+    }
+    if = {
+        limit = {
+            scope:cq_revoke_county = {
+                cq_land_tyranny = { LORD = scope:cq_asm_lord PERSON = scope:cq_revoke_person }
+            }
+        }
+        add = -25
+    }
+}
+
+# Give priority to a local claim, then a county outside the capital duchy.
+cq_land_parcel_rank = {
+    value = 0
+    if = {
+        limit = {
+            any_claimant = {
+                cq_rn_prospect = { LORD = scope:cq_land_lord }
+                cq_land_grantee = { LORD = scope:cq_land_lord }
+            }
+        }
+        add = 2
+    }
+    if = {
+        limit = { NOT = { de_jure_liege ?= scope:cq_land_lord.capital_county.de_jure_liege } }
+        add = 1
+    }
+}
+
+cq_land_nominee_rank = {
+    value = merit
+    if = { limit = { has_claim_on = scope:cq_grant_county } add = 240 }
+    if = { limit = { cq_land_fit = { COUNTY = scope:cq_grant_county } } add = 120 }
+}
+
+# County scope. Prefer the lord's own claim and avoid proposals with
+# tyranny when the AI is setting its agenda.
+cq_land_reclaim_rank = {
+    value = 0
+    if = { limit = { scope:cq_land_lord = { has_claim_on = prev } } add = 2 }
+    if = { limit = { scope:cq_land_lord = { has_revoke_title_reason = prev.holder } } add = 1 }
+}
+
+# The installed TGP ministry supplies the age and job-specific skill terms.
+# Preserve the service layer's bounded merit term. A current referral breaks ties.
+cq_office_rank = {
+    value = cq_office_seniority
+    if = { limit = { scope:cq_office_role ?= flag:marshal } add = martial }
+    if = { limit = { scope:cq_office_role ?= flag:steward } add = stewardship }
+    if = { limit = { scope:cq_office_role ?= flag:chancellor } add = diplomacy }
+    if = { limit = { scope:cq_office_role ?= flag:spymaster } add = intrigue }
+    add = { value = merit divide = 30 floor = yes min = 0 max = 6 }
+    if = { limit = { cq_service_referred_trigger = { LORD = scope:cq_asm_lord } } add = 0.5 }
+}
+
+# House gain/loss and both personal opinions are already in the GDP terms.
+# The opportunity cost of losing the competition is charged once per other house.
+cq_interest_office_stake = {
+    value = 0
+    if = { limit = { exists = scope:cq_office_person this = scope:cq_office_person } add = 25 }
+    else_if = { limit = { exists = scope:cq_office_old this = scope:cq_office_old } add = -25 }
+    else_if = {
+        limit = { cq_office_competing = yes }
+        if = { limit = { cq_office_strong_rival = yes } add = -25 }
+        else = { add = -15 }
+    }
+}
+
+# TGP career promotion: compare candidates within the same house. No
+# celestial appointment score or currency is actually written.
+cq_canvass_family_preference = {
+    value = -10
+    if = { limit = { house ?= scope:cq_asker.house } add = 25 }
+    if = {
+        limit = { this != scope:cq_asker }
+        add = { value = "reverse_opinion(scope:cq_asker)" multiply = 0.5 }
+        if = { limit = { is_close_family_of = scope:cq_asker } add = 20 }
+        if = { limit = { scope:cq_asker = { has_relation_disciple = prev } } add = 20 }
+        if = { limit = { OR = { has_relation_friend = scope:cq_asker has_relation_lover = scope:cq_asker } } add = 20 }
+    }
+}
+
+# GDP governorate AI, interpreted as willingness when a meeting is imminent.
+cq_canvass_willingness = {
+    value = 10
+    if = { limit = { scope:cq_office_person ?= this is_landed = no } add = 15 }
+    if = {
+        limit = { scope:cq_office_person != this }
+        add = { value = "opinion(scope:cq_office_person)" multiply = 0.2 }
+        if = { limit = { OR = { has_relation_lover = scope:cq_office_person has_relation_friend = scope:cq_office_person } } add = 5 }
+        if = {
+            limit = { is_close_family_of = scope:cq_office_person }
+            add = 5
+            if = { limit = { house ?= { has_house_aspiration_parameter = republic_aggrandizement } } add = 10 }
+        }
+    }
+    if = { limit = { has_trait = ambitious } add = 10 }
+    min = 0
+    max = 100
+}
+
+# GDP weighs petitioner and beneficiary separately. EP3 compares the
+# incumbent and the proposed officer. No gold, hooks or votes are exchanged.
+cq_canvass_approval = {
+    value = -25
+    add = { value = "opinion(scope:cq_asker)" multiply = 0.5 }
+    if = {
+        limit = { scope:cq_office_person != scope:cq_asker }
+        add = { value = "opinion(scope:cq_office_person)" multiply = 0.5 }
+    }
+    if = { limit = { has_relation_friend = scope:cq_asker } add = 20 }
+    if = { limit = { has_relation_lover = scope:cq_asker } add = 10 }
+    if = { limit = { has_relation_rival = scope:cq_asker } add = -100 }
+    if = { limit = { scope:cq_asker.house ?= { patrician_house_score_value >= gdp_patrician_house_score_threshold_1_value } } add = {
+			value = 0
+			if = {
+				limit = {
+					scope:cq_asker.house = {
+						patrician_house_score_value >= gdp_patrician_house_score_threshold_3_value
+					}
+				}
+				add = 30
+			}
+			else_if = {
+				limit = {
+					scope:cq_asker.house = {
+						patrician_house_score_value >= gdp_patrician_house_score_threshold_2_value
+					}
+				}
+				add = 20
+			}
+			else = {
+				add = 10
+			}
+		} }
+    if = {
+        limit = { exists = scope:cq_office_old }
+        add = { value = "opinion(scope:cq_office_old)" multiply = -0.8 }
+        if = {
+            limit = { scope:cq_office_role ?= flag:marshal }
+            if = {
+                limit = { scope:cq_office_person.martial > scope:cq_office_old.martial }
+                add = { value = scope:cq_office_person.martial subtract = scope:cq_office_old.martial multiply = 10 }
+            }
+            else_if = {
+                limit = { scope:cq_office_person.martial < { value = scope:cq_office_old.martial subtract = 10 } }
+                add = { value = scope:cq_office_person.martial subtract = scope:cq_office_old.martial add = 10 multiply = 2 }
+            }
+        }
+        if = {
+            limit = { scope:cq_office_role ?= flag:steward }
+            if = {
+                limit = { scope:cq_office_person.stewardship > scope:cq_office_old.stewardship }
+                add = { value = scope:cq_office_person.stewardship subtract = scope:cq_office_old.stewardship multiply = 10 }
+            }
+            else_if = {
+                limit = { scope:cq_office_person.stewardship < { value = scope:cq_office_old.stewardship subtract = 10 } }
+                add = { value = scope:cq_office_person.stewardship subtract = scope:cq_office_old.stewardship add = 10 multiply = 2 }
+            }
+        }
+        if = {
+            limit = { scope:cq_office_role ?= flag:chancellor }
+            if = {
+                limit = { scope:cq_office_person.diplomacy > scope:cq_office_old.diplomacy }
+                add = { value = scope:cq_office_person.diplomacy subtract = scope:cq_office_old.diplomacy multiply = 10 }
+            }
+            else_if = {
+                limit = { scope:cq_office_person.diplomacy < { value = scope:cq_office_old.diplomacy subtract = 10 } }
+                add = { value = scope:cq_office_person.diplomacy subtract = scope:cq_office_old.diplomacy add = 10 multiply = 2 }
+            }
+        }
+        if = {
+            limit = { scope:cq_office_role ?= flag:spymaster }
+            if = {
+                limit = { scope:cq_office_person.intrigue > scope:cq_office_old.intrigue }
+                add = { value = scope:cq_office_person.intrigue subtract = scope:cq_office_old.intrigue multiply = 10 }
+            }
+            else_if = {
+                limit = { scope:cq_office_person.intrigue < { value = scope:cq_office_old.intrigue subtract = 10 } }
+                add = { value = scope:cq_office_person.intrigue subtract = scope:cq_office_old.intrigue add = 10 multiply = 2 }
+            }
+        }
+    }
+}
+
+# The denominator is expressed house weight. Compare integer products.
+cq_prec_required = {
+    value = scope:cq_asm_sup_w
+    add = scope:cq_asm_opp_w
+    if = { limit = { scope:cq_prec_level ?= 3 } multiply = 100 }
+    else = { multiply = 67 }
+}
+cq_prec_yes = { value = scope:cq_asm_sup_w multiply = 100 }
+cq_prec_broad = { value = scope:cq_asm_tot_w multiply = 67 }
+cq_prec_balance = {
+    value = scope:cq_asm_sup_w
+    subtract = scope:cq_prec_exclude
+}
+cq_prec_without_yes = { value = cq_prec_balance multiply = 100 }
+cq_prec_without_need = {
+    value = cq_prec_balance
+    add = scope:cq_asm_opp_w
+    if = { limit = { scope:cq_prec_level ?= 3 } multiply = 100 }
+    else = { multiply = 67 }
+}
+
+cq_office_seniority = {
+    value = 0
+    if = { # Too old
+        limit = {
+            tgp_is_above_retirement_age_trigger = { REALM_OWNER = scope:cq_asm_lord }
+        }
+        add = {
+            value = {
+                value = retirement_age_current_value
+                subtract = age
+                divide = 4
+                round = yes
+            }
+        }
+    }
+    else_if = { # Old and experienced
+        limit = {
+            age >= 40
+        }
+        add = {
+            value = 10
+        }
+    }
+    else_if = { # Too young
+        limit = {
+            age < 30
+        }
+        add = {
+            value = -5
+        }
+    }
+}
+
+# For the AI's choice and execution only. Never used to weight a house.
+cq_campaign_funds = {
+    if = { limit = { has_treasury = yes } value = treasury }
+    else = { value = gold }
+}
+
+# Like current_power_with_allies_value, add the military power of each eligible
+# ally once. Bind sides explicitly: the candidate iterator is not always root.
+cq_campaign_side_power = {
+    value = military_power
+    save_temporary_scope_as = cq_force_side
+    if = {
+        limit = { this = scope:cq_force_lord }
+        scope:cq_force_foe = { save_temporary_scope_as = cq_force_enemy }
+    }
+    else = {
+        scope:cq_force_lord = { save_temporary_scope_as = cq_force_enemy }
+    }
+    every_ally = {
+        limit = { cq_campaign_available_ally = yes }
+        add = military_power
+    }
+}
+
+cq_campaign_extra_fronts = {
+    value = 0
+    every_character_war = {
+        limit = { OR = { primary_attacker ?= scope:cq_force_foe primary_defender ?= scope:cq_force_foe } }
+        add = 1
+    }
+    subtract = 1
+    min = 0
+}
+
+# The constants are read from the local game's AI defines at build time.
+# With insufficient reserves the AI demands parity even against a busy target.
+cq_campaign_ratio = {
+    value = 1.0
+    if = {
+        limit = { cq_campaign_stretched = { FOE = scope:cq_force_foe } }
+        max = 1
+    }
+    else = {
+        if = {
+            limit = { scope:cq_force_foe = { is_at_war = yes } }
+            value = 1.5
+            add = { value = scope:cq_force_foe.cq_campaign_extra_fronts multiply = 0.25 }
+        }
+        add = { value = ai_boldness min = 0 max = 100 divide = 100 multiply = 0.25 }
+    }
+}
+
+cq_campaign_limit = {
+    value = cq_campaign_side_power
+    multiply = cq_campaign_ratio
+}
+
+# Character scope, the household that actually owns the troops.
+# Bind the household call to this lord and to the opposing leader.
+cq_relief_call_score = {
+    value = 20
+    add = { value = "opinion(scope:cq_relief_lord)" multiply = 1.0 }
+    add = { value = ai_honor min = 0 multiply = 1 }
+    if = { limit = { is_at_war = yes } add = -25 }
+    if = { limit = { scope:cq_relief_defense = 1 } add = 50 }
+    if = { limit = { player_heir ?= scope:cq_relief_enemy } add = -1000 }
+    if = { limit = { is_spouse_of = scope:cq_relief_enemy } add = -1000 }
+    if = {
+        limit = { is_allied_to = scope:cq_relief_enemy }
+        if = { limit = { scope:cq_relief_defense = 1 } add = -25 }
+        else = { add = -50 }
+    }
+    if = { limit = { has_relation_best_friend = scope:cq_relief_enemy } add = -100 }
+    else_if = { limit = { has_relation_friend = scope:cq_relief_enemy } add = -50 }
+    add = {
+        value = 0
+        every_home_court_hostage = {
+            limit = {
+                warden ?= {
+                    OR = {
+                        is_at_war_with = scope:cq_relief_lord
+                        any_ally = { is_at_war_with = scope:cq_relief_lord }
+                    }
+                }
+            }
+            subtract = call_to_arms_hostage_value
+        }
+        multiply = 0.25
+    }
+}
+
+# EP3 "Enemy at the Gates": convert the send-soldiers personality terms
+# to a non-negative own-land incentive, leaving the household veto intact.
+cq_relief_rescue = {
+    value = 10
+    add = { value = ai_boldness multiply = 1 }
+    add = { value = ai_energy multiply = 1 }
+    add = { value = ai_greed multiply = -1 }
+    min = 0
+}
+
+cq_relief_score = {
+    value = cq_relief_call_score
+    if = { limit = { cq_relief_threatened = yes } add = cq_relief_rescue }
+}

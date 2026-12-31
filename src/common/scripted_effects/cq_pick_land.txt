@@ -1,0 +1,65 @@
+﻿cq_pick_land_begin = {
+    save_temporary_scope_as = cq_pick_land_viewer
+    var:cq_panel_lord = { save_temporary_scope_as = cq_pick_land_lord }
+    clear_variable_list = cq_pick_$CASE$_first
+    set_variable = { name = cq_pick_$CASE$_host value = var:cq_panel_lord days = 30 }
+    set_variable = { name = cq_pick_$CASE$_home value = var:cq_panel_realm days = 30 }
+}
+
+cq_pick_land_add_recipient = {
+    scope:cq_pick_land_viewer = {
+        if = {
+            limit = { NOT = { is_target_in_variable_list = { name = cq_pick_grant_fief_second target = prev } } }
+            add_to_variable_list = { name = cq_pick_grant_fief_second target = prev days = 30 }
+        }
+    }
+}
+
+# Short, per-viewer drafts. No alternate person, parcel, lord or house may
+# be substituted after this click. The ruler also pins the ordinary choice.
+cq_pick_land_store = {
+    set_variable = { name = cq_pick_$CASE$_lord value = var:cq_panel_lord days = 30 }
+    set_variable = { name = cq_pick_$CASE$_realm value = var:cq_panel_realm days = 30 }
+    set_variable = { name = cq_pick_$CASE$_person value = $PERSON$ days = 30 }
+    set_variable = { name = cq_pick_$CASE$_house value = $PERSON$.house days = 30 }
+    set_variable = { name = cq_pick_$CASE$_county value = $COUNTY$ days = 30 }
+    clear_variable_list = cq_pick_$CASE$_first
+    remove_variable = cq_pick_$CASE$_host
+    remove_variable = cq_pick_$CASE$_home
+}
+
+# Sovereign scope. Reopening the panel honours a ruler's right-click
+# nomination. A peer never inherits the ruler's nomination or AI defaults.
+cq_pick_land_read = {
+    if = {
+        limit = { this ?= scope:cq_panel_reader }
+        if = {
+            limit = { var:cq_$KIND$_choice_home ?= primary_title }
+            var:cq_$KIND$_choice_person ?= { save_scope_as = cq_$KIND$_person }
+            var:cq_$KIND$_choice_house ?= { save_scope_as = cq_$KIND$_house }
+            var:cq_$KIND$_choice_county ?= { save_scope_as = cq_$KIND$_county }
+        }
+    }
+    else = {
+        scope:cq_panel_reader ?= {
+            if = {
+                limit = {
+                    var:cq_pick_$KIND$_fief_lord ?= scope:cq_asm_lord
+                    var:cq_pick_$KIND$_fief_realm ?= scope:cq_asm_realm
+                }
+                var:cq_pick_$KIND$_fief_person ?= { save_scope_as = cq_$KIND$_person }
+                var:cq_pick_$KIND$_fief_house ?= { save_scope_as = cq_$KIND$_house }
+                var:cq_pick_$KIND$_fief_county ?= { save_scope_as = cq_$KIND$_county }
+            }
+        }
+    }
+}
+
+cq_pick_land_suggest = {
+    cq_land_clear_grant = yes
+    cq_land_clear_revoke = yes
+    cq_pick_land_read = { KIND = grant }
+    cq_pick_land_read = { KIND = revoke }
+    if = { limit = { cq_land_grant_valid = no } cq_land_clear_grant = yes }
+    if = { limit = { cq_land_revoke_valid = no } cq_land_clear_revoke = yes }
+}

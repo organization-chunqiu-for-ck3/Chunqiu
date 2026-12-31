@@ -1,0 +1,71 @@
+﻿namespace = cq_council
+
+# Evaluate as the actual proposer even when a player vassal opens the page.
+# This hidden event also keeps GUI validity/tooltip evaluation free of effects.
+cq_council.0001 = {
+    type = character_event
+    hidden = yes
+    trigger = {
+        cq_asm_lord_trigger = yes
+        this ?= scope:cq_panel_host
+        scope:cq_panel_reader ?= {
+            is_ai = no
+            OR = { this = scope:cq_panel_host cq_panel_subject = { LORD = scope:cq_panel_host } }
+        }
+    }
+    immediate = {
+        cq_asm_collect_houses = yes
+        scope:cq_panel_reader = { cq_panel_begin = yes }
+        cq_panel_roll = yes
+        if = {
+            limit = { primary_title = { var:cq_vote_open ?= scope:cq_panel_host } }
+            scope:cq_panel_reader = { set_variable = { name = cq_panel_open value = yes days = 30 } }
+        }
+        else = {
+            save_scope_as = cq_preview_lord
+            if = { limit = { this = scope:cq_panel_reader } cq_war_suggest = yes }
+            cq_pick_office_suggest = yes
+            cq_pick_land_suggest = yes
+            if = {
+                limit = { cq_war_pair_valid = yes }
+                save_scope_value_as = { name = cq_asm_topic value = flag:expedition }
+                cq_asm_evaluate = yes
+                scope:cq_panel_reader = {
+                    cq_panel_result = { CASE = expedition }
+                    set_variable = { name = cq_panel_expedition_title value = scope:cq_war_title days = 30 }
+                }
+            }
+            if = {
+                limit = { cq_pick_office_valid = yes }
+                save_scope_value_as = { name = cq_asm_topic value = flag:command }
+                cq_asm_evaluate = yes
+                scope:cq_panel_reader = {
+                    cq_panel_result = { CASE = command }
+                    set_variable = { name = cq_panel_command_person value = scope:cq_office_person days = 30 }
+                    set_variable = { name = cq_panel_role value = scope:cq_office_role days = 30 }
+                    if = { limit = { exists = scope:cq_office_old } set_variable = { name = cq_panel_command_old value = scope:cq_office_old days = 30 } }
+                }
+            }
+            if = {
+                limit = { cq_land_grant_valid = yes }
+                save_scope_value_as = { name = cq_asm_topic value = flag:grant_fief }
+                cq_asm_evaluate = yes
+                scope:cq_panel_reader = {
+                    cq_panel_result = { CASE = grant_fief }
+                    set_variable = { name = cq_panel_grant_fief_title value = scope:cq_grant_county days = 30 }
+                    set_variable = { name = cq_panel_grant_fief_person value = scope:cq_grant_person days = 30 }
+                }
+            }
+            if = {
+                limit = { cq_land_revoke_valid = yes }
+                save_scope_value_as = { name = cq_asm_topic value = flag:revoke_fief }
+                cq_asm_evaluate = yes
+                scope:cq_panel_reader = {
+                    cq_panel_result = { CASE = revoke_fief }
+                    set_variable = { name = cq_panel_revoke_fief_title value = scope:cq_revoke_county days = 30 }
+                    set_variable = { name = cq_panel_revoke_fief_person value = scope:cq_revoke_person days = 30 }
+                }
+            }
+        }
+    }
+}

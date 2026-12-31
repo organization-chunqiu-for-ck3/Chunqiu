@@ -1,0 +1,93 @@
+﻿# A referral is local to a specific ruler. Only a subsequent term can earn a return.
+cq_service_forget_referral = {
+    remove_variable = cq_service_sponsor
+    remove_variable = cq_service_court
+    remove_variable = cq_service_in_office
+}
+
+cq_service_recommend = {
+    if = {
+        limit = {
+            $LORD$ = { cq_service_lord_trigger = yes }
+            $SPONSOR$ = { cq_service_can_recommend_trigger = { LORD = $LORD$ } }
+            this != $SPONSOR$
+            cq_service_can_be_recommended_trigger = { LORD = $LORD$ }
+        }
+        cq_service_forget_referral = yes
+        set_variable = { name = cq_service_sponsor value = $SPONSOR$ years = 1 }
+        set_variable = { name = cq_service_court value = $LORD$ years = 1 }
+        $SPONSOR$ = { add_character_flag = { flag = cq_service_has_recommended years = 1 } }
+        save_scope_as = cq_person
+        $LORD$ = { trigger_event = cq_service.0001 }
+    }
+}
+
+# Called in the *character* scope. Do not move $AMOUNT$ into a character
+# event: the vanilla battle formula must still see the winning side as root.
+cq_service_award = {
+    change_merit = $AMOUNT$
+    set_variable = { name = cq_service_last value = flag:$REASON$ }
+    if = {
+        limit = { is_ai = no }
+        send_interface_message = { type = event_generic_neutral title = $REASON$ left_icon = this }
+    }
+    if = {
+        limit = { has_variable = cq_service_in_office exists = liege_or_court_owner }
+        liege_or_court_owner = { save_temporary_scope_as = cq_credit_lord }
+        if = {
+            limit = {
+                is_councillor_of = scope:cq_credit_lord
+                scope:cq_credit_lord = { cq_service_lord_trigger = yes }
+                cq_service_referred_trigger = { LORD = scope:cq_credit_lord }
+            }
+            var:cq_service_sponsor = {
+                # No recursive referral credit.
+                change_merit = miniscule_merit_gain
+                set_variable = { name = cq_service_last value = flag:cq_service_referral }
+                if = {
+                    limit = { is_ai = no }
+                    send_interface_message = { type = event_generic_neutral title = cq_service_referral left_icon = this }
+                }
+            }
+            cq_service_forget_referral = yes
+        }
+    }
+}
+
+# Native position callbacks cover both the review event and appointments via the council UI.
+cq_service_enter = {
+    if = {
+        limit = {
+            cq_service_person_trigger = yes
+            scope:councillor_liege ?= { cq_service_lord_trigger = yes }
+        }
+        if = {
+            limit = { cq_service_referred_trigger = { LORD = scope:councillor_liege } }
+            var:cq_service_sponsor = {
+                save_temporary_scope_as = cq_enter_sponsor
+                if = {
+                    limit = { is_ai = no }
+                    send_interface_message = { type = event_generic_neutral title = cq_service_recruit left_icon = root }
+                }
+            }
+            set_variable = { name = cq_service_sponsor value = scope:cq_enter_sponsor years = 2 }
+            set_variable = { name = cq_service_court value = scope:councillor_liege years = 2 }
+            set_variable = { name = cq_service_in_office value = yes years = 2 }
+        }
+        else = { cq_service_forget_referral = yes }
+        set_variable = { name = cq_service_term_lord value = scope:councillor_liege }
+        set_variable = { name = cq_service_role value = flag:$POST$ }
+        set_variable = { name = cq_service_wait value = yes days = 365 }
+        trigger_event = { on_action = cq_service_first_year days = 366 }
+    }
+}
+
+cq_service_leave = {
+    if = {
+        limit = { has_variable = cq_service_term_lord }
+        remove_variable = cq_service_term_lord
+        remove_variable = cq_service_role
+        remove_variable = cq_service_wait
+        cq_service_forget_referral = yes
+    }
+}

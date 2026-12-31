@@ -127,6 +127,1667 @@ cq_chu_settlement = {
                 }
             }
         }
+        title:d_luoshi.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    highest_held_title_tier < tier_kingdom
+                    liege ?= title:k_chuguo1.holder
+                    has_title = title:c_mian
+                    exists = house
+                    house = {
+                        NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } }
+                    }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } }
+            }
+        }
+        title:d_lanshi1.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    highest_held_title_tier < tier_kingdom
+                    liege ?= title:k_chuguo1.holder
+                    has_title = title:c_lan2
+                    exists = house
+                    house = {
+                        NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } }
+                    }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } }
+            }
+        }
         title:b_1757_0 = { set_title_name = cq636_b_1757_0 }
+        title:c_gaocheng1.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_10
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_chuguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_chuguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } }
+            }
+        }
+        title:c_chengfu1.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_100
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_chuguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_chuguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } }
+            }
+        }
+        title:c_jiao4.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_103
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_chuguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_chuguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } }
+            }
+        }
+        title:c_ji12.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_110
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_jinguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_jinguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_jinguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_jinguo1 } }
+            }
+        }
+        title:c_ji13.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_112
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_qinguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_qinguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_qinguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_qinguo1 } }
+            }
+        }
+        title:c_liao2.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_125
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_chuguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_chuguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } }
+            }
+        }
+        title:c_lu3.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_139
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_chuguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_chuguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } }
+            }
+        }
+        title:c_e1.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_159
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_chuguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_chuguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } }
+            }
+        }
+        title:c_lv4.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_160
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_chuguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_chuguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } }
+            }
+        }
+        title:c_daling.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_19
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_zhengguo.holder
+                    exists = house
+                    NOT = { house ?= title:k_zhengguo.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_zhengguo } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_zhengguo } }
+            }
+        }
+        title:c_tong1.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_219
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_qinguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_qinguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_qinguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_qinguo1 } }
+            }
+        }
+        title:c_xiang.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_228
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_juguo.holder
+                    exists = house
+                    NOT = { house ?= title:k_juguo.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_juguo } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_juguo } }
+            }
+        }
+        title:c_xiang6.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_229
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_luguo.holder
+                    exists = house
+                    NOT = { house ?= title:k_luguo.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_luguo } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_luguo } }
+            }
+        }
+        title:c_xun4.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_241
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_jinguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_jinguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_jinguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_jinguo1 } }
+            }
+        }
+        title:c_yang2.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_244
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_jinguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_jinguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_jinguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_jinguo1 } }
+            }
+        }
+        title:c_tongqiu.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_247
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_zhengguo.holder
+                    exists = house
+                    NOT = { house ?= title:k_zhengguo.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_zhengguo } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_zhengguo } }
+            }
+        }
+        title:c_ying2.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_254
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_chuguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_chuguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } }
+            }
+        }
+        title:c_liqiu.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_263
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_chuguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_chuguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } }
+            }
+        }
+        title:c_yun2.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_270
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_chuguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_chuguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } }
+            }
+        }
+        title:c_zhang.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_276
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_qiguo.holder
+                    exists = house
+                    NOT = { house ?= title:k_qiguo.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_qiguo } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_qiguo } }
+            }
+        }
+        title:c_zhen1.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_279
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_chuguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_chuguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } }
+            }
+        }
+        title:c_wu.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_282
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_qiguo.holder
+                    exists = house
+                    NOT = { house ?= title:k_qiguo.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_qiguo } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_qiguo } }
+            }
+        }
+        title:c_zhou8.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_285
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_chuguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_chuguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } }
+            }
+        }
+        title:c_dai.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_34
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_zhengguo.holder
+                    exists = house
+                    NOT = { house ?= title:k_zhengguo.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_zhengguo } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_zhengguo } }
+            }
+        }
+        title:c_zai.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_348
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_zhengguo.holder
+                    exists = house
+                    NOT = { house ?= title:k_zhengguo.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_zhengguo } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_zhengguo } }
+            }
+        }
+        title:c_zhiyuan.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_371
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_chuguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_chuguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } }
+            }
+        }
+        title:c_jushi.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_425
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_chuguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_chuguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } }
+            }
+        }
+        title:c_qi8.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_439
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_jinguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_jinguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_jinguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_jinguo1 } }
+            }
+        }
+        title:c_pingshi.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_463
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_chuguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_chuguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } }
+            }
+        }
+        title:c_qi10.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_484
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_chuguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_chuguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } }
+            }
+        }
+        title:c_du.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_49
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_qinguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_qinguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_qinguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_qinguo1 } }
+            }
+        }
+        title:c_zhi5.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_500
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_chuguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_chuguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } }
+            }
+        }
+        title:c_laoyang.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_501
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_chuguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_chuguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } }
+            }
+        }
+        title:c_er.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_53
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_chuguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_chuguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } }
+            }
+        }
+        title:c_pi.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_604
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_juguo.holder
+                    exists = house
+                    NOT = { house ?= title:k_juguo.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_juguo } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_juguo } }
+            }
+        }
+        title:c_chou.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_632
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_jinguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_jinguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_jinguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_jinguo1 } }
+            }
+        }
+        title:c_zhou3.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_633
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_zhengguo.holder
+                    exists = house
+                    NOT = { house ?= title:k_zhengguo.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_zhengguo } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_zhengguo } }
+            }
+        }
+        title:c_luyang.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_647
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_chuguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_chuguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } }
+            }
+        }
+        title:c_anlu.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_663
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_chuguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_chuguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } }
+            }
+        }
+        title:c_chan.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_670
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_qiguo.holder
+                    exists = house
+                    NOT = { house ?= title:k_qiguo.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_qiguo } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_qiguo } }
+            }
+        }
+        title:c_zhi6.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_674
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_chuguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_chuguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 } }
+            }
+        }
+        title:c_zhiyang.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_703
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_qinguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_qinguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_qinguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_qinguo1 } }
+            }
+        }
+        title:c_lan1.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_727
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_qinguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_qinguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_qinguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_qinguo1 } }
+            }
+        }
+        title:c_linfen.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_732
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_jinguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_jinguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_jinguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_jinguo1 } }
+            }
+        }
+        title:c_gui1.holder ?= {
+            if = {
+                limit = {
+                    has_game_rule = cq_assembly_on
+                    this = character:cq_office_81
+                    highest_held_title_tier < tier_kingdom
+                    top_liege ?= title:k_qinguo1.holder
+                    exists = house
+                    NOT = { house ?= title:k_qinguo1.holder.house }
+                    house = { NOT = { is_target_in_variable_list = { name = cq_conquest_realms target = title:k_qinguo1 } } }
+                }
+                house = { add_to_variable_list = { name = cq_conquest_realms target = title:k_qinguo1 } }
+            }
+        }
+        # Opening reconstructions have a known victor, no guest army roll.
+        if = {
+            limit = { has_game_rule = cq_assembly_on }
+            title:k_beiziguo = {
+                clear_variable_list = cq_rf_territory
+                add_to_variable_list = { name = cq_rf_territory target = title:k_beiziguo }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_beishi1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_suoshi2 }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_xiaochenshi }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_cenyang }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_chanling }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_gaocheng1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_gaocheng2 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_liyang3 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_rongcheng3 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_shangyan }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_songzi1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_suoyi }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1879_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1880_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1881_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1882_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_3754_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_3755_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_3756_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_3757_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_3758_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_3759_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_3760_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_3761_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_5541_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_6299_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_6475_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_6719_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_6724_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_6788_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_6911_0 }
+            }
+            character:cq_office_10.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 }
+                        exists = title:k_chuguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_beiziguo HOST = title:k_chuguo1 }
+                }
+            }
+            title:k_buguo1 = {
+                clear_variable_list = cq_rf_territory
+                add_to_variable_list = { name = cq_rf_territory target = title:k_buguo1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_bushi1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_daling }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_xing1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_yongliang }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_737_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_749_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_750_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_752_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_753_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_754_0 }
+            }
+            character:cq_office_19.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_zhengguo }
+                        exists = title:k_zhengguo.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_buguo1 HOST = title:k_zhengguo }
+                }
+            }
+            title:k_daiguo = {
+                clear_variable_list = cq_rf_territory
+                add_to_variable_list = { name = cq_rf_territory target = title:k_daiguo }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_daishi }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_zaishi }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_chengan }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_dai }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_mingyan }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_quji }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_waihuang }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_zai }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_2325_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_2328_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_2330_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_2331_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_545_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_551_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_553_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_579_0 }
+            }
+            character:cq_office_34.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_zhengguo }
+                        exists = title:k_zhengguo.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_daiguo HOST = title:k_zhengguo }
+                }
+            }
+            character:cq_office_348.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_zhengguo }
+                        exists = title:k_zhengguo.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_daiguo HOST = title:k_zhengguo }
+                }
+            }
+            title:k_duguo = {
+                clear_variable_list = cq_rf_territory
+                add_to_variable_list = { name = cq_rf_territory target = title:k_duguo }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_dushi }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_du }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_fan2 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_lan1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_zhiyang }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_858_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_861_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_863_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_864_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_869_0 }
+            }
+            character:cq_office_49.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_qinguo1 }
+                        exists = title:k_qinguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_duguo HOST = title:k_qinguo1 }
+                }
+            }
+            character:cq_office_703.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_qinguo1 }
+                        exists = title:k_qinguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_duguo HOST = title:k_qinguo1 }
+                }
+            }
+            character:cq_office_727.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_qinguo1 }
+                        exists = title:k_qinguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_duguo HOST = title:k_qinguo1 }
+                }
+            }
+            title:k_erguo = {
+                clear_variable_list = cq_rf_territory
+                add_to_variable_list = { name = cq_rf_territory target = title:k_erguo }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_ershi }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_gongchoushi }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_dasui }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_er }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_minge }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_zhiyuan }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1901_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1902_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1903_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1906_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1909_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1927_0 }
+            }
+            character:cq_office_371.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 }
+                        exists = title:k_chuguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_erguo HOST = title:k_chuguo1 }
+                }
+            }
+            character:cq_office_53.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 }
+                        exists = title:k_chuguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_erguo HOST = title:k_chuguo1 }
+                }
+            }
+            title:k_guirong = {
+                clear_variable_list = cq_rf_territory
+                add_to_variable_list = { name = cq_rf_territory target = title:k_guirong }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_guirongshi }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_hankaishi }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_gui1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_hupan }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_shanglu }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_wudu1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_xiabian }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_xichui }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1516_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1518_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1519_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1523_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1525_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1526_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_3142_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_3143_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_3144_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_3613_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_3614_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_3615_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_3616_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_3617_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_3618_0 }
+            }
+            character:cq_office_81.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_qinguo1 }
+                        exists = title:k_qinguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_guirong HOST = title:k_qinguo1 }
+                }
+            }
+            title:k_jiaoguo = {
+                clear_variable_list = cq_rf_territory
+                add_to_variable_list = { name = cq_rf_territory target = title:k_jiaoguo }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_jiaoshi }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_shanshi1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_chengfu1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_juyang3 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_qianxi }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_yingai }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_2352_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_2354_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_2358_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_2359_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_2360_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_611_0 }
+            }
+            character:cq_office_100.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 }
+                        exists = title:k_chuguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_jiaoguo HOST = title:k_chuguo1 }
+                }
+            }
+            title:k_jiaoguo3 = {
+                clear_variable_list = cq_rf_territory
+                add_to_variable_list = { name = cq_rf_territory target = title:k_jiaoguo3 }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_jiaoshi3 }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_jiaoshi6 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_jiao4 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_jushi }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_ren2 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_yunguan }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1778_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1779_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1781_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1782_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_3118_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_3119_0 }
+            }
+            character:cq_office_103.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 }
+                        exists = title:k_chuguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_jiaoguo3 HOST = title:k_chuguo1 }
+                }
+            }
+            character:cq_office_425.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 }
+                        exists = title:k_chuguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_jiaoguo3 HOST = title:k_chuguo1 }
+                }
+            }
+            title:k_jiguo5 = {
+                clear_variable_list = cq_rf_territory
+                add_to_variable_list = { name = cq_rf_territory target = title:k_jiguo5 }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_jishi6 }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_qishi1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_feiliang }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_ji12 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_qi8 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_shicheng3 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1352_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1376_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_2707_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_2710_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_2711_0 }
+            }
+            character:cq_office_110.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_jinguo1 }
+                        exists = title:k_jinguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_jiguo5 HOST = title:k_jinguo1 }
+                }
+            }
+            character:cq_office_439.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_jinguo1 }
+                        exists = title:k_jinguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_jiguo5 HOST = title:k_jinguo1 }
+                }
+            }
+            title:k_jirong = {
+                clear_variable_list = cq_rf_territory
+                add_to_variable_list = { name = cq_rf_territory target = title:k_jirong }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_jirongshi }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_shendushi }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_yanshi6 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_ji13 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_lintao1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_longsang }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_sanchaguan }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_shendu }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_taoyang }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_wuxi }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_xinxing }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1520_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1521_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1524_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1527_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1529_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1530_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1531_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1532_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_3057_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_3058_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_3059_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_3060_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_3063_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_3064_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_3065_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_3069_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_3070_0 }
+            }
+            character:cq_office_112.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_qinguo1 }
+                        exists = title:k_qinguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_jirong HOST = title:k_qinguo1 }
+                }
+            }
+            title:k_liaoguo = {
+                clear_variable_list = cq_rf_territory
+                add_to_variable_list = { name = cq_rf_territory target = title:k_liaoguo }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_liaoshi }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_liuanshi }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_liao2 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_pingshi }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_xindu1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_yiqiu }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1724_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1727_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1729_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1730_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1736_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1740_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1831_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1832_0 }
+            }
+            character:cq_office_125.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 }
+                        exists = title:k_chuguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_liaoguo HOST = title:k_chuguo1 }
+                }
+            }
+            character:cq_office_463.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 }
+                        exists = title:k_chuguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_liaoguo HOST = title:k_chuguo1 }
+                }
+            }
+            title:k_luguo1 = {
+                clear_variable_list = cq_rf_territory
+                add_to_variable_list = { name = cq_rf_territory target = title:k_luguo1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_jishi12 }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_lushi3 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_gaohu }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_longzhong }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_lu3 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_nanzhang }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_qi10 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1758_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1787_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1788_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1789_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1790_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1791_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1792_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1793_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1797_0 }
+            }
+            character:cq_office_139.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 }
+                        exists = title:k_chuguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_luguo1 HOST = title:k_chuguo1 }
+                }
+            }
+            character:cq_office_484.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 }
+                        exists = title:k_chuguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_luguo1 HOST = title:k_chuguo1 }
+                }
+            }
+            title:k_luoguo = {
+                clear_variable_list = cq_rf_territory
+                add_to_variable_list = { name = cq_rf_territory target = title:k_luoguo }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_lanshi1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_luoshi }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_lan2 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_luo1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_mian }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_ruo }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_xiao2 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1796_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1798_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1799_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1801_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1802_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1803_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1804_0 }
+            }
+            character:cq_office_142.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 }
+                        exists = title:k_chuguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_luoguo HOST = title:k_chuguo1 }
+                }
+            }
+            character:cq_office_486.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 }
+                        exists = title:k_chuguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_luoguo HOST = title:k_chuguo1 }
+                }
+            }
+            title:k_naneguo = {
+                clear_variable_list = cq_rf_territory
+                add_to_variable_list = { name = cq_rf_territory target = title:k_naneguo }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_naneshi }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_zhishi2 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_bowang1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_dongwu }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_e1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_zhi5 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1707_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1708_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1709_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1722_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1725_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1728_0 }
+            }
+            character:cq_office_159.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 }
+                        exists = title:k_chuguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_naneguo HOST = title:k_chuguo1 }
+                }
+            }
+            character:cq_office_500.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 }
+                        exists = title:k_chuguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_naneguo HOST = title:k_chuguo1 }
+                }
+            }
+            title:k_nanlvguo = {
+                clear_variable_list = cq_rf_territory
+                add_to_variable_list = { name = cq_rf_territory target = title:k_nanlvguo }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_fushi2 }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_nanlvshi }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_anzhong }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_laoyang }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_lv4 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_nieyang }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_xincheng5 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1735_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1737_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1738_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1739_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1741_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1742_0 }
+            }
+            character:cq_office_160.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 }
+                        exists = title:k_chuguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_nanlvguo HOST = title:k_chuguo1 }
+                }
+            }
+            character:cq_office_501.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 }
+                        exists = title:k_chuguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_nanlvguo HOST = title:k_chuguo1 }
+                }
+            }
+            title:k_tongguo = {
+                clear_variable_list = cq_rf_territory
+                add_to_variable_list = { name = cq_rf_territory target = title:k_tongguo }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_tongchengshi }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_tongshi }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_hu1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_tong1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_wucheng1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_yinjin }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_848_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_849_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_850_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_851_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_852_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_853_0 }
+            }
+            character:cq_office_219.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_qinguo1 }
+                        exists = title:k_qinguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_tongguo HOST = title:k_qinguo1 }
+                }
+            }
+            title:k_xiangguo = {
+                clear_variable_list = cq_rf_territory
+                add_to_variable_list = { name = cq_rf_territory target = title:k_xiangguo }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_bishi2 }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_xiangshi }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_pi }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_shu3 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_xiang }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_youli }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_yushan }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_2245_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_2246_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_252_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_253_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_254_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_255_0 }
+            }
+            character:cq_office_228.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_juguo }
+                        exists = title:k_juguo.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_xiangguo HOST = title:k_juguo }
+                }
+            }
+            character:cq_office_604.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_juguo }
+                        exists = title:k_juguo.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_xiangguo HOST = title:k_juguo }
+                }
+            }
+            title:k_xiangguo1 = {
+                clear_variable_list = cq_rf_territory
+                add_to_variable_list = { name = cq_rf_territory target = title:k_xiangguo1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_jueshi }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_xiangshi1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_juemo }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_nandun }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_xiang6 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_yang4 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1629_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1630_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1669_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1670_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1672_0 }
+            }
+            character:cq_office_229.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_luguo }
+                        exists = title:k_luguo.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_xiangguo1 HOST = title:k_luguo }
+                }
+            }
+            title:k_xunguo2 = {
+                clear_variable_list = cq_rf_territory
+                add_to_variable_list = { name = cq_rf_territory target = title:k_xunguo2 }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_xunshi2 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_liang1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_linfen }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_xun4 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1353_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1354_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1355_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1356_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1357_0 }
+            }
+            character:cq_office_241.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_jinguo1 }
+                        exists = title:k_jinguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_xunguo2 HOST = title:k_jinguo1 }
+                }
+            }
+            character:cq_office_732.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_jinguo1 }
+                        exists = title:k_jinguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_xunguo2 HOST = title:k_jinguo1 }
+                }
+            }
+            title:k_yangguo1 = {
+                clear_variable_list = cq_rf_territory
+                add_to_variable_list = { name = cq_rf_territory target = title:k_yangguo1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_qiushi }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_yangshi2 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_chou }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_chuiji }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_xiangling1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_yang2 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_yanghousai }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1039_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1041_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1042_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1045_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1046_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1047_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1052_0 }
+            }
+            character:cq_office_244.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_jinguo1 }
+                        exists = title:k_jinguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_yangguo1 HOST = title:k_jinguo1 }
+                }
+            }
+            character:cq_office_632.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_jinguo1 }
+                        exists = title:k_jinguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_yangguo1 HOST = title:k_jinguo1 }
+                }
+            }
+            title:k_yanguo = {
+                clear_variable_list = cq_rf_territory
+                add_to_variable_list = { name = cq_rf_territory target = title:k_yanguo }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_yanshi }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_zhoushi2 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_fugou }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_tongqiu }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_zhou3 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_2339_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_2341_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_593_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_595_0 }
+            }
+            character:cq_office_247.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_zhengguo }
+                        exists = title:k_zhengguo.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_yanguo HOST = title:k_zhengguo }
+                }
+            }
+            character:cq_office_633.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_zhengguo }
+                        exists = title:k_zhengguo.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_yanguo HOST = title:k_zhengguo }
+                }
+            }
+            title:k_yingguo = {
+                clear_variable_list = cq_rf_territory
+                add_to_variable_list = { name = cq_rf_territory target = title:k_yingguo }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_luyangshi }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_yingshi }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_luguan }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_luyang }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_raojiao }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_ying2 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1636_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1637_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1640_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1641_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1642_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1643_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1644_0 }
+            }
+            character:cq_office_254.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 }
+                        exists = title:k_chuguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_yingguo HOST = title:k_chuguo1 }
+                }
+            }
+            character:cq_office_647.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 }
+                        exists = title:k_chuguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_yingguo HOST = title:k_chuguo1 }
+                }
+            }
+            title:k_youguo1 = {
+                clear_variable_list = cq_rf_territory
+                add_to_variable_list = { name = cq_rf_territory target = title:k_youguo1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_youshi1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_liqiu }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_you3 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_zhengye }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1723_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1765_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1768_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1800_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1836_0 }
+            }
+            character:cq_office_263.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 }
+                        exists = title:k_chuguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_youguo1 HOST = title:k_chuguo1 }
+                }
+            }
+            title:k_yunguo = {
+                clear_variable_list = cq_rf_territory
+                add_to_variable_list = { name = cq_rf_territory target = title:k_yunguo }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_huishi2 }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_yunshi }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_anlu }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_suqi }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_yun2 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_yunmeng }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1908_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1910_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1911_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1912_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1913_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1914_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1915_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1916_0 }
+            }
+            character:cq_office_270.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 }
+                        exists = title:k_chuguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_yunguo HOST = title:k_chuguo1 }
+                }
+            }
+            character:cq_office_663.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 }
+                        exists = title:k_chuguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_yunguo HOST = title:k_chuguo1 }
+                }
+            }
+            title:k_zhangguo = {
+                clear_variable_list = cq_rf_territory
+                add_to_variable_list = { name = cq_rf_territory target = title:k_zhangguo }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_taoshi }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_zhangshi }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_chan }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_gang }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_tao }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_zhang }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_341_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_349_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_350_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_354_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_355_0 }
+            }
+            character:cq_office_276.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_qiguo }
+                        exists = title:k_qiguo.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_zhangguo HOST = title:k_qiguo }
+                }
+            }
+            character:cq_office_670.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_qiguo }
+                        exists = title:k_qiguo.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_zhangguo HOST = title:k_qiguo }
+                }
+            }
+            title:k_zhenguo = {
+                clear_variable_list = cq_rf_territory
+                add_to_variable_list = { name = cq_rf_territory target = title:k_zhenguo }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_zhenshi }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_zhirushi }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_bing1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_peng1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_siyu }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_zhen1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_zhi6 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1857_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1858_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1859_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1860_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1867_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1868_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1869_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_1870_0 }
+            }
+            character:cq_office_279.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 }
+                        exists = title:k_chuguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_zhenguo HOST = title:k_chuguo1 }
+                }
+            }
+            character:cq_office_674.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 }
+                        exists = title:k_chuguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_zhenguo HOST = title:k_chuguo1 }
+                }
+            }
+            title:k_zhouguo = {
+                clear_variable_list = cq_rf_territory
+                add_to_variable_list = { name = cq_rf_territory target = title:k_zhouguo }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_chunyushi }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_zhoushi }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_anqiu }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_chunyu }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_ping1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_wu }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_zhi7 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_zi1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_139_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_140_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_143_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_144_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_202_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_2213_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_2215_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_2226_0 }
+            }
+            character:cq_office_282.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_qiguo }
+                        exists = title:k_qiguo.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_zhouguo HOST = title:k_qiguo }
+                }
+            }
+            title:k_zhouguo4 = {
+                clear_variable_list = cq_rf_territory
+                add_to_variable_list = { name = cq_rf_territory target = title:k_zhouguo4 }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_aoshi1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_eshi1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:d_zhoushi3 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_eying }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_midi }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_puqi }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_shayi }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_xiajuan }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_xiarui }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_yongan2 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_yushan1 }
+                add_to_variable_list = { name = cq_rf_territory target = title:c_zhou8 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_5003_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_5004_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_5005_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_5007_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_5009_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_5010_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_5013_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_5031_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_5042_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_5478_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_5689_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_5703_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_5749_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_6302_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_6455_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_6520_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_6540_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_6586_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_6714_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_6782_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_6811_0 }
+                add_to_variable_list = { name = cq_rf_territory target = title:b_6882_0 }
+            }
+            character:cq_office_285.house ?= {
+                if = {
+                    limit = {
+                        is_target_in_variable_list = { name = cq_conquest_realms target = title:k_chuguo1 }
+                        exists = title:k_chuguo1.holder.house
+                        NOT = { has_variable = cq_rf_home }
+                    }
+                    cq_rf_begin = { HOME = title:k_zhouguo4 HOST = title:k_chuguo1 }
+                }
+            }
+            title:e_zhoutianzi = { cq_rf_connect_new = yes }
+        }
     }
 }

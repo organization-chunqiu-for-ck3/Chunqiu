@@ -1,1 +1,16 @@
-﻿cq_power_recall_cost = { value = 0 }
+﻿cq_power_recall_cost = {
+    value = 0
+    if = {
+        limit = { cq_power_private_recall = yes }
+        if = {
+            limit = { primary_title = { var:cq_prec_revoke_fief_level ?= 2 } }
+            add = 100
+        }
+        else_if = {
+            limit = {
+                primary_title = { NOR = { var:cq_prec_revoke_fief_level ?= 0 var:cq_prec_revoke_fief_level ?= 3 } }
+            }
+            add = 50
+        }
+    }
+}

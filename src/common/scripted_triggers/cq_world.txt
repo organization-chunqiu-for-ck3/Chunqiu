@@ -1,16 +1,46 @@
-﻿cq_world_seat = { always = no }
-cq_world_chair_live = { always = no }
-cq_world_king_present = { always = no }
-cq_link_loyal = { always = no }
-cq_link_ambition = { always = no }
-cq_link_frontier = { always = no }
-cq_link_neutral = { always = no }
-cq_link_recognized = { always = no }
-cq_link_approved = { always = no }
-cq_link_member = { always = no }
-cq_link_chair = { always = no }
-cq_link_leader = { always = no }
-cq_link_overlord = { always = no }
-cq_link_active = { always = no }
-cq_link_guarantor = { always = no }
-cq_link_royal_phase = { always = no }
+﻿# The traditional seats remain; a newly recognized crown joins in its own right.
+cq_world_seat = {
+    is_alive = yes
+    is_landed = yes
+    OR = {
+        has_title = title:e_zhoutianzi has_title = title:k_caiguo has_title = title:k_caoguo has_title = title:k_chenguo has_title = title:k_chuguo1 has_title = title:k_dunguo1 has_title = title:k_huaguo1 has_title = title:k_jiangguo1 has_title = title:k_jinguo1 has_title = title:k_juguo has_title = title:k_luguo has_title = title:k_niguo has_title = title:k_qiguo has_title = title:k_qiguo1 has_title = title:k_qinguo1 has_title = title:k_songguo has_title = title:k_suiguo1 has_title = title:k_tenguo has_title = title:k_weiguo has_title = title:k_xingguo has_title = title:k_xueguo has_title = title:k_xuguo has_title = title:k_xuguo1 has_title = title:k_yanguo1 has_title = title:k_zhengguo has_title = title:k_zhuguo3
+        primary_title ?= { tier >= tier_kingdom has_variable = cq_huayi_recognized }
+    }
+}
+
+cq_world_may_host = {
+    is_alive = yes
+    is_landed = yes
+    is_imprisoned = no
+    cq_world_seat = yes
+    OR = {
+        AND = { global_var:cq_world_phase ?= 0 cq_world_king_present = yes has_title = title:e_zhoutianzi }
+        AND = {
+            OR = { global_var:cq_world_phase ?= 1 global_var:cq_world_phase ?= 2 }
+            NOT = { has_title = title:e_zhoutianzi }
+        }
+    }
+}
+
+cq_world_chair_live = {
+    is_alive = yes
+    is_landed = yes
+    is_imprisoned = no
+    cq_world_seat = yes
+    OR = {
+        AND = { has_title = title:e_zhoutianzi global_var:cq_world_royal_chair ?= this }
+        AND = { NOT = { has_title = title:e_zhoutianzi } NOT = { has_global_variable = cq_world_royal_chair } }
+    }
+}
+
+cq_world_king_present = {
+    NOT = { has_global_variable = cq_in_exile }
+    title:e_zhoutianzi.holder ?= {
+        is_alive = yes
+        is_adult = yes
+        is_landed = yes
+        is_imprisoned = no
+        is_incapable = no
+        any_character_situation = { situation_type = cq_league }
+    }
+}

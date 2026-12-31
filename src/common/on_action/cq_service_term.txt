@@ -1,0 +1,44 @@
+﻿# Check the original appointer and the actual seat. The waiting variable prevents
+# an old delayed callback from paying a fresh appointment after a switch.
+cq_service_first_year = {
+    trigger = { game_start_date = 3984.12.1 
+        cq_service_person_trigger = yes
+        exists = var:cq_service_term_lord
+        NOT = { has_variable = cq_service_wait }
+        liege_or_court_owner ?= var:cq_service_term_lord
+        var:cq_service_term_lord = { cq_service_lord_trigger = yes }
+        is_councillor_of = var:cq_service_term_lord
+        is_imprisoned = no
+        is_incapable = no
+        cq_service_first_year_fit_trigger = yes
+    }
+    effect = {
+        remove_variable = cq_service_role
+        cq_service_award = { AMOUNT = miniscule_merit_gain REASON = cq_service_term }
+    }
+}
+
+# A change of court must not let an old nomination follow the candidate.
+on_leave_court = { on_actions = { cq_service_depart } }
+cq_service_depart = {
+    trigger = {
+        game_start_date = 3984.12.1
+        has_game_rule = cq_service_on
+        exists = scope:old_employer
+        var:cq_service_court ?= scope:old_employer
+    }
+    effect = { cq_service_forget_referral = yes }
+}
+
+on_vassal_gained = { on_actions = { cq_service_change_lord } }
+cq_service_change_lord = {
+    trigger = {
+        game_start_date = 3984.12.1
+        has_game_rule = cq_service_on
+        scope:vassal ?= {
+            exists = var:cq_service_court
+            NOT = { var:cq_service_court ?= root }
+        }
+    }
+    effect = { scope:vassal = { cq_service_forget_referral = yes } }
+}

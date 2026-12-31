@@ -1,0 +1,22 @@
+﻿# Called from the prison interaction. Check the living parties and succession
+# again before asking the engine to pass the crowns to their respective heirs.
+cq_royal_depose = {
+    if = {
+        limit = { cq_royal_verdict = yes }
+        scope:recipient = {
+            save_scope_as = cq_royal_former
+            primary_title = { save_scope_as = cq_royal_crown }
+            primary_title.current_heir = { save_scope_as = cq_royal_next }
+            depose = yes
+        }
+        if = {
+            limit = {
+                scope:cq_royal_crown.holder ?= scope:cq_royal_next
+                scope:cq_royal_former != scope:cq_royal_next
+            }
+            consume_revoke_title_reason = scope:cq_royal_former
+            debug_log = "CQ_ROYAL succession"
+        }
+        else = { debug_log = "CQ_ROYAL check_heir" }
+    }
+}

@@ -1,0 +1,40 @@
+﻿# Non-ruler courtiers do not normally send character interactions. Give the
+# court a single yearly chance to surface a voluntary AI petition.
+yearly_playable_pulse = { on_actions = { cq_petition_year } }
+cq_petition_year = {
+    trigger = { game_start_date = 3984.12.1  cq_service_lord_trigger = yes }
+    effect = {
+        random = {
+            chance = 35
+            save_scope_as = cq_receiver
+            every_courtier = {
+                limit = { cq_petition_ai_candidate_trigger = yes }
+                add_to_temporary_list = cq_petition_pool
+            }
+            every_vassal = {
+                limit = { cq_petition_ai_candidate_trigger = yes }
+                add_to_temporary_list = cq_petition_pool
+            }
+            random_in_list = {
+                list = cq_petition_pool
+                save_scope_as = cq_person
+            }
+            if = {
+                limit = { scope:cq_person ?= { cq_petition_house_trigger = { LORD = root } } }
+                cq_petition_file_house = yes
+            }
+            else_if = {
+                limit = { scope:cq_person ?= { cq_petition_office_trigger = { LORD = root } } }
+                cq_petition_file_office = yes
+            }
+            else_if = {
+                limit = { exists = scope:cq_person }
+                random_held_county = {
+                    limit = { cq_petition_county_safe_trigger = { LORD = root } }
+                    save_scope_as = cq_parcel
+                }
+                cq_petition_file_county = yes
+            }
+        }
+    }
+}

@@ -1,0 +1,99 @@
+﻿namespace = cq_war_petition
+
+# A delegate may look at a legal target even during the meeting cooldown.
+# Preview and withdrawal have no political effects and consume no influence.
+cq_war_petition.0001 = {
+    type = character_event
+    window = cq_ballot_window
+    theme = realm
+    title = cq_war.preview_title
+    trigger = { is_ai = no this ?= scope:cq_war_presenter exists = scope:cq_asm_lord }
+    desc = {
+        desc = cq_war.to_lord
+        desc = cq_war.who
+        desc = cq_assembly.0003.tally
+        desc = cq_war.proposer_cost
+        first_valid = {
+            triggered_desc = { trigger = { cq_war_can_pay_delegate = no } desc = cq_war.short }
+            triggered_desc = {
+                trigger = { NOT = { scope:cq_asm_lord ?= { cq_war_petition_ready = yes } } }
+                desc = cq_war.wait
+            }
+            desc = cq_war.preview_help
+        }
+    }
+    option = {
+        name = cq_war.submit
+        trigger = { scope:cq_asm_lord ?= { cq_war_petition_ready = yes } }
+        hidden_effect = {
+            if = {
+                limit = { scope:cq_asm_lord ?= { cq_war_petition_ready = yes } }
+                scope:cq_asm_lord = {
+                    if = {
+                        limit = { cq_h_collecting = yes }
+                        scope:cq_war_presenter = { save_scope_as = cq_h_from }
+                        cq_h_post = yes
+                    }
+                    else = { trigger_event = cq_war_petition.0002 }
+                }
+            }
+            else = { cq_war_petition_lapse = yes }
+        }
+    }
+    option = { name = cq_war.withdraw timeout_option = yes }
+}
+
+# The ruler decides whether to table the request, never how the petitioner
+# must vote. Keep the original campaign feasibility and war-chest checks.
+cq_war_petition.0002 = {
+    type = character_event
+    window = cq_ballot_window
+    theme = realm
+    title = cq_war.petition_title
+    trigger = { this ?= scope:cq_asm_lord }
+    immediate = {
+        if = {
+            limit = { is_ai = no cq_war_petition_ready = yes }
+            cq_asm_evaluate = yes
+            cq_ballot_display = yes
+        }
+    }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { cq_war_petition_ready = yes }
+                desc = {
+                    desc = cq_war.from_delegate
+                    desc = cq_war.who
+                    desc = cq_assembly.0003.tally
+                    desc = cq_war.petition_help
+                }
+            }
+            desc = cq_war.lapsed
+        }
+    }
+    option = {
+        name = cq_war.table
+        trigger = { cq_war_petition_ready = yes }
+        hidden_effect = { cq_war_petition_accept = yes }
+        ai_chance = {
+            base = 30
+            modifier = { factor = 0 NOT = { cq_campaign_feasible = { FOE = scope:cq_war_target } } }
+            modifier = { factor = 0.5 cq_campaign_stretched = { FOE = scope:cq_war_target } }
+        }
+    }
+    option = {
+        name = cq_war.return
+        timeout_option = yes
+        hidden_effect = {
+            if = {
+                limit = { cq_war_petition_ready = yes }
+                scope:cq_war_presenter = {
+                    send_interface_message = { type = event_generic_neutral title = cq_war.returned left_icon = scope:cq_asm_lord }
+                }
+            }
+            else = { cq_war_petition_lapse = yes }
+        }
+        ai_chance = { base = 10 }
+    }
+}

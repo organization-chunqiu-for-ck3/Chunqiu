@@ -1,0 +1,352 @@
+﻿cq_estate_fields_01 = {
+    allowed_domicile_types = { dm_autumn_manor }
+    slot_type = external
+    internal_slots = 1
+    can_construct_potential = { game_start_date = 3984.12.1 }
+    can_construct = {
+        game_start_date = 3984.12.1
+        any_held_title = { is_noble_family_title = yes }
+        has_domicile = yes
+        domicile ?= {
+            has_domicile_building_or_higher = dm_manor_main_01
+        }
+    }
+    construction_time = 180
+    cost = { gold = { value = 45 multiply = dm_manor_location_cost_modifier_value } }
+    refund = { gold = 15 }
+    character_modifier = {
+        domicile_monthly_gold_add = 0.30
+    }
+    ai_value = { value = 17 }
+    asset = {
+        icon = "gfx/interface/icons/domicile_building/domicile_building_rice.dds"
+        texture = "gfx/interface/window_domiciles/estate_building_rice_paddies_asian.dds"
+        intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_rice_paddies_asian_mask.png"
+    }
+}
+
+cq_estate_fields_02 = {
+    allowed_domicile_types = { dm_autumn_manor }
+    slot_type = external
+    internal_slots = 2
+    previous_building = cq_estate_fields_01
+    can_construct_potential = { game_start_date = 3984.12.1 }
+    can_construct = {
+        game_start_date = 3984.12.1
+        any_held_title = { is_noble_family_title = yes }
+        has_domicile = yes
+        domicile ?= {
+            has_domicile_building_or_higher = dm_manor_main_02
+        }
+    }
+    construction_time = 360
+    cost = { gold = { value = 70 multiply = dm_manor_location_cost_modifier_value } }
+    refund = { gold = 23 }
+    character_modifier = {
+        domicile_monthly_gold_add = 0.20
+    }
+    ai_value = { value = 8 }
+    asset = {
+        icon = "gfx/interface/icons/domicile_building/domicile_building_rice.dds"
+        texture = "gfx/interface/window_domiciles/estate_building_rice_paddies_asian.dds"
+        intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_rice_paddies_asian_mask.png"
+    }
+}
+
+cq_estate_fields_03 = {
+    allowed_domicile_types = { dm_autumn_manor }
+    slot_type = external
+    internal_slots = 3
+    previous_building = cq_estate_fields_02
+    can_construct_potential = { game_start_date = 3984.12.1 }
+    can_construct = {
+        game_start_date = 3984.12.1
+        any_held_title = { is_noble_family_title = yes }
+        has_domicile = yes
+        domicile ?= {
+            has_domicile_building_or_higher = dm_manor_main_03
+        }
+    }
+    construction_time = 600
+    cost = { gold = { value = 100 multiply = dm_manor_location_cost_modifier_value } }
+    refund = { gold = 33 }
+    character_modifier = {
+        domicile_monthly_gold_add = 0.15
+    }
+    ai_value = { value = 7 }
+    asset = {
+        icon = "gfx/interface/icons/domicile_building/domicile_building_rice.dds"
+        texture = "gfx/interface/window_domiciles/estate_building_rice_paddies_asian.dds"
+        intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_rice_paddies_asian_mask.png"
+    }
+}
+
+cq_estate_rites_01 = {
+    allowed_domicile_types = { dm_autumn_manor }
+    slot_type = internal
+    previous_building = cq_estate_fields_01
+    can_construct_potential = { game_start_date = 3984.12.1 }
+    can_construct = {
+        game_start_date = 3984.12.1
+        any_held_title = { is_noble_family_title = yes }
+        has_domicile = yes
+        domicile ?= {
+            has_domicile_building_or_higher = dm_manor_main_01
+            has_domicile_building_or_higher = cq_estate_fields_01
+        }
+    }
+    construction_time = 90
+    cost = { gold = { value = 20 multiply = dm_manor_location_cost_modifier_value } }
+    refund = { gold = 6 }
+    character_modifier = {
+        domicile_monthly_gold_add = -0.03
+        domicile_monthly_piety_add = 0.05
+        dynasty_house_opinion = 2
+    }
+    ai_value = { value = 7 }
+    asset = {
+        icon = "gfx/interface/icons/domicile_building/domicile_building_shrine.dds"
+        texture = "gfx/interface/window_domiciles/estate_building_ancestral_shrine_chinese.dds"
+        intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_ancestral_shrine_chinese_mask.png"
+    }
+}
+
+cq_estate_rites_02 = {
+    allowed_domicile_types = { dm_autumn_manor }
+    slot_type = internal
+    previous_building = cq_estate_rites_01
+    can_construct_potential = { game_start_date = 3984.12.1 }
+    can_construct = {
+        game_start_date = 3984.12.1
+        any_held_title = { is_noble_family_title = yes }
+        has_domicile = yes
+        domicile ?= {
+            has_domicile_building_or_higher = dm_manor_main_02
+            has_domicile_building_or_higher = cq_estate_fields_02
+        }
+    }
+    construction_time = 150
+    cost = { gold = { value = 40 multiply = dm_manor_location_cost_modifier_value } }
+    refund = { gold = 13 }
+    character_modifier = {
+        domicile_monthly_gold_add = -0.04
+        domicile_monthly_piety_add = 0.05
+        dynasty_house_opinion = 1
+    }
+    ai_value = { value = 6 }
+    asset = {
+        icon = "gfx/interface/icons/domicile_building/domicile_building_shrine.dds"
+        texture = "gfx/interface/window_domiciles/estate_building_ancestral_shrine_chinese.dds"
+        intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_ancestral_shrine_chinese_mask.png"
+    }
+}
+
+cq_estate_rites_03 = {
+    allowed_domicile_types = { dm_autumn_manor }
+    slot_type = internal
+    previous_building = cq_estate_rites_02
+    can_construct_potential = { game_start_date = 3984.12.1 }
+    can_construct = {
+        game_start_date = 3984.12.1
+        any_held_title = { is_noble_family_title = yes }
+        has_domicile = yes
+        domicile ?= {
+            has_domicile_building_or_higher = dm_manor_main_03
+            has_domicile_building_or_higher = cq_estate_fields_03
+        }
+    }
+    construction_time = 270
+    cost = { gold = { value = 65 multiply = dm_manor_location_cost_modifier_value } }
+    refund = { gold = 21 }
+    character_modifier = {
+        domicile_monthly_gold_add = -0.05
+        domicile_monthly_piety_add = 0.05
+        domicile_monthly_prestige_add = 0.1
+        dynasty_house_opinion = 2
+    }
+    ai_value = { value = 5 }
+    asset = {
+        icon = "gfx/interface/icons/domicile_building/domicile_building_shrine.dds"
+        texture = "gfx/interface/window_domiciles/estate_building_ancestral_shrine_chinese.dds"
+        intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_ancestral_shrine_chinese_mask.png"
+    }
+}
+
+cq_estate_retainers_01 = {
+    allowed_domicile_types = { dm_autumn_manor }
+    slot_type = internal
+    previous_building = cq_estate_fields_01
+    can_construct_potential = { game_start_date = 3984.12.1 }
+    can_construct = {
+        game_start_date = 3984.12.1
+        any_held_title = { is_noble_family_title = yes }
+        has_domicile = yes
+        domicile ?= {
+            has_domicile_building_or_higher = dm_manor_main_01
+            has_domicile_building_or_higher = cq_estate_fields_01
+        }
+    }
+    construction_time = 120
+    cost = { gold = { value = 30 multiply = dm_manor_location_cost_modifier_value } }
+    refund = { gold = 10 }
+    character_modifier = {
+        domicile_monthly_gold_add = -0.05
+        courtier_opinion = 2
+        knight_effectiveness_mult = 0.02
+    }
+    ai_value = { value = 6 }
+    asset = {
+        icon = "gfx/interface/icons/domicile_building/domicile_building_servant.dds"
+        texture = "gfx/interface/window_domiciles/estate_building_guard_house_chinese.dds"
+        intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_guard_house_chinese_mask.png"
+    }
+}
+
+cq_estate_retainers_02 = {
+    allowed_domicile_types = { dm_autumn_manor }
+    slot_type = internal
+    previous_building = cq_estate_retainers_01
+    can_construct_potential = { game_start_date = 3984.12.1 }
+    can_construct = {
+        game_start_date = 3984.12.1
+        any_held_title = { is_noble_family_title = yes }
+        has_domicile = yes
+        domicile ?= {
+            has_domicile_building_or_higher = dm_manor_main_02
+            has_domicile_building_or_higher = cq_estate_fields_02
+        }
+    }
+    construction_time = 210
+    cost = { gold = { value = 50 multiply = dm_manor_location_cost_modifier_value } }
+    refund = { gold = 16 }
+    character_modifier = {
+        domicile_monthly_gold_add = -0.07
+        courtier_opinion = 1
+        knight_limit = 1
+    }
+    ai_value = { value = 5 }
+    asset = {
+        icon = "gfx/interface/icons/domicile_building/domicile_building_servant.dds"
+        texture = "gfx/interface/window_domiciles/estate_building_guard_house_chinese.dds"
+        intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_guard_house_chinese_mask.png"
+    }
+}
+
+cq_estate_retainers_03 = {
+    allowed_domicile_types = { dm_autumn_manor }
+    slot_type = internal
+    previous_building = cq_estate_retainers_02
+    can_construct_potential = { game_start_date = 3984.12.1 }
+    can_construct = {
+        game_start_date = 3984.12.1
+        any_held_title = { is_noble_family_title = yes }
+        has_domicile = yes
+        domicile ?= {
+            has_domicile_building_or_higher = dm_manor_main_03
+            has_domicile_building_or_higher = cq_estate_fields_03
+        }
+    }
+    construction_time = 330
+    cost = { gold = { value = 85 multiply = dm_manor_location_cost_modifier_value } }
+    refund = { gold = 28 }
+    character_modifier = {
+        domicile_monthly_gold_add = -0.09
+        knight_limit = 1
+        knight_effectiveness_mult = 0.03
+    }
+    ai_value = { value = 4 }
+    asset = {
+        icon = "gfx/interface/icons/domicile_building/domicile_building_servant.dds"
+        texture = "gfx/interface/window_domiciles/estate_building_guard_house_chinese.dds"
+        intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_guard_house_chinese_mask.png"
+    }
+}
+
+cq_estate_wagons_01 = {
+    allowed_domicile_types = { dm_autumn_manor }
+    slot_type = internal
+    previous_building = cq_estate_fields_01
+    can_construct_potential = { game_start_date = 3984.12.1 }
+    can_construct = {
+        game_start_date = 3984.12.1
+        any_held_title = { is_noble_family_title = yes }
+        has_domicile = yes
+        domicile ?= {
+            has_domicile_building_or_higher = dm_manor_main_01
+            has_domicile_building_or_higher = cq_estate_fields_01
+        }
+    }
+    construction_time = 90
+    cost = { gold = { value = 25 multiply = dm_manor_location_cost_modifier_value } }
+    refund = { gold = 8 }
+    character_modifier = {
+        domicile_monthly_gold_add = -0.03
+        supply_capacity_mult = 0.08
+    }
+    ai_value = { value = 6 }
+    asset = {
+        icon = "gfx/interface/icons/domicile_building/domicile_building_granary.dds"
+        texture = "gfx/interface/window_domiciles/estate_building_storage_chinese.dds"
+        intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_storage_chinese_mask.png"
+    }
+}
+
+cq_estate_wagons_02 = {
+    allowed_domicile_types = { dm_autumn_manor }
+    slot_type = internal
+    previous_building = cq_estate_wagons_01
+    can_construct_potential = { game_start_date = 3984.12.1 }
+    can_construct = {
+        game_start_date = 3984.12.1
+        any_held_title = { is_noble_family_title = yes }
+        has_domicile = yes
+        domicile ?= {
+            has_domicile_building_or_higher = dm_manor_main_02
+            has_domicile_building_or_higher = cq_estate_fields_02
+        }
+    }
+    construction_time = 180
+    cost = { gold = { value = 45 multiply = dm_manor_location_cost_modifier_value } }
+    refund = { gold = 15 }
+    character_modifier = {
+        domicile_monthly_gold_add = -0.04
+        supply_capacity_mult = 0.07
+        movement_speed = 0.02
+    }
+    ai_value = { value = 5 }
+    asset = {
+        icon = "gfx/interface/icons/domicile_building/domicile_building_granary.dds"
+        texture = "gfx/interface/window_domiciles/estate_building_storage_chinese.dds"
+        intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_storage_chinese_mask.png"
+    }
+}
+
+cq_estate_wagons_03 = {
+    allowed_domicile_types = { dm_autumn_manor }
+    slot_type = internal
+    previous_building = cq_estate_wagons_02
+    can_construct_potential = { game_start_date = 3984.12.1 }
+    can_construct = {
+        game_start_date = 3984.12.1
+        any_held_title = { is_noble_family_title = yes }
+        has_domicile = yes
+        domicile ?= {
+            has_domicile_building_or_higher = dm_manor_main_03
+            has_domicile_building_or_higher = cq_estate_fields_03
+        }
+    }
+    construction_time = 300
+    cost = { gold = { value = 75 multiply = dm_manor_location_cost_modifier_value } }
+    refund = { gold = 25 }
+    character_modifier = {
+        domicile_monthly_gold_add = -0.05
+        supply_capacity_mult = 0.10
+        movement_speed = 0.02
+    }
+    ai_value = { value = 4 }
+    asset = {
+        icon = "gfx/interface/icons/domicile_building/domicile_building_granary.dds"
+        texture = "gfx/interface/window_domiciles/estate_building_storage_chinese.dds"
+        intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_storage_chinese_mask.png"
+    }
+}

@@ -1,0 +1,92 @@
+﻿cq_pick_command_marshal = {
+    scope = character
+    is_valid = { cq_pick_command_role = { ROLE = marshal SKILL = martial } }
+    effect = {
+        if = {
+            limit = { cq_pick_command_role = { ROLE = marshal SKILL = martial } }
+            cq_pick_office_list = { ROLE = marshal SKILL = martial }
+        }
+    }
+}
+cq_pick_command_steward = {
+    scope = character
+    is_valid = { cq_pick_command_role = { ROLE = steward SKILL = stewardship } }
+    effect = {
+        if = {
+            limit = { cq_pick_command_role = { ROLE = steward SKILL = stewardship } }
+            cq_pick_office_list = { ROLE = steward SKILL = stewardship }
+        }
+    }
+}
+cq_pick_command_chancellor = {
+    scope = character
+    is_valid = { cq_pick_command_role = { ROLE = chancellor SKILL = diplomacy } }
+    effect = {
+        if = {
+            limit = { cq_pick_command_role = { ROLE = chancellor SKILL = diplomacy } }
+            cq_pick_office_list = { ROLE = chancellor SKILL = diplomacy }
+        }
+    }
+}
+cq_pick_command_spymaster = {
+    scope = character
+    is_valid = { cq_pick_command_role = { ROLE = spymaster SKILL = intrigue } }
+    effect = {
+        if = {
+            limit = { cq_pick_command_role = { ROLE = spymaster SKILL = intrigue } }
+            cq_pick_office_list = { ROLE = spymaster SKILL = intrigue }
+        }
+    }
+}
+
+cq_pick_command_finish = {
+    scope = character
+    saved_scopes = { second }
+    is_valid = { cq_pick_command_choice = yes }
+    effect = {
+        if = {
+            limit = { cq_pick_command_choice = yes }
+            if = {
+                limit = { var:cq_pick_command_role ?= flag:marshal }
+                cq_pick_office_choose = { ROLE = marshal }
+            }
+            if = {
+                limit = { var:cq_pick_command_role ?= flag:steward }
+                cq_pick_office_choose = { ROLE = steward }
+            }
+            if = {
+                limit = { var:cq_pick_command_role ?= flag:chancellor }
+                cq_pick_office_choose = { ROLE = chancellor }
+            }
+            if = {
+                limit = { var:cq_pick_command_role ?= flag:spymaster }
+                cq_pick_office_choose = { ROLE = spymaster }
+            }
+        }
+    }
+}
+
+cq_peer_command = {
+    scope = character
+    is_valid = { cq_pick_peer_command = yes }
+    effect = {
+        if = {
+            limit = { cq_pick_peer_command = yes }
+            save_scope_as = cq_panel_reader
+            var:cq_panel_lord = {
+                cq_pick_office_suggest = yes
+                if = {
+                    limit = { cq_pick_office_valid = yes }
+                    scope:cq_panel_reader = {
+                        remove_variable = cq_pick_cmd_role
+                        remove_variable = cq_panel_command_valid
+                    }
+                    clear_saved_scope = cq_panel_reader
+                    clear_saved_scope = cq_preview_lord
+                    cq_h_office_route = yes
+                }
+                else = { cq_canvass_lapse = yes }
+            }
+        }
+    }
+}

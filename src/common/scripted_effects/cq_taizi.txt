@@ -1,0 +1,117 @@
+﻿# The direct parent interaction also calls this effect. Decide before the
+# engine updates succession. Only a successful new designation can cost extra.
+cq_tz_designate = {
+    if = {
+        limit = { cq_tz_realm = no }
+        set_designated_heir = scope:recipient
+    }
+    else_if = {
+        limit = {
+            NOT = { designated_heir ?= scope:recipient }
+            scope:recipient ?= { cq_tz_crown_right = { KING = scope:actor } }
+        }
+        if = {
+            limit = { scope:recipient = { cq_tz_departure = { KING = scope:actor CHILD = scope:recipient } } }
+            custom_tooltip = cq_tz.breach
+            set_designated_heir = scope:recipient
+            hidden_effect = {
+                if = {
+                    limit = { designated_heir ?= scope:recipient }
+                    add_prestige = massive_prestige_loss
+                    add_piety = massive_piety_loss
+                    if = {
+                        limit = { is_valid_for_legitimacy_change = yes }
+                        add_legitimacy = massive_legitimacy_loss
+                    }
+                    debug_log = "CQ_TZ departure"
+                }
+            }
+        }
+        else = { set_designated_heir = scope:recipient }
+    }
+}
+
+# Called by both character interactions. Preserve vanilla resentment over
+# displacement and gratitude for actual co-rule, including for the AI.
+cq_tz_confer = {
+    scope:recipient = { save_scope_as = secondary_recipient }
+    if = {
+        limit = {
+            NOT = { designated_heir ?= scope:recipient }
+            scope:recipient ?= { cq_tz_eligible = { KING = scope:actor } }
+        }
+        designated_heir ?= { save_scope_as = old_heir }
+        cq_tz_designate = yes
+        if = {
+            limit = { designated_heir ?= scope:recipient }
+            diarch_overwrites_old_designated_heir_apply_opinions_effect = {
+                LIEGE = scope:actor
+                CO_RULER = scope:recipient
+            }
+        }
+    }
+    if = {
+        limit = {
+            designated_heir ?= scope:recipient
+            scope:recipient = { is_adult = yes }
+            has_active_diarchy = no
+        }
+        try_start_diarchy = co_monarchy
+        set_diarch = scope:recipient
+        if = {
+            limit = { diarch ?= scope:recipient has_diarchy_active_parameter = diarchy_type_is_co_monarchy }
+            grateful_for_appointment_as_co_emperor_effect = yes
+            designated_diarch_overwridden_by_co_ruler_effect = {
+                LIEGE = scope:actor
+                CO_RULER = scope:recipient
+            }
+        }
+    }
+    if = {
+        limit = { designated_heir ?= scope:recipient }
+        send_interface_message = {
+            type = event_generic_good
+            title = cq_tz.installed
+            right_icon = scope:recipient
+        }
+    }
+}
+
+# Use the credited delta after the annual ceiling. Never debit the ruler,
+# give the child experience or treat carried balances/refunds as income.
+cq_tz_credit_ruler = {
+    save_scope_value_as = { name = cq_tz_before value = influence }
+    cq_income_credit = { RATE = $RATE$ }
+    if = {
+        limit = { influence > scope:cq_tz_before cq_tz_shares = yes }
+        save_scope_value_as = {
+            name = cq_tz_half
+            value = { value = influence subtract = scope:cq_tz_before multiply = 0.5 }
+        }
+        diarch = { change_influence_no_experience = scope:cq_tz_half }
+    }
+}
+
+# Verify again after the title and vanilla starting legitimacy settle.
+cq_tz_confirm = {
+    if = {
+        limit = {
+            is_alive = yes
+            primary_title ?= scope:cq_tz_crown
+            scope:cq_tz_crown.holder ?= this
+            NOT = { has_character_flag = cq_tz_crowned }
+        }
+        add_character_flag = cq_tz_crowned
+        send_interface_toast = {
+            type = event_toast_effect_good
+            title = cq_tz.acceded
+            left_icon = root
+            if = {
+                limit = { is_valid_for_legitimacy_change = yes }
+                add_legitimacy = minor_legitimacy_gain
+            }
+            change_influence_no_experience = minor_influence_gain
+        }
+        debug_log = "CQ_TZ accession"
+    }
+}

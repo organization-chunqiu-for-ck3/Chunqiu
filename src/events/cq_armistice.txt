@@ -1,0 +1,49 @@
+﻿namespace = cq_peace
+
+cq_peace.0001 = {
+    type = character_event
+    title = cq_peace.0001.t
+    desc = cq_peace.0001.desc
+    theme = realm
+    left_portrait = root
+    right_portrait = scope:cq_peace_host
+    trigger = { cq_peace_can_reply = yes }
+    option = {
+        name = cq_peace.0001.accept
+        trigger = { cq_peace_can_reply = yes }
+        remove_variable = cq_peace_invitation
+        set_variable = { name = cq_peace_vote value = scope:cq_peace_host days = 48 }
+        debug_log = "CQ_PACT peace_accept"
+        ai_chance = { base = 65
+            modifier = { factor = 1.2 OR = { var:cq_stance ?= flag:cq_neutral ai_compassion > 25 } }
+            modifier = { factor = 0.75 var:cq_stance ?= flag:cq_ambition ai_boldness > 0 is_at_war = no }
+            modifier = { factor = 1.1 gold < 0 }
+            modifier = { factor = 1.2 var:cq_stance ?= flag:cq_loyal scope:cq_peace_host ?= { OR = { has_title = title:e_zhoutianzi has_variable = cq_approved } } }
+            modifier = { factor = 0.7 has_relation_rival = scope:cq_peace_host }
+        }
+    }
+    option = {
+        name = cq_peace.0001.decline
+        trigger = { cq_peace_can_reply = yes }
+        remove_variable = cq_peace_invitation
+        debug_log = "CQ_PACT peace_decline"
+        ai_chance = { base = 35 modifier = { factor = 0 cq_lg_test_success = yes } }
+    }
+    option = {
+        name = cq_peace.0001.late
+        trigger = { cq_peace_can_reply = no }
+        debug_log = "CQ_PACT peace_expired"
+    }
+}
+
+cq_peace.0002 = {
+    type = character_event
+    hidden = yes
+    immediate = {
+        if = {
+            limit = { cq_peace_open = yes this = scope:cq_peace_host }
+            cq_peace_conclude_effect = yes
+        }
+        else = { debug_log = "CQ_PACT peace_cancelled" }
+    }
+}

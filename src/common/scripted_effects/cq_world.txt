@@ -1,0 +1,201 @@
+﻿# An incident affects the two indicators independently. A phase can only
+# change at a review, never on a single war, death or succession.
+cq_world_change = {
+    if = {
+        limit = { has_global_variable = cq_world_phase }
+        change_global_variable = { name = cq_world_authority add = $AUTH$ }
+        change_global_variable = { name = cq_world_order add = $ORDER$ }
+        if = { limit = { global_var:cq_world_authority > 100 } set_global_variable = { name = cq_world_authority value = 100 } }
+        if = { limit = { global_var:cq_world_order > 100 } set_global_variable = { name = cq_world_order value = 100 } }
+        if = { limit = { global_var:cq_world_authority < 0 } set_global_variable = { name = cq_world_authority value = 0 } }
+        if = { limit = { global_var:cq_world_order < 0 } set_global_variable = { name = cq_world_order value = 0 } }
+    }
+}
+
+# Country title scope. After admission, update political eligibility as well.
+cq_world_recognition = {
+    if = {
+        limit = { exists = situation:cq_huayi exists = situation:cq_league has_variable = cq_huayi_recognized }
+        holder ?= { recalculate_participant_group = situation:cq_league }
+        save_scope_as = cq_xia_admitted
+        holder ?= {
+            every_character_war = {
+                limit = { var:cq_world_crown ?= scope:cq_xia_admitted }
+                set_variable = { name = cq_xia_defence value = 1 }
+            }
+        }
+        if = {
+            limit = {
+                has_global_variable = cq_world_last_guest
+                NOT = { global_var:cq_world_last_guest ?= this }
+            }
+            set_global_variable = { name = cq_world_open_rites value = 1 }
+            situation:cq_huayi = {
+                if = { limit = { situation_current_phase = cq_rites_contact } change_top_phase = { phase = cq_rites_open } }
+            }
+        }
+        set_global_variable = { name = cq_world_last_guest value = this years = 5 }
+    }
+}
+
+cq_world_step = {
+    set_global_variable = { name = cq_world_congress value = $STEP$ }
+    if = {
+        limit = { global_var:cq_world_congress = 1 }
+        if = {
+            limit = { NOT = { has_global_variable = cq_rescue_term } }
+            set_global_variable = { name = cq_rescue_term value = 0 }
+        }
+        change_global_variable = { name = cq_rescue_term add = 1 }
+    }
+    if = {
+        limit = { global_var:cq_world_congress < 2 }
+        set_global_variable = { name = cq_world_credit value = 0 }
+        set_global_variable = { name = cq_world_defaults value = 0 }
+        if = { limit = { has_global_variable = cq_stance_sponsored } remove_global_variable = cq_stance_sponsored }
+        if = { limit = { has_global_variable = cq_world_relief_count } remove_global_variable = cq_world_relief_count }
+    }
+    if = {
+        limit = { global_var:cq_world_congress = 0 }
+        remove_global_variable = cq_world_royal_chair
+    }
+}
+
+cq_world_credit = {
+    if = {
+        limit = { global_var:cq_world_congress ?= 2 }
+        change_global_variable = { name = cq_world_credit add = $ADD$ }
+        if = { limit = { global_var:cq_world_credit < 0 } set_global_variable = { name = cq_world_credit value = 0 } }
+        if = { limit = { global_var:cq_world_credit > 12 } set_global_variable = { name = cq_world_credit value = 12 } }
+    }
+}
+
+cq_world_default = {
+    if = {
+        limit = { has_global_variable = cq_world_defaults global_var:cq_world_defaults < 2 }
+        change_global_variable = { name = cq_world_defaults add = 1 }
+        cq_world_change = { AUTH = 0 ORDER = -2 }
+    }
+}
+
+cq_world_host_reward = {
+    if = {
+        limit = { global_var:cq_world_authority <= 50 }
+        cq_world_change = { AUTH = 3 ORDER = $ORDER$ }
+    }
+    else = { cq_world_change = { AUTH = 1 ORDER = $ORDER$ } }
+}
+
+cq_world_relief = {
+    if = {
+        limit = { global_var:cq_world_congress ?= 2 }
+        if = {
+            limit = { NOT = { has_global_variable = cq_world_relief_count } }
+            set_global_variable = { name = cq_world_relief_count value = 1 }
+            cq_world_change = { AUTH = 0 ORDER = 3 }
+        }
+        else_if = {
+            limit = { global_var:cq_world_relief_count = 1 }
+            set_global_variable = { name = cq_world_relief_count value = 2 }
+            cq_world_change = { AUTH = 0 ORDER = 1 }
+        }
+    }
+}
+
+# One verdict per round. Royal assent already contributes to the congress
+# tally. It is evidence for royal authority only when the pact is upheld.
+cq_world_settle = {
+    if = {
+        limit = { global_var:cq_world_congress ?= 2 global_var:cq_world_credit >= 12 }
+        cq_world_step = { STEP = 3 }
+        if = {
+            limit = {
+                has_variable = cq_approved
+                NOT = { has_title = title:e_zhoutianzi }
+                cq_world_king_present = yes
+            }
+            cq_world_host_reward = { ORDER = 0 }
+        }
+        debug_log = "CQ_PACT primacy"
+    }
+}
+
+cq_world_review = {
+    if = {
+        limit = { has_global_variable = cq_world_open_rites NOT = { has_global_variable = cq_world_last_guest } }
+        remove_global_variable = cq_world_open_rites
+        situation:cq_huayi = { change_top_phase = { phase = cq_rites_contact } }
+    }
+    set_local_variable = { name = cq_world_wanted value = global_var:cq_world_phase }
+    if = {
+        limit = { global_var:cq_world_phase = 2 }
+        if = {
+            limit = { global_var:cq_world_order >= 45 }
+            set_local_variable = { name = cq_world_wanted value = 1 }
+        }
+    }
+    else_if = {
+        limit = { global_var:cq_world_order <= 25 }
+        set_local_variable = { name = cq_world_wanted value = 2 }
+    }
+    else_if = {
+        limit = { global_var:cq_world_phase = 0 }
+        if = {
+            limit = {
+                OR = { global_var:cq_world_authority < 50 global_var:cq_world_order < 40 cq_world_king_present = no }
+            }
+            set_local_variable = { name = cq_world_wanted value = 1 }
+        }
+    }
+    else_if = {
+        limit = { global_var:cq_world_authority >= 70 global_var:cq_world_order >= 60 cq_world_king_present = yes }
+        set_local_variable = { name = cq_world_wanted value = 0 }
+    }
+    if = {
+        limit = { NOT = { global_var:cq_world_next = local_var:cq_world_wanted } }
+        set_global_variable = { name = cq_world_next value = local_var:cq_world_wanted }
+        set_global_variable = { name = cq_world_years value = 0 }
+    }
+    if = {
+        limit = { global_var:cq_world_phase = local_var:cq_world_wanted }
+        set_global_variable = { name = cq_world_years value = 0 }
+    }
+    else = {
+        change_global_variable = { name = cq_world_years add = 1 }
+        if = {
+            limit = { global_var:cq_world_years >= 2 }
+            set_global_variable = { name = cq_world_phase value = local_var:cq_world_wanted }
+            cq_zhou_refresh = yes
+            set_global_variable = { name = cq_world_years value = 0 }
+            situation:cq_league = {
+                if = {
+                    limit = { global_var:cq_world_phase = 0 }
+                    change_top_phase = { phase = cq_royal_rule }
+                }
+                else_if = {
+                    limit = { global_var:cq_world_phase = 1 }
+                    change_top_phase = { phase = cq_contest }
+                }
+                else = { change_top_phase = { phase = cq_disorder } }
+            }
+            every_player = {
+                limit = { any_character_situation = { situation_type = cq_huayi } }
+                send_interface_message = { type = event_generic_neutral title = cq_world.shift }
+            }
+        }
+    }
+}
+
+cq_world_view = {
+    if = { limit = { cq_huayi_member = yes } save_scope_as = cq_world_reader }
+    else_if = { limit = { liege ?= { cq_huayi_member = yes } } liege = { save_scope_as = cq_world_reader } }
+    else_if = { limit = { employer ?= { cq_huayi_member = yes } } employer = { save_scope_as = cq_world_reader } }
+    if = {
+        limit = { exists = scope:cq_world_reader }
+        save_scope_value_as = { name = cq_world_au value = global_var:cq_world_authority }
+        save_scope_value_as = { name = cq_world_ord value = global_var:cq_world_order }
+        save_scope_value_as = { name = cq_world_pt value = global_var:cq_world_credit }
+        global_var:cq_speaker ?= { save_scope_as = cq_world_speaker }
+        trigger_event = cq_world.0001
+    }
+}

@@ -1,0 +1,168 @@
+﻿# Fired once, after the normal CK3 rebel defeat has imprisoned actual subjects.
+# The war stores the signing houses, distinct from intervening allies or sponsors.
+cq_pp_defeat = {
+    save_scope_as = cq_pp_lord
+    primary_title = {
+        save_scope_as = cq_pp_realm
+        if = { limit = { NOT = { has_variable = cq_pp_counter } } set_variable = { name = cq_pp_counter value = 0 } }
+        change_variable = { name = cq_pp_counter add = 1 }
+        save_scope_value_as = { name = cq_pp_number value = var:cq_pp_counter }
+    }
+    root.war = {
+        save_scope_as = cq_pp_war
+        every_in_list = {
+            variable = cq_rf_signers
+            limit = { var:cq_rf_host ?= scope:cq_pp_realm }
+            if = {
+                limit = { var:cq_pp_prior ?= scope:cq_pp_realm }
+                set_variable = { name = cq_pp_recidivist value = scope:cq_pp_realm }
+            }
+            set_variable = { name = cq_pp_prior value = scope:cq_pp_realm }
+            set_variable = { name = cq_pp_block value = scope:cq_pp_realm years = 5 }
+        }
+        every_war_attacker = {
+            limit = {
+                is_alive = yes
+                is_imprisoned_by = scope:cq_pp_lord
+                liege ?= scope:cq_pp_lord
+                house.var:cq_rf_host ?= scope:cq_pp_realm
+                scope:cq_pp_war = { is_target_in_variable_list = { name = cq_rf_signers target = prev.house } }
+            }
+            set_variable = { name = cq_pp_case value = scope:cq_pp_number days = 300 }
+            set_variable = { name = cq_pp_judge value = scope:cq_pp_lord days = 300 }
+            set_variable = { name = cq_pp_family value = house days = 300 }
+            remove_variable = cq_pp_first
+            remove_variable = cq_pp_repeat
+            if = {
+                limit = { this ?= scope:attacker }
+                set_variable = { name = cq_pp_first days = 300 }
+                if = {
+                    limit = { house.var:cq_pp_recidivist ?= scope:cq_pp_realm }
+                    set_variable = { name = cq_pp_repeat days = 300 }
+                }
+            }
+        }
+    }
+    scope:attacker = { save_scope_as = cq_pp_main }
+    if = { limit = { cq_pp_chief_valid = yes } trigger_event = { id = cq_pp.0001 days = 1 } }
+    if = { limit = { any_prisoner = { cq_pp_secondary = yes } } trigger_event = { id = cq_pp.0002 days = 2 } }
+}
+cq_pp_clear = {
+    remove_variable = cq_pp_first
+    remove_variable = cq_pp_repeat
+    remove_variable = cq_pp_judge
+    remove_variable = cq_pp_family
+    remove_variable = cq_pp_case
+    save_scope_as = cq_pp_target
+    scope:cq_pp_lord = {
+        if = {
+            limit = { has_opinion_modifier = { target = scope:cq_pp_target modifier = vassal_lost_faction_revolt_war } }
+            remove_opinion = { target = scope:cq_pp_target modifier = vassal_lost_faction_revolt_war }
+        }
+    }
+}
+cq_pp_mercy = {
+    cq_pp_clear = yes
+    release_from_prison = yes
+    house = {
+        every_house_member = {
+            limit = { is_alive = yes this != scope:cq_pp_lord }
+            add_opinion = { target = scope:cq_pp_lord modifier = cq_pp_pardoned }
+        }
+    }
+}
+cq_pp_cut = {
+    if = {
+        limit = { cq_pp_spare = yes }
+        create_title_and_vassal_change = { type = revoked save_scope_as = cq_pp_take }
+        random_held_title = {
+            limit = { cq_pp_fief = yes NOT = { this ?= scope:cq_pp_main.capital_county } }
+            save_scope_as = cq_pp_county
+            change_title_holder = { holder = scope:cq_pp_lord change = scope:cq_pp_take }
+        }
+        resolve_title_and_vassal_change = scope:cq_pp_take
+        cq_rf_inherit = yes
+    }
+    else = { add_character_modifier = { modifier = cq_pp_stipend years = 5 } }
+    house = { set_variable = { name = cq_pp_diminished value = scope:cq_pp_realm years = 5 } }
+    cq_pp_clear = yes
+    release_from_prison = yes
+}
+cq_pp_kill = {
+    house = {
+        every_house_member = {
+            limit = { is_alive = yes this != scope:cq_pp_main this != scope:cq_pp_lord }
+            add_opinion = { target = scope:cq_pp_lord modifier = cq_pp_blood }
+        }
+    }
+    cq_pp_clear = yes
+    death = { death_reason = death_execution killer = scope:cq_pp_lord }
+}
+cq_pp_exile = {
+    cq_pp_clear = yes
+    banish = yes
+    if = { limit = { is_imprisoned_by = scope:cq_pp_lord } release_from_prison = yes }
+    add_opinion = { target = scope:cq_pp_lord modifier = banished_me }
+}
+cq_pp_pledge = {
+    if = {
+        limit = { cq_pp_can_pledge = yes }
+        scope:cq_pp_main.primary_title.current_heir = { save_scope_as = cq_pp_child }
+        take_hostage = scope:cq_pp_child
+        if = {
+            limit = { scope:cq_pp_child ?= { is_hostage_of = scope:cq_pp_lord } }
+            scope:cq_pp_main = { cq_pp_clear = yes release_from_prison = yes }
+        }
+        else = { trigger_event = cq_pp.0003 }
+    }
+}
+cq_pp_ransom = {
+    if = { limit = { gold >= 15 } pay_short_term_gold = { target = scope:cq_pp_lord gold = 15 } }
+    else = { add_character_modifier = { modifier = cq_pp_stipend years = 2 } }
+    cq_pp_clear = yes
+    release_from_prison = yes
+}
+cq_pp_petition = {
+    if = {
+        limit = { cq_pp_can_petition = yes }
+        save_scope_value_as = { name = cq_asm_topic value = flag:cq_pp_confiscate }
+        trigger_event = cq_assembly.0092
+    }
+}
+# Charge and resolve through the regular assembly. No forced royal override.
+cq_pp_verdict = {
+    if = {
+        limit = {
+            cq_ballot_live = { PHASE = 3 }
+            cq_pp_case_live = yes
+            primary_title = { var:cq_motion_settled_id ?= scope:cq_vote_id }
+        }
+        if = {
+            limit = { scope:cq_asm_sup_w > 0 scope:cq_asm_sup_w > scope:cq_asm_opp_w }
+            scope:cq_pp_main = {
+                cq_pp_clear = yes
+                create_title_and_vassal_change = { type = revoked save_scope_as = cq_pp_all }
+                every_held_title = {
+                    limit = {
+                        OR = { tier = tier_duchy tier = tier_county }
+                        is_landless_type_title = no
+                        is_noble_family_title = no
+                        is_titular = no
+                    }
+                    change_title_holder = { holder = scope:cq_pp_lord change = scope:cq_pp_all }
+                }
+                resolve_title_and_vassal_change = scope:cq_pp_all
+                cq_rf_inherit = yes
+                if = { limit = { is_imprisoned_by = scope:cq_pp_lord } release_from_prison = yes }
+            }
+            save_scope_value_as = { name = cq_pp_verdict value = 1 }
+        }
+        else = {
+            scope:cq_pp_main = { cq_pp_clear = yes release_from_prison = yes }
+            save_scope_value_as = { name = cq_pp_verdict value = 0 }
+        }
+        if = { limit = { is_ai = no } trigger_event = cq_pp.0004 }
+        scope:cq_pp_main ?= { if = { limit = { is_ai = no } trigger_event = cq_pp.0004 } }
+    }
+    primary_title = { cq_ballot_reset = yes }
+}

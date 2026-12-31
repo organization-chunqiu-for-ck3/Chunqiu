@@ -1,0 +1,110 @@
+﻿# Record the people who can actually change sides, on the war itself.
+# No global roster or permanent flags are written for an inconclusive war.
+on_war_started = { on_actions = { cq_conquest_record cq_wt_open } }
+cq_conquest_record = {
+    trigger = {
+        game_start_date = 3984.12.1
+        has_game_rule = cq_assembly_on
+        exists = scope:war
+        scope:defender ?= {
+            primary_title.tier = tier_kingdom
+            exists = house
+            any_character_war = {
+                this ?= scope:war
+                is_civil_war = no
+                NOT = { using_cb = make_tributary_cb }
+                primary_attacker ?= {
+                    primary_title.tier >= tier_kingdom
+                    NOT = { target_is_vassal_or_below = scope:defender }
+                }
+            }
+        }
+    }
+    effect = {
+        scope:war = {
+            primary_attacker = { save_scope_as = cq_record_attacker }
+            primary_defender = { save_scope_as = cq_record_defender }
+            clear_variable_list = cq_conquest_people
+            set_variable = { name = cq_conquest_crown value = scope:cq_record_defender.primary_title }
+            set_variable = { name = cq_conquest_ruler value = scope:cq_record_defender }
+            set_variable = { name = cq_conquest_victor value = scope:cq_record_attacker.primary_title }
+            cq_rf_capture = yes
+            if = {
+                limit = { scope:cq_record_defender.house = { NOT = { cq_asm_house_active_trigger = { LORD = scope:cq_record_attacker } } } }
+                add_to_variable_list = { name = cq_conquest_people target = scope:cq_record_defender }
+            }
+        }
+        scope:cq_record_defender = {
+            every_vassal_or_below = {
+                limit = {
+                    cq_asm_local_active_person_trigger = { LORD = scope:cq_record_defender }
+                    cq_rn_has_land = yes
+                    house ?= { NOT = { cq_asm_house_active_trigger = { LORD = scope:cq_record_attacker } } }
+                }
+                scope:war = { add_to_variable_list = { name = cq_conquest_people target = prev } }
+            }
+        }
+    }
+}
+
+# A royal defeat alone is insufficient. The crown must actually pass or
+# disappear, and each retained local house must now serve the winning realm.
+on_war_won_attacker = { on_actions = { cq_conquest_settle } }
+cq_conquest_settle = {
+    trigger = {
+        game_start_date = 3984.12.1
+        has_game_rule = cq_assembly_on
+        scope:war ?= {
+            var:cq_conquest_ruler ?= scope:defender
+            var:cq_conquest_victor ?= scope:attacker.primary_title
+            var:cq_conquest_crown ?= {
+                OR = { holder ?= scope:attacker NOT = { exists = holder } }
+            }
+        }
+        scope:defender ?= { NOT = { any_held_title = { tier >= tier_kingdom } } }
+    }
+    effect = {
+        scope:war = {
+            cq_rf_commit_map = yes
+            every_in_list = {
+                variable = cq_conquest_people
+                limit = {
+                    is_alive = yes
+                    cq_rn_has_land = yes
+                    highest_held_title_tier < tier_kingdom
+                    target_is_liege_or_above = scope:attacker
+                    OR = { this != scope:defender liege ?= scope:attacker }
+                    cq_asm_local_member_trigger = { LORD = scope:attacker }
+                }
+                house = {
+                    cq_rf_displaced = yes
+                    if = {
+                        limit = {
+                            NOT = {
+                                is_target_in_variable_list = {
+                                    name = cq_conquest_realms target = scope:attacker.primary_title
+                                }
+                            }
+                        }
+                        add_to_variable_list = { name = cq_conquest_realms target = scope:attacker.primary_title }
+                    }
+                }
+            }
+        }
+        title:e_zhoutianzi = { cq_rf_connect_new = yes }
+    }
+}
+
+# Both sides fight a conquest, even if no offensive mandate was issued.
+# The ordinary letter menu continues to handle other defensive wars.
+on_war_transferred = { on_actions = { cq_conquest_record cq_wt_open } }
+cq_wt_open = {
+    trigger = {
+        game_start_date = 3984.12.1
+        exists = scope:war
+        scope:defender ?= {
+            any_character_war = { this ?= scope:war cq_wt_external = yes cq_wt_conquest = yes }
+        }
+    }
+    effect = { scope:war = { cq_wt_mobilize = yes } }
+}

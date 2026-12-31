@@ -1,0 +1,107 @@
+﻿# Do not query a missing player in observer mode or before character selection.
+cq_panel_show = {
+    scope = none
+    saved_scopes = { actor }
+    is_shown = { scope:actor ?= { cq_panel_eligible = yes } }
+}
+cq_panel_show_current = {
+    scope = none
+    saved_scopes = { actor }
+    is_shown = { scope:actor ?= { cq_panel_same_realm = yes } }
+}
+
+cq_panel_targets = {
+    scope = character
+    is_valid = {
+        cq_panel_same_realm = yes
+        NOT = { var:cq_panel_lord.primary_title = { has_variable = cq_vote_open } }
+        OR = {
+            this = var:cq_panel_lord
+            cq_war_petition_delegate = { LORD = scope:cq_panel_user.var:cq_panel_lord }
+        }
+    }
+    effect = {
+        save_scope_as = cq_picker
+        var:cq_panel_lord = { save_scope_as = cq_picker_lord }
+        clear_variable_list = cq_panel_foes
+        remove_variable = cq_panel_head_foe
+        every_ruler = {
+            limit = {
+                cq_war_country = { LORD = scope:cq_picker_lord }
+                save_temporary_scope_as = cq_pick_foe
+                scope:cq_picker_lord = {
+                    OR = {
+                        this = scope:cq_picker
+                        NOT = { is_at_war_with = scope:cq_pick_foe }
+                    }
+                    cq_war_can_propose = { FOE = scope:cq_pick_foe }
+                }
+            }
+            save_temporary_scope_as = cq_pick_foe
+            scope:cq_picker = {
+                if = {
+                    limit = { NOT = { has_variable = cq_panel_head_foe } }
+                    set_variable = { name = cq_panel_head_foe value = scope:cq_pick_foe days = 30 }
+                }
+                add_to_variable_list = { name = cq_panel_foes target = scope:cq_pick_foe days = 30 }
+            }
+        }
+    }
+}
+
+# Selecting a row is a draft only. Re-check the live ruler and CB even for
+# a cached row. A subject never changes the sovereign's own draft.
+cq_panel_choose = {
+    scope = character
+    saved_scopes = { recipient }
+    is_valid = {
+        cq_panel_same_realm = yes
+        is_target_in_variable_list = { name = cq_panel_foes target = scope:recipient }
+        save_temporary_scope_as = actor
+        cq_war_choice_available = yes
+    }
+    effect = {
+        save_scope_as = actor
+        if = {
+            limit = { cq_war_choice_available = yes }
+            if = {
+                limit = { this ?= var:cq_panel_lord }
+                cq_war_nominate = { FOE = scope:recipient }
+                save_scope_as = cq_panel_reader
+                save_scope_as = cq_panel_host
+                trigger_event = cq_council.0001
+            }
+            else = { cq_war_choice_preview = yes }
+        }
+    }
+}
+
+cq_panel_refresh = {
+    scope = character
+    is_shown = { cq_panel_eligible = yes }
+    is_valid = { cq_panel_eligible = yes }
+    effect = {
+        if = {
+            limit = { cq_panel_eligible = yes }
+            save_scope_as = cq_panel_reader
+            if = { limit = { cq_asm_lord_trigger = yes } save_scope_as = cq_panel_host }
+            else_if = {
+                limit = { cq_panel_subject = { LORD = scope:cq_panel_reader.liege } }
+                liege = { save_scope_as = cq_panel_host }
+            }
+            else_if = {
+                limit = { cq_panel_subject = { LORD = scope:cq_panel_reader.employer } }
+                employer = { save_scope_as = cq_panel_host }
+            }
+            else_if = {
+                limit = { cq_panel_subject = { LORD = scope:cq_panel_reader.liege.liege } }
+                liege.liege = { save_scope_as = cq_panel_host }
+            }
+            else_if = {
+                limit = { cq_panel_subject = { LORD = scope:cq_panel_reader.liege.liege.liege } }
+                liege.liege.liege = { save_scope_as = cq_panel_host }
+            }
+            scope:cq_panel_host ?= { trigger_event = cq_council.0001 }
+        }
+    }
+}

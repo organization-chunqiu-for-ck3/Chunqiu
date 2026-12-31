@@ -1,2 +1,9 @@
 ﻿l_simp_chinese:
+ cq_power.risk:0 "未经朝议出师。若战败，发兵将由强宗掌权"
+ cq_power.loss:0 "越议出师兵败，诸卿取得发兵决定权"
+ cq_power.free:0 "\n\n#high 此役未获朝议授权。#! 本家可自行决定去留，拒绝出兵不会招致主君怨恨。"
+ cq_power.stayed:0 "此役未经共议，该家决定留守"
  cq_power.need_county:0 "收此邑须得到对应人、邑的朝议授权。「须共议」时，有剥夺理由或本县宣称也可径行。"
+ cq_power.lock:0 "强宗掌权，须经朝议方可撤换现任卿大夫"
+ cq_power.fire1:0 "越议罢卿，失去 50 威望"
+ cq_power.fire2:0 "未经共议罢卿，失去 100 威望"

@@ -1,0 +1,59 @@
+﻿namespace = cq_rescue
+
+cq_rescue.0020 = {
+    type = character_event
+    title = cq_rescue.call_title
+    desc = cq_rescue.call_desc
+    theme = war
+    left_portrait = scope:cq_rescue_beneficiary
+    right_portrait = scope:cq_relief_enemy
+    trigger = { is_ai = no cq_rescue_call_open = yes }
+    option = {
+        name = cq_rescue.call_all
+        trigger = { cq_rescue_call_open = yes any_vassal = { cq_rescue_addressee = { THRESHOLD = 100 } } }
+        cq_rescue_dispatch = { THRESHOLD = 100 }
+    }
+    option = {
+        name = cq_rescue.call_500
+        trigger = { cq_rescue_call_open = yes any_vassal = { cq_rescue_addressee = { THRESHOLD = 500 } } }
+        cq_rescue_dispatch = { THRESHOLD = 500 }
+    }
+    option = {
+        name = cq_rescue.call_1000
+        trigger = { cq_rescue_call_open = yes any_vassal = { cq_rescue_addressee = { THRESHOLD = 1000 } } }
+        cq_rescue_dispatch = { THRESHOLD = 1000 }
+    }
+    option = {
+        name = cq_rescue.call_2000
+        trigger = { cq_rescue_call_open = yes any_vassal = { cq_rescue_addressee = { THRESHOLD = 2000 } } }
+        cq_rescue_dispatch = { THRESHOLD = 2000 }
+    }
+    option = {
+        name = cq_rescue.call_alone
+        trigger = { cq_rescue_call_open = yes }
+        scope:dm_war_call_war ?= { set_variable = { name = cq_rescue_dispatched value = 1 } }
+    }
+    option = {
+        name = cq_relief.lapsed
+        trigger = { cq_rescue_call_open = no }
+    }
+}
+
+cq_rescue.0001 = {
+    type = character_event
+    theme = war
+    title = cq_rescue.title
+    desc = cq_rescue.desc
+    left_portrait = scope:cq_rescue_defender
+    right_portrait = scope:cq_war_target
+    trigger = { is_ai = no cq_rescue_busy = no cq_war_pair_valid = yes }
+    option = {
+        name = cq_rescue.ask
+        trigger = { cq_rescue_busy = no cq_war_pair_valid = yes }
+        hidden_effect = { cq_rescue_submit = yes }
+    }
+    option = {
+        name = cq_rescue.refuse
+        hidden_effect = { debug_log = "CQ_RESCUE declined" }
+    }
+}

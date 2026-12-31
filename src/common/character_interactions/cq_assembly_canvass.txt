@@ -1,0 +1,52 @@
+﻿# GDP governorate petition's secondary-recipient picker, limited to the same
+# house at this court. "Accept" here only opens the sender's seat selection.
+cq_assembly_canvass_interaction = {
+    category = interaction_category_vassal
+    icon = council
+    interface_priority = 56
+    desc = cq_assembly_canvass_interaction_desc
+    send_name = cq_canvass.choose
+    custom_character_sort = { merit }
+    use_diplomatic_range = no
+    auto_accept = yes
+    is_shown = { game_start_date = 3984.12.1 
+        scope:actor = { is_ai = no cq_service_presenter_trigger = { LORD = scope:recipient } }
+        scope:recipient = { cq_asm_lord_trigger = yes cq_service_lord_trigger = yes }
+    }
+    is_valid_showing_failures_only = {
+        custom_tooltip = { text = cq_motion.fee_peer scope:actor = { cq_war_can_pay_delegate = yes } }
+        custom_tooltip = {
+            text = cq_canvass.window
+            scope:recipient = { cq_canvass_window = yes cq_motion_peer_window = yes }
+        }
+        custom_tooltip = {
+            text = cq_canvass.eligible
+            scope:actor = {
+                cq_canvass_presenter = { LORD = scope:recipient }
+                house ?= { any_house_member = {
+                    cq_canvass_listed = { LORD = scope:recipient ASKER = scope:actor }
+                } }
+            }
+        }
+    }
+    populate_recipient_list = {
+        scope:actor = {
+            house ?= {
+                every_house_member = {
+                    limit = { cq_canvass_listed = { LORD = scope:recipient ASKER = scope:actor } }
+                    add_to_list = characters
+                }
+            }
+        }
+    }
+    can_send = {
+        exists = scope:secondary_recipient
+        scope:secondary_recipient ?= { cq_canvass_listed = { LORD = scope:recipient ASKER = scope:actor } }
+    }
+    on_accept = {
+        scope:recipient = { cq_canvass_init = yes }
+        scope:actor = { save_scope_as = cq_asker }
+        scope:secondary_recipient = { save_scope_as = cq_office_person }
+        scope:actor = { trigger_event = cq_assembly.0013 }
+    }
+}

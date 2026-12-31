@@ -1,0 +1,83 @@
+﻿cq_cabinet_1_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds" }
+    desc = cq_cabinet_1_decision_desc
+    selection_tooltip = cq_cabinet_1_decision_tooltip
+    confirm_text = cq_cabinet_1_decision_confirm
+    decision_group_type = courtier
+    ai_check_interval = 36
+    cooldown = { years = 3 }
+    is_shown = {
+        game_start_date = 3984.12.1
+        has_title = title:k_jinguo1
+        current_date < 4004.1.1
+        OR = { character:cq_p_j24 ?= { is_alive = yes liege_or_court_owner = root } character:cq_p_j37 ?= { is_alive = yes liege_or_court_owner = root } character:cq_p_j38 ?= { is_alive = yes liege_or_court_owner = root } }
+    }
+    is_valid = { is_adult = yes is_imprisoned = no }
+    effect = { trigger_event = cq_court.0001 }
+    ai_will_do = { base = 25 modifier = { factor = 0 exists = cp:councillor_marshal } }
+}
+
+cq_cabinet_2_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds" }
+    desc = cq_cabinet_2_decision_desc
+    selection_tooltip = cq_cabinet_2_decision_tooltip
+    confirm_text = cq_cabinet_2_decision_confirm
+    decision_group_type = courtier
+    ai_check_interval = 36
+    cooldown = { years = 3 }
+    is_shown = {
+        game_start_date = 3984.12.1
+        has_title = title:k_chuguo1
+        current_date < 4004.1.1
+        OR = { character:cq_p_r10 ?= { is_alive = yes liege_or_court_owner = root } character:han4143 ?= { is_alive = yes liege_or_court_owner = root } character:cq_p_r11 ?= { is_alive = yes liege_or_court_owner = root } }
+    }
+    is_valid = { is_adult = yes is_imprisoned = no }
+    effect = { trigger_event = cq_court.0002 }
+    ai_will_do = { base = 25 modifier = { factor = 0 exists = cp:councillor_chancellor } }
+}
+
+cq_cabinet_3_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds" }
+    desc = cq_cabinet_3_decision_desc
+    selection_tooltip = cq_cabinet_3_decision_tooltip
+    confirm_text = cq_cabinet_3_decision_confirm
+    decision_group_type = courtier
+    ai_check_interval = 36
+    cooldown = { years = 3 }
+    is_shown = {
+        game_start_date = 3984.12.1
+        has_title = title:k_qiguo
+        current_date < 4004.1.1
+        OR = { character:cq_p_q14 ?= { is_alive = yes liege_or_court_owner = root } character:cq_p_q15 ?= { is_alive = yes liege_or_court_owner = root } character:cq_p_q16 ?= { is_alive = yes liege_or_court_owner = root } }
+    }
+    is_valid = { is_adult = yes is_imprisoned = no }
+    effect = { trigger_event = cq_court.0003 }
+    ai_will_do = { base = 25 modifier = { factor = 0 exists = cp:councillor_chancellor } }
+}
+
+cq_jin_armies_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_invite_knights.dds" }
+    desc = cq_jin_armies_decision_desc
+    selection_tooltip = cq_jin_armies_decision_tooltip
+    confirm_text = cq_jin_armies_decision_confirm
+    decision_group_type = courtier
+    ai_check_interval = 24
+    is_shown = {
+        game_start_date = 3984.12.1
+        has_title = title:k_jinguo1
+        title:k_jinguo1 = { NOT = { has_variable = cq_armies_formed } }
+    }
+    is_valid = {
+        current_date >= 3987.1.1
+        is_adult = yes
+        is_imprisoned = no
+        has_title = title:c_jiang
+        exists = cp:councillor_marshal
+    }
+    cost = { gold = 65 prestige = 150 }
+    effect = {
+        title:k_jinguo1 = { set_variable = cq_armies_formed }
+        title:c_jiang = { add_county_modifier = { modifier = cq_three_armies years = 10 } }
+    }
+    ai_will_do = { base = 70 modifier = { factor = 0 gold < 135 } }
+}

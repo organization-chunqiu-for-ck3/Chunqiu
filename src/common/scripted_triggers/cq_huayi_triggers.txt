@@ -1,0 +1,50 @@
+﻿# All public triggers start in character scope. Neither faith, government,
+# dynasty, nor the holder's other titles confer standing on a country.
+cq_huayi_member = {
+    game_start_date = 3984.12.1
+    is_alive = yes
+    is_landed = yes
+    primary_title.tier >= tier_kingdom
+    any_character_situation = { situation_type = cq_huayi }
+}
+
+cq_huayi_authority = {
+    cq_huayi_member = yes
+    OR = {
+        has_title = title:e_zhoutianzi
+        AND = {
+            global_var:cq_speaker ?= this
+            has_variable = cq_overlord
+            primary_title = { has_variable = cq_huayi_recognized }
+        }
+    }
+}
+
+cq_huayi_candidate = {
+    cq_huayi_member = yes
+    NOT = { has_title = title:e_zhoutianzi }
+    primary_title = { NOT = { has_variable = cq_huayi_recognized } }
+}
+
+cq_huayi_pair = {
+    cq_huayi_candidate = yes
+    is_adult = yes
+    is_imprisoned = no
+    this != $PATRON$
+    $PATRON$ ?= { cq_huayi_authority = yes is_imprisoned = no }
+    NOT = { is_at_war_with = $PATRON$ }
+}
+
+cq_huayi_free = {
+    NOT = { has_variable = cq_huayi_application }
+    primary_title = { NOT = { has_variable = cq_huayi_patron } }
+}
+
+# Match the document, even when the state or either office has changed.
+# Only cq_huayi_approve can convert a still-current document into standing.
+cq_huayi_matches = {
+    var:cq_huayi_application ?= {
+        var:cq_huayi_petitioner ?= prev
+        var:cq_huayi_patron ?= $PATRON$
+    }
+}

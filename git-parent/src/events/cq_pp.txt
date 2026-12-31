@@ -1,0 +1,132 @@
+﻿namespace = cq_pp
+cq_pp.0001 = {
+    type = character_event
+    theme = realm
+    title = cq_pp.court
+    trigger = { cq_pp_chief_valid = yes }
+    left_portrait = scope:cq_pp_lord
+    right_portrait = scope:cq_pp_main
+    immediate = {
+        save_scope_as = cq_asm_lord
+        primary_title = { save_scope_as = cq_asm_realm }
+        scope:cq_pp_main.house = { save_scope_as = cq_pp_accused }
+    }
+    desc = {
+        desc = cq_pp.case
+        triggered_desc = { trigger = { scope:cq_pp_main = { has_variable = cq_pp_repeat } } desc = cq_pp.again }
+    }
+    option = {
+        name = cq_pp.mercy
+        custom_tooltip = cq_pp.mercy_tt
+        hidden_effect = {
+            if = {
+                limit = { cq_pp_chief_valid = yes }
+                add_prestige = -40
+                scope:cq_pp_main = { cq_pp_mercy = yes }
+            }
+        }
+        ai_chance = { base = 20 modifier = { add = 40 has_trait = forgiving } }
+    }
+    option = {
+        name = cq_pp.pledge
+        trigger = { cq_pp_can_pledge = yes }
+        custom_tooltip = cq_pp.pledge_tt
+        hidden_effect = { cq_pp_pledge = yes }
+        ai_chance = { base = 36 }
+    }
+    option = {
+        name = cq_pp.reduce
+        if = { limit = { scope:cq_pp_main = { cq_pp_spare = yes } } custom_tooltip = cq_pp.reduce_tt }
+        else = { custom_tooltip = cq_pp.fine_tt }
+        hidden_effect = {
+            if = { limit = { cq_pp_chief_valid = yes } scope:cq_pp_main = { cq_pp_cut = yes } }
+        }
+        ai_chance = { base = 42 }
+    }
+    option = {
+        name = cq_pp.exile
+        custom_tooltip = cq_pp.exile_tt
+        hidden_effect = {
+            if = { limit = { cq_pp_chief_valid = yes } scope:cq_pp_main = { cq_pp_exile = yes } }
+        }
+        ai_chance = { base = 15 }
+    }
+    option = {
+        name = cq_pp.kill
+        trigger = { scope:cq_pp_main ?= { is_adult = yes } }
+        custom_tooltip = cq_pp.kill_tt
+        hidden_effect = {
+            if = { limit = { cq_pp_chief_valid = yes } scope:cq_pp_main = { cq_pp_kill = yes } }
+        }
+        ai_chance = {
+            base = 9
+            modifier = { add = 16 has_trait = wrathful }
+            modifier = { add = 16 scope:cq_pp_main = { has_variable = cq_pp_repeat } }
+            modifier = { factor = 0 has_trait = compassionate }
+        }
+    }
+    option = {
+        name = cq_pp.vote
+        trigger = { cq_pp_can_petition = yes }
+        custom_tooltip = cq_pp.vote_tt
+        hidden_effect = { cq_pp_petition = yes }
+        ai_chance = { base = 60 }
+    }
+    option = {
+        name = cq_pp.hold
+        custom_tooltip = cq_pp.hold_tt
+        ai_chance = { base = 10 }
+    }
+}
+
+cq_pp.0002 = {
+    type = character_event
+    theme = realm
+    title = cq_pp.followers
+    trigger = { this ?= scope:cq_pp_lord any_prisoner = { cq_pp_secondary = yes } }
+    desc = cq_pp.followers_desc
+    option = {
+        name = cq_pp.amnesty
+        custom_tooltip = cq_pp.amnesty_tt
+        hidden_effect = {
+            if = {
+                limit = { any_prisoner = { cq_pp_secondary = yes } }
+                add_prestige = -20
+                every_prisoner = { limit = { cq_pp_secondary = yes } cq_pp_mercy = yes }
+            }
+        }
+        ai_chance = { base = 25 modifier = { add = 35 has_trait = forgiving } }
+    }
+    option = {
+        name = cq_pp.ransom
+        custom_tooltip = cq_pp.ransom_tt
+        hidden_effect = { every_prisoner = { limit = { cq_pp_secondary = yes } cq_pp_ransom = yes } }
+        ai_chance = { base = 60 }
+    }
+    option = {
+        name = cq_pp.hold
+        custom_tooltip = cq_pp.hold_tt
+        ai_chance = { base = 15 }
+    }
+}
+
+cq_pp.0003 = {
+    type = character_event
+    theme = realm
+    title = cq_pp.court
+    desc = cq_pp.failed
+    trigger = { is_ai = no }
+    option = { name = cq_pp.hold }
+}
+
+cq_pp.0004 = {
+    type = character_event
+    theme = realm
+    title = cq_pp.verdict
+    desc = {
+        desc = cq_pp.result
+        triggered_desc = { trigger = { scope:cq_pp_verdict ?= 1 } desc = cq_pp.passed }
+        triggered_desc = { trigger = { scope:cq_pp_verdict ?= 0 } desc = cq_pp.denied }
+    }
+    option = { name = cq_assembly.0005.close }
+}

@@ -1,0 +1,146 @@
+﻿namespace = cq_hall
+
+# A hidden event prevents the decision tooltip from trying to read a
+# serial that does not exist until the decree has actually been issued.
+cq_hall.0090 = {
+    type = character_event
+    hidden = yes
+    trigger = {
+        cq_asm_lord_trigger = yes cq_h_active = no
+        NOT = { primary_title = { has_variable = cq_vote_open } }
+    }
+    immediate = {
+        cq_h_begin = yes
+        cq_h_crown = yes
+        trigger_event = cq_hall.0001
+    }
+}
+
+# Only one timeout for collection. The second wave has no power to
+# change the player's ordering or replace a royal subject.
+cq_hall.0001 = {
+    type = character_event
+    hidden = yes
+    trigger = { cq_h_current = yes cq_h_collecting = yes }
+    immediate = {
+        set_variable = { name = cq_h_until value = { value = current_date add = 7 } days = 8 }
+        # A delayed event inherits the caller's saved scopes. Never let
+        # the last petition in a wave become the next wave's default.
+        cq_h_forget_pair = yes
+        trigger_event = { id = cq_hall.0002 days = 4 }
+        trigger_event = { id = cq_hall.0003 days = 7 }
+        cq_h_initiatives = { CAP = 4 }
+        if = {
+            limit = { is_ai = no }
+            send_interface_message = { type = cq_h_prompt title = cq_h.decree left_icon = scope:cq_asm_lord }
+        }
+        every_player = {
+            limit = { this != scope:cq_asm_lord cq_h_delegate = { LORD = scope:cq_asm_lord } }
+            send_interface_message = { type = cq_h_prompt title = cq_h.request left_icon = scope:cq_asm_lord }
+        }
+    }
+}
+
+cq_hall.0002 = {
+    type = character_event
+    hidden = yes
+    trigger = { cq_h_current = yes cq_h_collecting = yes }
+    immediate = {
+        cq_h_initiatives = { CAP = 6 }
+        if = {
+            limit = { is_ai = no var:cq_h_size = 0 }
+            send_interface_message = { type = cq_h_prompt title = cq_h.check }
+        }
+    }
+}
+
+cq_hall.0003 = {
+    type = character_event
+    hidden = yes
+    trigger = { cq_h_current = yes var:cq_h_stage ?= 0 }
+    immediate = {
+        if = {
+            limit = { is_ai = yes }
+            cq_h_fill = { KIND = 1 }
+            cq_h_fill = { KIND = 2 }
+            cq_h_fill = { KIND = 3 }
+        }
+        cq_h_receipt = { N = 5 }
+        cq_h_receipt = { N = 6 }
+        cq_h_receipt = { N = 7 }
+        cq_h_receipt = { N = 8 }
+        cq_h_receipt = { N = 9 }
+        cq_h_receipt = { N = 10 }
+        cq_h_receipt = { N = 11 }
+        cq_h_receipt = { N = 12 }
+        cq_h_receipt = { N = 13 }
+        cq_h_advance = yes
+    }
+}
+
+cq_hall.0004 = {
+    type = character_event
+    hidden = yes
+    trigger = { cq_h_current = yes var:cq_h_stage ?= 5 var:cq_h_turn ?= scope:cq_h_turn }
+    immediate = { cq_h_new_ballot = yes }
+}
+
+cq_hall.0005 = {
+    type = character_event
+    hidden = yes
+    trigger = { cq_h_floor = yes var:cq_h_stage ?= 1 primary_title.var:cq_vote_phase ?= 0 }
+    immediate = {
+        if = {
+            limit = { cq_ballot_live = { PHASE = 0 } }
+            cq_h_counter = yes
+            cq_h_week = { NUMBER = 2 TEXT = bargain NEXT = 0006 }
+        }
+        else = { cq_h_expire = yes }
+    }
+}
+
+cq_hall.0006 = {
+    type = character_event
+    hidden = yes
+    trigger = { cq_h_floor = yes var:cq_h_stage ?= 2 primary_title.var:cq_vote_phase ?= 0 }
+    immediate = {
+        if = {
+            limit = { cq_ballot_live = { PHASE = 0 } }
+            cq_h_counter = yes
+            cq_h_week = { NUMBER = 3 TEXT = vote NEXT = 0007 }
+        }
+        else = { cq_h_expire = yes }
+    }
+}
+
+cq_hall.0007 = {
+    type = character_event
+    hidden = yes
+    trigger = { cq_h_floor = yes var:cq_h_stage ?= 3 primary_title.var:cq_vote_phase ?= 0 }
+    immediate = {
+        if = {
+            limit = { cq_ballot_live = { PHASE = 0 } }
+            set_variable = { name = cq_h_stage value = 4 days = 150 }
+            remove_variable = cq_h_show_vote
+            cq_ballot_close = yes
+        }
+        else = { cq_h_expire = yes }
+    }
+}
+
+# Rebuild the idle preview outside the last ballot's scope.
+cq_hall.0008 = {
+    type = character_event
+    hidden = yes
+    trigger = {
+        this ?= scope:cq_asm_lord primary_title ?= scope:cq_asm_realm
+        primary_title.var:cq_h_serial ?= scope:cq_h_serial
+        cq_h_active = no
+    }
+    immediate = {
+        clear_saved_scope = cq_h_timed
+        clear_saved_scope = cq_vote_id
+        cq_h_forget_pair = yes
+        cq_h_refresh_viewers = yes
+    }
+}

@@ -1,0 +1,1170 @@
+﻿cq_h_phase = {
+    type = character
+    text = { trigger = { var:cq_h_stage ?= 0 } localization_key = cq_h.collecting }
+    text = { trigger = { var:cq_h_stage ?= 1 } localization_key = cq_h.debating }
+    text = { trigger = { var:cq_h_stage ?= 2 } localization_key = cq_h.bargaining }
+    text = { trigger = { var:cq_h_stage ?= 3 } localization_key = cq_h.voting }
+    text = { trigger = { var:cq_h_stage ?= 4 } localization_key = cq_h.ruling }
+    text = { trigger = { has_variable = cq_h_last } localization_key = cq_h.past }
+    text = { localization_key = cq_h.rest }
+}
+cq_h_tip = {
+    type = character
+    text = { trigger = { var:cq_h_stage ?= 0 } localization_key = cq_h.tip0 }
+    text = { trigger = { var:cq_h_stage ?= 1 } localization_key = cq_h.tip1 }
+    text = { trigger = { var:cq_h_stage ?= 2 } localization_key = cq_h.tip2 }
+    text = { trigger = { var:cq_h_stage ?= 3 } localization_key = cq_h.tip3 }
+    text = { trigger = { var:cq_h_stage ?= 4 } localization_key = cq_h.tip4 }
+    text = { trigger = { has_variable = cq_h_last var:cq_h_heard ?= 0 } localization_key = cq_h.empty }
+    text = { trigger = { has_variable = cq_h_last } localization_key = cq_h.tip5 }
+    text = { localization_key = cq_h.intro }
+}
+cq_h_min_rule = {
+    type = character
+    text = { trigger = { var:cq_h_rule ?= 0 } localization_key = cq_h.rule0 }
+    text = { trigger = { var:cq_h_rule ?= 2 } localization_key = cq_h.rule2 }
+    text = { trigger = { var:cq_h_rule ?= 3 } localization_key = cq_h.rule3 }
+    text = { localization_key = cq_h.rule1 }
+}
+cq_h_side = {
+    type = character
+    text = { trigger = { var:cq_h_ballot ?= 1 } localization_key = cq_h.yes }
+    text = { trigger = { var:cq_h_ballot ?= -1 } localization_key = cq_h.no }
+    text = { localization_key = cq_h.abstention }
+}
+cq_h_my_vote = {
+    type = character
+    text = {
+        trigger = { var:cq_panel_realm ?= { is_target_in_variable_list = { name = cq_vote_yes target = prev.house } } }
+        localization_key = cq_h.yes
+    }
+    text = {
+        trigger = { var:cq_panel_realm ?= { is_target_in_variable_list = { name = cq_vote_no target = prev.house } } }
+        localization_key = cq_h.no
+    }
+    text = { localization_key = cq_h.abstention }
+}
+cq_h_seal = {
+    type = character
+    text = { trigger = { OR = { var:cq_h_locked ?= flag:old var:cq_h_locked ?= flag:pledged } } localization_key = cq_h.sealed }
+    text = { trigger = { has_variable = cq_h_personal } localization_key = cq_h.cast }
+    text = { localization_key = cq_h.none }
+}
+cq_h_binding = {
+    type = character
+    text = { trigger = { var:cq_h_locked ?= flag:old } localization_key = cq_h.old }
+    text = { trigger = { var:cq_h_locked ?= flag:kin } localization_key = cq_h.kin }
+    text = { trigger = { var:cq_h_locked ?= flag:pledged } localization_key = cq_h.contract }
+    text = { trigger = { has_variable = cq_h_personal } localization_key = cq_h.personal }
+    text = { trigger = { has_variable = cq_h_kin } localization_key = cq_h.kin }
+    text = { localization_key = cq_h.free }
+}
+cq_h_tally_status = {
+    type = character
+    text = { trigger = { has_variable = cq_h_pass } localization_key = cq_h.pass }
+    text = { localization_key = cq_h.short }
+}
+cq_h_line_seat_1 = {
+    type = character
+    text = { trigger = { var:cq_h_1_order ?= 1 } localization_key = cq_h.line_1 }
+    text = { trigger = { var:cq_h_2_order ?= 1 } localization_key = cq_h.line_2 }
+    text = { trigger = { var:cq_h_3_order ?= 1 } localization_key = cq_h.line_3 }
+    text = { trigger = { var:cq_h_4_order ?= 1 } localization_key = cq_h.line_4 }
+    text = { trigger = { var:cq_h_5_order ?= 1 } localization_key = cq_h.line_5 }
+    text = { trigger = { var:cq_h_6_order ?= 1 } localization_key = cq_h.line_6 }
+    text = { trigger = { var:cq_h_7_order ?= 1 } localization_key = cq_h.line_7 }
+    text = { trigger = { var:cq_h_8_order ?= 1 } localization_key = cq_h.line_8 }
+    text = { trigger = { var:cq_h_9_order ?= 1 } localization_key = cq_h.line_9 }
+    text = { trigger = { var:cq_h_10_order ?= 1 } localization_key = cq_h.line_10 }
+    text = { trigger = { var:cq_h_11_order ?= 1 } localization_key = cq_h.line_11 }
+    text = { trigger = { var:cq_h_12_order ?= 1 } localization_key = cq_h.line_12 }
+    text = { trigger = { var:cq_h_13_order ?= 1 } localization_key = cq_h.line_13 }
+    text = { localization_key = cq_h.unfilled }
+}
+cq_h_result_seat_1 = {
+    type = character
+    text = { trigger = { var:cq_h_1_order ?= 1 } localization_key = cq_h.result_1 }
+    text = { trigger = { var:cq_h_2_order ?= 1 } localization_key = cq_h.result_2 }
+    text = { trigger = { var:cq_h_3_order ?= 1 } localization_key = cq_h.result_3 }
+    text = { trigger = { var:cq_h_4_order ?= 1 } localization_key = cq_h.result_4 }
+    text = { trigger = { var:cq_h_5_order ?= 1 } localization_key = cq_h.result_5 }
+    text = { trigger = { var:cq_h_6_order ?= 1 } localization_key = cq_h.result_6 }
+    text = { trigger = { var:cq_h_7_order ?= 1 } localization_key = cq_h.result_7 }
+    text = { trigger = { var:cq_h_8_order ?= 1 } localization_key = cq_h.result_8 }
+    text = { trigger = { var:cq_h_9_order ?= 1 } localization_key = cq_h.result_9 }
+    text = { trigger = { var:cq_h_10_order ?= 1 } localization_key = cq_h.result_10 }
+    text = { trigger = { var:cq_h_11_order ?= 1 } localization_key = cq_h.result_11 }
+    text = { trigger = { var:cq_h_12_order ?= 1 } localization_key = cq_h.result_12 }
+    text = { trigger = { var:cq_h_13_order ?= 1 } localization_key = cq_h.result_13 }
+    text = { localization_key = cq_h.unfilled }
+}
+cq_h_detail_seat_1 = {
+    type = character
+    text = { trigger = { var:cq_h_1_order ?= 1 } localization_key = cq_h.detail_1 }
+    text = { trigger = { var:cq_h_2_order ?= 1 } localization_key = cq_h.detail_2 }
+    text = { trigger = { var:cq_h_3_order ?= 1 } localization_key = cq_h.detail_3 }
+    text = { trigger = { var:cq_h_4_order ?= 1 } localization_key = cq_h.detail_4 }
+    text = { trigger = { var:cq_h_5_order ?= 1 } localization_key = cq_h.detail_5 }
+    text = { trigger = { var:cq_h_6_order ?= 1 } localization_key = cq_h.detail_6 }
+    text = { trigger = { var:cq_h_7_order ?= 1 } localization_key = cq_h.detail_7 }
+    text = { trigger = { var:cq_h_8_order ?= 1 } localization_key = cq_h.detail_8 }
+    text = { trigger = { var:cq_h_9_order ?= 1 } localization_key = cq_h.detail_9 }
+    text = { trigger = { var:cq_h_10_order ?= 1 } localization_key = cq_h.detail_10 }
+    text = { trigger = { var:cq_h_11_order ?= 1 } localization_key = cq_h.detail_11 }
+    text = { trigger = { var:cq_h_12_order ?= 1 } localization_key = cq_h.detail_12 }
+    text = { trigger = { var:cq_h_13_order ?= 1 } localization_key = cq_h.detail_13 }
+    text = { localization_key = cq_h.unfilled }
+}
+cq_h_history_seat_1 = {
+    type = character
+    text = { trigger = { var:cq_h_1_order ?= 1 } localization_key = cq_h.history_1 }
+    text = { trigger = { var:cq_h_2_order ?= 1 } localization_key = cq_h.history_2 }
+    text = { trigger = { var:cq_h_3_order ?= 1 } localization_key = cq_h.history_3 }
+    text = { trigger = { var:cq_h_4_order ?= 1 } localization_key = cq_h.history_4 }
+    text = { trigger = { var:cq_h_5_order ?= 1 } localization_key = cq_h.history_5 }
+    text = { trigger = { var:cq_h_6_order ?= 1 } localization_key = cq_h.history_6 }
+    text = { trigger = { var:cq_h_7_order ?= 1 } localization_key = cq_h.history_7 }
+    text = { trigger = { var:cq_h_8_order ?= 1 } localization_key = cq_h.history_8 }
+    text = { trigger = { var:cq_h_9_order ?= 1 } localization_key = cq_h.history_9 }
+    text = { trigger = { var:cq_h_10_order ?= 1 } localization_key = cq_h.history_10 }
+    text = { trigger = { var:cq_h_11_order ?= 1 } localization_key = cq_h.history_11 }
+    text = { trigger = { var:cq_h_12_order ?= 1 } localization_key = cq_h.history_12 }
+    text = { trigger = { var:cq_h_13_order ?= 1 } localization_key = cq_h.history_13 }
+    text = { localization_key = cq_h.unfilled }
+}
+cq_h_short_seat_1 = {
+    type = character
+    text = { trigger = { var:cq_h_1_order ?= 1 } localization_key = cq_h.short_1 }
+    text = { trigger = { var:cq_h_2_order ?= 1 } localization_key = cq_h.short_2 }
+    text = { trigger = { var:cq_h_3_order ?= 1 } localization_key = cq_h.short_3 }
+    text = { trigger = { var:cq_h_4_order ?= 1 } localization_key = cq_h.short_4 }
+    text = { trigger = { var:cq_h_5_order ?= 1 } localization_key = cq_h.short_5 }
+    text = { trigger = { var:cq_h_6_order ?= 1 } localization_key = cq_h.short_6 }
+    text = { trigger = { var:cq_h_7_order ?= 1 } localization_key = cq_h.short_7 }
+    text = { trigger = { var:cq_h_8_order ?= 1 } localization_key = cq_h.short_8 }
+    text = { trigger = { var:cq_h_9_order ?= 1 } localization_key = cq_h.short_9 }
+    text = { trigger = { var:cq_h_10_order ?= 1 } localization_key = cq_h.short_10 }
+    text = { trigger = { var:cq_h_11_order ?= 1 } localization_key = cq_h.short_11 }
+    text = { trigger = { var:cq_h_12_order ?= 1 } localization_key = cq_h.short_12 }
+    text = { trigger = { var:cq_h_13_order ?= 1 } localization_key = cq_h.short_13 }
+    text = { localization_key = cq_h.unfilled }
+}
+cq_h_line_seat_2 = {
+    type = character
+    text = { trigger = { var:cq_h_1_order ?= 2 } localization_key = cq_h.line_1 }
+    text = { trigger = { var:cq_h_2_order ?= 2 } localization_key = cq_h.line_2 }
+    text = { trigger = { var:cq_h_3_order ?= 2 } localization_key = cq_h.line_3 }
+    text = { trigger = { var:cq_h_4_order ?= 2 } localization_key = cq_h.line_4 }
+    text = { trigger = { var:cq_h_5_order ?= 2 } localization_key = cq_h.line_5 }
+    text = { trigger = { var:cq_h_6_order ?= 2 } localization_key = cq_h.line_6 }
+    text = { trigger = { var:cq_h_7_order ?= 2 } localization_key = cq_h.line_7 }
+    text = { trigger = { var:cq_h_8_order ?= 2 } localization_key = cq_h.line_8 }
+    text = { trigger = { var:cq_h_9_order ?= 2 } localization_key = cq_h.line_9 }
+    text = { trigger = { var:cq_h_10_order ?= 2 } localization_key = cq_h.line_10 }
+    text = { trigger = { var:cq_h_11_order ?= 2 } localization_key = cq_h.line_11 }
+    text = { trigger = { var:cq_h_12_order ?= 2 } localization_key = cq_h.line_12 }
+    text = { trigger = { var:cq_h_13_order ?= 2 } localization_key = cq_h.line_13 }
+    text = { localization_key = cq_h.unfilled }
+}
+cq_h_result_seat_2 = {
+    type = character
+    text = { trigger = { var:cq_h_1_order ?= 2 } localization_key = cq_h.result_1 }
+    text = { trigger = { var:cq_h_2_order ?= 2 } localization_key = cq_h.result_2 }
+    text = { trigger = { var:cq_h_3_order ?= 2 } localization_key = cq_h.result_3 }
+    text = { trigger = { var:cq_h_4_order ?= 2 } localization_key = cq_h.result_4 }
+    text = { trigger = { var:cq_h_5_order ?= 2 } localization_key = cq_h.result_5 }
+    text = { trigger = { var:cq_h_6_order ?= 2 } localization_key = cq_h.result_6 }
+    text = { trigger = { var:cq_h_7_order ?= 2 } localization_key = cq_h.result_7 }
+    text = { trigger = { var:cq_h_8_order ?= 2 } localization_key = cq_h.result_8 }
+    text = { trigger = { var:cq_h_9_order ?= 2 } localization_key = cq_h.result_9 }
+    text = { trigger = { var:cq_h_10_order ?= 2 } localization_key = cq_h.result_10 }
+    text = { trigger = { var:cq_h_11_order ?= 2 } localization_key = cq_h.result_11 }
+    text = { trigger = { var:cq_h_12_order ?= 2 } localization_key = cq_h.result_12 }
+    text = { trigger = { var:cq_h_13_order ?= 2 } localization_key = cq_h.result_13 }
+    text = { localization_key = cq_h.unfilled }
+}
+cq_h_detail_seat_2 = {
+    type = character
+    text = { trigger = { var:cq_h_1_order ?= 2 } localization_key = cq_h.detail_1 }
+    text = { trigger = { var:cq_h_2_order ?= 2 } localization_key = cq_h.detail_2 }
+    text = { trigger = { var:cq_h_3_order ?= 2 } localization_key = cq_h.detail_3 }
+    text = { trigger = { var:cq_h_4_order ?= 2 } localization_key = cq_h.detail_4 }
+    text = { trigger = { var:cq_h_5_order ?= 2 } localization_key = cq_h.detail_5 }
+    text = { trigger = { var:cq_h_6_order ?= 2 } localization_key = cq_h.detail_6 }
+    text = { trigger = { var:cq_h_7_order ?= 2 } localization_key = cq_h.detail_7 }
+    text = { trigger = { var:cq_h_8_order ?= 2 } localization_key = cq_h.detail_8 }
+    text = { trigger = { var:cq_h_9_order ?= 2 } localization_key = cq_h.detail_9 }
+    text = { trigger = { var:cq_h_10_order ?= 2 } localization_key = cq_h.detail_10 }
+    text = { trigger = { var:cq_h_11_order ?= 2 } localization_key = cq_h.detail_11 }
+    text = { trigger = { var:cq_h_12_order ?= 2 } localization_key = cq_h.detail_12 }
+    text = { trigger = { var:cq_h_13_order ?= 2 } localization_key = cq_h.detail_13 }
+    text = { localization_key = cq_h.unfilled }
+}
+cq_h_history_seat_2 = {
+    type = character
+    text = { trigger = { var:cq_h_1_order ?= 2 } localization_key = cq_h.history_1 }
+    text = { trigger = { var:cq_h_2_order ?= 2 } localization_key = cq_h.history_2 }
+    text = { trigger = { var:cq_h_3_order ?= 2 } localization_key = cq_h.history_3 }
+    text = { trigger = { var:cq_h_4_order ?= 2 } localization_key = cq_h.history_4 }
+    text = { trigger = { var:cq_h_5_order ?= 2 } localization_key = cq_h.history_5 }
+    text = { trigger = { var:cq_h_6_order ?= 2 } localization_key = cq_h.history_6 }
+    text = { trigger = { var:cq_h_7_order ?= 2 } localization_key = cq_h.history_7 }
+    text = { trigger = { var:cq_h_8_order ?= 2 } localization_key = cq_h.history_8 }
+    text = { trigger = { var:cq_h_9_order ?= 2 } localization_key = cq_h.history_9 }
+    text = { trigger = { var:cq_h_10_order ?= 2 } localization_key = cq_h.history_10 }
+    text = { trigger = { var:cq_h_11_order ?= 2 } localization_key = cq_h.history_11 }
+    text = { trigger = { var:cq_h_12_order ?= 2 } localization_key = cq_h.history_12 }
+    text = { trigger = { var:cq_h_13_order ?= 2 } localization_key = cq_h.history_13 }
+    text = { localization_key = cq_h.unfilled }
+}
+cq_h_short_seat_2 = {
+    type = character
+    text = { trigger = { var:cq_h_1_order ?= 2 } localization_key = cq_h.short_1 }
+    text = { trigger = { var:cq_h_2_order ?= 2 } localization_key = cq_h.short_2 }
+    text = { trigger = { var:cq_h_3_order ?= 2 } localization_key = cq_h.short_3 }
+    text = { trigger = { var:cq_h_4_order ?= 2 } localization_key = cq_h.short_4 }
+    text = { trigger = { var:cq_h_5_order ?= 2 } localization_key = cq_h.short_5 }
+    text = { trigger = { var:cq_h_6_order ?= 2 } localization_key = cq_h.short_6 }
+    text = { trigger = { var:cq_h_7_order ?= 2 } localization_key = cq_h.short_7 }
+    text = { trigger = { var:cq_h_8_order ?= 2 } localization_key = cq_h.short_8 }
+    text = { trigger = { var:cq_h_9_order ?= 2 } localization_key = cq_h.short_9 }
+    text = { trigger = { var:cq_h_10_order ?= 2 } localization_key = cq_h.short_10 }
+    text = { trigger = { var:cq_h_11_order ?= 2 } localization_key = cq_h.short_11 }
+    text = { trigger = { var:cq_h_12_order ?= 2 } localization_key = cq_h.short_12 }
+    text = { trigger = { var:cq_h_13_order ?= 2 } localization_key = cq_h.short_13 }
+    text = { localization_key = cq_h.unfilled }
+}
+cq_h_line_seat_3 = {
+    type = character
+    text = { trigger = { var:cq_h_1_order ?= 3 } localization_key = cq_h.line_1 }
+    text = { trigger = { var:cq_h_2_order ?= 3 } localization_key = cq_h.line_2 }
+    text = { trigger = { var:cq_h_3_order ?= 3 } localization_key = cq_h.line_3 }
+    text = { trigger = { var:cq_h_4_order ?= 3 } localization_key = cq_h.line_4 }
+    text = { trigger = { var:cq_h_5_order ?= 3 } localization_key = cq_h.line_5 }
+    text = { trigger = { var:cq_h_6_order ?= 3 } localization_key = cq_h.line_6 }
+    text = { trigger = { var:cq_h_7_order ?= 3 } localization_key = cq_h.line_7 }
+    text = { trigger = { var:cq_h_8_order ?= 3 } localization_key = cq_h.line_8 }
+    text = { trigger = { var:cq_h_9_order ?= 3 } localization_key = cq_h.line_9 }
+    text = { trigger = { var:cq_h_10_order ?= 3 } localization_key = cq_h.line_10 }
+    text = { trigger = { var:cq_h_11_order ?= 3 } localization_key = cq_h.line_11 }
+    text = { trigger = { var:cq_h_12_order ?= 3 } localization_key = cq_h.line_12 }
+    text = { trigger = { var:cq_h_13_order ?= 3 } localization_key = cq_h.line_13 }
+    text = { localization_key = cq_h.unfilled }
+}
+cq_h_result_seat_3 = {
+    type = character
+    text = { trigger = { var:cq_h_1_order ?= 3 } localization_key = cq_h.result_1 }
+    text = { trigger = { var:cq_h_2_order ?= 3 } localization_key = cq_h.result_2 }
+    text = { trigger = { var:cq_h_3_order ?= 3 } localization_key = cq_h.result_3 }
+    text = { trigger = { var:cq_h_4_order ?= 3 } localization_key = cq_h.result_4 }
+    text = { trigger = { var:cq_h_5_order ?= 3 } localization_key = cq_h.result_5 }
+    text = { trigger = { var:cq_h_6_order ?= 3 } localization_key = cq_h.result_6 }
+    text = { trigger = { var:cq_h_7_order ?= 3 } localization_key = cq_h.result_7 }
+    text = { trigger = { var:cq_h_8_order ?= 3 } localization_key = cq_h.result_8 }
+    text = { trigger = { var:cq_h_9_order ?= 3 } localization_key = cq_h.result_9 }
+    text = { trigger = { var:cq_h_10_order ?= 3 } localization_key = cq_h.result_10 }
+    text = { trigger = { var:cq_h_11_order ?= 3 } localization_key = cq_h.result_11 }
+    text = { trigger = { var:cq_h_12_order ?= 3 } localization_key = cq_h.result_12 }
+    text = { trigger = { var:cq_h_13_order ?= 3 } localization_key = cq_h.result_13 }
+    text = { localization_key = cq_h.unfilled }
+}
+cq_h_detail_seat_3 = {
+    type = character
+    text = { trigger = { var:cq_h_1_order ?= 3 } localization_key = cq_h.detail_1 }
+    text = { trigger = { var:cq_h_2_order ?= 3 } localization_key = cq_h.detail_2 }
+    text = { trigger = { var:cq_h_3_order ?= 3 } localization_key = cq_h.detail_3 }
+    text = { trigger = { var:cq_h_4_order ?= 3 } localization_key = cq_h.detail_4 }
+    text = { trigger = { var:cq_h_5_order ?= 3 } localization_key = cq_h.detail_5 }
+    text = { trigger = { var:cq_h_6_order ?= 3 } localization_key = cq_h.detail_6 }
+    text = { trigger = { var:cq_h_7_order ?= 3 } localization_key = cq_h.detail_7 }
+    text = { trigger = { var:cq_h_8_order ?= 3 } localization_key = cq_h.detail_8 }
+    text = { trigger = { var:cq_h_9_order ?= 3 } localization_key = cq_h.detail_9 }
+    text = { trigger = { var:cq_h_10_order ?= 3 } localization_key = cq_h.detail_10 }
+    text = { trigger = { var:cq_h_11_order ?= 3 } localization_key = cq_h.detail_11 }
+    text = { trigger = { var:cq_h_12_order ?= 3 } localization_key = cq_h.detail_12 }
+    text = { trigger = { var:cq_h_13_order ?= 3 } localization_key = cq_h.detail_13 }
+    text = { localization_key = cq_h.unfilled }
+}
+cq_h_history_seat_3 = {
+    type = character
+    text = { trigger = { var:cq_h_1_order ?= 3 } localization_key = cq_h.history_1 }
+    text = { trigger = { var:cq_h_2_order ?= 3 } localization_key = cq_h.history_2 }
+    text = { trigger = { var:cq_h_3_order ?= 3 } localization_key = cq_h.history_3 }
+    text = { trigger = { var:cq_h_4_order ?= 3 } localization_key = cq_h.history_4 }
+    text = { trigger = { var:cq_h_5_order ?= 3 } localization_key = cq_h.history_5 }
+    text = { trigger = { var:cq_h_6_order ?= 3 } localization_key = cq_h.history_6 }
+    text = { trigger = { var:cq_h_7_order ?= 3 } localization_key = cq_h.history_7 }
+    text = { trigger = { var:cq_h_8_order ?= 3 } localization_key = cq_h.history_8 }
+    text = { trigger = { var:cq_h_9_order ?= 3 } localization_key = cq_h.history_9 }
+    text = { trigger = { var:cq_h_10_order ?= 3 } localization_key = cq_h.history_10 }
+    text = { trigger = { var:cq_h_11_order ?= 3 } localization_key = cq_h.history_11 }
+    text = { trigger = { var:cq_h_12_order ?= 3 } localization_key = cq_h.history_12 }
+    text = { trigger = { var:cq_h_13_order ?= 3 } localization_key = cq_h.history_13 }
+    text = { localization_key = cq_h.unfilled }
+}
+cq_h_short_seat_3 = {
+    type = character
+    text = { trigger = { var:cq_h_1_order ?= 3 } localization_key = cq_h.short_1 }
+    text = { trigger = { var:cq_h_2_order ?= 3 } localization_key = cq_h.short_2 }
+    text = { trigger = { var:cq_h_3_order ?= 3 } localization_key = cq_h.short_3 }
+    text = { trigger = { var:cq_h_4_order ?= 3 } localization_key = cq_h.short_4 }
+    text = { trigger = { var:cq_h_5_order ?= 3 } localization_key = cq_h.short_5 }
+    text = { trigger = { var:cq_h_6_order ?= 3 } localization_key = cq_h.short_6 }
+    text = { trigger = { var:cq_h_7_order ?= 3 } localization_key = cq_h.short_7 }
+    text = { trigger = { var:cq_h_8_order ?= 3 } localization_key = cq_h.short_8 }
+    text = { trigger = { var:cq_h_9_order ?= 3 } localization_key = cq_h.short_9 }
+    text = { trigger = { var:cq_h_10_order ?= 3 } localization_key = cq_h.short_10 }
+    text = { trigger = { var:cq_h_11_order ?= 3 } localization_key = cq_h.short_11 }
+    text = { trigger = { var:cq_h_12_order ?= 3 } localization_key = cq_h.short_12 }
+    text = { trigger = { var:cq_h_13_order ?= 3 } localization_key = cq_h.short_13 }
+    text = { localization_key = cq_h.unfilled }
+}
+cq_h_on_floor = {
+    type = character
+    text = { trigger = { var:cq_h_1_order ?= var:cq_h_turn } localization_key = cq_h.subject_1 }
+    text = { trigger = { var:cq_h_2_order ?= var:cq_h_turn } localization_key = cq_h.subject_2 }
+    text = { trigger = { var:cq_h_3_order ?= var:cq_h_turn } localization_key = cq_h.subject_3 }
+    text = { trigger = { var:cq_h_4_order ?= var:cq_h_turn } localization_key = cq_h.subject_4 }
+    text = { trigger = { var:cq_h_5_order ?= var:cq_h_turn } localization_key = cq_h.subject_5 }
+    text = { trigger = { var:cq_h_6_order ?= var:cq_h_turn } localization_key = cq_h.subject_6 }
+    text = { trigger = { var:cq_h_7_order ?= var:cq_h_turn } localization_key = cq_h.subject_7 }
+    text = { trigger = { var:cq_h_8_order ?= var:cq_h_turn } localization_key = cq_h.subject_8 }
+    text = { trigger = { var:cq_h_9_order ?= var:cq_h_turn } localization_key = cq_h.subject_9 }
+    text = { trigger = { var:cq_h_10_order ?= var:cq_h_turn } localization_key = cq_h.subject_10 }
+    text = { trigger = { var:cq_h_11_order ?= var:cq_h_turn } localization_key = cq_h.subject_11 }
+    text = { trigger = { var:cq_h_12_order ?= var:cq_h_turn } localization_key = cq_h.subject_12 }
+    text = { trigger = { var:cq_h_13_order ?= var:cq_h_turn } localization_key = cq_h.subject_13 }
+    text = { localization_key = cq_h.rest }
+}
+cq_h_short_1 = {
+    type = character
+    text = { trigger = { var:cq_h_1_topic ?= flag:expedition } localization_key = cq_h.short_war }
+    text = { trigger = { var:cq_h_1_topic ?= flag:grant_fief } localization_key = cq_h.short_grant }
+    text = { trigger = { var:cq_h_1_topic ?= flag:revoke_fief } localization_key = cq_h.short_revoke }
+    text = { localization_key = cq_h.short_office }
+}
+cq_h_desc_1 = {
+    type = character
+    text = { trigger = { NOT = { exists = var:cq_h_1_person } } localization_key = cq_h.vanished }
+    text = { trigger = { var:cq_h_1_topic ?= flag:expedition } localization_key = cq_h.war_1 }
+    text = { trigger = { var:cq_h_1_topic ?= flag:grant_fief } localization_key = cq_h.grant_1 }
+    text = { trigger = { var:cq_h_1_topic ?= flag:revoke_fief } localization_key = cq_h.revoke_1 }
+    text = { trigger = { exists = var:cq_h_1_old } localization_key = cq_h.replace_1 }
+    text = { localization_key = cq_h.appoint_1 }
+}
+cq_h_job_1 = {
+    type = character
+    text = { trigger = { var:cq_h_1_role ?= flag:marshal } localization_key = cq_panel.post_marshal }
+    text = { trigger = { var:cq_h_1_role ?= flag:steward } localization_key = cq_panel.post_steward }
+    text = { trigger = { var:cq_h_1_role ?= flag:chancellor } localization_key = cq_panel.post_chancellor }
+    text = { localization_key = cq_panel.post_spymaster }
+}
+cq_h_number_1 = {
+    type = character
+    text = { trigger = { var:cq_h_1_order ?= 1 } localization_key = cq_h.first }
+    text = { trigger = { var:cq_h_1_order ?= 2 } localization_key = cq_h.next }
+    text = { trigger = { var:cq_h_1_order ?= 3 } localization_key = cq_h.third }
+    text = { localization_key = cq_h.wait }
+}
+cq_h_choose_1 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_1_order } localization_key = cq_h.drop }
+    text = { trigger = { has_variable = cq_h_1_adopt } localization_key = cq_h.adopt }
+    text = { localization_key = cq_h.add }
+}
+cq_h_fee_1 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_1_crown } localization_key = cq_h.own }
+    text = { trigger = { has_variable = cq_h_1_adopt } localization_key = cq_h.sponsored_1 }
+    text = { localization_key = cq_h.peer_1 }
+}
+cq_h_end_1 = {
+    type = character
+    text = { trigger = { var:cq_h_1_result ?= flag:lapsed } localization_key = cq_h.invalid }
+    text = { trigger = { var:cq_h_1_result ?= flag:deferred } localization_key = cq_h.defer }
+    text = { trigger = { has_variable = cq_h_1_done var:cq_h_1_result ?= flag:forced } localization_key = cq_h.imposed }
+    text = { trigger = { has_variable = cq_h_1_done } localization_key = cq_h.installed }
+    text = { trigger = { var:cq_h_1_result ?= flag:forced } localization_key = cq_h.forced }
+    text = { trigger = { var:cq_h_1_result ?= flag:passed } localization_key = cq_h.authorized }
+    text = { trigger = { var:cq_h_1_order ?= var:cq_h_turn } localization_key = cq_h.now }
+    text = { localization_key = cq_h.queued }
+}
+cq_h_log_1 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_1_yes } localization_key = cq_h.totals_1 }
+    text = { trigger = { var:cq_h_1_reason ?= flag:candidate } localization_key = cq_h.closed_candidate }
+    text = { trigger = { var:cq_h_1_reason ?= flag:seat } localization_key = cq_h.closed_seat }
+    text = { trigger = { var:cq_h_1_reason ?= flag:locked } localization_key = cq_h.closed_locked }
+    text = { trigger = { var:cq_h_1_reason ?= flag:war } localization_key = cq_h.closed_war }
+    text = { trigger = { var:cq_h_1_reason ?= flag:land } localization_key = cq_h.closed_land }
+    text = { trigger = { var:cq_h_1_result ?= flag:lapsed NOT = { has_variable = cq_h_1_ticket } } localization_key = cq_h.closed_unheard }
+    text = { localization_key = cq_h.not_cast }
+}
+cq_h_short_2 = {
+    type = character
+    text = { trigger = { var:cq_h_2_topic ?= flag:expedition } localization_key = cq_h.short_war }
+    text = { trigger = { var:cq_h_2_topic ?= flag:grant_fief } localization_key = cq_h.short_grant }
+    text = { trigger = { var:cq_h_2_topic ?= flag:revoke_fief } localization_key = cq_h.short_revoke }
+    text = { localization_key = cq_h.short_office }
+}
+cq_h_desc_2 = {
+    type = character
+    text = { trigger = { NOT = { exists = var:cq_h_2_person } } localization_key = cq_h.vanished }
+    text = { trigger = { var:cq_h_2_topic ?= flag:expedition } localization_key = cq_h.war_2 }
+    text = { trigger = { var:cq_h_2_topic ?= flag:grant_fief } localization_key = cq_h.grant_2 }
+    text = { trigger = { var:cq_h_2_topic ?= flag:revoke_fief } localization_key = cq_h.revoke_2 }
+    text = { trigger = { exists = var:cq_h_2_old } localization_key = cq_h.replace_2 }
+    text = { localization_key = cq_h.appoint_2 }
+}
+cq_h_job_2 = {
+    type = character
+    text = { trigger = { var:cq_h_2_role ?= flag:marshal } localization_key = cq_panel.post_marshal }
+    text = { trigger = { var:cq_h_2_role ?= flag:steward } localization_key = cq_panel.post_steward }
+    text = { trigger = { var:cq_h_2_role ?= flag:chancellor } localization_key = cq_panel.post_chancellor }
+    text = { localization_key = cq_panel.post_spymaster }
+}
+cq_h_number_2 = {
+    type = character
+    text = { trigger = { var:cq_h_2_order ?= 1 } localization_key = cq_h.first }
+    text = { trigger = { var:cq_h_2_order ?= 2 } localization_key = cq_h.next }
+    text = { trigger = { var:cq_h_2_order ?= 3 } localization_key = cq_h.third }
+    text = { localization_key = cq_h.wait }
+}
+cq_h_choose_2 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_2_order } localization_key = cq_h.drop }
+    text = { trigger = { has_variable = cq_h_2_adopt } localization_key = cq_h.adopt }
+    text = { localization_key = cq_h.add }
+}
+cq_h_fee_2 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_2_crown } localization_key = cq_h.own }
+    text = { trigger = { has_variable = cq_h_2_adopt } localization_key = cq_h.sponsored_2 }
+    text = { localization_key = cq_h.peer_2 }
+}
+cq_h_end_2 = {
+    type = character
+    text = { trigger = { var:cq_h_2_result ?= flag:lapsed } localization_key = cq_h.invalid }
+    text = { trigger = { var:cq_h_2_result ?= flag:deferred } localization_key = cq_h.defer }
+    text = { trigger = { has_variable = cq_h_2_done var:cq_h_2_result ?= flag:forced } localization_key = cq_h.imposed }
+    text = { trigger = { has_variable = cq_h_2_done } localization_key = cq_h.installed }
+    text = { trigger = { var:cq_h_2_result ?= flag:forced } localization_key = cq_h.forced }
+    text = { trigger = { var:cq_h_2_result ?= flag:passed } localization_key = cq_h.authorized }
+    text = { trigger = { var:cq_h_2_order ?= var:cq_h_turn } localization_key = cq_h.now }
+    text = { localization_key = cq_h.queued }
+}
+cq_h_log_2 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_2_yes } localization_key = cq_h.totals_2 }
+    text = { trigger = { var:cq_h_2_reason ?= flag:candidate } localization_key = cq_h.closed_candidate }
+    text = { trigger = { var:cq_h_2_reason ?= flag:seat } localization_key = cq_h.closed_seat }
+    text = { trigger = { var:cq_h_2_reason ?= flag:locked } localization_key = cq_h.closed_locked }
+    text = { trigger = { var:cq_h_2_reason ?= flag:war } localization_key = cq_h.closed_war }
+    text = { trigger = { var:cq_h_2_reason ?= flag:land } localization_key = cq_h.closed_land }
+    text = { trigger = { var:cq_h_2_result ?= flag:lapsed NOT = { has_variable = cq_h_2_ticket } } localization_key = cq_h.closed_unheard }
+    text = { localization_key = cq_h.not_cast }
+}
+cq_h_short_3 = {
+    type = character
+    text = { trigger = { var:cq_h_3_topic ?= flag:expedition } localization_key = cq_h.short_war }
+    text = { trigger = { var:cq_h_3_topic ?= flag:grant_fief } localization_key = cq_h.short_grant }
+    text = { trigger = { var:cq_h_3_topic ?= flag:revoke_fief } localization_key = cq_h.short_revoke }
+    text = { localization_key = cq_h.short_office }
+}
+cq_h_desc_3 = {
+    type = character
+    text = { trigger = { NOT = { exists = var:cq_h_3_person } } localization_key = cq_h.vanished }
+    text = { trigger = { var:cq_h_3_topic ?= flag:expedition } localization_key = cq_h.war_3 }
+    text = { trigger = { var:cq_h_3_topic ?= flag:grant_fief } localization_key = cq_h.grant_3 }
+    text = { trigger = { var:cq_h_3_topic ?= flag:revoke_fief } localization_key = cq_h.revoke_3 }
+    text = { trigger = { exists = var:cq_h_3_old } localization_key = cq_h.replace_3 }
+    text = { localization_key = cq_h.appoint_3 }
+}
+cq_h_job_3 = {
+    type = character
+    text = { trigger = { var:cq_h_3_role ?= flag:marshal } localization_key = cq_panel.post_marshal }
+    text = { trigger = { var:cq_h_3_role ?= flag:steward } localization_key = cq_panel.post_steward }
+    text = { trigger = { var:cq_h_3_role ?= flag:chancellor } localization_key = cq_panel.post_chancellor }
+    text = { localization_key = cq_panel.post_spymaster }
+}
+cq_h_number_3 = {
+    type = character
+    text = { trigger = { var:cq_h_3_order ?= 1 } localization_key = cq_h.first }
+    text = { trigger = { var:cq_h_3_order ?= 2 } localization_key = cq_h.next }
+    text = { trigger = { var:cq_h_3_order ?= 3 } localization_key = cq_h.third }
+    text = { localization_key = cq_h.wait }
+}
+cq_h_choose_3 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_3_order } localization_key = cq_h.drop }
+    text = { trigger = { has_variable = cq_h_3_adopt } localization_key = cq_h.adopt }
+    text = { localization_key = cq_h.add }
+}
+cq_h_fee_3 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_3_crown } localization_key = cq_h.own }
+    text = { trigger = { has_variable = cq_h_3_adopt } localization_key = cq_h.sponsored_3 }
+    text = { localization_key = cq_h.peer_3 }
+}
+cq_h_end_3 = {
+    type = character
+    text = { trigger = { var:cq_h_3_result ?= flag:lapsed } localization_key = cq_h.invalid }
+    text = { trigger = { var:cq_h_3_result ?= flag:deferred } localization_key = cq_h.defer }
+    text = { trigger = { has_variable = cq_h_3_done var:cq_h_3_result ?= flag:forced } localization_key = cq_h.imposed }
+    text = { trigger = { has_variable = cq_h_3_done } localization_key = cq_h.installed }
+    text = { trigger = { var:cq_h_3_result ?= flag:forced } localization_key = cq_h.forced }
+    text = { trigger = { var:cq_h_3_result ?= flag:passed } localization_key = cq_h.authorized }
+    text = { trigger = { var:cq_h_3_order ?= var:cq_h_turn } localization_key = cq_h.now }
+    text = { localization_key = cq_h.queued }
+}
+cq_h_log_3 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_3_yes } localization_key = cq_h.totals_3 }
+    text = { trigger = { var:cq_h_3_reason ?= flag:candidate } localization_key = cq_h.closed_candidate }
+    text = { trigger = { var:cq_h_3_reason ?= flag:seat } localization_key = cq_h.closed_seat }
+    text = { trigger = { var:cq_h_3_reason ?= flag:locked } localization_key = cq_h.closed_locked }
+    text = { trigger = { var:cq_h_3_reason ?= flag:war } localization_key = cq_h.closed_war }
+    text = { trigger = { var:cq_h_3_reason ?= flag:land } localization_key = cq_h.closed_land }
+    text = { trigger = { var:cq_h_3_result ?= flag:lapsed NOT = { has_variable = cq_h_3_ticket } } localization_key = cq_h.closed_unheard }
+    text = { localization_key = cq_h.not_cast }
+}
+cq_h_short_4 = {
+    type = character
+    text = { trigger = { var:cq_h_4_topic ?= flag:expedition } localization_key = cq_h.short_war }
+    text = { trigger = { var:cq_h_4_topic ?= flag:grant_fief } localization_key = cq_h.short_grant }
+    text = { trigger = { var:cq_h_4_topic ?= flag:revoke_fief } localization_key = cq_h.short_revoke }
+    text = { localization_key = cq_h.short_office }
+}
+cq_h_desc_4 = {
+    type = character
+    text = { trigger = { NOT = { exists = var:cq_h_4_person } } localization_key = cq_h.vanished }
+    text = { trigger = { var:cq_h_4_topic ?= flag:expedition } localization_key = cq_h.war_4 }
+    text = { trigger = { var:cq_h_4_topic ?= flag:grant_fief } localization_key = cq_h.grant_4 }
+    text = { trigger = { var:cq_h_4_topic ?= flag:revoke_fief } localization_key = cq_h.revoke_4 }
+    text = { trigger = { exists = var:cq_h_4_old } localization_key = cq_h.replace_4 }
+    text = { localization_key = cq_h.appoint_4 }
+}
+cq_h_job_4 = {
+    type = character
+    text = { trigger = { var:cq_h_4_role ?= flag:marshal } localization_key = cq_panel.post_marshal }
+    text = { trigger = { var:cq_h_4_role ?= flag:steward } localization_key = cq_panel.post_steward }
+    text = { trigger = { var:cq_h_4_role ?= flag:chancellor } localization_key = cq_panel.post_chancellor }
+    text = { localization_key = cq_panel.post_spymaster }
+}
+cq_h_number_4 = {
+    type = character
+    text = { trigger = { var:cq_h_4_order ?= 1 } localization_key = cq_h.first }
+    text = { trigger = { var:cq_h_4_order ?= 2 } localization_key = cq_h.next }
+    text = { trigger = { var:cq_h_4_order ?= 3 } localization_key = cq_h.third }
+    text = { localization_key = cq_h.wait }
+}
+cq_h_choose_4 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_4_order } localization_key = cq_h.drop }
+    text = { trigger = { has_variable = cq_h_4_adopt } localization_key = cq_h.adopt }
+    text = { localization_key = cq_h.add }
+}
+cq_h_fee_4 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_4_crown } localization_key = cq_h.own }
+    text = { trigger = { has_variable = cq_h_4_adopt } localization_key = cq_h.sponsored_4 }
+    text = { localization_key = cq_h.peer_4 }
+}
+cq_h_end_4 = {
+    type = character
+    text = { trigger = { var:cq_h_4_result ?= flag:lapsed } localization_key = cq_h.invalid }
+    text = { trigger = { var:cq_h_4_result ?= flag:deferred } localization_key = cq_h.defer }
+    text = { trigger = { has_variable = cq_h_4_done var:cq_h_4_result ?= flag:forced } localization_key = cq_h.imposed }
+    text = { trigger = { has_variable = cq_h_4_done } localization_key = cq_h.installed }
+    text = { trigger = { var:cq_h_4_result ?= flag:forced } localization_key = cq_h.forced }
+    text = { trigger = { var:cq_h_4_result ?= flag:passed } localization_key = cq_h.authorized }
+    text = { trigger = { var:cq_h_4_order ?= var:cq_h_turn } localization_key = cq_h.now }
+    text = { localization_key = cq_h.queued }
+}
+cq_h_log_4 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_4_yes } localization_key = cq_h.totals_4 }
+    text = { trigger = { var:cq_h_4_reason ?= flag:candidate } localization_key = cq_h.closed_candidate }
+    text = { trigger = { var:cq_h_4_reason ?= flag:seat } localization_key = cq_h.closed_seat }
+    text = { trigger = { var:cq_h_4_reason ?= flag:locked } localization_key = cq_h.closed_locked }
+    text = { trigger = { var:cq_h_4_reason ?= flag:war } localization_key = cq_h.closed_war }
+    text = { trigger = { var:cq_h_4_reason ?= flag:land } localization_key = cq_h.closed_land }
+    text = { trigger = { var:cq_h_4_result ?= flag:lapsed NOT = { has_variable = cq_h_4_ticket } } localization_key = cq_h.closed_unheard }
+    text = { localization_key = cq_h.not_cast }
+}
+cq_h_short_5 = {
+    type = character
+    text = { trigger = { var:cq_h_5_topic ?= flag:expedition } localization_key = cq_h.short_war }
+    text = { trigger = { var:cq_h_5_topic ?= flag:grant_fief } localization_key = cq_h.short_grant }
+    text = { trigger = { var:cq_h_5_topic ?= flag:revoke_fief } localization_key = cq_h.short_revoke }
+    text = { localization_key = cq_h.short_office }
+}
+cq_h_desc_5 = {
+    type = character
+    text = { trigger = { NOT = { exists = var:cq_h_5_person } } localization_key = cq_h.vanished }
+    text = { trigger = { var:cq_h_5_topic ?= flag:expedition } localization_key = cq_h.war_5 }
+    text = { trigger = { var:cq_h_5_topic ?= flag:grant_fief } localization_key = cq_h.grant_5 }
+    text = { trigger = { var:cq_h_5_topic ?= flag:revoke_fief } localization_key = cq_h.revoke_5 }
+    text = { trigger = { exists = var:cq_h_5_old } localization_key = cq_h.replace_5 }
+    text = { localization_key = cq_h.appoint_5 }
+}
+cq_h_job_5 = {
+    type = character
+    text = { trigger = { var:cq_h_5_role ?= flag:marshal } localization_key = cq_panel.post_marshal }
+    text = { trigger = { var:cq_h_5_role ?= flag:steward } localization_key = cq_panel.post_steward }
+    text = { trigger = { var:cq_h_5_role ?= flag:chancellor } localization_key = cq_panel.post_chancellor }
+    text = { localization_key = cq_panel.post_spymaster }
+}
+cq_h_number_5 = {
+    type = character
+    text = { trigger = { var:cq_h_5_order ?= 1 } localization_key = cq_h.first }
+    text = { trigger = { var:cq_h_5_order ?= 2 } localization_key = cq_h.next }
+    text = { trigger = { var:cq_h_5_order ?= 3 } localization_key = cq_h.third }
+    text = { localization_key = cq_h.wait }
+}
+cq_h_choose_5 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_5_order } localization_key = cq_h.drop }
+    text = { trigger = { has_variable = cq_h_5_adopt } localization_key = cq_h.adopt }
+    text = { localization_key = cq_h.add }
+}
+cq_h_fee_5 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_5_crown } localization_key = cq_h.own }
+    text = { trigger = { has_variable = cq_h_5_adopt } localization_key = cq_h.sponsored_5 }
+    text = { localization_key = cq_h.peer_5 }
+}
+cq_h_end_5 = {
+    type = character
+    text = { trigger = { var:cq_h_5_result ?= flag:lapsed } localization_key = cq_h.invalid }
+    text = { trigger = { var:cq_h_5_result ?= flag:deferred } localization_key = cq_h.defer }
+    text = { trigger = { has_variable = cq_h_5_done var:cq_h_5_result ?= flag:forced } localization_key = cq_h.imposed }
+    text = { trigger = { has_variable = cq_h_5_done } localization_key = cq_h.installed }
+    text = { trigger = { var:cq_h_5_result ?= flag:forced } localization_key = cq_h.forced }
+    text = { trigger = { var:cq_h_5_result ?= flag:passed } localization_key = cq_h.authorized }
+    text = { trigger = { var:cq_h_5_order ?= var:cq_h_turn } localization_key = cq_h.now }
+    text = { localization_key = cq_h.queued }
+}
+cq_h_log_5 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_5_yes } localization_key = cq_h.totals_5 }
+    text = { trigger = { var:cq_h_5_reason ?= flag:candidate } localization_key = cq_h.closed_candidate }
+    text = { trigger = { var:cq_h_5_reason ?= flag:seat } localization_key = cq_h.closed_seat }
+    text = { trigger = { var:cq_h_5_reason ?= flag:locked } localization_key = cq_h.closed_locked }
+    text = { trigger = { var:cq_h_5_reason ?= flag:war } localization_key = cq_h.closed_war }
+    text = { trigger = { var:cq_h_5_reason ?= flag:land } localization_key = cq_h.closed_land }
+    text = { trigger = { var:cq_h_5_result ?= flag:lapsed NOT = { has_variable = cq_h_5_ticket } } localization_key = cq_h.closed_unheard }
+    text = { localization_key = cq_h.not_cast }
+}
+cq_h_short_6 = {
+    type = character
+    text = { trigger = { var:cq_h_6_topic ?= flag:expedition } localization_key = cq_h.short_war }
+    text = { trigger = { var:cq_h_6_topic ?= flag:grant_fief } localization_key = cq_h.short_grant }
+    text = { trigger = { var:cq_h_6_topic ?= flag:revoke_fief } localization_key = cq_h.short_revoke }
+    text = { localization_key = cq_h.short_office }
+}
+cq_h_desc_6 = {
+    type = character
+    text = { trigger = { NOT = { exists = var:cq_h_6_person } } localization_key = cq_h.vanished }
+    text = { trigger = { var:cq_h_6_topic ?= flag:expedition } localization_key = cq_h.war_6 }
+    text = { trigger = { var:cq_h_6_topic ?= flag:grant_fief } localization_key = cq_h.grant_6 }
+    text = { trigger = { var:cq_h_6_topic ?= flag:revoke_fief } localization_key = cq_h.revoke_6 }
+    text = { trigger = { exists = var:cq_h_6_old } localization_key = cq_h.replace_6 }
+    text = { localization_key = cq_h.appoint_6 }
+}
+cq_h_job_6 = {
+    type = character
+    text = { trigger = { var:cq_h_6_role ?= flag:marshal } localization_key = cq_panel.post_marshal }
+    text = { trigger = { var:cq_h_6_role ?= flag:steward } localization_key = cq_panel.post_steward }
+    text = { trigger = { var:cq_h_6_role ?= flag:chancellor } localization_key = cq_panel.post_chancellor }
+    text = { localization_key = cq_panel.post_spymaster }
+}
+cq_h_number_6 = {
+    type = character
+    text = { trigger = { var:cq_h_6_order ?= 1 } localization_key = cq_h.first }
+    text = { trigger = { var:cq_h_6_order ?= 2 } localization_key = cq_h.next }
+    text = { trigger = { var:cq_h_6_order ?= 3 } localization_key = cq_h.third }
+    text = { localization_key = cq_h.wait }
+}
+cq_h_choose_6 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_6_order } localization_key = cq_h.drop }
+    text = { trigger = { has_variable = cq_h_6_adopt } localization_key = cq_h.adopt }
+    text = { localization_key = cq_h.add }
+}
+cq_h_fee_6 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_6_crown } localization_key = cq_h.own }
+    text = { trigger = { has_variable = cq_h_6_adopt } localization_key = cq_h.sponsored_6 }
+    text = { localization_key = cq_h.peer_6 }
+}
+cq_h_end_6 = {
+    type = character
+    text = { trigger = { var:cq_h_6_result ?= flag:lapsed } localization_key = cq_h.invalid }
+    text = { trigger = { var:cq_h_6_result ?= flag:deferred } localization_key = cq_h.defer }
+    text = { trigger = { has_variable = cq_h_6_done var:cq_h_6_result ?= flag:forced } localization_key = cq_h.imposed }
+    text = { trigger = { has_variable = cq_h_6_done } localization_key = cq_h.installed }
+    text = { trigger = { var:cq_h_6_result ?= flag:forced } localization_key = cq_h.forced }
+    text = { trigger = { var:cq_h_6_result ?= flag:passed } localization_key = cq_h.authorized }
+    text = { trigger = { var:cq_h_6_order ?= var:cq_h_turn } localization_key = cq_h.now }
+    text = { localization_key = cq_h.queued }
+}
+cq_h_log_6 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_6_yes } localization_key = cq_h.totals_6 }
+    text = { trigger = { var:cq_h_6_reason ?= flag:candidate } localization_key = cq_h.closed_candidate }
+    text = { trigger = { var:cq_h_6_reason ?= flag:seat } localization_key = cq_h.closed_seat }
+    text = { trigger = { var:cq_h_6_reason ?= flag:locked } localization_key = cq_h.closed_locked }
+    text = { trigger = { var:cq_h_6_reason ?= flag:war } localization_key = cq_h.closed_war }
+    text = { trigger = { var:cq_h_6_reason ?= flag:land } localization_key = cq_h.closed_land }
+    text = { trigger = { var:cq_h_6_result ?= flag:lapsed NOT = { has_variable = cq_h_6_ticket } } localization_key = cq_h.closed_unheard }
+    text = { localization_key = cq_h.not_cast }
+}
+cq_h_short_7 = {
+    type = character
+    text = { trigger = { var:cq_h_7_topic ?= flag:expedition } localization_key = cq_h.short_war }
+    text = { trigger = { var:cq_h_7_topic ?= flag:grant_fief } localization_key = cq_h.short_grant }
+    text = { trigger = { var:cq_h_7_topic ?= flag:revoke_fief } localization_key = cq_h.short_revoke }
+    text = { localization_key = cq_h.short_office }
+}
+cq_h_desc_7 = {
+    type = character
+    text = { trigger = { NOT = { exists = var:cq_h_7_person } } localization_key = cq_h.vanished }
+    text = { trigger = { var:cq_h_7_topic ?= flag:expedition } localization_key = cq_h.war_7 }
+    text = { trigger = { var:cq_h_7_topic ?= flag:grant_fief } localization_key = cq_h.grant_7 }
+    text = { trigger = { var:cq_h_7_topic ?= flag:revoke_fief } localization_key = cq_h.revoke_7 }
+    text = { trigger = { exists = var:cq_h_7_old } localization_key = cq_h.replace_7 }
+    text = { localization_key = cq_h.appoint_7 }
+}
+cq_h_job_7 = {
+    type = character
+    text = { trigger = { var:cq_h_7_role ?= flag:marshal } localization_key = cq_panel.post_marshal }
+    text = { trigger = { var:cq_h_7_role ?= flag:steward } localization_key = cq_panel.post_steward }
+    text = { trigger = { var:cq_h_7_role ?= flag:chancellor } localization_key = cq_panel.post_chancellor }
+    text = { localization_key = cq_panel.post_spymaster }
+}
+cq_h_number_7 = {
+    type = character
+    text = { trigger = { var:cq_h_7_order ?= 1 } localization_key = cq_h.first }
+    text = { trigger = { var:cq_h_7_order ?= 2 } localization_key = cq_h.next }
+    text = { trigger = { var:cq_h_7_order ?= 3 } localization_key = cq_h.third }
+    text = { localization_key = cq_h.wait }
+}
+cq_h_choose_7 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_7_order } localization_key = cq_h.drop }
+    text = { trigger = { has_variable = cq_h_7_adopt } localization_key = cq_h.adopt }
+    text = { localization_key = cq_h.add }
+}
+cq_h_fee_7 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_7_crown } localization_key = cq_h.own }
+    text = { trigger = { has_variable = cq_h_7_adopt } localization_key = cq_h.sponsored_7 }
+    text = { localization_key = cq_h.peer_7 }
+}
+cq_h_end_7 = {
+    type = character
+    text = { trigger = { var:cq_h_7_result ?= flag:lapsed } localization_key = cq_h.invalid }
+    text = { trigger = { var:cq_h_7_result ?= flag:deferred } localization_key = cq_h.defer }
+    text = { trigger = { has_variable = cq_h_7_done var:cq_h_7_result ?= flag:forced } localization_key = cq_h.imposed }
+    text = { trigger = { has_variable = cq_h_7_done } localization_key = cq_h.installed }
+    text = { trigger = { var:cq_h_7_result ?= flag:forced } localization_key = cq_h.forced }
+    text = { trigger = { var:cq_h_7_result ?= flag:passed } localization_key = cq_h.authorized }
+    text = { trigger = { var:cq_h_7_order ?= var:cq_h_turn } localization_key = cq_h.now }
+    text = { localization_key = cq_h.queued }
+}
+cq_h_log_7 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_7_yes } localization_key = cq_h.totals_7 }
+    text = { trigger = { var:cq_h_7_reason ?= flag:candidate } localization_key = cq_h.closed_candidate }
+    text = { trigger = { var:cq_h_7_reason ?= flag:seat } localization_key = cq_h.closed_seat }
+    text = { trigger = { var:cq_h_7_reason ?= flag:locked } localization_key = cq_h.closed_locked }
+    text = { trigger = { var:cq_h_7_reason ?= flag:war } localization_key = cq_h.closed_war }
+    text = { trigger = { var:cq_h_7_reason ?= flag:land } localization_key = cq_h.closed_land }
+    text = { trigger = { var:cq_h_7_result ?= flag:lapsed NOT = { has_variable = cq_h_7_ticket } } localization_key = cq_h.closed_unheard }
+    text = { localization_key = cq_h.not_cast }
+}
+cq_h_short_8 = {
+    type = character
+    text = { trigger = { var:cq_h_8_topic ?= flag:expedition } localization_key = cq_h.short_war }
+    text = { trigger = { var:cq_h_8_topic ?= flag:grant_fief } localization_key = cq_h.short_grant }
+    text = { trigger = { var:cq_h_8_topic ?= flag:revoke_fief } localization_key = cq_h.short_revoke }
+    text = { localization_key = cq_h.short_office }
+}
+cq_h_desc_8 = {
+    type = character
+    text = { trigger = { NOT = { exists = var:cq_h_8_person } } localization_key = cq_h.vanished }
+    text = { trigger = { var:cq_h_8_topic ?= flag:expedition } localization_key = cq_h.war_8 }
+    text = { trigger = { var:cq_h_8_topic ?= flag:grant_fief } localization_key = cq_h.grant_8 }
+    text = { trigger = { var:cq_h_8_topic ?= flag:revoke_fief } localization_key = cq_h.revoke_8 }
+    text = { trigger = { exists = var:cq_h_8_old } localization_key = cq_h.replace_8 }
+    text = { localization_key = cq_h.appoint_8 }
+}
+cq_h_job_8 = {
+    type = character
+    text = { trigger = { var:cq_h_8_role ?= flag:marshal } localization_key = cq_panel.post_marshal }
+    text = { trigger = { var:cq_h_8_role ?= flag:steward } localization_key = cq_panel.post_steward }
+    text = { trigger = { var:cq_h_8_role ?= flag:chancellor } localization_key = cq_panel.post_chancellor }
+    text = { localization_key = cq_panel.post_spymaster }
+}
+cq_h_number_8 = {
+    type = character
+    text = { trigger = { var:cq_h_8_order ?= 1 } localization_key = cq_h.first }
+    text = { trigger = { var:cq_h_8_order ?= 2 } localization_key = cq_h.next }
+    text = { trigger = { var:cq_h_8_order ?= 3 } localization_key = cq_h.third }
+    text = { localization_key = cq_h.wait }
+}
+cq_h_choose_8 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_8_order } localization_key = cq_h.drop }
+    text = { trigger = { has_variable = cq_h_8_adopt } localization_key = cq_h.adopt }
+    text = { localization_key = cq_h.add }
+}
+cq_h_fee_8 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_8_crown } localization_key = cq_h.own }
+    text = { trigger = { has_variable = cq_h_8_adopt } localization_key = cq_h.sponsored_8 }
+    text = { localization_key = cq_h.peer_8 }
+}
+cq_h_end_8 = {
+    type = character
+    text = { trigger = { var:cq_h_8_result ?= flag:lapsed } localization_key = cq_h.invalid }
+    text = { trigger = { var:cq_h_8_result ?= flag:deferred } localization_key = cq_h.defer }
+    text = { trigger = { has_variable = cq_h_8_done var:cq_h_8_result ?= flag:forced } localization_key = cq_h.imposed }
+    text = { trigger = { has_variable = cq_h_8_done } localization_key = cq_h.installed }
+    text = { trigger = { var:cq_h_8_result ?= flag:forced } localization_key = cq_h.forced }
+    text = { trigger = { var:cq_h_8_result ?= flag:passed } localization_key = cq_h.authorized }
+    text = { trigger = { var:cq_h_8_order ?= var:cq_h_turn } localization_key = cq_h.now }
+    text = { localization_key = cq_h.queued }
+}
+cq_h_log_8 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_8_yes } localization_key = cq_h.totals_8 }
+    text = { trigger = { var:cq_h_8_reason ?= flag:candidate } localization_key = cq_h.closed_candidate }
+    text = { trigger = { var:cq_h_8_reason ?= flag:seat } localization_key = cq_h.closed_seat }
+    text = { trigger = { var:cq_h_8_reason ?= flag:locked } localization_key = cq_h.closed_locked }
+    text = { trigger = { var:cq_h_8_reason ?= flag:war } localization_key = cq_h.closed_war }
+    text = { trigger = { var:cq_h_8_reason ?= flag:land } localization_key = cq_h.closed_land }
+    text = { trigger = { var:cq_h_8_result ?= flag:lapsed NOT = { has_variable = cq_h_8_ticket } } localization_key = cq_h.closed_unheard }
+    text = { localization_key = cq_h.not_cast }
+}
+cq_h_short_9 = {
+    type = character
+    text = { trigger = { var:cq_h_9_topic ?= flag:expedition } localization_key = cq_h.short_war }
+    text = { trigger = { var:cq_h_9_topic ?= flag:grant_fief } localization_key = cq_h.short_grant }
+    text = { trigger = { var:cq_h_9_topic ?= flag:revoke_fief } localization_key = cq_h.short_revoke }
+    text = { localization_key = cq_h.short_office }
+}
+cq_h_desc_9 = {
+    type = character
+    text = { trigger = { NOT = { exists = var:cq_h_9_person } } localization_key = cq_h.vanished }
+    text = { trigger = { var:cq_h_9_topic ?= flag:expedition } localization_key = cq_h.war_9 }
+    text = { trigger = { var:cq_h_9_topic ?= flag:grant_fief } localization_key = cq_h.grant_9 }
+    text = { trigger = { var:cq_h_9_topic ?= flag:revoke_fief } localization_key = cq_h.revoke_9 }
+    text = { trigger = { exists = var:cq_h_9_old } localization_key = cq_h.replace_9 }
+    text = { localization_key = cq_h.appoint_9 }
+}
+cq_h_job_9 = {
+    type = character
+    text = { trigger = { var:cq_h_9_role ?= flag:marshal } localization_key = cq_panel.post_marshal }
+    text = { trigger = { var:cq_h_9_role ?= flag:steward } localization_key = cq_panel.post_steward }
+    text = { trigger = { var:cq_h_9_role ?= flag:chancellor } localization_key = cq_panel.post_chancellor }
+    text = { localization_key = cq_panel.post_spymaster }
+}
+cq_h_number_9 = {
+    type = character
+    text = { trigger = { var:cq_h_9_order ?= 1 } localization_key = cq_h.first }
+    text = { trigger = { var:cq_h_9_order ?= 2 } localization_key = cq_h.next }
+    text = { trigger = { var:cq_h_9_order ?= 3 } localization_key = cq_h.third }
+    text = { localization_key = cq_h.wait }
+}
+cq_h_choose_9 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_9_order } localization_key = cq_h.drop }
+    text = { trigger = { has_variable = cq_h_9_adopt } localization_key = cq_h.adopt }
+    text = { localization_key = cq_h.add }
+}
+cq_h_fee_9 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_9_crown } localization_key = cq_h.own }
+    text = { trigger = { has_variable = cq_h_9_adopt } localization_key = cq_h.sponsored_9 }
+    text = { localization_key = cq_h.peer_9 }
+}
+cq_h_end_9 = {
+    type = character
+    text = { trigger = { var:cq_h_9_result ?= flag:lapsed } localization_key = cq_h.invalid }
+    text = { trigger = { var:cq_h_9_result ?= flag:deferred } localization_key = cq_h.defer }
+    text = { trigger = { has_variable = cq_h_9_done var:cq_h_9_result ?= flag:forced } localization_key = cq_h.imposed }
+    text = { trigger = { has_variable = cq_h_9_done } localization_key = cq_h.installed }
+    text = { trigger = { var:cq_h_9_result ?= flag:forced } localization_key = cq_h.forced }
+    text = { trigger = { var:cq_h_9_result ?= flag:passed } localization_key = cq_h.authorized }
+    text = { trigger = { var:cq_h_9_order ?= var:cq_h_turn } localization_key = cq_h.now }
+    text = { localization_key = cq_h.queued }
+}
+cq_h_log_9 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_9_yes } localization_key = cq_h.totals_9 }
+    text = { trigger = { var:cq_h_9_reason ?= flag:candidate } localization_key = cq_h.closed_candidate }
+    text = { trigger = { var:cq_h_9_reason ?= flag:seat } localization_key = cq_h.closed_seat }
+    text = { trigger = { var:cq_h_9_reason ?= flag:locked } localization_key = cq_h.closed_locked }
+    text = { trigger = { var:cq_h_9_reason ?= flag:war } localization_key = cq_h.closed_war }
+    text = { trigger = { var:cq_h_9_reason ?= flag:land } localization_key = cq_h.closed_land }
+    text = { trigger = { var:cq_h_9_result ?= flag:lapsed NOT = { has_variable = cq_h_9_ticket } } localization_key = cq_h.closed_unheard }
+    text = { localization_key = cq_h.not_cast }
+}
+cq_h_short_10 = {
+    type = character
+    text = { trigger = { var:cq_h_10_topic ?= flag:expedition } localization_key = cq_h.short_war }
+    text = { trigger = { var:cq_h_10_topic ?= flag:grant_fief } localization_key = cq_h.short_grant }
+    text = { trigger = { var:cq_h_10_topic ?= flag:revoke_fief } localization_key = cq_h.short_revoke }
+    text = { localization_key = cq_h.short_office }
+}
+cq_h_desc_10 = {
+    type = character
+    text = { trigger = { NOT = { exists = var:cq_h_10_person } } localization_key = cq_h.vanished }
+    text = { trigger = { var:cq_h_10_topic ?= flag:expedition } localization_key = cq_h.war_10 }
+    text = { trigger = { var:cq_h_10_topic ?= flag:grant_fief } localization_key = cq_h.grant_10 }
+    text = { trigger = { var:cq_h_10_topic ?= flag:revoke_fief } localization_key = cq_h.revoke_10 }
+    text = { trigger = { exists = var:cq_h_10_old } localization_key = cq_h.replace_10 }
+    text = { localization_key = cq_h.appoint_10 }
+}
+cq_h_job_10 = {
+    type = character
+    text = { trigger = { var:cq_h_10_role ?= flag:marshal } localization_key = cq_panel.post_marshal }
+    text = { trigger = { var:cq_h_10_role ?= flag:steward } localization_key = cq_panel.post_steward }
+    text = { trigger = { var:cq_h_10_role ?= flag:chancellor } localization_key = cq_panel.post_chancellor }
+    text = { localization_key = cq_panel.post_spymaster }
+}
+cq_h_number_10 = {
+    type = character
+    text = { trigger = { var:cq_h_10_order ?= 1 } localization_key = cq_h.first }
+    text = { trigger = { var:cq_h_10_order ?= 2 } localization_key = cq_h.next }
+    text = { trigger = { var:cq_h_10_order ?= 3 } localization_key = cq_h.third }
+    text = { localization_key = cq_h.wait }
+}
+cq_h_choose_10 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_10_order } localization_key = cq_h.drop }
+    text = { trigger = { has_variable = cq_h_10_adopt } localization_key = cq_h.adopt }
+    text = { localization_key = cq_h.add }
+}
+cq_h_fee_10 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_10_crown } localization_key = cq_h.own }
+    text = { trigger = { has_variable = cq_h_10_adopt } localization_key = cq_h.sponsored_10 }
+    text = { localization_key = cq_h.peer_10 }
+}
+cq_h_end_10 = {
+    type = character
+    text = { trigger = { var:cq_h_10_result ?= flag:lapsed } localization_key = cq_h.invalid }
+    text = { trigger = { var:cq_h_10_result ?= flag:deferred } localization_key = cq_h.defer }
+    text = { trigger = { has_variable = cq_h_10_done var:cq_h_10_result ?= flag:forced } localization_key = cq_h.imposed }
+    text = { trigger = { has_variable = cq_h_10_done } localization_key = cq_h.installed }
+    text = { trigger = { var:cq_h_10_result ?= flag:forced } localization_key = cq_h.forced }
+    text = { trigger = { var:cq_h_10_result ?= flag:passed } localization_key = cq_h.authorized }
+    text = { trigger = { var:cq_h_10_order ?= var:cq_h_turn } localization_key = cq_h.now }
+    text = { localization_key = cq_h.queued }
+}
+cq_h_log_10 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_10_yes } localization_key = cq_h.totals_10 }
+    text = { trigger = { var:cq_h_10_reason ?= flag:candidate } localization_key = cq_h.closed_candidate }
+    text = { trigger = { var:cq_h_10_reason ?= flag:seat } localization_key = cq_h.closed_seat }
+    text = { trigger = { var:cq_h_10_reason ?= flag:locked } localization_key = cq_h.closed_locked }
+    text = { trigger = { var:cq_h_10_reason ?= flag:war } localization_key = cq_h.closed_war }
+    text = { trigger = { var:cq_h_10_reason ?= flag:land } localization_key = cq_h.closed_land }
+    text = { trigger = { var:cq_h_10_result ?= flag:lapsed NOT = { has_variable = cq_h_10_ticket } } localization_key = cq_h.closed_unheard }
+    text = { localization_key = cq_h.not_cast }
+}
+cq_h_short_11 = {
+    type = character
+    text = { trigger = { var:cq_h_11_topic ?= flag:expedition } localization_key = cq_h.short_war }
+    text = { trigger = { var:cq_h_11_topic ?= flag:grant_fief } localization_key = cq_h.short_grant }
+    text = { trigger = { var:cq_h_11_topic ?= flag:revoke_fief } localization_key = cq_h.short_revoke }
+    text = { localization_key = cq_h.short_office }
+}
+cq_h_desc_11 = {
+    type = character
+    text = { trigger = { NOT = { exists = var:cq_h_11_person } } localization_key = cq_h.vanished }
+    text = { trigger = { var:cq_h_11_topic ?= flag:expedition } localization_key = cq_h.war_11 }
+    text = { trigger = { var:cq_h_11_topic ?= flag:grant_fief } localization_key = cq_h.grant_11 }
+    text = { trigger = { var:cq_h_11_topic ?= flag:revoke_fief } localization_key = cq_h.revoke_11 }
+    text = { trigger = { exists = var:cq_h_11_old } localization_key = cq_h.replace_11 }
+    text = { localization_key = cq_h.appoint_11 }
+}
+cq_h_job_11 = {
+    type = character
+    text = { trigger = { var:cq_h_11_role ?= flag:marshal } localization_key = cq_panel.post_marshal }
+    text = { trigger = { var:cq_h_11_role ?= flag:steward } localization_key = cq_panel.post_steward }
+    text = { trigger = { var:cq_h_11_role ?= flag:chancellor } localization_key = cq_panel.post_chancellor }
+    text = { localization_key = cq_panel.post_spymaster }
+}
+cq_h_number_11 = {
+    type = character
+    text = { trigger = { var:cq_h_11_order ?= 1 } localization_key = cq_h.first }
+    text = { trigger = { var:cq_h_11_order ?= 2 } localization_key = cq_h.next }
+    text = { trigger = { var:cq_h_11_order ?= 3 } localization_key = cq_h.third }
+    text = { localization_key = cq_h.wait }
+}
+cq_h_choose_11 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_11_order } localization_key = cq_h.drop }
+    text = { trigger = { has_variable = cq_h_11_adopt } localization_key = cq_h.adopt }
+    text = { localization_key = cq_h.add }
+}
+cq_h_fee_11 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_11_crown } localization_key = cq_h.own }
+    text = { trigger = { has_variable = cq_h_11_adopt } localization_key = cq_h.sponsored_11 }
+    text = { localization_key = cq_h.peer_11 }
+}
+cq_h_end_11 = {
+    type = character
+    text = { trigger = { var:cq_h_11_result ?= flag:lapsed } localization_key = cq_h.invalid }
+    text = { trigger = { var:cq_h_11_result ?= flag:deferred } localization_key = cq_h.defer }
+    text = { trigger = { has_variable = cq_h_11_done var:cq_h_11_result ?= flag:forced } localization_key = cq_h.imposed }
+    text = { trigger = { has_variable = cq_h_11_done } localization_key = cq_h.installed }
+    text = { trigger = { var:cq_h_11_result ?= flag:forced } localization_key = cq_h.forced }
+    text = { trigger = { var:cq_h_11_result ?= flag:passed } localization_key = cq_h.authorized }
+    text = { trigger = { var:cq_h_11_order ?= var:cq_h_turn } localization_key = cq_h.now }
+    text = { localization_key = cq_h.queued }
+}
+cq_h_log_11 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_11_yes } localization_key = cq_h.totals_11 }
+    text = { trigger = { var:cq_h_11_reason ?= flag:candidate } localization_key = cq_h.closed_candidate }
+    text = { trigger = { var:cq_h_11_reason ?= flag:seat } localization_key = cq_h.closed_seat }
+    text = { trigger = { var:cq_h_11_reason ?= flag:locked } localization_key = cq_h.closed_locked }
+    text = { trigger = { var:cq_h_11_reason ?= flag:war } localization_key = cq_h.closed_war }
+    text = { trigger = { var:cq_h_11_reason ?= flag:land } localization_key = cq_h.closed_land }
+    text = { trigger = { var:cq_h_11_result ?= flag:lapsed NOT = { has_variable = cq_h_11_ticket } } localization_key = cq_h.closed_unheard }
+    text = { localization_key = cq_h.not_cast }
+}
+cq_h_short_12 = {
+    type = character
+    text = { trigger = { var:cq_h_12_topic ?= flag:expedition } localization_key = cq_h.short_war }
+    text = { trigger = { var:cq_h_12_topic ?= flag:grant_fief } localization_key = cq_h.short_grant }
+    text = { trigger = { var:cq_h_12_topic ?= flag:revoke_fief } localization_key = cq_h.short_revoke }
+    text = { localization_key = cq_h.short_office }
+}
+cq_h_desc_12 = {
+    type = character
+    text = { trigger = { NOT = { exists = var:cq_h_12_person } } localization_key = cq_h.vanished }
+    text = { trigger = { var:cq_h_12_topic ?= flag:expedition } localization_key = cq_h.war_12 }
+    text = { trigger = { var:cq_h_12_topic ?= flag:grant_fief } localization_key = cq_h.grant_12 }
+    text = { trigger = { var:cq_h_12_topic ?= flag:revoke_fief } localization_key = cq_h.revoke_12 }
+    text = { trigger = { exists = var:cq_h_12_old } localization_key = cq_h.replace_12 }
+    text = { localization_key = cq_h.appoint_12 }
+}
+cq_h_job_12 = {
+    type = character
+    text = { trigger = { var:cq_h_12_role ?= flag:marshal } localization_key = cq_panel.post_marshal }
+    text = { trigger = { var:cq_h_12_role ?= flag:steward } localization_key = cq_panel.post_steward }
+    text = { trigger = { var:cq_h_12_role ?= flag:chancellor } localization_key = cq_panel.post_chancellor }
+    text = { localization_key = cq_panel.post_spymaster }
+}
+cq_h_number_12 = {
+    type = character
+    text = { trigger = { var:cq_h_12_order ?= 1 } localization_key = cq_h.first }
+    text = { trigger = { var:cq_h_12_order ?= 2 } localization_key = cq_h.next }
+    text = { trigger = { var:cq_h_12_order ?= 3 } localization_key = cq_h.third }
+    text = { localization_key = cq_h.wait }
+}
+cq_h_choose_12 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_12_order } localization_key = cq_h.drop }
+    text = { trigger = { has_variable = cq_h_12_adopt } localization_key = cq_h.adopt }
+    text = { localization_key = cq_h.add }
+}
+cq_h_fee_12 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_12_crown } localization_key = cq_h.own }
+    text = { trigger = { has_variable = cq_h_12_adopt } localization_key = cq_h.sponsored_12 }
+    text = { localization_key = cq_h.peer_12 }
+}
+cq_h_end_12 = {
+    type = character
+    text = { trigger = { var:cq_h_12_result ?= flag:lapsed } localization_key = cq_h.invalid }
+    text = { trigger = { var:cq_h_12_result ?= flag:deferred } localization_key = cq_h.defer }
+    text = { trigger = { has_variable = cq_h_12_done var:cq_h_12_result ?= flag:forced } localization_key = cq_h.imposed }
+    text = { trigger = { has_variable = cq_h_12_done } localization_key = cq_h.installed }
+    text = { trigger = { var:cq_h_12_result ?= flag:forced } localization_key = cq_h.forced }
+    text = { trigger = { var:cq_h_12_result ?= flag:passed } localization_key = cq_h.authorized }
+    text = { trigger = { var:cq_h_12_order ?= var:cq_h_turn } localization_key = cq_h.now }
+    text = { localization_key = cq_h.queued }
+}
+cq_h_log_12 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_12_yes } localization_key = cq_h.totals_12 }
+    text = { trigger = { var:cq_h_12_reason ?= flag:candidate } localization_key = cq_h.closed_candidate }
+    text = { trigger = { var:cq_h_12_reason ?= flag:seat } localization_key = cq_h.closed_seat }
+    text = { trigger = { var:cq_h_12_reason ?= flag:locked } localization_key = cq_h.closed_locked }
+    text = { trigger = { var:cq_h_12_reason ?= flag:war } localization_key = cq_h.closed_war }
+    text = { trigger = { var:cq_h_12_reason ?= flag:land } localization_key = cq_h.closed_land }
+    text = { trigger = { var:cq_h_12_result ?= flag:lapsed NOT = { has_variable = cq_h_12_ticket } } localization_key = cq_h.closed_unheard }
+    text = { localization_key = cq_h.not_cast }
+}
+cq_h_short_13 = {
+    type = character
+    text = { trigger = { var:cq_h_13_topic ?= flag:expedition } localization_key = cq_h.short_war }
+    text = { trigger = { var:cq_h_13_topic ?= flag:grant_fief } localization_key = cq_h.short_grant }
+    text = { trigger = { var:cq_h_13_topic ?= flag:revoke_fief } localization_key = cq_h.short_revoke }
+    text = { localization_key = cq_h.short_office }
+}
+cq_h_desc_13 = {
+    type = character
+    text = { trigger = { NOT = { exists = var:cq_h_13_person } } localization_key = cq_h.vanished }
+    text = { trigger = { var:cq_h_13_topic ?= flag:expedition } localization_key = cq_h.war_13 }
+    text = { trigger = { var:cq_h_13_topic ?= flag:grant_fief } localization_key = cq_h.grant_13 }
+    text = { trigger = { var:cq_h_13_topic ?= flag:revoke_fief } localization_key = cq_h.revoke_13 }
+    text = { trigger = { exists = var:cq_h_13_old } localization_key = cq_h.replace_13 }
+    text = { localization_key = cq_h.appoint_13 }
+}
+cq_h_job_13 = {
+    type = character
+    text = { trigger = { var:cq_h_13_role ?= flag:marshal } localization_key = cq_panel.post_marshal }
+    text = { trigger = { var:cq_h_13_role ?= flag:steward } localization_key = cq_panel.post_steward }
+    text = { trigger = { var:cq_h_13_role ?= flag:chancellor } localization_key = cq_panel.post_chancellor }
+    text = { localization_key = cq_panel.post_spymaster }
+}
+cq_h_number_13 = {
+    type = character
+    text = { trigger = { var:cq_h_13_order ?= 1 } localization_key = cq_h.first }
+    text = { trigger = { var:cq_h_13_order ?= 2 } localization_key = cq_h.next }
+    text = { trigger = { var:cq_h_13_order ?= 3 } localization_key = cq_h.third }
+    text = { localization_key = cq_h.wait }
+}
+cq_h_choose_13 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_13_order } localization_key = cq_h.drop }
+    text = { trigger = { has_variable = cq_h_13_adopt } localization_key = cq_h.adopt }
+    text = { localization_key = cq_h.add }
+}
+cq_h_fee_13 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_13_crown } localization_key = cq_h.own }
+    text = { trigger = { has_variable = cq_h_13_adopt } localization_key = cq_h.sponsored_13 }
+    text = { localization_key = cq_h.peer_13 }
+}
+cq_h_end_13 = {
+    type = character
+    text = { trigger = { var:cq_h_13_result ?= flag:lapsed } localization_key = cq_h.invalid }
+    text = { trigger = { var:cq_h_13_result ?= flag:deferred } localization_key = cq_h.defer }
+    text = { trigger = { has_variable = cq_h_13_done var:cq_h_13_result ?= flag:forced } localization_key = cq_h.imposed }
+    text = { trigger = { has_variable = cq_h_13_done } localization_key = cq_h.installed }
+    text = { trigger = { var:cq_h_13_result ?= flag:forced } localization_key = cq_h.forced }
+    text = { trigger = { var:cq_h_13_result ?= flag:passed } localization_key = cq_h.authorized }
+    text = { trigger = { var:cq_h_13_order ?= var:cq_h_turn } localization_key = cq_h.now }
+    text = { localization_key = cq_h.queued }
+}
+cq_h_log_13 = {
+    type = character
+    text = { trigger = { has_variable = cq_h_13_yes } localization_key = cq_h.totals_13 }
+    text = { trigger = { var:cq_h_13_reason ?= flag:candidate } localization_key = cq_h.closed_candidate }
+    text = { trigger = { var:cq_h_13_reason ?= flag:seat } localization_key = cq_h.closed_seat }
+    text = { trigger = { var:cq_h_13_reason ?= flag:locked } localization_key = cq_h.closed_locked }
+    text = { trigger = { var:cq_h_13_reason ?= flag:war } localization_key = cq_h.closed_war }
+    text = { trigger = { var:cq_h_13_reason ?= flag:land } localization_key = cq_h.closed_land }
+    text = { trigger = { var:cq_h_13_result ?= flag:lapsed NOT = { has_variable = cq_h_13_ticket } } localization_key = cq_h.closed_unheard }
+    text = { localization_key = cq_h.not_cast }
+}

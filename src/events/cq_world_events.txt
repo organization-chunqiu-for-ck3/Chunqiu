@@ -1,0 +1,73 @@
+﻿namespace = cq_world
+cq_world.0001 = {
+    type = character_event
+    theme = realm
+    title = cq_world.title
+    left_portrait = scope:cq_world_reader
+    desc = {
+        first_valid = {
+            triggered_desc = { trigger = { global_var:cq_world_phase = 0 } desc = cq_world.royal }
+            triggered_desc = { trigger = { global_var:cq_world_phase = 2 } desc = cq_world.chaos }
+            desc = cq_world.contest
+        }
+        desc = cq_world.counts
+        first_valid = {
+            triggered_desc = { trigger = { scope:cq_world_reader = { cq_zhou_master = yes } } desc = cq_zhou_master_status }
+            triggered_desc = { trigger = { scope:cq_world_reader = { has_title = title:e_zhoutianzi } } desc = cq_zhou_court_status }
+            triggered_desc = { trigger = { scope:cq_world_reader = { cq_zhou_direct_prince = yes } } desc = cq_zhou_direct_status }
+            triggered_desc = { trigger = { scope:cq_world_reader = { cq_zhou_guest = yes } } desc = cq_zhou_guest_status }
+            triggered_desc = {
+                trigger = {
+                    scope:cq_world_reader = {
+                        highest_held_title_tier = tier_kingdom
+                        this = top_liege
+                        is_tributary = no
+                    }
+                }
+                desc = cq_zhou_free_status
+            }
+        }
+        first_valid = {
+            triggered_desc = { trigger = { scope:cq_world_reader = { has_title = title:e_zhoutianzi } } desc = cq_stance_rank_king }
+            triggered_desc = { trigger = { scope:cq_world_reader = { var:cq_stance ?= flag:cq_loyal } } desc = cq_stance_rank_loyal }
+            triggered_desc = { trigger = { scope:cq_world_reader = { var:cq_stance ?= flag:cq_frontier } } desc = cq_stance_rank_frontier }
+            triggered_desc = { trigger = { scope:cq_world_reader = { var:cq_stance ?= flag:cq_ambition } } desc = cq_stance_rank_ambition }
+            triggered_desc = { trigger = { scope:cq_world_reader = { cq_world_seat = yes } } desc = cq_stance_rank_neutral }
+        }
+        first_valid = {
+            triggered_desc = { trigger = { scope:cq_world_reader = { has_variable = cq_leader } } desc = cq_stance_presiding }
+            triggered_desc = { trigger = { scope:cq_world_reader = { has_variable = cq_defaulted } } desc = cq_stance_faithless }
+            triggered_desc = { trigger = { scope:cq_world_reader = { has_variable = cq_signatory } } desc = cq_stance_bound }
+            triggered_desc = { trigger = { scope:cq_world_reader = { cq_world_seat = yes } } desc = cq_stance_free }
+        }
+        first_valid = {
+            triggered_desc = { trigger = { global_var:cq_world_years = 1 global_var:cq_world_next = 0 } desc = cq_world.pending_royal }
+            triggered_desc = { trigger = { global_var:cq_world_years = 1 global_var:cq_world_next = 1 } desc = cq_world.pending_contest }
+            triggered_desc = { trigger = { global_var:cq_world_years = 1 global_var:cq_world_next = 2 } desc = cq_world.pending_chaos }
+        }
+        first_valid = {
+            triggered_desc = { trigger = { scope:cq_world_reader.primary_title = { has_variable = cq_huayi_recognized } } desc = cq_world.recognized }
+            desc = cq_world.unrecognized
+        }
+        first_valid = {
+            triggered_desc = { trigger = { has_global_variable = cq_world_open_rites } desc = cq_world.open }
+            desc = cq_world.contact
+        }
+        first_valid = {
+            triggered_desc = { trigger = { scope:cq_world_reader = { cq_world_seat = yes } } desc = cq_world.seated }
+            desc = cq_world.waiting
+        }
+        first_valid = {
+            triggered_desc = { trigger = { global_var:cq_world_congress = 1 } desc = cq_world.inviting }
+            triggered_desc = { trigger = { global_var:cq_world_congress = 2 } desc = cq_world.oath }
+            triggered_desc = { trigger = { global_var:cq_world_congress = 3 } desc = cq_world.primacy }
+            triggered_desc = { trigger = { global_var:cq_world_congress = 4 } desc = cq_world.peace }
+            desc = cq_world.unbound
+        }
+        first_valid = {
+            triggered_desc = { trigger = { scope:cq_world_speaker ?= { has_variable = cq_overlord } } desc = cq_world.hegemon }
+            triggered_desc = { trigger = { exists = scope:cq_world_speaker } desc = cq_world.chair }
+        }
+    }
+    option = { name = cq_world.ok }
+}

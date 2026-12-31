@@ -1,0 +1,2283 @@
+{
+  "revision": "3572173d471cf4b3071ef15a1e20a9d880726a68",
+  "workshop_inputs": [
+    "common/epidemics/00_epidemics.txt",
+    "common/roads/road_types/00_base_roads.txt",
+    "common/roads/road_types/02_sea_roads.txt",
+    "history/provinces/00_k_shanrong_prov.txt",
+    "history/provinces/00_k_xiaoguoguo_prov.txt"
+  ],
+  "outputs": {
+    "common/buildings/special_buildings/dm_builds_special_buildings.txt": "0875b65131a7c4f55e23d99eef06a9e3edcdc6218939e3cbd937aa56e0152ff5",
+    "common/casus_belli_types/cq_restoration.txt": "dcb8892852309a0ad29a113d4738cf31b979b6b13fc641906b8925b60a77e4e8",
+    "common/character_interactions/00_character_interactions.txt": "695a7a54b6fcd22336256005660bc10fc943cb896b3e8aa8bead5857671fc691",
+    "common/character_interactions/00_revoke_title_interaction.txt": "6d1959abc91046ed1c090539000f3d72398423bb95437d23886f18cd4465a8a5",
+    "common/character_interactions/cq_assembly_recall.txt": "350f577a4551b73dd5769f0788a10f7df88c4912a72288e93dc21972c8b7c2bc",
+    "common/character_interactions/cq_restoration.txt": "cae842862111994522dd6c4334099615553691693e0878193eda3f49faa95528",
+    "common/council_positions/zzzzz_DM_00_council_positions.txt": "6a967b506e5e9f5002c63cc3e7b3af6263317e27680462e2b63db6aeb3ba595e",
+    "common/decisions/cq_restoration.txt": "462c35f1aa6dded05f959b03e8347541786be1d4a4860c03c80639ceb5dff7a9",
+    "common/districts/dm_builds_districts.txt": "6d1e97dfb37dcd78bfd18d4657ab1834af5a9abc306b1040d3cb0677e71c5597",
+    "common/governments/zz_00_government_types.txt": "f47fa1f3cdadeac3662625401d11fad51c4e9c99a1d714086b549c91d033a92f",
+    "common/house_aspirations/chunqiu/DM_house_aspirations.txt": "e29939c8fec38315cea10f3f9728e41f6b27c8f047fb3ad199d538fadd8dd41a",
+    "common/house_aspirations/cq_restoration.txt": "d354665cc4e6dfa6c1e9ebc2c500bcf327dfa10398c52df556f7ad03137f9055",
+    "common/modifiers/cq_rf_exile.txt": "ffcde9a637df893566bfa93b8ab45e813e1c07fe399a60c304be010d8eca1c8b",
+    "common/on_action/dm_builds_game_start.txt": "a7903f997ac8b0fd7dd461fb6f7d80eee1d6e87bb797e0e6cb16c3f264e512c2",
+    "common/on_action/military_leagues/DM_military_league_on_actions.txt": "8451cccae3b26e841bc083d7d23f5b6360e372b8e5457bf848235b617b3ee75d",
+    "common/on_action/zz_cq_conquest.txt": "1d413661b1fce890da42a605e53603f06dac2d1201eaffe8794817ec0edec673",
+    "common/on_action/zz_cq_restoration.txt": "536d93659fd0eb979bb62d6b87fada88dd8567ac5f9e6a00c69afff6826a9156",
+    "common/opinion_modifiers/cq_restoration.txt": "f0d13677b50e61bb1f30cdb14de0822910f73ce6c97d5c6de77c9ddeeb222081",
+    "common/script_values/cq_assembly_values.txt": "15be3f55710a8159ee69b2f9b891dbaed478fd93cd04236d23dfa6aa6d029db9",
+    "common/script_values/cq_rf_forecast.txt": "bf77273c934f3ca87db9c1bf81fee8591e68ed5ba3ec9458e8f30d4237609f30",
+    "common/scripted_effects/cq_assembly_effects.txt": "3b674f7c412295c044b8e31437f3d5cc2cb850f8dab087eb1f81ce862a6b5cb4",
+    "common/scripted_effects/cq_court_effects.txt": "007e3710bd285b59ce1b36d8fbad3f5825b62c0af022515b935630e7d8778c19",
+    "common/scripted_effects/cq_pp.txt": "bdc1e8c8341dc3df3f4aef6943df9955caa6eb0368c69bc2df61a3efc1610255",
+    "common/scripted_effects/cq_restoration.txt": "6814efd09ead183b216298e6a7b2abe5de317305ca19e70b40745e153d661946",
+    "common/scripted_effects/dm_release/court/DM_YP_effects.txt": "96b43cc18caf2bd119bb3454f064ca34b4989f1d358db1b0fca2944e6d5bf390",
+    "common/scripted_effects/zz_cq_accolade_picker.txt": "92046e6f4564a19d64fef34179d7ae51da93441dad5222ebdbf81322ab1cf0f6",
+    "common/scripted_triggers/GLM/DM_chengwang_triggers_GLM.txt": "fd7bf6107ba3682f056886d9cd3d18a9179daedc07f19cebae68511335e7f245",
+    "common/scripted_triggers/cq_pp.txt": "ac619ad3567b42b1f47674c78657983c6c07331ea530c3dbbb3f844bef0d92cc",
+    "common/scripted_triggers/cq_restoration.txt": "f300b0a77977f46a89972f9ef8e483a60e22c14b321e55a6795b0c445923dfdf",
+    "common/scripted_triggers/cq_service_triggers.txt": "04b2b788a8635e917254b001b68f6bb644519b1b32b5ec5040346a4344368bfa",
+    "common/scripted_triggers/house_aspirations/DM_house_aspiration_triggers.txt": "981b3f833eb81fc7020210a92a3cf34292eac8dcf92fcbd0afd80658ddeba8ae",
+    "descriptor.mod": "cbef918214c25c6091f25c3ca443735be188a23af5a627d3211a94ee8c274180",
+    "events/Rosa/DM_lizhi.txt": "fb0ab5c15f43253b1e81f4d012243d18f8d561036ee138e5c480422ca777f5fd",
+    "events/cq_assembly_events.txt": "5f412ab53c90c09a3658a27b827322594cf7b5d790c46718e06543fa1cb524cb",
+    "events/cq_court_events.txt": "54b681a6d813a327474008ee80df16d6dfdef77ad9ea0bac5ff025f50fbca592",
+    "events/cq_pp.txt": "0b921dc287aeb942647a7fedb33ac5c6987025ef906fd35e8f7ee932c786c24e",
+    "events/cq_rf_aid.txt": "9410ab34ee20979ee3842e0bbc99d785b41251f7f4f98711308324c0ea7814de",
+    "gui/cq_council.gui": "3e64577b632051873ed6a1e2aeb5be1bf80e6d283591bdec728fec8bb611b384",
+    "gui/frontend_bookmarks.gui": "a9a894b42a5a831e5ffcba3ce0a5a152dfed32931bf22945f2fb54bec72bdec9",
+    "gui/hud.gui": "7f4e831e352bde7f195bb73bb74409a19155c0890c3bdc45b15305338ae445dc",
+    "gui/windows/DM_YP_YuTu.gui": "a29f54d58fe73109c3151314cdf75d0c961a30ca123cffe385442b1eb11f0635",
+    "localization/simp_chinese/DM_YP_l_simp_chinese.yml": "f780b875dbc60dbd061d2f4cd75a74cf4ca7d278faab505d0b609c32d31234a3",
+    "localization/simp_chinese/buildings/dm_special_buildings_l_simp_chinese.yml": "d69f5bcadaa0cb38bf9056fea6a6e8fc336631f9869ede0c082bcd9ee8849b64",
+    "localization/simp_chinese/cq_council_l_simp_chinese.yml": "3a07aaea8a5e0209e5f65d88a41978b18ef8eaaea2398d45e299c2f81af8d3cf",
+    "localization/simp_chinese/cq_pp_l_simp_chinese.yml": "4a7eb3e43223866d803ccb785499a024604f417be88d0731121526f7e19fb03f",
+    "localization/simp_chinese/cq_restoration_l_simp_chinese.yml": "56f97d7b47262e28e309a2c288de4eb216b314f0b0130723651f60d829fd0e6e"
+  },
+  "patches": {
+    "common/buildings/special_buildings/dm_builds_special_buildings.txt": {
+      "from": "parent",
+      "ops": [
+        [
+          0,
+          8020
+        ],
+        "\t\ttrigger_if = {\n            limit = { game_start_date = 3984.12.1 }\n            custom_tooltip = { text = cq_date_loufan_01 current_date >= 4320.1.1 }\n        }\n",
+        [
+          8020,
+          13623
+        ],
+        "\t\ttrigger_if = {\n            limit = { game_start_date = 3984.12.1 }\n            custom_tooltip = { text = cq_date_zijin_01 current_date >= 4145.1.1 }\n        }\n",
+        [
+          13623,
+          14257
+        ],
+        "\t\ttrigger_if = {\n            limit = { game_start_date = 3984.12.1 }\n            custom_tooltip = { text = cq_date_hongzhisai_01 current_date >= 4145.1.1 }\n        }\n",
+        [
+          14257,
+          54030
+        ],
+        "    \ttrigger_if = {\n            limit = { game_start_date = 3984.12.1 }\n            custom_tooltip = { text = cq_date_taolin_01 current_date >= 4006.1.1 }\n        }\n\t}\n",
+        [
+          54036,
+          62265
+        ],
+        "\t\ttrigger_if = {\n            limit = { game_start_date = 3984.12.1 }\n            custom_tooltip = { text = cq_date_xianyanggong_01 current_date >= 4270.1.1 }\n        }\n",
+        [
+          62265,
+          62951
+        ],
+        "    \ttrigger_if = {\n            limit = { game_start_date = 3984.12.1 }\n            custom_tooltip = { text = cq_date_daliang_01 current_date >= 4260.1.1 }\n        }\n\t}\n",
+        [
+          62957,
+          65654
+        ],
+        "\t\ttrigger_if = {\n            limit = { game_start_date = 3984.12.1 }\n            custom_tooltip = { text = cq_date_jinyang_01 current_date >= 4123.1.1 }\n        }\n",
+        [
+          65654,
+          68544
+        ],
+        "\t\ttrigger_if = {\n            limit = { game_start_date = 3984.12.1 }\n            custom_tooltip = { text = cq_date_jiantu_01 current_date >= 3988.1.1 }\n        }\n",
+        [
+          68544,
+          69208
+        ],
+        "    \ttrigger_if = {\n            limit = { game_start_date = 3984.12.1 }\n            custom_tooltip = { text = cq_date_wuyangcheng_01 current_date >= 4309.1.1 }\n        }\n\t}\n",
+        [
+          69214,
+          69848
+        ],
+        "    \ttrigger_if = {\n            limit = { game_start_date = 3984.12.1 }\n            custom_tooltip = { text = cq_date_lingshoucheng_01 current_date >= 4240.1.1 }\n        }\n\t}\n",
+        [
+          69854,
+          70239
+        ],
+        [
+          70275,
+          70931
+        ]
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "65c5b12e6ce8eb7578ec1c4a1251be28063a4859078a4c777cb54b99c08c29bc"
+    },
+    "common/character_interactions/00_character_interactions.txt": {
+      "from": "parent",
+      "ops": [
+        [
+          0,
+          1381
+        ],
+        "        custom_tooltip = {\n            text = cq_zhou_offer_tt\n            NAND = {\n                game_start_date = 3984.12.1\n                scope:actor ?= { has_title = title:e_zhoutianzi }\n                scope:recipient ?= { highest_held_title_tier = tier_kingdom }\n            }\n        }\n",
+        [
+          1381,
+          14178
+        ],
+        "        custom_tooltip = {\n            text = cq_zhou_offer_tt\n            NAND = {\n                game_start_date = 3984.12.1\n                scope:recipient ?= { has_title = title:e_zhoutianzi }\n                scope:actor ?= { highest_held_title_tier = tier_kingdom }\n            }\n        }\n",
+        [
+          14178,
+          45696
+        ]
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "e4c4900bc30ec79c8a4350fad1562314be9e8311556971df5e2b6ecd4722271d"
+    },
+    "common/character_interactions/00_revoke_title_interaction.txt": {
+      "from": "parent",
+      "ops": [
+        [
+          0,
+          2407
+        ],
+        "        custom_tooltip = {\n            text = cq_royal.protected\n            scope:recipient = { cq_royal_protected = no }\n        }\n",
+        [
+          2407,
+          5526
+        ],
+        "        custom_tooltip = {\n            text = cq_royal.protected\n            scope:recipient = { cq_royal_protected = no }\n        }\n        custom_description = {\n            text = cq_power.need_county\n            scope:puppet_or_actor = { cq_power_recall_allowed = yes }\n        }\n",
+        [
+          5526,
+          6580
+        ],
+        "        custom_tooltip = {\n            text = cq_royal.protected\n            scope:recipient = { cq_royal_protected = no }\n        }\n        custom_description = {\n            text = cq_power.need_county\n            scope:puppet_or_actor = { cq_power_recall_allowed = yes }\n        }\n",
+        [
+          6580,
+          7201
+        ],
+        "        custom_tooltip = {\n            text = cq_royal.protected\n            scope:recipient = { cq_royal_protected = no }\n        }\n        custom_description = {\n            text = cq_power.need_county\n            scope:puppet_or_actor = { cq_power_recall_allowed = yes }\n        }\n",
+        [
+          7201,
+          8451
+        ],
+        "            add = { value = 0 scope:puppet_or_actor = { add = cq_power_recall_cost } }\n",
+        [
+          8451,
+          45312
+        ]
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "dfbc59902bc3324e028d4421c5ee7002c3fe91ed6d907d2e39b3af15c6838b24"
+    },
+    "common/council_positions/zzzzz_DM_00_council_positions.txt": {
+      "from": "parent",
+      "ops": [
+        [
+          0,
+          54
+        ],
+        "\tcan_fire = { custom_description = { text = cq_power.lock cq_power_seat_locked = no } NOT = { cq_h_seat_pending = { ROLE = chancellor } } }\n\tcan_reassign = { custom_description = { text = cq_power.lock cq_power_seat_locked = no } NOT = { cq_h_seat_pending = { ROLE = chancellor } } }\n",
+        [
+          54,
+          101
+        ],
+        "            triggered_desc = {\n                trigger = { game_start_date = 3984.12.1 has_title = title:k_chuguo1 }\n                desc = cq_chu_lingyin\n            }\n",
+        [
+          101,
+          3135
+        ],
+        "\t\tcq_service_enter = { POST = chancellor }\n",
+        [
+          3135,
+          3166
+        ],
+        "\t\tcq_power_fired = yes\n",
+        [
+          3166,
+          3351
+        ],
+        "\t\tcq_service_leave = yes\n",
+        [
+          3351,
+          3489
+        ],
+        "\tcan_fire = { custom_description = { text = cq_power.lock cq_power_seat_locked = no } NOT = { cq_h_seat_pending = { ROLE = steward } } }\n\tcan_reassign = { custom_description = { text = cq_power.lock cq_power_seat_locked = no } NOT = { cq_h_seat_pending = { ROLE = steward } } }\n",
+        [
+          3489,
+          5982
+        ],
+        "\t\tcq_service_enter = { POST = steward }\n",
+        [
+          5982,
+          6013
+        ],
+        "\t\tcq_power_fired = yes\n",
+        [
+          6013,
+          6198
+        ],
+        "\t\tcq_service_leave = yes\n",
+        [
+          6198,
+          6334
+        ],
+        "\tcan_fire = { custom_description = { text = cq_power.lock cq_power_seat_locked = no } NOT = { cq_h_seat_pending = { ROLE = marshal } } }\n\tcan_reassign = { custom_description = { text = cq_power.lock cq_power_seat_locked = no } NOT = { cq_h_seat_pending = { ROLE = marshal } } }\n",
+        [
+          6334,
+          8892
+        ],
+        "\t\tcq_service_enter = { POST = marshal }\n",
+        [
+          8892,
+          8923
+        ],
+        "\t\tcq_power_fired = yes\n",
+        [
+          8923,
+          9068
+        ],
+        "\t\tcq_service_leave = yes\n",
+        [
+          9068,
+          9205
+        ],
+        "\tcan_fire = { custom_description = { text = cq_power.lock cq_power_seat_locked = no } NOT = { cq_h_seat_pending = { ROLE = spymaster } } }\n\tcan_reassign = { custom_description = { text = cq_power.lock cq_power_seat_locked = no } NOT = { cq_h_seat_pending = { ROLE = spymaster } } }\n",
+        [
+          9205,
+          11606
+        ],
+        "\t\tcq_service_enter = { POST = spymaster }\n",
+        [
+          11606,
+          11637
+        ],
+        "\t\tcq_power_fired = yes\n",
+        [
+          11637,
+          11782
+        ],
+        "\t\tcq_service_leave = yes\n",
+        [
+          11782,
+          19365
+        ]
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "3bef9b2a7cc6d41b09e380713eaf1caa8bfd8c1cecd3608a1de39e2e60506ab1"
+    },
+    "common/districts/dm_builds_districts.txt": {
+      "from": "parent",
+      "ops": [
+        [
+          0,
+          5021
+        ],
+        "\tcan_construct_showing_failures_only = {\n\t\ttrigger_if = {\n            limit = { game_start_date = 3984.12.1 }\n            custom_tooltip = { text = cq_date_hongzhisai_01 current_date >= 4145.1.1 }\n        }\n\t}\n",
+        [
+          5021,
+          7685
+        ],
+        "\tcan_construct_showing_failures_only = {\n\t\ttrigger_if = {\n            limit = { game_start_date = 3984.12.1 }\n            custom_tooltip = { text = cq_date_loufan_01 current_date >= 4320.1.1 }\n        }\n\t}\n",
+        [
+          7685,
+          10963
+        ],
+        "\tcan_construct_showing_failures_only = {\n\t\ttrigger_if = {\n            limit = { game_start_date = 3984.12.1 }\n            custom_tooltip = { text = cq_date_taolin_01 current_date >= 4006.1.1 }\n        }\n\t}\n",
+        [
+          10963,
+          16814
+        ],
+        "\tcan_construct_showing_failures_only = {\n\t\ttrigger_if = {\n            limit = { game_start_date = 3984.12.1 }\n            custom_tooltip = { text = cq_date_zijin_01 current_date >= 4145.1.1 }\n        }\n\t}\n",
+        [
+          16814,
+          28244
+        ],
+        "\tcan_construct_showing_failures_only = {\n\t\ttrigger_if = {\n            limit = { game_start_date = 3984.12.1 }\n            custom_tooltip = { text = cq_date_daliang_01 current_date >= 4260.1.1 }\n        }\n\t}\n",
+        [
+          28244,
+          28420
+        ],
+        "\tcan_construct_showing_failures_only = {\n\t\ttrigger_if = {\n            limit = { game_start_date = 3984.12.1 }\n            custom_tooltip = { text = cq_date_jinyang_01 current_date >= 4123.1.1 }\n        }\n\t}\n",
+        [
+          28420,
+          28602
+        ],
+        "\tcan_construct_showing_failures_only = {\n\t\ttrigger_if = {\n            limit = { game_start_date = 3984.12.1 }\n            custom_tooltip = { text = cq_date_xianyanggong_01 current_date >= 4270.1.1 }\n        }\n\t}\n",
+        [
+          28602,
+          29472
+        ],
+        "\tcan_construct_showing_failures_only = {\n\t\ttrigger_if = {\n            limit = { game_start_date = 3984.12.1 }\n            custom_tooltip = { text = cq_date_jiantu_01 current_date >= 3988.1.1 }\n        }\n\t}\n",
+        [
+          29472,
+          30172
+        ],
+        "\tcan_construct_showing_failures_only = {\n\t\ttrigger_if = {\n            limit = { game_start_date = 3984.12.1 }\n            custom_tooltip = { text = cq_date_wuyangcheng_01 current_date >= 4309.1.1 }\n        }\n\t}\n",
+        [
+          30172,
+          30356
+        ],
+        "\tcan_construct_showing_failures_only = {\n\t\ttrigger_if = {\n            limit = { game_start_date = 3984.12.1 }\n            custom_tooltip = { text = cq_date_lingshoucheng_01 current_date >= 4240.1.1 }\n        }\n\t}\n",
+        [
+          30356,
+          33946
+        ]
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "2c5c005fa2688f2b5765bf2a0d32e520f4f0ea665b95294cb9a5ee82bdd59c08"
+    },
+    "common/governments/zz_00_government_types.txt": {
+      "from": "parent",
+      "ops": [
+        [
+          0,
+          6709
+        ],
+        "\t\thouse_aspirations = yes\n",
+        [
+          6709,
+          44290
+        ]
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "b4450c914d75cb240faa08e14eb870d864925c45c3c90867a5965ba0c3f0ee91"
+    },
+    "common/house_aspirations/chunqiu/DM_house_aspirations.txt": {
+      "from": "parent",
+      "ops": [
+        [
+          0,
+          154
+        ],
+        "\t\tcq_rf_ordinary_open = yes\n",
+        [
+          154,
+          1539
+        ],
+        "\t\tcq_rf_ordinary_open = yes\n",
+        [
+          1539,
+          2929
+        ],
+        "\t\tcq_rf_ordinary_open = yes\n",
+        [
+          2929,
+          2947
+        ],
+        "\t\t\tcq_rf_uses_vassal_aspirations = yes\n",
+        [
+          2991,
+          3587
+        ],
+        "\t\t\tcq_rf_uses_vassal_aspirations = yes\n",
+        [
+          3631,
+          4228
+        ],
+        "\t\t\tcq_rf_uses_vassal_aspirations = yes\n",
+        [
+          4272,
+          5179
+        ],
+        "\t\tcq_rf_ordinary_open = yes\n",
+        [
+          5179,
+          5197
+        ],
+        "\t\t\tcq_rf_uses_vassal_aspirations = yes\n",
+        [
+          5241,
+          5766
+        ],
+        "\t\t\tcq_rf_uses_vassal_aspirations = yes\n",
+        [
+          5810,
+          6340
+        ],
+        "\t\t\tcq_rf_uses_vassal_aspirations = yes\n",
+        [
+          6384,
+          7225
+        ],
+        "\t\tcq_rf_ordinary_open = yes\n",
+        [
+          7225,
+          7243
+        ],
+        "\t\t\tcq_rf_uses_vassal_aspirations = yes\n",
+        [
+          7287,
+          7817
+        ],
+        "\t\t\tcq_rf_uses_vassal_aspirations = yes\n",
+        [
+          7861,
+          8394
+        ],
+        "\t\t\tcq_rf_uses_vassal_aspirations = yes\n",
+        [
+          8438,
+          9288
+        ],
+        "\t\tcq_rf_ordinary_open = yes\n",
+        [
+          9288,
+          9306
+        ],
+        "\t\t\tcq_rf_uses_vassal_aspirations = yes\n",
+        [
+          9350,
+          9873
+        ],
+        "\t\t\tcq_rf_uses_vassal_aspirations = yes\n",
+        [
+          9917,
+          10447
+        ],
+        "\t\t\tcq_rf_uses_vassal_aspirations = yes\n",
+        [
+          10491,
+          11330
+        ],
+        "\t\tcq_rf_ordinary_open = yes\n",
+        [
+          11330,
+          11348
+        ],
+        "\t\t\tcq_rf_uses_vassal_aspirations = yes\n",
+        [
+          11392,
+          11922
+        ],
+        "\t\t\tcq_rf_uses_vassal_aspirations = yes\n",
+        [
+          11966,
+          12500
+        ],
+        "\t\t\tcq_rf_uses_vassal_aspirations = yes\n",
+        [
+          12544,
+          13317
+        ]
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "e21f30afd8df52b17e20e34161f32a9f91df35bdafd7422838200d8265c892df"
+    },
+    "common/on_action/dm_builds_game_start.txt": {
+      "from": "parent",
+      "ops": [
+        [
+          0,
+          127
+        ],
+        "\t\ttitle:b_1961_0.title_province = { add_special_district_slot = shaopi_01_district }\n",
+        [
+          127,
+          563
+        ],
+        "\t\t\n",
+        [
+          651,
+          820
+        ],
+        "\t\t\n",
+        [
+          916,
+          1005
+        ],
+        "\t\t\n",
+        [
+          1100,
+          2235
+        ],
+        "\t\t\n",
+        [
+          2322,
+          5676
+        ],
+        "\t\t\n",
+        [
+          5769,
+          6219
+        ],
+        "\t\t\n",
+        [
+          6313,
+          7424
+        ],
+        "\t\t\n",
+        [
+          7510,
+          10002
+        ],
+        "\t\t\n",
+        [
+          10100,
+          11826
+        ],
+        "\t\t\n\t\t\n",
+        [
+          12022,
+          12796
+        ],
+        "\t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\t\n",
+        [
+          13839,
+          15821
+        ],
+        [
+          15906,
+          15907
+        ],
+        [
+          16466,
+          18742
+        ],
+        "\t\tif = { limit = { NOT = { game_start_date = 3984.12.1 } } title:b_848_0.title_province = { add_special_district = taolin_01_district } }\n",
+        [
+          18821,
+          20126
+        ],
+        "\t\t\n",
+        [
+          20216,
+          21878
+        ],
+        "\t\t\n\t\t\n",
+        [
+          22048,
+          22398
+        ],
+        "\t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\t\n",
+        [
+          23091,
+          23173
+        ],
+        "\t\t\n",
+        [
+          23264,
+          23676
+        ],
+        "\t\n        if = {\n            limit = { game_start_date = 3984.12.1 current_date = 3984.12.1 }\n            title:b_793_0",
+        [
+          23692,
+          23711
+        ],
+        "\n                holding_district = {\n                    if = {\n                        limit = { NOT = { has_building_or_higher = castle_garrison_1 } free_building_slots > 0 }\n                        add_building = castle_garrison_1\n                    }\n                    if = {\n                        limit = { has_building_or_higher = castle_garrison_1 }\n                        debug_log = \"CQ_BUILDING 793 castle_garrison_1 PASS\"\n                    }\n                    else = { debug_log = \"CQ_BUILDING 793 castle_garrison_1 FAIL\" }\n                }\n            }\n            title:b_1034_0",
+        [
+          23771,
+          23790
+        ],
+        "\n                holding_district = {\n                    if = {\n                        limit = { NOT = { has_building_or_higher = castle_court_1 } free_building_slots > 0 }\n                        add_building = castle_court_1\n                    }\n                    if = {\n                        limit = { has_building_or_higher = castle_court_1 }\n                        debug_log = \"CQ_BUILDING 1034 castle_court_1 PASS\"\n                    }\n                    else = { debug_log = \"CQ_BUILDING 1034 castle_court_1 FAIL\" }\n                }\n            }\n            title:b_635_0.title_province = {\n                holding_district = {\n                    if = {\n                        limit = { NOT = { has_building_or_higher = castle_citadel_1 } free_building_slots > 0 }\n                        add_building = castle_citadel_1\n                    }\n                    if = {\n                        limit = { has_building_or_higher = castle_citadel_1 }\n                        debug_log = \"CQ_BUILDING 635 castle_citadel_1 PASS\"\n                    }\n                    else = { debug_log = \"CQ_BUILDING 635 castle_citadel_1 FAIL\" }\n                }\n            }\n            title:b_1022_0.title_province = {\n                holding_district = {\n                    if = {\n                        limit = { NOT = { has_building_or_higher = castle_training_grounds_1 } free_building_slots > 0 }\n                        add_building = castle_training_grounds_1\n                    }\n                    if = {\n                        limit = { has_building_or_higher = castle_training_grounds_1 }\n                        debug_log = \"CQ_BUILDING 1022 castle_training_grounds_1 PASS\"\n                    }\n                    else = { debug_log = \"CQ_BUILDING 1022 castle_training_grounds_1 FAIL\" }\n                }\n            }\n        }\n    }\n",
+        [
+          23837,
+          23839
+        ]
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "05782c388d0711252924d05b92809a539835b164eebf5235e1cdcb208b4d9bcc"
+    },
+    "common/on_action/dmqbz/dmqbz_siege_on_actions.txt": {
+      "from": "parent",
+      "ops": [
+        [
+          0,
+          1111
+        ],
+        "\t\t\t\t\t# 内部区划降一级（1 级不摧毁，地产本体不在清单内）\n\t\t\t\t\tcq_siege_damage_dispatch = yes\n",
+        [
+          1571,
+          1591
+        ]
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "a2328b4d1ad4ca9c8cdc167c7697bd3f0a395232c394c590ba5ffcb5549702fe"
+    },
+    "common/on_action/military_leagues/DM_military_league_on_actions.txt": {
+      "from": "parent",
+      "ops": [
+        [
+          0,
+          4945
+        ],
+        "\t\tNOT = { game_start_date = 3984.12.1 }\n",
+        [
+          4945,
+          5831
+        ],
+        "\t\tNOT = { game_start_date = 3984.12.1 title:k_suiguo1.holder ?= { is_tributary_of = title:k_chuguo1.holder } }\n",
+        [
+          5831,
+          13914
+        ]
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "fa0e148c98d2c85c17985f2b75f7d56fb5fafc4d1f8991acf5d3fa1afd2cef91"
+    },
+    "common/scripted_effects/ZongMiao/zm_effects_preset_auto.txt": {
+      "from": "parent",
+      "ops": [
+        [
+          0,
+          7015
+        ],
+        "\t\t\t\t\t\tif = {\n                    limit = { game_start_date = 3984.12.1 }\n                    scope:zm_ruler = { zm_taomiao_add_manual_effect = { XIANZU = scope:zm_cur } }\n                }\n                else = { zm_taomiao_add_manual_effect = { XIANZU = scope:zm_cur } }\n",
+        [
+          7112,
+          7890
+        ]
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "4e53de06ecfbe1047e7170581c3e4ce88d45e5edcd83c7c3cdde3e52f6d2abe2"
+    },
+    "common/scripted_effects/dm_release/court/DM_YP_effects.txt": {
+      "from": "parent",
+      "ops": [
+        [
+          0,
+          10253
+        ],
+        "\tif = {\n\t\tlimit = { game_start_date = 3984.12.1 }\n\t\tif = {\n\t\t\tlimit = { scope:DM_YP_target = { NOT = { has_variable = DM_YP_qingshi_left } } }\n\t\t\tevery_ruler = {\n\t\t\t\tlimit = { has_variable = DM_YP_qingshi_left }\n\t\t\t\tremove_variable = DM_YP_qingshi_left\n\t\t\t}\n\t\t\tevery_courtier = {\n\t\t\t\tlimit = { has_variable = DM_YP_qingshi_left }\n\t\t\t\tremove_variable = DM_YP_qingshi_left\n\t\t\t}\n\t\t\tscope:DM_YP_target = {\n\t\t\t\tset_variable = {\n\t\t\t\t\tname = DM_YP_qingshi_left\n\t\t\t\t\tvalue = yes\n\t\t\t\t}\n\t\t\t}\n\t\t\tscope:DM_YP_target = { save_scope_as = DM_YP_qingshi_appointee }\n\t\t\tsave_scope_as = DM_YP_qingshi_grantor\n\t\t\ttrigger_event = { id = dm_yp_qingshi.0007 }\n\t\t\tscope:DM_YP_qingshi_appointee = { trigger_event = { id = dm_yp_qingshi.0006 } }\n\t\t\tcq_yp_sync_open_seats = yes\n\t\t}\n\t}\n\telse = {\n\t\t",
+        [
+          10254,
+          10302
+        ],
+        "\n\t\t",
+        [
+          10304,
+          10350
+        ],
+        "\n\t\t",
+        [
+          10352,
+          10382
+        ],
+        "\n\t\t",
+        [
+          10384,
+          10443
+        ],
+        "\n\t\tif = {\n\t\t\t",
+        [
+          10454,
+          10524
+        ],
+        "\n\t\t\t",
+        [
+          10527,
+          10586
+        ],
+        "\n\t\t}\n\t\t",
+        [
+          10591,
+          10623
+        ],
+        "\n\t\t",
+        [
+          10625,
+          10640
+        ],
+        "\n\t\t\t",
+        [
+          10643,
+          10688
+        ],
+        "\n\t\t\t",
+        [
+          10691,
+          10727
+        ],
+        "\n\t\t}\n\t\t",
+        [
+          10732,
+          10750
+        ],
+        "\n\t\t\t",
+        [
+          10753,
+          10798
+        ],
+        "\n\t\t\t",
+        [
+          10801,
+          10837
+        ],
+        "\n\t\t}\n\t\t",
+        [
+          10842,
+          10864
+        ],
+        "\n\t\t\t",
+        [
+          10867,
+          10883
+        ],
+        "\n\t\t\t\t",
+        [
+          10887,
+          10912
+        ],
+        "\n\t\t\t\tvalue = yes\n\t\t\t}\n\t\t}\n\t\t",
+        [
+          10936,
+          10972
+        ],
+        "\n\t\tif = {\n\t\t\t",
+        [
+          10983,
+          11026
+        ],
+        "\n\t\t\t",
+        [
+          11029,
+          11093
+        ],
+        "\n\t\t\t",
+        [
+          11096,
+          11133
+        ],
+        "\n\t\t\t",
+        [
+          11136,
+          11179
+        ],
+        "\n\t\t\t",
+        [
+          11182,
+          11261
+        ],
+        "\n\t\t}\n",
+        [
+          11262,
+          11305
+        ],
+        "\tif = {\n\t\tlimit = { game_start_date = 3984.12.1 }\n\t\tif = {\n\t\t\tlimit = { scope:DM_YP_target = { NOT = { has_variable = DM_YP_qingshi_right } } }\n\t\t\tevery_ruler = {\n\t\t\t\tlimit = { has_variable = DM_YP_qingshi_right }\n\t\t\t\tremove_variable = DM_YP_qingshi_right\n\t\t\t}\n\t\t\tevery_courtier = {\n\t\t\t\tlimit = { has_variable = DM_YP_qingshi_right }\n\t\t\t\tremove_variable = DM_YP_qingshi_right\n\t\t\t}\n\t\t\tscope:DM_YP_target = {\n\t\t\t\tset_variable = {\n\t\t\t\t\tname = DM_YP_qingshi_right\n\t\t\t\t\tvalue = yes\n\t\t\t\t}\n\t\t\t}\n\t\t\tscope:DM_YP_target = { save_scope_as = DM_YP_qingshi_appointee }\n\t\t\tsave_scope_as = DM_YP_qingshi_grantor\n\t\t\ttrigger_event = { id = dm_yp_qingshi.0009 }\n\t\t\tscope:DM_YP_qingshi_appointee = { trigger_event = { id = dm_yp_qingshi.0008 } }\n\t\t\tcq_yp_sync_open_seats = yes\n\t\t}\n\t}\n\telse = {\n\t\t",
+        [
+          11306,
+          11354
+        ],
+        "\n\t\t",
+        [
+          11356,
+          11402
+        ],
+        "\n\t\t",
+        [
+          11404,
+          11434
+        ],
+        "\n\t\t",
+        [
+          11436,
+          11495
+        ],
+        "\n\t\tif = {\n\t\t\t",
+        [
+          11506,
+          11577
+        ],
+        "\n\t\t\t",
+        [
+          11580,
+          11639
+        ],
+        "\n\t\t}\n\t\t",
+        [
+          11644,
+          11676
+        ],
+        "\n\t\t",
+        [
+          11678,
+          11693
+        ],
+        "\n\t\t\t",
+        [
+          11696,
+          11742
+        ],
+        "\n\t\t\t",
+        [
+          11745,
+          11782
+        ],
+        "\n\t\t}\n\t\t",
+        [
+          11787,
+          11805
+        ],
+        "\n\t\t\t",
+        [
+          11808,
+          11854
+        ],
+        "\n\t\t\t",
+        [
+          11857,
+          11894
+        ],
+        "\n\t\t}\n\t\t",
+        [
+          11899,
+          11921
+        ],
+        "\n\t\t\t",
+        [
+          11924,
+          11940
+        ],
+        "\n\t\t\t\t",
+        [
+          11944,
+          11970
+        ],
+        "\n\t\t\t\tvalue = yes\n\t\t\t}\n\t\t}\n\t\t",
+        [
+          11994,
+          12030
+        ],
+        "\n\t\tif = {\n\t\t\t",
+        [
+          12041,
+          12084
+        ],
+        "\n\t\t\t",
+        [
+          12087,
+          12151
+        ],
+        "\n\t\t\t",
+        [
+          12154,
+          12191
+        ],
+        "\n\t\t\t",
+        [
+          12194,
+          12237
+        ],
+        "\n\t\t\t",
+        [
+          12240,
+          12319
+        ],
+        "\n\t\t}\n",
+        [
+          12320,
+          12791
+        ],
+        "\tcq_yp_sync_open_seats = yes\n",
+        [
+          12791,
+          13266
+        ],
+        "\tcq_yp_sync_open_seats = yes\n",
+        [
+          13266,
+          14399
+        ],
+        "\t\tif = { limit = { NOT = { game_start_date = 3984.12.1 } } DM_YP_refresh_effect = yes }\n",
+        [
+          14428,
+          14774
+        ],
+        "\t\t\tif = { limit = { NOT = { game_start_date = 3984.12.1 } } DM_YP_refresh_effect = yes }\n",
+        [
+          14804,
+          15890
+        ],
+        "\t\tif = { limit = { NOT = { game_start_date = 3984.12.1 } } DM_YP_refresh_effect = yes }\n",
+        [
+          15919,
+          16266
+        ],
+        "\t\t\tif = { limit = { NOT = { game_start_date = 3984.12.1 } } DM_YP_refresh_effect = yes }\n",
+        [
+          16296,
+          24042
+        ],
+        "cq_yp_sync_open_seats = {\n    if = {\n        limit = { game_start_date = 3984.12.1 }\n        hidden_effect = {\n            every_player = {\n                limit = { has_variable_list = DM_YP_tianzi_list }\n                DM_YP_slots_effect = yes\n            }\n        }\n    }\n}\n"
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "75fc1c05ac6ee5a07fc7e3ad2d876cc848317ccf55a38633c689c4bf449fd2e7"
+    },
+    "common/scripted_triggers/GLM/DM_chengwang_triggers_GLM.txt": {
+      "from": "parent",
+      "ops": [
+        [
+          0,
+          178
+        ],
+        "\t\t\t\texists = holder\n\t\t\t\tholder ?= {\n",
+        [
+          193,
+          236
+        ]
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "0b920f905db6dd7e163f5dc90232f24f2b7ab4d5e8deed1a2f2e9708aca69e17"
+    },
+    "common/scripted_triggers/Rosa/DM_sg_trigger.txt": {
+      "from": "parent",
+      "ops": [
+        [
+          0,
+          9828
+        ]
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "bff64791af366bd5d12c7762c5837548d05dcce2a0f15de75aed99eb5587268b"
+    },
+    "common/scripted_triggers/house_aspirations/DM_house_aspiration_triggers.txt": {
+      "from": "parent",
+      "ops": [
+        [
+          0,
+          86
+        ],
+        "\tOR = {\n\t\tcq_rf_tribal_ruler = yes\n\t\tcq_rf_crowned = yes\n\t\tAND = {\n\t\t\t",
+        [
+          87,
+          127
+        ],
+        "\n\t\t\tcq_dm_policy_ruler = yes\n\t\t\t",
+        [
+          170,
+          193
+        ],
+        "\n\t\t}\n\t}\n",
+        [
+          194,
+          262
+        ],
+        "\tNOT = { scope:recipient.house ?= { cq_rf_ordinary_open = no } }\n",
+        [
+          262,
+          1232
+        ]
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "3a0cb8f9fb66506d586986281ec372c8a4d9cf0c9d222f3beff36265d90e0565"
+    },
+    "common/trade/county_potential_trade_goods/county_potential_trade_goods.txt": {
+      "from": "parent",
+      "ops": [
+        "# The Chunqiu map supplies its county potentials in zz_DM_chunqiu_county_potential_trade_goods.txt.\n"
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "5896d9cef137fe07188900371b059b8795210829d00245e33a9ecf2984a09c9a"
+    },
+    "events/Rosa/DM_lizhi.txt": {
+      "from": "parent",
+      "ops": [
+        [
+          0,
+          5508
+        ],
+        "                if = { limit = { game_start_date = 3984.12.1 } cq_zhou_enter_ritual = { KING = scope:tianzi } }\n            else = {\n",
+        [
+          5508,
+          5817
+        ],
+        "            }\n",
+        [
+          5817,
+          7025
+        ],
+        "            if = { limit = { game_start_date = 3984.12.1 } cq_zhou_enter_ritual = { KING = scope:tianzi } }\n            else = {\n                ",
+        [
+          7037,
+          7310
+        ],
+        "            }\n",
+        [
+          7310,
+          8089
+        ],
+        "            if = { limit = { game_start_date = 3984.12.1 } custom_tooltip = cq_zhou_ritual_tt }\n            else = {\n                start_tributary = {\n",
+        [
+          8121,
+          8379
+        ],
+        "            }\n",
+        [
+          8379,
+          14979
+        ]
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "75656ea34408c62fe0d304b6d36d2f6163eb7837a7f07ae84dcc00b7cc78c034"
+    },
+    "events/dm_release/historical_flavor/DM_FW_deyu_wangquan_events.txt": {
+      "from": "parent",
+      "ops": [
+        [
+          0,
+          859
+        ],
+        "\ttrigger = { dm_fw_deyu_wangquan_eligible_trigger = yes }\n",
+        [
+          1054,
+          1315
+        ],
+        [
+          1355,
+          1397
+        ],
+        "\t\t\tif = {\n\t\t\t\tlimit = { location = { is_sea_province = yes } }\n\t\t\t\tsave_scope_value_as = { name = dm_fw_deyu_wangquan_on_water value = yes }\n\t\t\t}\n",
+        [
+          1890,
+          2000
+        ],
+        "\t\tclear_saved_scope = cq_deyu_shore\n        if = {\n            limit = {\n                OR = {\n                    NOT = { game_start_date = 3984.12.1 }\n                    root = { is_location_valid_for_travel_event_on_land = yes }\n                }\n            }\n            root.location ?= { save_scope_as = cq_deyu_shore }\n        }\n        else_if = {\n            limit = { exists = root.current_travel_plan.next_destination_province.county }\n            root.current_travel_plan.next_destination_province = { save_scope_as = cq_deyu_shore }\n        }\n        else_if = {\n            limit = { exists = root.current_travel_plan.departure_location.county }\n            root.current_travel_plan.departure_location = { save_scope_as = cq_deyu_shore }\n        }\n        else_if = {\n            limit = { exists = root.capital_province.county }\n            root.capital_province = { save_scope_as = cq_deyu_shore }\n        }\n        else = { root.location ?= { save_scope_as = cq_deyu_shore } }\n        ",
+        [
+          2002,
+          2188
+        ],
+        "\t\t\tlocation = scope:cq_deyu_shore\n",
+        [
+          2233,
+          2278
+        ],
+        "\t\t\tafter_creation = {\n\t\t\t\t# 地点不作资格门槛；存在时才将人物放到本次歇脚处的人物池。\n\t\t\t\tif = {\n\t\t\t\t\tlimit = { exists = scope:cq_deyu_shore OR = { NOT = { game_start_date = 3984.12.1 } exists = scope:cq_deyu_shore.county } }\n\t\t\t\t\tmove_to_pool_at = scope:cq_deyu_shore\n\t\t\t\t}\n\t\t\t}\n",
+        [
+          2278,
+          3582
+        ]
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "b29934e0b07fc27b45856baac07f9fcf63e2d3bbc822c72921ebdebcf3b7fb57"
+    },
+    "events/dm_release/historical_flavor/DM_FW_pole_events.txt": {
+      "from": "parent",
+      "ops": [
+        [
+          0,
+          2436
+        ],
+        "\t\t\t\tif = { limit = { game_start_date = 3984.12.1 } remove_short_term_gold = 5 } else = { add_gold = -5 }\n",
+        [
+          2467,
+          3796
+        ]
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "099feddab1e7030ece0da58812637c3777d7136a9d219cee5c15913ffafe9ff2"
+    },
+    "events/dm_release/historical_flavor/DM_FW_xiaoren_pengyu_events.txt": {
+      "from": "parent",
+      "ops": [
+        [
+          0,
+          1178
+        ],
+        [
+          1205,
+          1269
+        ],
+        "\t\t\tlocation = province:635\n",
+        [
+          1269,
+          1314
+        ],
+        "\t\t\tafter_creation = { move_to_pool_at = province:635 }\n",
+        [
+          1314,
+          1460
+        ],
+        [
+          1487,
+          1551
+        ],
+        "\t\t\tlocation = province:635\n",
+        [
+          1551,
+          1598
+        ],
+        "\t\t\tafter_creation = { move_to_pool_at = province:635 }\n",
+        [
+          1598,
+          3576
+        ]
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "24f681680817ce3441be6a6c13ed0a817aab77aa3b72827e6eec31b3a071e655"
+    },
+    "gui/frontend_bookmarks.gui": {
+      "from": "parent",
+      "ops": [
+        [
+          0,
+          259
+        ],
+        "\t\ton_start = \"[GetVariableSystem.Set('cq_bc636_notice_open','yes')]\"\n",
+        [
+          259,
+          18618
+        ],
+        "\t\t\t\t\t\t\t\tenabled = \"[Not(Or(GameSetup.HasGameStarted,GetVariableSystem.Exists('cq_bc636_notice_open')))]\"\n",
+        [
+          18670,
+          60034
+        ],
+        "\n\t# CQ notice belongs to this frontend only. The date tabs remain the sole date selectors.\n\twidget = {\n\t\tname = \"cq_bc636_notice\"\n\t\tvisible = \"[GetVariableSystem.Exists('cq_bc636_notice_open')]\"\n\t\tsize = { 100% 100% }\n\t\talwaystransparent = no\n\t\tfilter_mouse = all\n\t\tusing = Background_Full_Dim\n\n\t\twindow = {\n\t\t\tname = \"cq_bc636_notice_paper\"\n\t\t\tparentanchor = center\n\t\t\twidgetanchor = center\n\t\t\tmovable = no\n\t\t\tresizable = yes\n\t\t\tusing = Window_Decoration_Spike\n\t\t\tusing = Window_Background\n\t\t\tvbox = {\n\t\t\t\tusing = Window_Margins\n\t\t\t\tset_parent_size_to_minimum = yes\n\t\t\t\theader_pattern = {\n\t\t\t\t\tlayoutpolicy_horizontal = expanding\n\t\t\t\t\tblockoverride \"header_text\" { text = \"cq_bc636_title\" }\n\t\t\t\t\tblockoverride \"button_back\" { visible = no }\n\t\t\t\t\tblockoverride \"button_close\" {\n\t\t\t\t\t\tonclick = \"[GetVariableSystem.Clear('cq_bc636_notice_open')]\"\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tvbox = {\n\t\t\t\t\tlayoutpolicy_horizontal = expanding\n\t\t\t\t\tmargin = { 18 16 }\n\t\t\t\t\tspacing = 15\n\t\t\t\t\ttext_single = {\n\t\t\t\t\t\ttext = \"cq_bc636_intro\"\n\t\t\t\t\t\talign = center\n\t\t\t\t\t\tusing = Font_Size_Medium\n\t\t\t\t\t}\n\t\t\t\t\thbox = {\n\t\t\t\t\t\tbackground = { using = Background_Area_Dark }\n\t\t\t\t\t\tlayoutpolicy_horizontal = expanding\n\t\t\t\t\t\tspacing = 16\n\t\t\t\t\t\tmargin = { 18 14 }\n\t\t\t\t\t\ticon = {\n\t\t\t\t\t\t\ttexture = \"gfx/interface/icons/hud_maintab/maintab_administrative_china.dds\"\n\t\t\t\t\t\t\tsize = { 48 48 }\n\t\t\t\t\t\t}\n\t\t\t\t\t\tvbox = {\n\t\t\t\t\t\t\tspacing = 5\n\t\t\t\t\t\t\ttext_single = {\n\t\t\t\t\t\t\t\ttext = \"cq_bc636_636_name\"\n\t\t\t\t\t\t\t\tmin_width = 640\n\t\t\t\t\t\t\t\talign = left\n\t\t\t\t\t\t\t\tusing = Font_Size_Medium\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\ttext_multi = {\n\t\t\t\t\t\t\t\ttext = \"cq_bc636_636_desc\"\n\t\t\t\t\t\t\t\tmin_width = 640\n\t\t\t\t\t\t\t\tmax_width = 640\n\t\t\t\t\t\t\t\tautoresize = yes\n\t\t\t\t\t\t\t\talign = left\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t\thbox = {\n\t\t\t\t\t\tbackground = { using = Background_Area_Dark }\n\t\t\t\t\t\tlayoutpolicy_horizontal = expanding\n\t\t\t\t\t\tspacing = 16\n\t\t\t\t\t\tmargin = { 18 14 }\n\t\t\t\t\t\ticon = {\n\t\t\t\t\t\t\ttexture = \"gfx/interface/icons/hud_maintab/maintab_my_realm.dds\"\n\t\t\t\t\t\t\tsize = { 48 48 }\n\t\t\t\t\t\t}\n\t\t\t\t\t\tvbox = {\n\t\t\t\t\t\t\tspacing = 5\n\t\t\t\t\t\t\ttext_single = {\n\t\t\t\t\t\t\t\ttext = \"cq_bc636_770_name\"\n\t\t\t\t\t\t\t\tmin_width = 640\n\t\t\t\t\t\t\t\talign = left\n\t\t\t\t\t\t\t\tusing = Font_Size_Medium\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\ttext_multi = {\n\t\t\t\t\t\t\t\ttext = \"cq_bc636_770_desc\"\n\t\t\t\t\t\t\t\tmin_width = 640\n\t\t\t\t\t\t\t\tmax_width = 640\n\t\t\t\t\t\t\t\tautoresize = yes\n\t\t\t\t\t\t\t\talign = left\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t\ttext_multi = {\n\t\t\t\t\t\ttext = \"cq_bc636_shared\"\n\t\t\t\t\t\tmin_width = 740\n\t\t\t\t\t\tmax_width = 740\n\t\t\t\t\t\tautoresize = yes\n\t\t\t\t\t\talign = center\n\t\t\t\t\t}\n\t\t\t\t\tbutton_standard = {\n\t\t\t\t\t\tname = \"cq_bc636_ack\"\n\t\t\t\t\t\tsize = { 290 48 }\n\t\t\t\t\t\ttext = \"cq_bc636_ack\"\n\t\t\t\t\t\tonclick = \"[GetVariableSystem.Clear('cq_bc636_notice_open')]\"\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n",
+        [
+          60034,
+          100634
+        ]
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "a4f947681b1dfeeac2fc39d5419167ad172c8f35d07ff921af8a10308708f23e"
+    },
+    "gui/hud.gui": {
+      "from": "parent",
+      "ops": [
+        [
+          0,
+          11274
+        ],
+        "\n\t\t\t\t\t# CQ: government slot for the 636 assembly. The parent vbox owns visibility and spacing.\n\t\t\t\t\twidget_hud_main_tab = {\n\t\t\t\t\t    name = \"cq_panel_entry\"\n\t\t\t\t\t    state = {\n\t\t\t\t\t        name = \"cq_yield_to_yutu\"\n\t\t\t\t\t        trigger_when = \"[And(GetGlobalVariable('cq_world_phase').IsSet,GetVariableSystem.Exists('DM_YP_open'))]\"\n\t\t\t\t\t        on_start = \"[GetVariableSystem.Clear('cq_panel_tab')]\"\n\t\t\t\t\t        on_start = \"[CloseGameView('government_administration')]\"\n\t\t\t\t\t    }\n\n\t\t\t\t\t    state = {\n\t\t\t\t\t        name = \"cq_leave_yutu\"\n\t\t\t\t\t        trigger_when = \"[And(GetGlobalVariable('cq_world_phase').IsSet,Or(GetVariableSystem.Exists('cq_panel_tab'),IsGameViewOpen('government_administration')))]\"\n\t\t\t\t\t        on_start = \"[GetVariableSystem.Clear('DM_YP_open')]\"\n\t\t\t\t\t        on_start = \"[GetVariableSystem.Clear('DM_Menu_open')]\"\n\t\t\t\t\t    }\n\t\t\t\t\t    visible = \"[And(GetPlayer.IsValid,And(Not(IsObserver),GetScriptedGui('cq_panel_show').IsShown(GuiScope.AddScope('actor',GetPlayer.MakeScope).End)))]\"\n\n\t\t\t\t\t    state = {\n\t\t\t\t\t        name = \"cq_yield_to_right_view\"\n\t\t\t\t\t        trigger_when = \"[And(GetVariableSystem.Exists('cq_panel_tab'),Or(IsRightWindowOpen,Or(IsGameViewOpen('build_queue'),IsGameViewOpen('outliner'))))]\"\n\t\t\t\t\t        on_start = \"[GetVariableSystem.Clear('cq_panel_tab')]\"\n\t\t\t\t\t    }\n\n\t\t\t\t\t    blockoverride \"maintab_button\"\n\t\t\t\t\t    {\n\t\t\t\t\t        texture = \"gfx/interface/icons/hud_maintab/maintab_republic.dds\"\n\t\t\t\t\t        shortcut = _ctrl_f1\n\t\t\t\t\t        tooltip = \"cq_panel.entry_tt\"\n\t\t\t\t\t        down = \"[And(Not(IsRightWindowOpen),And(GetVariableSystem.Exists('cq_panel_tab'),GetPlayer.MakeScope.Var('cq_panel_lord').IsSet))]\"\n\t\t\t\t\t        onclick = \"[CloseGameView('my_realm')]\"\n\t\t\t\t\t        onclick = \"[CloseGameView('military')]\"\n\t\t\t\t\t        onclick = \"[CloseGameView('council_window')]\"\n\t\t\t\t\t        onclick = \"[CloseGameView('trade_window')]\"\n\t\t\t\t\t        onclick = \"[CloseGameView('court_window')]\"\n\t\t\t\t\t        onclick = \"[CloseGameView('intrigue_window')]\"\n\t\t\t\t\t        onclick = \"[CloseGameView('factions_window')]\"\n\t\t\t\t\t        onclick = \"[CloseGameView('decisions')]\"\n\t\t\t\t\t        onclick = \"[CloseGameView('activity_list_window')]\"\n\t\t\t\t\t        onclick = \"[CloseGameView('situations')]\"\n\t\t\t\t\t        onclick = \"[CloseGameView('government_administration')]\"\n\t\t\t\t\t        onclick = \"[CloseGameView('government_republic')]\"\n\t\t\t\t\t        # Queue normally restores the outliner on close. Switching panels takes precedence.\n\t\t\t\t\t        onclick = \"[GetVariableSystem.Clear('build_queue_reopen_outliner')]\"\n\t\t\t\t\t        onclick = \"[CloseGameView('build_queue')]\"\n\t\t\t\t\t        onclick = \"[CloseGameView('outliner')]\"\n\t\t\t\t\t        onclick = \"[GetVariableSystem.Set('cq_panel_action',Select_CString(And(GetVariableSystem.Exists('cq_panel_tab'),GetPlayer.MakeScope.Var('cq_panel_lord').IsSet),'close','open'))]\"\n\t\t\t\t\t    }\n\n\t\t\t\t\t    state = {\n\t\t\t\t\t        name = \"cq_close_council\"\n\t\t\t\t\t        trigger_when = \"[GetVariableSystem.HasValue('cq_panel_action','close')]\"\n\t\t\t\t\t        on_start = \"[GetVariableSystem.Clear('cq_panel_action')]\"\n\t\t\t\t\t        on_start = \"[GetVariableSystem.Clear('cq_panel_tab')]\"\n\t\t\t\t\t    }\n\n\t\t\t\t\t    state = {\n\t\t\t\t\t        name = \"cq_open_council\"\n\t\t\t\t\t        trigger_when = \"[GetVariableSystem.HasValue('cq_panel_action','open')]\"\n\t\t\t\t\t        on_start = \"[GetVariableSystem.Clear('cq_panel_action')]\"\n\t\t\t\t\t        on_start = \"[GetScriptedGui('cq_panel_refresh').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]\"\n\t\t\t\t\t        on_start = \"[GetVariableSystem.Clear('cq_panel_case')]\"\n\t\t\t\t\t        on_start = \"[GetVariableSystem.Set('cq_panel_tab','overview')]\"\n\t\t\t\t\t    }\n\t\t\t\t\t}\n",
+        [
+          11274,
+          229785
+        ]
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "0d5d1997cfa24468b5ecb040a60a9585e5425c9c62a34e17804345031bb544fb"
+    },
+    "gui/windows/DM_YP_YuTu.gui": {
+      "from": "parent",
+      "ops": [
+        [
+          0,
+          653
+        ],
+        "\t\ton_start = \"[GetScriptedGui('DM_YP_close_guis').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]\"\n",
+        [
+          653,
+          3316
+        ],
+        "\t\t\t\t\t\t\t\t\t\t\t\tfontsize_min = 10\n",
+        [
+          3316,
+          14946
+        ],
+        [
+          15052,
+          15428
+        ],
+        "            visible = \"[Not(GetGlobalVariable('cq_world_phase').IsSet)]\"\n",
+        [
+          15428,
+          15564
+        ],
+        "\t\t}\n        text_single = {\n            visible = \"[GetGlobalVariable('cq_world_phase').IsSet]\"\n\t\t\tparentanchor = top|hcenter\n\t\t\tposition = { 0 8 }\n\t\t\tusing = Font_Size_Big\n\t\t\tdefault_format = \"#high\"\n\t\t\ttext = \"[GetPlayer.Custom('cq_zhou_title')]\"\n            tooltip = \"cq_zhou_rank_tt\"\n",
+        [
+          15564,
+          17358
+        ],
+        "            visible = \"[Not(GetGlobalVariable('cq_world_phase').IsSet)]\"\n",
+        [
+          17358,
+          17919
+        ],
+        "        widget = {\n            visible = \"[GetGlobalVariable('cq_world_phase').IsSet]\"\n\t\t\tparentanchor = top|hcenter\n\t\t\tposition = { 0 356 }\n\t\t\tsize = { 460 46 }\n\n\t\t\ttext_single = {\n\t\t\t\tparentanchor = top|left\n\t\t\t\ttext = \"cq_zhou_au\"\n\t\t\t\tdefault_format = \"#high\"\n\t\t\t}\n\t\t\ttext_single = {\n\t\t\t\tparentanchor = top|right\n\t\t\t\ttext = \"cq_zhou_val\"\n\t\t\t\tdefault_format = \"#high\"\n\t\t\t}\n\t\t\tprogressbar_standard = {\n\t\t\t\tparentanchor = top|hcenter\n\t\t\t\tposition = { 0 30 }\n\t\t\t\tsize = { 460 22 }\n\t\t\t\tmin = 0\n\t\t\t\tmax = 100\n\t\t\t\tvalue = \"[FixedPointToFloat(GetGlobalVariable('cq_world_authority').GetValue)]\"\n\t\t\t\ttooltip = \"cq_zhou_tt\"\n\t\t\t}\n\t\t}\n",
+        [
+          17919,
+          20311
+        ]
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "e2dbe44dd90d68081dbe03c7d38cd83dfd69dad4cdbd80637b3e72d448181cfc"
+    },
+    "history/provinces/00_k_chaoxianguo_prov.txt": {
+      "from": "parent",
+      "ops": [
+        "# Outside the playable area\n"
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "f742faa0f041b5f7920379892ff9e2d18058e726888a31bed2050796b255c27a"
+    },
+    "history/provinces/00_k_danlan_prov.txt": {
+      "from": "parent",
+      "ops": [
+        "# Outside the playable area\n"
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "f8500df5336a4f9782a00f009b049fe8618c7d422cdbcddb531a4fce69b7c847"
+    },
+    "history/provinces/00_k_donghu_prov.txt": {
+      "from": "parent",
+      "ops": [
+        "# Outside the playable area\n"
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "b37a647e180bd44859e2e2af08d258eb8b0e0a66640f9760340ae9ad410273c9"
+    },
+    "history/provinces/00_k_fengzhongman_prov.txt": {
+      "from": "parent",
+      "ops": [
+        "# Outside the playable area\n"
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "4c303f0f507da1ce8430a01a2e128a642b95211b86190b1a809c83e8ae049bb9"
+    },
+    "history/provinces/00_k_gaoyi_prov.txt": {
+      "from": "parent",
+      "ops": [
+        "# Outside the playable area\n"
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "df28150279f9af4b94b49c7922e773f299ced903fdf0de7a436e7e0103611ff1"
+    },
+    "history/provinces/00_k_hezongshi_prov.txt": {
+      "from": "parent",
+      "ops": [
+        "# Outside the playable area\n"
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "725074df922ed3463721a6e02f5467059e163d736adf4655d1289966d70b955a"
+    },
+    "history/provinces/00_k_jianyibie_prov.txt": {
+      "from": "parent",
+      "ops": [
+        "# Outside the playable area\n"
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "b5f34b04449a6dfb4476b8eb0c9e264ab76e350e38ec08a4d99b1b23fffed87b"
+    },
+    "history/provinces/00_k_linhu_prov.txt": {
+      "from": "parent",
+      "ops": [
+        "# Outside the playable area\n"
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "29142959f98b2a9b1a40811c7c1497e0a35829f739c9eade34a84a9ca2a93119"
+    },
+    "history/provinces/00_k_lintunguo_prov.txt": {
+      "from": "parent",
+      "ops": [
+        "# Outside the playable area\n"
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "fdd20b55f945644c12f78ecf5f4b46280e311494292eff035662ea9e4c1b19ed"
+    },
+    "history/provinces/00_k_qingqiu_prov.txt": {
+      "from": "parent",
+      "ops": [
+        "# Outside the playable area\n"
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "9c97ac520a5ba0082bb7739dfeb8e3b06cc62da70c7a018c3889fb515b19c6b4"
+    },
+    "history/provinces/00_k_qusou_prov.txt": {
+      "from": "parent",
+      "ops": [
+        "# Outside the playable area\n"
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "0ba166c0def25e0a42dffc36fd15cbc33bd61e5d65475ac11e06bf08390f478a"
+    },
+    "history/provinces/00_k_rigaojian_prov.txt": {
+      "from": "parent",
+      "ops": [
+        [
+          0,
+          3068
+        ],
+        "### c_menyi\n# MENYI\n\n\n\n",
+        [
+          3068,
+          4844
+        ],
+        "### c_dudao\n# DUDAO\n\n\n\n### c_houzhi\n# HOUZHI\n\n\n\n",
+        [
+          4844,
+          6262
+        ]
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "b4a97ac1336bd28a6ddd0c4bf74dc5f72ae37b16eb16585345092e222c2003b1"
+    },
+    "history/provinces/00_k_tuheguo_prov.txt": {
+      "from": "parent",
+      "ops": [
+        "# Outside the playable area\n"
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "ff8dd582704d82e6a94235a8b822cf58a1e90cfc30bbe3944be58dd636514ecd"
+    },
+    "history/provinces/00_k_wojuguo_prov.txt": {
+      "from": "parent",
+      "ops": [
+        "# Outside the playable area\n"
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "b27cc230f7a4d711000e4b90f0697c22ceccddefdc5e88b3151ef9ef390f281f"
+    },
+    "history/provinces/00_k_wuximan_prov.txt": {
+      "from": "parent",
+      "ops": [
+        "# Outside the playable area\n"
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "3408f7ce668c9e0164d88bcf013850ae66c5b98cb2510ad1e552513088644dcb"
+    },
+    "history/provinces/00_k_xiuhunzhuhe_prov.txt": {
+      "from": "parent",
+      "ops": [
+        "# Outside the playable area\n"
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "692312126d0a3796a6361032d3bbe33b7c461141ee65836b8613a619c9d308c1"
+    },
+    "history/provinces/00_k_xixiashi_prov.txt": {
+      "from": "parent",
+      "ops": [
+        "# Outside the playable area\n"
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "645153adfabee0bd92fd7210953ec54bb6ffc397ccf9517b79e825478c022f16"
+    },
+    "history/provinces/00_k_yuren_prov.txt": {
+      "from": "parent",
+      "ops": [
+        "# Outside the playable area\n"
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "1111d2e9e6de7c2ebaa9ba48de8aea28d0c48a8d1c196916a49966fdbe59144b"
+    },
+    "history/provinces/00_k_yushi_prov.txt": {
+      "from": "parent",
+      "ops": [
+        "# Outside the playable area\n"
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "a3a80219cecf78b07ffa68108a7c64466d5d81ba28872758a90ceeec6bdb70ac"
+    },
+    "history/provinces/00_k_zhenfanguo_prov.txt": {
+      "from": "parent",
+      "ops": [
+        "# Outside the playable area\n"
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "8a8fba18629b4b3c224a0fcafc37b5870da52094d596be5bfd30e98ab3aec980"
+    },
+    "history/provinces/00_k_zhoutou_prov.txt": {
+      "from": "parent",
+      "ops": [
+        "# Outside the playable area\n"
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "dc0ba3d771cd56d63443389090e12ecd8e53d952f24452097183b5706fd4299f"
+    },
+    "history/provinces/00_k_zhuyushi_prov.txt": {
+      "from": "parent",
+      "ops": [
+        "# Outside the playable area\n"
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "8b45d5d9b042c28c20b93e5de131d8c55cab3cf87f4f30d7e2bf7b8d052da803"
+    },
+    "history/titles/k_yeguo.txt": {
+      "from": "parent",
+      "ops": [
+        [
+          0,
+          528
+        ],
+        "\n\t3984.11.30 = {\n\t\tholder = cq_office_250\n\t\tliege = 0\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        [
+          528,
+          980
+        ],
+        "\n\t3984.11.30 = {\n\t\tholder = cq_office_250\n\t\tliege = k_yeguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        [
+          980,
+          1517
+        ],
+        "\n\t3984.11.30 = {\n\t\tholder = cq_office_250\n\t\tliege = d_yeshi\n\t\tgovernment = feudal_admin_government\n\t}\n}\n\nc_wucheng2 = {\n\t3574.1.1 = {\n",
+        [
+          1549,
+          1569
+        ],
+        "\t\tholder = jixingyeguo7\n\t}\n\t3580.1.1 = {\n\t\tholder = jixingyeguo8\n\t}\n\t3602.1.1 = {\n\t\tholder = jixingyeguo9\n\t}\n\t3649.1.1 = {\n\t\tholder = jixingyeguo10\n\t}\n\t3677.1.1 = {\n\t\tholder = jixingyeguo11\n\t}\n\t3707.1.1 = {\n\t\tholder = jixingyeguo12\n\t}\n\t3739.1.1 = {\n\t\tholder = jixingyeguo13\n\t}\n\t3770.1.1 = {\n\t\tholder = jixingyeguo14\n\t}\n\t3801.1.1 = {\n\t\tholder = jixingyeguo15\n\t}\n\t3837.1.1 = {\n",
+        [
+          1569,
+          1594
+        ],
+        [
+          2088,
+          2178
+        ],
+        "\n\t3984.11.30 = {\n\t\tholder = cq_office_250\n\t\tliege = d_yeshi\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        [
+          2178,
+          2634
+        ],
+        "\n\t3984.11.30 = {\n\t\tholder = cq_office_642\n\t\tliege = k_yeguo\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        [
+          2634,
+          3180
+        ],
+        "\n\t3984.11.30 = {\n\t\tholder = cq_office_642\n\t\tliege = d_beiqiushi\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        [
+          3180,
+          3723
+        ],
+        "\n\t3984.11.30 = {\n\t\tholder = cq_office_642\n\t\tliege = d_beiqiushi\n\t\tgovernment = feudal_admin_government\n\t}\n",
+        [
+          3723,
+          4268
+        ],
+        "\n\t3984.11.30 = {\n\t\tholder = cq_office_642\n\t\tliege = d_beiqiushi\n\t\tgovernment = feudal_admin_government\n\t}\n}\n"
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "12ecf37cfa65d18d387c01475582b370b6b945de7048abe2db66af1067b0019f"
+    },
+    "history/titles/suguo1_noble_family.txt": {
+      "from": "parent",
+      "ops": [
+        [
+          0,
+          158
+        ],
+        "\t}\n\n\t3984.11.30 = {\n\t\tde_jure_liege = k_zhouguo2\n\t\tholder = cq_office_213\n\t\tliege = k_zhouguo2\n\t\tgovernment = feudal_admin_government\n",
+        [
+          158,
+          334
+        ],
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
+        [
+          334,
+          384
+        ],
+        "\t\tholder = jixingyousushi2\n",
+        [
+          411,
+          505
+        ],
+        "\n\t3984.11.30 = {\n\t\tholder = 0\n\t\tliege = 0\n\t}\n",
+        [
+          505,
+          507
+        ]
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "472bf6191865233c19feb8ab6a6aac380fc2a3520059e2f03edbdc9d75b42d15"
+    },
+    "localization/simp_chinese/DM_YP_l_simp_chinese.yml": {
+      "from": "parent",
+      "ops": [
+        [
+          0,
+          10892
+        ],
+        "[Select_CString(GetGlobalVariable('cq_world_phase').IsSet,'左卿士已就任。可直接改拜他人，原任自罢。','",
+        [
+          10892,
+          10912
+        ],
+        "')]\"\n",
+        [
+          10914,
+          11326
+        ],
+        "[Select_CString(GetGlobalVariable('cq_world_phase').IsSet,'右卿士已就任。可直接改拜他人，原任自罢。','",
+        [
+          11326,
+          11346
+        ],
+        "')]\"\n",
+        [
+          11348,
+          17300
+        ],
+        " dm_yp_qingshi.0020_tt_no:0 \"请功未遂：未得升爵；所费 150 金币、150 虔诚不退；你对天子好感 -50\"\n"
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "a99097f0a69b990704081ba313f1e268b8525c1b2540d703b1ea5df1579833d8"
+    },
+    "localization/simp_chinese/DM_to_SG_story_cycle_l_simp_chinese.yml": {
+      "from": "parent",
+      "ops": [
+        [
+          0,
+          1375
+        ],
+        ": \"[SelectLocalization( GetPlayer.MakeScope.Var('cq_founder_unrecorded').IsSet, 'cq_story_cycle_ZhuHou_desc_missing', 'cq_story_cycle_ZhuHou_desc_known' )]\"\n  cq_story_cycle_ZhuHou_desc_missing: \"#v #bold 始封君失考#!#!\"\n  cq_story_cycle_ZhuHou_desc_known",
+        [
+          1375,
+          2097
+        ],
+        ": \"[SelectLocalization( GetPlayer.MakeScope.Var('cq_founder_unrecorded').IsSet, 'cq_Zhuhou_GuoJun_var_TEXT_missing', 'cq_Zhuhou_GuoJun_var_TEXT_known' )]\"\n  cq_Zhuhou_GuoJun_var_TEXT_missing: \"\\n$BULLET_WITH_TAB$#v 始封君失考#!\"\n  cq_Zhuhou_GuoJun_var_TEXT_known",
+        [
+          2097,
+          3026
+        ]
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "0f27635e41029f370a9f37eb1e3efa12dd446d6f9fa686481ba26e4cddd3111e"
+    },
+    "localization/simp_chinese/buildings/dm_special_buildings_l_simp_chinese.yml": {
+      "from": "parent",
+      "ops": [
+        [
+          0,
+          167
+        ],
+        " building_type_yaan_golden_mines_01: \"雅安荣经金矿\"\n building_type_yaan_golden_mines_01_desc: \"雅安荣经金矿\"\n",
+        [
+          274,
+          2262
+        ],
+        " building_type_huaihua_copper_mines_01: \"怀化麻阳铜矿\" #地图暂时没有\n building_type_huaihua_copper_mines_01_desc: \"怀化麻阳铜矿\"\n",
+        [
+          2375,
+          3242
+        ],
+        " building_type_ruichang_copper_mines_01: \"江西瑞昌铜矿\" #地图暂时没有\n building_type_ruichang_copper_mines_01_desc: \"江西瑞昌铜矿\"\n\n",
+        [
+          3242,
+          4937
+        ],
+        " building_type_changsha_tin_mines_01: \"长沙锡矿\" #地图暂时没有\n building_type_changsha_tin_mines_01_desc: \"长沙锡矿\"\n building_type_dean_tin_mines_01: \"德安彭山锡矿\" #地图暂时没有\n building_type_dean_tin_mines_01_desc: \"德安彭山锡矿\"\n",
+        [
+          5155,
+          10743
+        ],
+        " building_type_loufan_01_desc: \"北地山口设关，驻卒以防边患。\"\n",
+        [
+          10798,
+          10996
+        ],
+        " building_type_zijin_01_desc: \"于太行山隘设关，察行旅，备外兵。\"\n",
+        [
+          11117,
+          11155
+        ],
+        " building_type_hongzhisai_01_desc: \"山道险狭，筑塞可扼南北往来。\"\n",
+        [
+          11251,
+          12574
+        ],
+        [
+          12720,
+          27537
+        ],
+        "xinzheng_01_desc: \"郑人东迁，居于溱洧之间。都城居诸夏往来之道，城郭可守，百工聚处。\"\n",
+        [
+          27670,
+          27703
+        ],
+        "building_type_xinzheng_01_desc: \"郑人东迁，居于溱洧之间。都城居诸夏往来之道，城郭可守，百工聚处。\"\n",
+        [
+          27850,
+          31475
+        ],
+        "taolin_01_desc: \"桃林地险，筑塞设戍，可扼东西往来之道。\"\n",
+        [
+          31599,
+          31630
+        ],
+        "building_type_taolin_01_desc: \"桃林地险，筑塞设戍，可扼东西往来之道。\"\n",
+        [
+          31768,
+          34567
+        ],
+        [
+          34568,
+          34592
+        ],
+        [
+          34593,
+          34646
+        ],
+        [
+          34647,
+          34685
+        ],
+        [
+          34686,
+          35317
+        ],
+        "xianyanggong_01_desc: \"渭水之北可筑冀阙，建宫室，通秦地诸道。\"\n",
+        [
+          35395,
+          35432
+        ],
+        "building_type_xianyanggong_01_desc: \"渭水之北可筑冀阙，建宫室，通秦地诸道。\"\n",
+        [
+          35524,
+          36133
+        ],
+        "daliang_01_desc: \"城居原野，车舟四通。若营为国都，须广筑城郭，收聚商贾。\"\n",
+        [
+          36200,
+          36232
+        ],
+        "building_type_daliang_01_desc: \"城居原野，车舟四通。若营为国都，须广筑城郭，收聚商贾。\"\n",
+        [
+          36313,
+          36332
+        ],
+        "jinyang_01_desc: \"晋北可筑坚城，聚兵储粮，倚汾水为守。\"\n",
+        [
+          36443,
+          36477
+        ],
+        "building_type_jinyang_01_desc: \"晋北可筑坚城，聚兵储粮，倚汾水为守。\"\n",
+        [
+          36602,
+          37596
+        ],
+        "jiantu_01_desc:0 \"诸侯有会，须择地备礼，筑坛为盟。\"\n",
+        [
+          37650,
+          37684
+        ],
+        "building_type_jiantu_01_desc:0 \"诸侯有会，须择地备礼，筑坛为盟。\"\n",
+        [
+          37752,
+          38435
+        ],
+        "wuyangcheng_01_desc:0 \"倚山临水，可为燕地南部重镇。\"\n",
+        [
+          38545,
+          38582
+        ],
+        "building_type_wuyangcheng_01_desc:0 \"倚山临水，可为燕地南部重镇。\"\n",
+        [
+          38706,
+          38732
+        ],
+        "lingshoucheng_01_desc:0 \"城依太行东麓，可为中山之固。\"\n",
+        [
+          38805,
+          38844
+        ],
+        "building_type_lingshoucheng_01_desc:0 \"城依太行东麓，可为中山之固。\"\n",
+        [
+          38931,
+          39652
+        ],
+        [
+          39773,
+          40117
+        ],
+        " hongzhisai_01_desc:0 \"山道险狭，筑塞可扼南北往来。\"\n",
+        [
+          40160,
+          42017
+        ],
+        " loufan_01_desc:0 \"北地山口设关，驻卒以防边患。\"\n",
+        [
+          42061,
+          43332
+        ],
+        " zijin_01_desc:0 \"于太行山隘设关，察行旅，备外兵。\"\n",
+        [
+          43375,
+          54447
+        ],
+        "ruichang_copper_mines_01:0 \"江西瑞昌铜矿\"\nruichang_copper_mines_01_desc:0 \"江西瑞昌铜矿蕴藏的铜矿为当地带来稳定而可观的财富。\"\nruichang_copper_mines_02:0 \"江西瑞昌铜场\"\nruichang_copper_mines_02_desc:0 \"扩建后的矿井能够开采更深层的铜矿脉。\"\nruichang_copper_mines_03:0 \"江西瑞昌铜冶\"\nruichang_copper_mines_03_desc:0 \"成规模的采掘与冶炼设施显著提高了黄金产量。\"\nruichang_copper_mines_04:0 \"江西瑞昌铜官\"\nruichang_copper_mines_04_desc:0 \"庞大的江西瑞昌铜矿群是国家财政的重要来源。\"\n\n",
+        [
+          54447,
+          60099
+        ],
+        "changsha_tin_mines_01:0 \"长沙锡矿\"\nchangsha_tin_mines_01_desc:0 \"长沙锡矿蕴藏的锡矿为当地带来稳定而可观的财富。\"\nchangsha_tin_mines_02:0 \"长沙锡场\"\nchangsha_tin_mines_02_desc:0 \"扩建后的矿井能够开采更深层的长沙锡矿脉。\"\nchangsha_tin_mines_03:0 \"长沙锡冶\"\nchangsha_tin_mines_03_desc:0 \"成规模的采掘与冶炼设施显著提高了锡矿产量。\"\nchangsha_tin_mines_04:0 \"长沙锡官\"\nchangsha_tin_mines_04_desc:0 \"庞大的长沙锡矿群是国家财政的重要来源。\"\n\ndean_tin_mines_01:0 \"德安彭山锡矿\"\ndean_tin_mines_01_desc:0 \"德安彭山锡矿蕴藏的锡矿为当地带来稳定而可观的财富。\"\ndean_tin_mines_02:0 \"德安彭山锡场\"\ndean_tin_mines_02_desc:0 \"扩建后的矿井能够开采更深层的德安彭山锡矿脉。\"\ndean_tin_mines_03:0 \"德安彭山锡冶\"\ndean_tin_mines_03_desc:0 \"成规模的采掘与冶炼设施显著提高了锡矿产量。\"\ndean_tin_mines_04:0 \"德安彭山锡官\"\ndean_tin_mines_04_desc:0 \"庞大的德安彭山锡矿群是国家财政的重要来源。\"\n",
+        [
+          60800,
+          72799
+        ],
+        " building_type_shaopi_01: \"芍陂\"\n building_type_shaopi_01_desc: \"芍陂，又名期思陂、安丰塘，春秋楚相孙叔敖所筑，在今安徽寿县南。陂塘周百余里，纳众流、蓄水溉田，涝则分泄，为古代淮河流域著名水利工程，使寿春一带沃野千里、少罹水患。\"\n shaopi_01:0 \"芍陂\"\n shaopi_01_desc:0 \"芍陂蓄泄兼备，护寿春一郡免罹水患。\"\n shaopi_01_effect_desc:0 \"治水只及所在伯爵领：此郡不再成为本河段的洪水决口点，亦不受该河段洪灾波及。\"\n"
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "feaf7518a9b45252e3d80f3a7397edb27f1f6f9105892f236dcf96e599164a12"
+    },
+    "map_data/default.map": {
+      "from": "parent",
+      "ops": [
+        [
+          0,
+          234
+        ],
+        "sea_zones = LIST { 1435 4554 4555 4556 4560 4561 4563 4564 4565 4566 4567 4570 4571 4572 4573 4576 4578 4579 4580 4581 4583 4585 4586 4587 4588 4590 4591 4593 4594 4595 4596 4597 4598 4599 4600 4601 4602 4603 4605 4608 4616 4617 4618 4619 4620 4621 4622 4623 4624 4625",
+        [
+          306,
+          321
+        ],
+        "LIST { 4626 4627 4628 4693 4731",
+        [
+          1024,
+          1045
+        ],
+        "LIST { 724 741 743 2187 2188 2335 2336 2338 2431 2432 2439 2444 2452 2483 4247 4250 4252 4253 4255 4257 4258 4259 4291 4557 4558 4562 4568 4569 4574 4575 4577 4589 4631 4632 4634 4639 4640 4641 4642 4643 4647 4648 4649 4650 4651 4653 4654 4655 4656 4657",
+        [
+          1062,
+          1083
+        ],
+        "LIST { 4658 4659 4660 4662 4663 4664 4665 4666 4667 4668 4669 4670 4671 4672 4673 4674 4675 4676 4711 4712 4713 4715 4716 4717 4718 4719 4721 4727 4728 4739 4740 4741 4744 5044 5685 5805 5900 5973 6014 6525",
+        [
+          1317,
+          1350
+        ],
+        "1326 1327 1328 1329 1330 ",
+        [
+          1350,
+          1395
+        ],
+        "2882 3586 4296 4633 4635 4636 4637 4644 4645 4646 4714 5014",
+        [
+          1421,
+          1442
+        ],
+        "5943",
+        [
+          1632,
+          1658
+        ],
+        "LIST { 751 766 767 796 797 834 835 846 918 919 925 941 975 1019 1020 1122 1123 1124 1290 1298 1300 1323 1324 1325 1331 1332 1333 1334 1335 1336 1337 1338 1339 1340 1396 1397 1398 1399 1400 1401 1402 1403 1404 1405 1406 1407 1408 1409 1410 1411",
+        [
+          1675,
+          1701
+        ],
+        "LIST { 1412 1413 1414 1415 1416 1417 1418 1419 1420 1421 1422 1423 1424 1425 1426 1427 1428 1557 1560 1561 1562 1563 1564 1565 1566 1567 1568 1569 1570 1572 1573 1574 1575 1576 1577 1578 1579 1580 1581 1582 1583 1584 1585 1586 1587 1588 1589 1591 1592 1593",
+        [
+          1718,
+          1744
+        ],
+        "LIST { 1594 1595 1596 1597 1598 1599 1600 1601 1602 1603 1604 2287 2292 2295 2296 2300 2303 2304 2369 2401 2402 2403 2404 2405 2406 2407 2408 2409 2410 2411 2412 2413 2414 2415 2416 2417 2418 2419 2420 2421 2422 2423 2424 2425 2426 2427 2428 2429 2430 2447",
+        [
+          1761,
+          1787
+        ],
+        "LIST { 2448 2449 2450 2453 2454 2492 2493 2523 2524 2525 2526 2527 2528 2529 2530 2575 2576 2577 2584 2585 2586 2587 2588 2589 2590 2591 2592 2593 2594 2595 2596 2597 2600 2601 2602 2603 2604 2622 2623 2624 2625 2626 2627 2628 2629 2630 2635 2636 2637 2638",
+        [
+          1804,
+          1830
+        ],
+        "LIST { 2639 2640 2641 2642 2643 2644 2645 2646 2647 2648 2649 2650 2653 2663 2664 2665 2666 2668 2669 2670 2682 2683 2684 2685 2694 2695 2696 2697 2698 2699 2700 2725 2726 2727 2728 2729 2730 2731 2732 2733 2734 2735 2736 2737 2738 2739 2740 2746 2747 2748",
+        [
+          1847,
+          1873
+        ],
+        "LIST { 2749 2750 2751 2752 2753 2754 2755 2756 2771 2781 2782 2783 2784 2785 2786 2817 2818 2819 2820 2821 2822 2823 2824 2825 2826 2827 2828 2829 2830 2831 2832 2833 2834 2835 2836 2837 2838 2839 2840 2841 2842 2843 2844 2845 2846 2847 2848 2849 2850 2851",
+        [
+          1890,
+          1923
+        ],
+        "2852 2853 2854 2855 2856 2857 2858 2859 2860 2861 2862 2863 2864 2865 2866 2867 2868 2869 2870 2871 2872 2873 2874 2875 2876 2877 2878 2879 2880 2881 2883 2884 2885 2886 2887 2888 2889 2890 2891 2892 2893 2894 2895 2896 2897 2898 2899 2900 2901 2902",
+        [
+          2392,
+          2418
+        ],
+        "LIST { 2903 2904 2905 2906 2907 2908 2909 2910 2911 2912 2913 2914 2915 2916 2917 2918 2919 2920 2921 2922 2923 2924 2925 2926 2927 2928 2929 2930 2931 2932 2933 2934 2935 2936 2937 2938 2939 2940 2941 2942 2943 2944 2945 2946 2947 2948 2949 2950 2951 2952",
+        [
+          2435,
+          2461
+        ],
+        "LIST { 2953 2954 2955 2956 2957 2958 2959 2960 2961 2962 2963 2964 2965 2966 2967 2968 2969 2970 2971 2972 2973 2974 2975 2976 2977 2978 2979 2980 2981 2982 2983 2984 2985 2986 2987 2988 2989 2990 2991 2992 2993 2994 2995 2996 3085 3086 3087 3088 3089 3090",
+        [
+          2478,
+          2504
+        ],
+        "LIST { 3091 3092 3093 3094 3095 3096 3154 3155 3186 3200 3248 3258 3259 3260 3265 3266 3269 3270 3298 3307 3328 3329 3330 3331 3332 3333 3334 3335 3336 3337 3338 3339 3340 3341 3342 3343 3344 3345 3346 3347 3348 3349 3350 3351 3352 3353 3354 3355 3356 3357",
+        [
+          2521,
+          2547
+        ],
+        "LIST { 3358 3359 3360 3361 3362 3363 3364 3365 3366 3367 3368 3369 3370 3371 3372 3373 3374 3375 3376 3377 3378 3379 3380 3381 3382 3383 3384 3385 3386 3387 3388 3389 3390 3391 3392 3393 3394 3395 3396 3397 3398 3399 3400 3401 3402 3403 3404 3405 3406 3407",
+        [
+          2564,
+          2590
+        ],
+        "LIST { 3408 3409 3410 3411 3412 3413 3414 3415 3416 3417 3418 3419 3420 3421 3422 3423 3424 3425 3426 3427 3428 3429 3430 3431 3432 3433 3434 3435 3436 3437 3438 3439 3440 3441 3442 3443 3444 3445 3446 3447 3448 3449 3450 3451 3452 3453 3454 3455 3456 3457",
+        [
+          2607,
+          2633
+        ],
+        "LIST { 3458 3459 3460 3461 3462 3463 3464 3465 3466 3467 3468 3469 3470 3471 3472 3473 3474 3475 3476 3477 3478 3479 3480 3481 3482 3483 3484 3485 3486 3487 3488 3489 3490 3492 3498 3499 3500 3501 3502 3507 3515 3516 3517 3518 3519 3520 3521 3522 3523 3524",
+        [
+          2650,
+          2676
+        ],
+        "LIST { 3525 3526 3527 3528 3529 3530 3531 3532 3533 3534 3535 3536 3537 3538 3539 3540 3541 3542 3543 3544 3545 3546 3547 3548 3549 3550 3551 3552 3553 3554 3555 3556 3557 3558 3559 3560 3561 3562 3563 3564 3565 3566 3567 3568 3569 3570 3571 3572 3573 3574",
+        [
+          2693,
+          2719
+        ],
+        "LIST { 3575 3576 3577 3578 3579 3580 3581 3582 3583 3584 3585 3587 3588 3589 3590 3592 3593 3594 3595 3596 3597 3598 3599 3600 3601 3602 3603 3604 3605 3606 3607 3608 3609 3610 3626 3627 3628 3629 3630 3631 3632 3633 3634 3635 3730 3736 3737 3738 3739 3740",
+        [
+          2736,
+          2769
+        ],
+        "3743 3744 3776 3777 3778 3779 3780 3781 3782 3783 3784 3785 3786 3787 3788 3789 3790 3791 3792 3793 3794 3795 3796 3797 3798 3799 3800 3801 3802 3803 3804 3805 3806 3807 3808 3809 3810 3811 3812 3813 3814 3815 3816 3817 3818 3819 3820 3821 3822 3823",
+        [
+          3035,
+          3068
+        ],
+        "3824 3825 3826 3827 3828 3829 3830 3831 3832 3833 3834 3835 3836 3837 3838 3839 3840 3841 3842 3843 3844 3845 3846 3847 3848 3849 3850 3851 3852 3853 3854 3855 3856 3857 3858 3859 3860 3861 3862 3863 3864 3865 3866 3867 3868 3869 3870 3871 3872 3873",
+        [
+          3442,
+          3475
+        ],
+        "3874 3875 3876 3877 3878 3879 3880 3881 3882 3883 3884 3885 3886 3887 3888 3889 3890 3891 3892 3893 3894 3895 3896 3897 3898 3899 3900 3901 3902 3903 3904 3905 3906 3907 3908 3909 3910 3911 3912 3913 3914 3915 3916 3917 3918 3919 3920 3921 3922 3923",
+        [
+          3699,
+          3732
+        ],
+        "3924 3925 3926 3927 3928 3929 3930 3931 3932 3933 3934 3935 3936 3937 3938 3939 3940 3941 3942 3943 3944 3945 3946 3947 3948 3949 3950 3951 3952 3953 3954 3955 3956 3957 3958 3959 3960 3961 3962 3963 3964 3965 3966 3967 3968 3969 3970 3971 3972 3973",
+        [
+          3955,
+          3981
+        ],
+        "LIST { 3974 3975 3976 3977 3978 3979 3980 3981 3982 3983 3984 3985 3986 3987 3988 3989 3990 3991 3992 3993 3994 3995 3996 3997 3998 3999 4000 4001 4002 4003 4004 4005 4006 4007 4008 4009 4010 4011 4012 4013 4014 4015 4016 4017 4018 4019 4020 4021 4022 4023",
+        [
+          3998,
+          4024
+        ],
+        "LIST { 4024 4025 4026 4027 4028 4029 4030 4031 4032 4033 4034 4035 4036 4037 4038 4039 4040 4041 4042 4043 4044 4045 4046 4047 4048 4049 4050 4051 4052 4053 4054 4055 4056 4057 4058 4059 4060 4061 4062 4063 4064 4065 4066 4067 4068 4069 4070 4071 4072 4073",
+        [
+          4041,
+          4067
+        ],
+        "LIST { 4074 4075 4076 4077 4078 4079 4080 4081 4082 4083 4084 4085 4086 4087 4088 4089 4090 4091 4092 4093 4094 4095 4096 4097 4098 4099 4100 4101 4102 4103 4104 4105 4106 4107 4108 4109 4110 4111 4112 4113 4114 4115 4116 4117 4118 4119 4120 4121 4122 4123",
+        [
+          4084,
+          4110
+        ],
+        "LIST { 4124 4125 4126 4127 4128 4129 4130 4131 4132 4133 4134 4135 4136 4137 4138 4139 4140 4141 4142 4143 4144 4145 4146 4147 4148 4149 4150 4151 4152 4153 4154 4155 4156 4157 4158 4159 4160 4161 4162 4163 4164 4165 4166 4167 4168 4169 4170 4171 4172 4173",
+        [
+          4127,
+          4153
+        ],
+        "LIST { 4174 4175 4176 4177 4178 4179 4180 4181 4182 4183 4184 4185 4186 4187 4188 4189 4190 4191 4192 4193 4194 4195 4196 4197 4198 4199 4200 4201 4202 4203 4204 4205 4206 4207 4208 4209 4210 4211 4212 4213 4214 4215 4216 4217 4218 4219 4220 4221 4222 4223",
+        [
+          4170,
+          4196
+        ],
+        "LIST { 4224 4225 4226 4227 4228 4229 4230 4231 4232 4233 4234 4235 4236 4237 4238 4239 4240 4241 4242 4243 4244 4245 4246 4248 4249 4251 4254 4256 4260 4261 4262 4263 4264 4265 4266 4267 4268 4269 4270 4271 4272 4273 4274 4275 4276 4277 4278 4279 4280 4281",
+        [
+          4213,
+          4239
+        ],
+        "LIST { 4282 4283 4284 4285 4286 4287 4288 4289 4290 4292 4293 4294 4295 4297 4298 4299 4300 4301 4302 4303 4304 4305 4306 4307 4308 4309 4310 4311 4312 4313 4314 4315 4316 4317 4318 4319 4320 4321 4322 4323 4324 4325 4326 4327 4328 4329 4330 4331 4332 4333",
+        [
+          4256,
+          4282
+        ],
+        "LIST { 4334 4335 4336 4337 4338 4339 4340 4341 4342 4343 4344 4345 4346 4347 4348 4349 4350 4351 4352 4353 4354 4355 4356 4357 4358 4359 4360 4361 4362 4363 4364 4365 4366 4367 4368 4369 4370 4371 4372 4373 4374 4375 4376 4377 4378 4379 4380 4381 4382 4383",
+        [
+          4299,
+          4325
+        ],
+        "LIST { 4384 4385 4386 4387 4388 4389 4390 4391 4392 4393 4394 4395 4396 4397 4398 4399 4400 4401 4402 4403 4404 4405 4406 4407 4408 4409 4410 4411 4412 4413 4414 4415 4416 4417 4418 4419 4420 4421 4422 4423 4424 4425 4426 4427 4428 4429 4430 4431 4432 4433",
+        [
+          4342,
+          4368
+        ],
+        "LIST { 4434 4435 4436 4437 4438 4439 4440 4441 4442 4443 4444 4445 4446 4447 4448 4449 4450 4451 4452 4453 4454 4455 4456 4457 4458 4459 4460 4461 4462 4463 4464 4465 4466 4467 4468 4469 4470 4471 4472 4473 4474 4475 4476 4477 4478 4479 4480 4481 4482 4483",
+        [
+          4385,
+          4411
+        ],
+        "LIST { 4484 4485 4486 4487 4488 4489 4490 4491 4492 4493 4494 4495 4496 4497 4498 4499 4500 4501 4502 4503 4504 4505 4506 4507 4508 4509 4510 4511 4512 4513 4514 4515 4516 4517 4518 4519 4520 4521 4522 4523 4524 4525 4526 4527 4528 4529 4530 4531 4532 4533",
+        [
+          4428,
+          4454
+        ],
+        "LIST { 4534 4535 4536 4537 4538 4539 4540 4541 4542 4543 4544 4545 4546 4547 4548 4549 4550 4551 4552 4553 4732 4733 4734 4735 4736 4737 4738 4745 4746 4747 4748 4749 4750 4751 4752 4753 4754 4755 4759 4760 4761 4762 4763 4764 4765 4766 4767 4768 4769 4770",
+        [
+          4471,
+          4497
+        ],
+        "LIST { 4771 4772 4773 4774 4775 4776 4777 4778 4779 4780 4781 4782 4783 4784 4785 4786 4787 4788 4789 4790 4791 4792 4793 4794 4795 4796 4797 4798 4799 4801 4804 4805 4806 4807 4808 4809 4810 4812 4813 4815 4816 4817 4818 4819 4820 4821 4822 4823 4824 4825",
+        [
+          4514,
+          4540
+        ],
+        "LIST { 4826 4827 4828 4829 4830 4831 4832 4833 4834 4835 4836 4837 4838 4839 4840 4841 4842 4843 4844 4845 4846 4847 4848 4849 4850 4851 4852 4853 4854 4855 4856 4857 4858 4859 4860 4861 4862 4863 4864 4865 4866 4867 4868 4869 4870 4871 4872 4873 4874 4875",
+        [
+          4557,
+          4583
+        ],
+        "LIST { 4876 4877 4878 4879 4880 4881 4882 4883 4884 4885 4886 4887 4888 4889 4890 4891 4892 4893 4894 4895 4896 4897 4898 4899 4900 4901 4902 4903 4904 4905 4906 4907 4908 4909 4910 4911 4912 4913 4914 4915 4916 4917 4918 4919 4920 4921 4922 4923 4924 4925",
+        [
+          4600,
+          4626
+        ],
+        "LIST { 4926 4927 4928 4929 4930 4931 4932 4933 4934 4935 4936 4937 4938 4939 4940 4941 4942 4943 4944 4945 4946 4947 4948 4949 4950 4951 4952 4953 4954 4955 4956 4957 4958 4959 4960 4961 4962 4963 4965 4966 4967 4969 4970 4971 4974 4975 4976 4977 4978 4979",
+        [
+          4643,
+          4669
+        ],
+        "LIST { 4980 4981 4982 4983 4985 4986 4987 4988 4989 4990 4991 4992 4993 4994 4995 4996 4997 4999 5000 5001 5002 5006 5008 5011 5012 5015 5017 5018 5019 5020 5021 5022 5023 5024 5025 5026 5027 5028 5029 5030 5034 5035 5037 5038 5040 5041 5043 5045 5046 5047",
+        [
+          4686,
+          4712
+        ],
+        "LIST { 5049 5050 5051 5052 5053 5054 5055 5056 5057 5058 5059 5060 5061 5062 5063 5064 5065 5066 5067 5068 5069 5070 5071 5072 5073 5074 5076 5077 5078 5079 5080 5081 5082 5083 5084 5085 5086 5087 5088 5089 5090 5091 5092 5093 5094 5095 5096 5097 5098 5099",
+        [
+          4729,
+          4755
+        ],
+        "LIST { 5100 5101 5102 5103 5104 5105 5106 5107 5108 5109 5110 5111 5112 5113 5114 5115 5116 5117 5118 5119 5120 5121 5122 5123 5124 5125 5126 5127 5128 5129 5130 5131 5132 5133 5134 5135 5136 5137 5138 5139 5140 5141 5142 5143 5144 5145 5146 5147 5148 5149",
+        [
+          4772,
+          4798
+        ],
+        "LIST { 5150 5151 5152 5153 5154 5155 5156 5157 5158 5159 5160 5161 5162 5163 5164 5165 5166 5167 5168 5169 5170 5171 5172 5173 5174 5175 5176 5177 5178 5179 5180 5181 5182 5183 5184 5185 5186 5187 5188 5189 5190 5191 5192 5193 5194 5195 5196 5197 5198 5199",
+        [
+          4815,
+          4841
+        ],
+        "LIST { 5200 5201 5202 5203 5204 5205 5206 5207 5208 5209 5210 5211 5212 5213 5214 5215 5216 5217 5218 5219 5220 5221 5222 5223 5224 5225 5226 5227 5228 5229 5230 5231 5232 5233 5234 5235 5236 5237 5238 5239 5240 5241 5242 5243 5244 5245 5246 5247 5248 5249",
+        [
+          4858,
+          4884
+        ],
+        "LIST { 5250 5251 5252 5253 5254 5255 5256 5257 5258 5259 5260 5261 5262 5263 5264 5265 5266 5267 5268 5269 5270 5271 5272 5273 5274 5275 5276 5277 5278 5279 5280 5281 5282 5283 5284 5285 5286 5287 5288 5289 5290 5291 5292 5293 5294 5295 5296 5297 5298 5299",
+        [
+          4901,
+          4927
+        ],
+        "LIST { 5300 5301 5302 5303 5304 5305 5306 5307 5308 5309 5310 5311 5312 5313 5314 5315 5316 5317 5318 5319 5320 5321 5322 5323 5324 5325 5326 5327 5328 5329 5330 5331 5332 5333 5334 5335 5336 5337 5338 5339 5340 5341 5342 5343 5344 5345 5346 5347 5348 5349",
+        [
+          4944,
+          4970
+        ],
+        "LIST { 5350 5351 5352 5353 5354 5355 5356 5357 5358 5359 5360 5361 5362 5363 5364 5365 5366 5367 5368 5369 5370 5371 5372 5373 5374 5375 5376 5377 5378 5379 5380 5381 5382 5383 5384 5385 5386 5387 5388 5389 5390 5391 5392 5393 5394 5395 5396 5397 5398 5399",
+        [
+          4987,
+          5013
+        ],
+        "LIST { 5400 5401 5402 5403 5404 5405 5406 5407 5408 5409 5410 5411 5412 5413 5414 5415 5416 5417 5418 5419 5420 5421 5422 5423 5425 5426 5427 5428 5429 5430 5431 5432 5433 5434 5435 5436 5437 5438 5439 5440 5441 5442 5443 5444 5445 5446 5447 5448 5449 5450",
+        [
+          5030,
+          5056
+        ],
+        "LIST { 5451 5452 5453 5454 5455 5456 5457 5460 5461 5462 5463 5464 5465 5466 5467 5468 5470 5471 5472 5473 5474 5475 5476 5477 5479 5480 5481 5482 5483 5484 5485 5486 5487 5488 5489 5490 5491 5492 5493 5494 5495 5496 5497 5498 5499 5500 5501 5502 5503 5504",
+        [
+          5073,
+          5099
+        ],
+        "LIST { 5505 5506 5507 5508 5509 5510 5511 5512 5513 5514 5515 5516 5517 5518 5520 5521 5522 5523 5524 5525 5526 5527 5528 5529 5530 5532 5534 5535 5536 5537 5538 5539 5540 5542 5543 5545 5546 5547 5548 5549 5550 5551 5552 5553 5554 5555 5556 5557 5558 5559",
+        [
+          5116,
+          5142
+        ],
+        "LIST { 5560 5561 5562 5563 5564 5565 5566 5567 5568 5570 5571 5572 5573 5574 5575 5576 5577 5578 5580 5581 5582 5583 5584 5585 5586 5587 5588 5589 5590 5591 5592 5594 5595 5596 5597 5598 5599 5600 5601 5602 5603 5604 5605 5606 5607 5608 5609 5610 5612 5613",
+        [
+          5159,
+          5185
+        ],
+        "LIST { 5614 5615 5616 5617 5618 5620 5621 5622 5623 5624 5625 5626 5627 5628 5629 5630 5631 5632 5633 5634 5635 5636 5637 5638 5639 5640 5641 5642 5643 5644 5645 5646 5647 5648 5649 5650 5651 5652 5653 5654 5655 5656 5657 5658 5659 5660 5661 5662 5663 5664",
+        [
+          5202,
+          5228
+        ],
+        "LIST { 5665 5666 5667 5668 5669 5670 5671 5672 5673 5674 5675 5677 5678 5679 5680 5681 5682 5683 5684 5686 5687 5688 5690 5691 5692 5693 5694 5695 5697 5698 5699 5700 5701 5702 5704 5706 5707 5708 5709 5710 5711 5712 5713 5714 5715 5716 5717 5718 5719 5720",
+        [
+          5245,
+          5271
+        ],
+        "LIST { 5721 5722 5723 5725 5726 5727 5728 5730 5731 5732 5733 5734 5735 5737 5738 5739 5740 5741 5742 5743 5744 5745 5746 5747 5748 5750 5751 5752 5753 5754 5755 5756 5757 5758 5759 5760 5761 5762 5763 5764 5765 5767 5768 5769 5770 5771 5772 5773 5774 5775",
+        [
+          5288,
+          5314
+        ],
+        "LIST { 5776 5777 5778 5779 5780 5781 5782 5783 5784 5785 5786 5787 5788 5789 5790 5791 5792 5793 5794 5795 5796 5797 5798 5799 5800 5801 5802 5803 5804 5806 5807 5808 5809 5810 5811 5813 5814 5815 5816 5817 5818 5819 5820 5821 5822 5824 5825 5826 5827 5829",
+        [
+          5331,
+          5357
+        ],
+        "LIST { 5830 5831 5832 5833 5834 5835 5836 5837 5838 5839 5840 5842 5843 5844 5845 5846 5847 5848 5849 5850 5851 5852 5853 5854 5855 5856 5857 5858 5859 5860 5861 5862 5863 5864 5865 5866 5867 5868 5869 5870 5871 5872 5873 5874 5876 5877 5878 5879 5880 5881",
+        [
+          5374,
+          5400
+        ],
+        "LIST { 5882 5883 5884 5885 5886 5887 5888 5889 5890 5891 5892 5894 5895 5896 5897 5898 5899 5901 5902 5903 5904 5905 5906 5907 5909 5910 5911 5912 5913 5914 5915 5916 5917 5918 5919 5920 5921 5922 5923 5924 5925 5926 5927 5928 5929 5930 5931 5932 5933 5934",
+        [
+          5417,
+          5443
+        ],
+        "LIST { 5935 5936 5937 5938 5939 5940 5941 5942 5944 5945 5946 5947 5948 5949 5950 5951 5952 5953 5954 5955 5956 5957 5958 5959 5960 5961 5962 5963 5964 5965 5967 5968 5970 5971 5972 5974 5975 5976 5977 5978 5979 5980 5981 5982 5983 5984 5985 5986 5987 5988",
+        [
+          5460,
+          5486
+        ],
+        "LIST { 5989 5990 5991 5992 5993 5994 5995 5996 5997 5998 5999 6000 6001 6003 6004 6005 6006 6007 6008 6009 6010 6011 6012 6013 6015 6016 6017 6018 6019 6020 6021 6022 6023 6024 6025 6026 6027 6028 6029 6031 6032 6033 6034 6035 6036 6037 6039 6040 6041 6042",
+        [
+          5503,
+          5529
+        ],
+        "LIST { 6043 6044 6045 6046 6047 6048 6049 6051 6052 6053 6054 6055 6056 6057 6058 6059 6060 6062 6063 6064 6065 6066 6067 6069 6070 6071 6072 6073 6075 6076 6077 6078 6079 6080 6081 6082 6083 6084 6085 6086 6087 6088 6089 6090 6091 6093 6094 6095 6096 6097",
+        [
+          5546,
+          5572
+        ],
+        "LIST { 6099 6100 6101 6102 6103 6104 6105 6106 6107 6108 6109 6111 6112 6113 6114 6115 6116 6117 6118 6119 6120 6121 6122 6123 6124 6125 6126 6127 6128 6129 6130 6131 6132 6133 6134 6135 6136 6137 6139 6140 6141 6142 6144 6145 6146 6147 6148 6149 6150 6151",
+        [
+          5589,
+          5615
+        ],
+        "LIST { 6152 6153 6154 6155 6156 6157 6158 6159 6160 6161 6162 6163 6164 6165 6166 6167 6168 6169 6171 6172 6173 6174 6175 6176 6177 6178 6179 6180 6181 6182 6183 6184 6185 6187 6188 6189 6190 6191 6192 6193 6194 6195 6196 6197 6198 6199 6200 6201 6202 6203",
+        [
+          5632,
+          5658
+        ],
+        "LIST { 6204 6205 6206 6207 6208 6209 6210 6211 6212 6213 6214 6215 6216 6217 6218 6219 6220 6221 6222 6223 6224 6225 6226 6227 6228 6229 6230 6231 6232 6233 6234 6235 6236 6237 6238 6239 6240 6241 6242 6243 6245 6246 6247 6248 6249 6250 6251 6252 6253 6254",
+        [
+          5675,
+          5701
+        ],
+        "LIST { 6255 6256 6257 6258 6259 6260 6261 6262 6263 6264 6265 6266 6267 6268 6269 6270 6271 6272 6273 6274 6275 6276 6277 6278 6279 6280 6281 6282 6283 6284 6285 6286 6287 6288 6289 6290 6291 6292 6294 6295 6296 6297 6298 6300 6301 6303 6304 6305 6306 6307",
+        [
+          5718,
+          5744
+        ],
+        "LIST { 6308 6309 6310 6311 6312 6313 6314 6315 6316 6317 6318 6319 6320 6321 6322 6323 6324 6325 6326 6327 6328 6329 6330 6331 6332 6333 6335 6336 6337 6338 6339 6341 6342 6344 6345 6346 6347 6348 6349 6350 6351 6352 6354 6355 6356 6357 6358 6359 6360 6361",
+        [
+          5761,
+          5787
+        ],
+        "LIST { 6362 6363 6364 6365 6366 6367 6368 6370 6371 6372 6373 6375 6377 6378 6379 6380 6381 6382 6384 6386 6387 6388 6389 6390 6391 6392 6393 6394 6395 6396 6397 6398 6399 6400 6401 6402 6403 6404 6405 6406 6408 6409 6410 6411 6413 6414 6415 6416 6417 6418",
+        [
+          5804,
+          5830
+        ],
+        "LIST { 6419 6420 6421 6422 6423 6424 6425 6426 6427 6428 6429 6430 6431 6433 6434 6435 6436 6437 6438 6439 6440 6441 6442 6443 6444 6445 6446 6447 6448 6449 6450 6451 6452 6453 6456 6457 6458 6459 6460 6461 6462 6463 6464 6465 6466 6467 6468 6469 6470 6471",
+        [
+          5847,
+          5873
+        ],
+        "LIST { 6472 6473 6474 6477 6478 6479 6480 6481 6482 6483 6484 6485 6486 6487 6488 6489 6490 6491 6492 6493 6494 6495 6496 6497 6498 6499 6500 6501 6502 6503 6504 6505 6506 6507 6508 6509 6510 6511 6512 6513 6514 6515 6516 6517 6518 6519 6521 6522 6523",
+        [
+          5885,
+          5916
+        ],
+        "LIST { 6526 6527 6528 6529 6530 6531 6532 6533 6534 6535 6536 6537 6538 6541 6542 6543 6544 6545 6546 6547 6548 6549 6550 6551 6552 6554 6555 6556 6557 6558 6559 6560 6561 6562 6563 6567 6568 6570 6572 6573 6574 6575 6576 6577 6578 6579 6580 6581 6582 6583",
+        [
+          5933,
+          5959
+        ],
+        "LIST { 6584 6585 6587 6588 6589 6590 6591 6592 6593 6594 6595 6596 6597 6598 6599 6600 6601 6602 6603 6604 6605 6606 6607 6608 6609 6610 6611 6612 6613 6614 6615 6616 6617 6618 6619 6620 6621 6622 6623 6624 6625 6626 6627 6628 6629 6630 6631 6632 6633 6634",
+        [
+          5976,
+          6002
+        ],
+        "LIST { 6635 6636 6637 6638 6639 6640 6642 6643 6644 6645 6646 6648 6649 6650 6651 6652 6653 6654 6655 6656 6657 6658 6659 6661 6662 6663 6664 6665 6666 6667 6668 6670 6671 6672 6673 6674 6675 6676 6677 6678 6679 6680 6681 6682 6683 6684 6685 6686 6687 6688",
+        [
+          6019,
+          6045
+        ],
+        "LIST { 6689 6690 6691 6692 6693 6694 6695 6696 6697 6698 6699 6700 6701 6702 6703 6704 6705 6706 6707 6708 6709 6711 6712 6713 6715 6716 6717 6718 6720 6721 6722 6723 6725 6726 6727 6728 6729 6730 6731 6732 6733 6734 6735 6736 6737 6738 6739 6740 6741 6742",
+        [
+          6062,
+          6088
+        ],
+        "LIST { 6743 6744 6745 6746 6747 6748 6750 6751 6752 6753 6754 6755 6756 6757 6758 6759 6760 6761 6762 6763 6764 6765 6766 6767 6768 6769 6771 6772 6773 6774 6775 6776 6777 6778 6779 6780 6781 6783 6784 6785 6786 6787 6789 6790 6791 6792 6793 6794 6795 6796",
+        [
+          6105,
+          6131
+        ],
+        "LIST { 6797 6798 6799 6800 6801 6802 6803 6804 6805 6806 6807 6808 6809 6810 6812 6813 6814 6815 6816 6817 6818 6819 6820 6821 6822 6823 6824 6825 6826 6827 6828 6829 6830 6832 6833 6834 6835 6836 6837 6838 6839 6840 6841 6843 6844 6845 6846 6847 6848 6850",
+        [
+          6148,
+          6174
+        ],
+        "LIST { 6851 6852 6853 6856 6857 6858 6859 6860 6861 6862 6864 6865 6866 6867 6868 6869 6870 6871 6872 6873 6875 6876 6877 6878 6879 6880 6881 6883 6884 6885 6886 6887 6888 6889 6890 6891 6892 6893 6894 6895 6896 6897 6898 6899 6900 6901 6902 6903 6904 6905",
+        [
+          6191,
+          6217
+        ],
+        "LIST { 6906 6907 6908 6909 6910 6912 6913 6914 6915 6916 6917 6918 6919 6920 6921 6922 6923 6924 6925 6926 6927 6928 6929 6930 6931 6932 6933 6934 6935 6936 6937 6938 6939 6940 6941 6942 6943 6944 6945 6947 6949 6950 6951 6952 6953 6954 6955 6956 6957 6958",
+        [
+          6234,
+          6260
+        ],
+        "LIST { 6959 6960 6961 6962 6963 6964 6965 6966 6967 6968 6969 6970 6971 6972 6973 6974 6975 6976 6977 6978 6979 6980 6981 6982 6983 6984 6985 6986 6987 6988 6989 6990 6991 6992 6993 6994 6995 6996 6997 6998 6999 7000 7001 7002 7003 7004 7005 7006 7007 7008",
+        [
+          6277,
+          6303
+        ],
+        "LIST { 7009 7010 7011 7012 7013 7014 7015 7016 7017 7018 7019 7020 7021 7022 7023 7024 7025 7026 7027 7028 7029 7030 7031 7032 7033 7034 7035 7036 7037 7038 7039 7040 7041 7042 7043 7045 7046 7047 7048 7049 7050 7051 7052 7053 7054 7055 7056 7057 7058 7059",
+        [
+          6320,
+          6346
+        ],
+        "LIST { 7060 7061 7062 7063 7064 7065 7066 7067 7068 7069 7070 7071 7072 7073 7074 7075 7076 7077 7078 7079 7080 7081 7082 7083 7084 7085 7086 7087 7088 7089 7090 7091 7092 7093 7094 7095 7096 7097 7098 7099 7100 7101 7102 7103 7104 7105 7106 7107 7108 7109",
+        [
+          6363,
+          6389
+        ],
+        "LIST { 7110 7111 7112 7113 7114 7115 7116 7117 7118 7119 7120 7121 7122 7123 7124 7125 7126 7127 7128 7129 7130 7131 7132 7133 7134 7135 7136 7137 7138 7139 7140 7141 7142 7143 7144 7145 7146 7147 7148 7149 7150 7151 7152 7153 7154 7155 7156 7157 7158 7159",
+        [
+          6406,
+          6432
+        ],
+        "LIST { 7160 7161 7162 7163 7164 7165 7166 7167 7168 7169 7170 7171 7172 7173 7174 7175 7176 7177 7178 7179 7180 7181 7182 7183 7184 7185 7186 7187 7188 7189 7190 7191 7192 7193 7194 7195 7196 7197 7198 7199 7200 7201 7202 7203 7204 7205 7206 7207 7208 7209",
+        [
+          6449,
+          6475
+        ],
+        "LIST { 7210 7211 7212 7213 7214 7215 7216 7217 7218 7219 7220 7222 7223 7224 7225 7226 7227 7228 7229 7230 7231 7232 7233 7234 7235 7236 7237 7238 7239 7240 7241 7242 7243 7244 7245 7246 7247 7248 7249 7250 7251 7252 7253 7254 7255 7256 7257 7258 7259 7260",
+        [
+          6492,
+          6518
+        ],
+        "LIST { 7261 7262 7263 7264 7265 7266 7267 7268 7269 7270 7271 7272 7273 7274 7275 7276 7277 7278 7279 7280 7281 7282 7283 7284 7285 7286 7287 7288 7289 7290 7291 7292 7293 7294 7295 7296 7297 7298 7299 7300 7301 7302 7303 7304 7305 7306 7307 7308 7309 7310",
+        [
+          6535,
+          6561
+        ],
+        "LIST { 7311 7312 7313 7314 7315 7316 7317 7318 7319 7320 7321 7322 7323 7324 7325 7326 7327 7328 7329 7330 7331 7332 7333 7334 7335 7336 7337 7338 7339 7340 7341 7342 7343 7344 7345 7346 7347 7348 7349 7350 7351 7352 7353 7354 7355 7356 7357 7358 7359 7360",
+        [
+          6578,
+          6604
+        ],
+        "LIST { 7361 7362 7363 7364 7365 7366 7367 7368 7369 7370 7371 7372 7373 7374 7375 7376 7377 7378 7379 7380 7381 7382 7383 7384 7385 7386 7387 7388 7389 7390 7391 7392 7393 7394 7395 7396 7397 7398 7399 7400 7401 7402 7403 7404 7405 7406 7407 7408 7409 7410",
+        [
+          6621,
+          6647
+        ],
+        "LIST { 7411 7412 7413 7414 7415",
+        [
+          15572,
+          15592
+        ],
+        [
+          15776,
+          15797
+        ],
+        "LIST { 589 4559 4573 4582 4584 4592 4593 4594 4595 4604 4606 4607 4609 4610 4611 4612 4613 4614 4615 4629 4630 4638 4652 4661 4677 4678 4679 4680 4681 4682 4683 4684 4685 4686 4687 4688 4689 4690 4691 4692 4694 4695 4696 4697 4698 4699 4700 4701 4702 4703",
+        [
+          15814,
+          15835
+        ],
+        "LIST { 4704 4705 4706 4707 4708 4709 4710 4720 4722 4723 4724 4725 4726 4729 4730 }\n"
+      ],
+      "bom": false,
+      "crlf": false,
+      "source_sha256": "2ae13e72236b4836f064bb5f3e0f1cad5911e46ad945d2148882e28915177a3f"
+    },
+    "map_data/geographical_regions/geographical_region.txt": {
+      "from": "parent",
+      "ops": [
+        [
+          0,
+          960
+        ],
+        "\tkingdoms = {          k_daiguo1  k_dairong  k_loufan k_yanjingrong k_beitangguo   }\n",
+        [
+          1084,
+          1112
+        ],
+        "\tkingdoms = {                 }\n",
+        [
+          1228,
+          1585
+        ],
+        "\tprovinces = { 395 }\n",
+        [
+          1585,
+          1611
+        ],
+        "\tkingdoms = {                                                                                       }\n",
+        [
+          1924,
+          2315
+        ],
+        "k_xibugengguo k_dongbugengguo",
+        [
+          2326,
+          3524
+        ],
+        "  }\n",
+        [
+          3538,
+          3851
+        ],
+        "  ",
+        [
+          3863,
+          4135
+        ],
+        "    }\n",
+        [
+          4165,
+          4192
+        ],
+        "\tkingdoms = {                  k_nifang k_yanguo1 k_hanguo1 k_jiguo4 k_wuzhongguo k_lingzhiguo k_shanrong k_guzhuguo          }\n",
+        [
+          4390,
+          4710
+        ]
+      ],
+      "bom": true,
+      "crlf": false,
+      "source_sha256": "6f96bb7c4f9c59dd86adb718a15356c8794dcedceb970622c65e83bd4510db97"
+    }
+  }
+}

@@ -1,0 +1,136 @@
+﻿cq_propose_peace_effect = {
+    if = {
+        limit = { cq_can_propose_peace = yes }
+        save_scope_as = cq_peace_host
+        set_variable = { name = cq_pact_used years = 5 }
+        set_variable = { name = cq_peace_pending days = 46 }
+        debug_log = "CQ_PACT peace_proposed"
+        situation:cq_league = {
+            every_situation_participant = {
+                limit = {
+                    is_alive = yes
+                    has_variable = cq_bound
+                    NOT = { this = scope:cq_peace_host }
+                }
+                set_variable = { name = cq_peace_invitation value = scope:cq_peace_host days = 46 }
+                debug_log = "CQ_PACT peace_invited"
+                trigger_event = { id = cq_peace.0001 days = 1 }
+            }
+        }
+        trigger_event = { id = cq_peace.0002 days = 45 }
+    }
+    else = { debug_log = "CQ_PACT peace_blocked" }
+}
+
+# A pair is considered once. Check both directions before adding anything.
+# An existing truce is left intact because its remaining term is not exposed.
+cq_peace_pair_effect = {
+    if = {
+        limit = { is_at_war_with = scope:cq_peace_first }
+        debug_log = "CQ_PACT peace_war_skipped"
+    }
+    else_if = {
+        limit = { has_truce = scope:cq_peace_first }
+        debug_log = "CQ_PACT peace_prior"
+        if = {
+            limit = { scope:cq_peace_first = { NOT = { has_truce = scope:cq_peace_second } } }
+            scope:cq_peace_first = {
+                add_truce_one_way = { character = scope:cq_peace_second years = 2 name = cq_peace_deed }
+            }
+        }
+    }
+    else_if = {
+        limit = { scope:cq_peace_first = { has_truce = scope:cq_peace_second } }
+        debug_log = "CQ_PACT peace_prior"
+        add_truce_one_way = { character = scope:cq_peace_first years = 2 name = cq_peace_deed }
+    }
+    else = {
+        scope:cq_peace_host = { set_variable = { name = cq_world_new_pair value = 1 days = 1 } }
+        debug_log = "CQ_PACT peace_new_pair"
+        add_truce_both_ways = { character = scope:cq_peace_first years = 2 name = cq_peace_deed }
+    }
+    if = {
+        limit = {
+            NOT = { is_at_war_with = scope:cq_peace_first }
+            OR = {
+                NOT = { has_truce = scope:cq_peace_first }
+                scope:cq_peace_first = { NOT = { has_truce = scope:cq_peace_second } }
+            }
+        }
+        debug_log = "CQ_PACT peace_pair FAIL"
+    }
+}
+
+cq_peace_collect_effect = {
+    save_scope_as = cq_peace_host
+    add_to_list = cq_peace_voters
+    situation:cq_league = {
+        every_situation_participant = {
+            limit = {
+                is_alive = yes
+                has_variable = cq_bound
+                has_variable = cq_peace_vote
+                NOT = { this = scope:cq_peace_host }
+                var:cq_peace_vote ?= scope:cq_peace_host
+            }
+            add_to_list = cq_peace_voters
+        }
+    }
+    # Do not count a voter at war with every other voter towards the quorum.
+    every_in_list = {
+        list = cq_peace_voters
+        save_scope_as = cq_peace_first
+        if = {
+            limit = {
+                any_in_list = {
+                    list = cq_peace_voters
+                    NOT = { this = scope:cq_peace_first }
+                    NOT = { is_at_war_with = scope:cq_peace_first }
+                }
+            }
+            add_to_list = cq_peace_signers
+        }
+    }
+}
+
+cq_peace_conclude_effect = {
+    remove_variable = cq_peace_pending
+    cq_peace_collect_effect = yes
+    if = {
+        limit = {
+            is_in_list = cq_peace_signers
+            any_in_list = { list = cq_peace_signers count >= 3 }
+        }
+        every_in_list = {
+            list = cq_peace_signers
+            save_scope_as = cq_peace_first
+            add_to_list = cq_peace_processed
+            every_in_list = {
+                list = cq_peace_signers
+                limit = { NOT = { is_in_list = cq_peace_processed } }
+                save_scope_as = cq_peace_second
+                cq_peace_pair_effect = yes
+            }
+        }
+        cq_world_step = { STEP = 4 }
+        every_in_list = {
+            list = cq_peace_signers
+            send_interface_toast = { type = event_toast_effect_good title = cq_peace_signed left_icon = scope:cq_peace_host }
+            set_variable = { name = cq_peace_joined years = 5 }
+            debug_log = "CQ_PACT peace_signer"
+        }
+        if = {
+            limit = { has_variable = cq_world_new_pair }
+            remove_variable = cq_world_new_pair
+            cq_world_change = { AUTH = 0 ORDER = 5 }
+        }
+        debug_log = "CQ_PACT peace_signed"
+    }
+    else = {
+        every_in_list = {
+            list = cq_peace_voters
+            send_interface_toast = { type = event_toast_effect_neutral title = cq_peace_few left_icon = scope:cq_peace_host }
+        }
+        debug_log = "CQ_PACT peace_few"
+    }
+}

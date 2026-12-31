@@ -1,0 +1,4 @@
+﻿cq_lg_test_success = { always = no }
+cq_lg_test_rebuff = { always = no }
+cq_lg_test_renew = { always = no }
+cq_lg_test_lab = { always = no }

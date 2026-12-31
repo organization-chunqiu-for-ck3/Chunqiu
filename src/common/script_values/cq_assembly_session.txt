@@ -1,0 +1,12 @@
+﻿cq_h_petition_rank = {
+    value = cq_decree_rank
+    if = { limit = { cq_war_can_pay_delegate = yes } add = 40 }
+    if = { limit = { has_trait = ambitious } add = 10 }
+}
+
+cq_h_remaining = {
+    value = 0
+    if = { limit = { has_variable = cq_h_until } add = var:cq_h_until subtract = current_date }
+    min = 0
+    max = 7
+}

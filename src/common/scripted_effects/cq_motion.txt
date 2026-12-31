@@ -1,0 +1,79 @@
+﻿# Called just after a valid ordinary ballot receives its serial number.
+# A rescue already in progress has no domestic sponsor or proposal fee.
+cq_motion_start = {
+    if = {
+        limit = {
+            scope:cq_regular_motion ?= 1
+            cq_ballot_current = yes
+            primary_title = { NOT = { has_variable = cq_motion_paid_id } }
+        }
+        if = {
+            limit = { scope:cq_asm_topic ?= flag:expedition exists = scope:cq_war_presenter }
+            scope:cq_war_presenter = { save_scope_as = cq_motion_author }
+        }
+        else_if = {
+            limit = { scope:cq_asm_topic ?= flag:command exists = scope:cq_prec_presenter }
+            scope:cq_prec_presenter = { save_scope_as = cq_motion_author }
+        }
+        else_if = {
+            limit = {
+                exists = scope:cq_land_presenter
+                OR = { scope:cq_asm_topic ?= flag:grant_fief scope:cq_asm_topic ?= flag:revoke_fief }
+            }
+            scope:cq_land_presenter = { save_scope_as = cq_motion_author }
+        }
+        else = { save_scope_as = cq_motion_author }
+        primary_title = {
+            set_variable = { name = cq_motion_author value = scope:cq_motion_author days = 150 }
+            set_variable = { name = cq_motion_paid_id value = scope:cq_vote_id days = 150 }
+        }
+        scope:cq_motion_author = {
+            if = { limit = { this = scope:cq_asm_lord } change_influence_no_experience = -25 }
+            else = { change_influence_no_experience = -50 }
+        }
+    }
+}
+
+# No self-opinions. Only the one actual speaker per house, never every relative.
+cq_motion_pair = {
+    if = {
+        limit = { is_alive = yes this != scope:cq_motion_source }
+        save_temporary_scope_as = cq_motion_voter
+        add_opinion = { target = scope:cq_motion_source modifier = $MOD$ }
+        scope:cq_motion_source = { add_opinion = { target = scope:cq_motion_voter modifier = $MOD$ } }
+    }
+}
+
+cq_motion_opinions = {
+    if = {
+        limit = {
+            cq_ballot_current = yes
+            primary_title = {
+                var:cq_vote_phase ?= 0
+                var:cq_motion_paid_id ?= scope:cq_vote_id
+                NOT = { has_variable = cq_motion_settled_id }
+                var:cq_motion_author ?= { is_alive = yes }
+            }
+        }
+        primary_title = {
+            set_variable = { name = cq_motion_settled_id value = scope:cq_vote_id days = 150 }
+            if = {
+                limit = { scope:cq_asm_topic ?= flag:admit_house }
+                scope:cq_admit_speaker = { save_temporary_scope_as = cq_motion_source }
+            }
+            else = { var:cq_motion_author = { save_temporary_scope_as = cq_motion_source } }
+        }
+        every_in_list = {
+            list = cq_motion_yes_reps
+            cq_motion_pair = { MOD = cq_motion_yes_opinion }
+        }
+        every_in_list = {
+            list = cq_asm_opp_reps
+            if = {
+                limit = { scope:cq_motion_source ?= scope:cq_asm_lord }
+                cq_motion_pair = { MOD = cq_motion_no_opinion }
+            }
+            else = { cq_motion_pair = { MOD = cq_motion_peer_no_opinion } }
+        }
+    }
+}

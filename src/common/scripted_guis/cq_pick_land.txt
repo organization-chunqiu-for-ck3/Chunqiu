@@ -1,0 +1,105 @@
+﻿cq_pick_grant_fief = {
+    scope = character
+    is_valid = { cq_pick_land_open = yes }
+    effect = {
+        if = {
+            limit = { cq_pick_land_open = yes }
+            cq_pick_land_begin = { CASE = grant_fief }
+            clear_variable_list = cq_pick_grant_fief_second
+            remove_variable = cq_pick_grant_fief_choice
+            scope:cq_pick_land_lord = {
+                every_held_county = {
+                    limit = { cq_pick_land_grantable = yes }
+                    scope:cq_pick_land_viewer = {
+                        add_to_variable_list = { name = cq_pick_grant_fief_first target = prev days = 30 }
+                    }
+                }
+            }
+        }
+    }
+}
+
+cq_pick_revoke_fief = {
+    scope = character
+    is_valid = { cq_pick_land_open = yes }
+    effect = {
+        if = {
+            limit = { cq_pick_land_open = yes }
+            cq_pick_land_begin = { CASE = revoke_fief }
+            scope:cq_pick_land_lord = {
+                every_vassal = {
+                    limit = { cq_land_vassal = { LORD = scope:cq_pick_land_lord } }
+                    save_temporary_scope_as = cq_pick_land_owner
+                    every_held_county = {
+                        limit = { cq_land_revocable = { PERSON = scope:cq_pick_land_owner } }
+                        scope:cq_pick_land_viewer = {
+                            add_to_variable_list = { name = cq_pick_revoke_fief_first target = prev days = 30 }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+cq_pick_grant_fief_choose = {
+    scope = character
+    saved_scopes = { first }
+    is_valid = { cq_pick_land_first = { CASE = grant_fief GATE = cq_pick_land_grantable } }
+    effect = {
+        if = {
+            limit = { cq_pick_land_first = { CASE = grant_fief GATE = cq_pick_land_grantable } }
+            save_temporary_scope_as = cq_pick_land_viewer
+            var:cq_panel_lord = { save_temporary_scope_as = cq_pick_land_lord }
+            clear_variable_list = cq_pick_grant_fief_second
+            set_variable = { name = cq_pick_grant_fief_choice value = scope:first days = 30 }
+            scope:first = { save_temporary_scope_as = cq_pick_land_parcel }
+            scope:cq_pick_land_lord = {
+                every_courtier = {
+                    limit = { cq_pick_land_grantee = yes }
+                    cq_pick_land_add_recipient = yes
+                }
+                every_vassal = {
+                    limit = { cq_pick_land_grantee = yes }
+                    cq_pick_land_add_recipient = yes
+                }
+            }
+        }
+    }
+}
+
+cq_pick_revoke_fief_choose = {
+    scope = character
+    saved_scopes = { first }
+    is_valid = { cq_pick_land_first = { CASE = revoke_fief GATE = cq_pick_land_revocable } }
+    effect = {
+        if = {
+            limit = { cq_pick_land_first = { CASE = revoke_fief GATE = cq_pick_land_revocable } }
+            cq_pick_land_store = { CASE = revoke_fief PERSON = scope:first.holder COUNTY = scope:first }
+            if = {
+                limit = { this ?= var:cq_panel_lord }
+                cq_land_pin_revoke = { PERSON = scope:first.holder COUNTY = scope:first }
+            }
+            cq_pick_refresh = yes
+        }
+    }
+}
+
+cq_pick_grant_fief_finish = {
+    scope = character
+    saved_scopes = { second }
+    is_valid = { cq_pick_land_second = yes }
+    effect = {
+        if = {
+            limit = { cq_pick_land_second = yes }
+            cq_pick_land_store = { CASE = grant_fief PERSON = scope:second COUNTY = var:cq_pick_grant_fief_choice }
+            if = {
+                limit = { this ?= var:cq_panel_lord }
+                cq_land_pin_grant = { PERSON = scope:second COUNTY = var:cq_pick_grant_fief_choice }
+            }
+            clear_variable_list = cq_pick_grant_fief_second
+            remove_variable = cq_pick_grant_fief_choice
+            cq_pick_refresh = yes
+        }
+    }
+}

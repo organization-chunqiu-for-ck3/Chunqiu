@@ -1,0 +1,13 @@
+﻿# Same delegate as the decree and preview. The requester may be an unlanded officer.
+cq_war_is_delegate = {
+    value = 0
+    scope:cq_war_asker.house ?= {
+        ordered_house_member = {
+            limit = { cq_asm_local_member_trigger = { LORD = scope:cq_asm_lord } }
+            order_by = cq_decree_rank
+            position = 0
+            check_range_bounds = no
+            if = { limit = { this ?= scope:cq_war_asker } add = 1 }
+        }
+    }
+}

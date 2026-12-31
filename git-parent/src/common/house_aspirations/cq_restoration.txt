@@ -1,0 +1,23 @@
+﻿# A genuine loss of state creates the exclusive level. It cannot be picked
+# by a tributary or earned by switching lieges or holding a historical claim.
+cq_rf_restore = {
+    show_in_main_hud = yes
+    is_shown = { cq_rf_active = yes }
+    confederation_type = house_bloc_ceremony
+    level = {
+        any_house_member_modifier = {
+            martial = 2
+            intrigue = 2
+            ai_boldness = 15
+        }
+        house_head_modifier = { army_maintenance_mult = -0.10 }
+        parameters = { cq_rf_restore = yes aspiration_level_1 = yes }
+        ai_score = {
+            value = -10000
+            if = { limit = { house ?= { cq_rf_locked = yes } } add = 20000 }
+            else_if = { limit = { house ?= { cq_rf_active = yes } } add = 10000 }
+        }
+    }
+    cooldown = { years = 20 }
+    illustration = "gfx/interface/icons/culture_pillars/ethos_bellicose.dds"
+}

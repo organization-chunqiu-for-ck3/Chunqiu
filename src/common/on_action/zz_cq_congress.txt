@@ -1,0 +1,63 @@
+﻿on_death = { on_actions = { cq_pact_loss } }
+cq_pact_loss = {
+    trigger = { game_start_date = 3984.12.1 OR = { has_variable = cq_attendee has_variable = cq_signatory has_variable = cq_bound has_variable = cq_refusal has_variable = cq_served has_variable = cq_defaulted has_variable = cq_leader has_variable = cq_pact_used has_variable = cq_approved has_variable = cq_overlord has_variable = cq_second_call has_variable = cq_second_term has_variable = cq_breach_counted has_variable = cq_meeting_site has_variable = cq_peace_joined has_variable = cq_invitation_time has_variable = cq_term_time } }
+    effect = {
+        if = {
+            limit = { has_variable = cq_leader }
+            debug_log = "CQ_PACT speaker_died"
+            cq_close_meeting = yes
+        }
+        else = { debug_log = "CQ_PACT participant_died" if = { limit = { has_variable = cq_attendee } remove_variable = cq_attendee }
+if = { limit = { has_variable = cq_signatory } remove_variable = cq_signatory }
+if = { limit = { has_variable = cq_bound } remove_variable = cq_bound }
+if = { limit = { has_variable = cq_refusal } remove_variable = cq_refusal }
+if = { limit = { has_variable = cq_served } remove_variable = cq_served }
+if = { limit = { has_variable = cq_defaulted } remove_variable = cq_defaulted }
+if = { limit = { has_variable = cq_leader } remove_variable = cq_leader }
+if = { limit = { has_variable = cq_pact_used } remove_variable = cq_pact_used }
+if = { limit = { has_variable = cq_approved } remove_variable = cq_approved }
+if = { limit = { has_variable = cq_overlord } remove_variable = cq_overlord }
+if = { limit = { has_variable = cq_second_call } remove_variable = cq_second_call }
+if = { limit = { has_variable = cq_second_term } remove_variable = cq_second_term }
+if = { limit = { has_variable = cq_breach_counted } remove_variable = cq_breach_counted }
+if = { limit = { has_variable = cq_meeting_site } remove_variable = cq_meeting_site }
+if = { limit = { has_variable = cq_peace_joined } remove_variable = cq_peace_joined }
+if = { limit = { has_variable = cq_invitation_time } remove_variable = cq_invitation_time }
+if = { limit = { has_variable = cq_term_time } remove_variable = cq_term_time } }
+    }
+}
+yearly_global_pulse = { on_actions = { cq_pact_review } }
+cq_pact_review = {
+    trigger = { game_start_date = 3984.12.1 has_global_variable = cq_speaker }
+    effect = {
+        if = {
+            limit = { NOT = { global_var:cq_speaker ?= { cq_world_chair_live = yes any_character_situation = { situation_type = cq_league } has_variable = cq_leader } } }
+            debug_log = "CQ_PACT speaker_lost"
+            cq_close_meeting = yes
+        }
+        else_if = {
+            # A save from the first public-script test predates the venue and
+            # both watchdog timers. Preserve its vote until the scheduled end.
+            limit = { global_var:cq_speaker ?= { NOT = { has_variable = cq_meeting_site } } }
+            global_var:cq_speaker = {
+                set_variable = { name = cq_meeting_site value = capital_county years = 5 }
+                set_variable = { name = cq_term_time days = 1140 }
+            }
+            debug_log = "CQ_PACT restored_term"
+        }
+        else_if = {
+            limit = {
+                global_var:cq_speaker ?= {
+                    NOR = { has_variable = cq_invitation_time has_variable = cq_term_time }
+                }
+            }
+            debug_log = "CQ_PACT meeting_lapsed"
+            cq_close_meeting = yes
+        }
+        else_if = {
+            limit = { NOT = { global_var:cq_world_congress ?= 1 } NOT = { situation:cq_league ?= { any_situation_participant = { count >= 3 is_alive = yes is_landed = yes has_variable = cq_bound } } } }
+            debug_log = "CQ_PACT support_lost"
+            cq_close_meeting = yes
+        }
+    }
+}

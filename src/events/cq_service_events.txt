@@ -1,0 +1,437 @@
+﻿namespace = cq_service
+
+cq_service.0001 = {
+    type = character_event
+    title = cq_service.0001.t
+    theme = realm
+    left_portrait = scope:cq_person
+    trigger = {
+        cq_service_person_trigger = yes
+        scope:cq_person ?= { cq_service_person_trigger = yes }
+        OR = {
+            this = scope:cq_person
+            AND = {
+                cq_service_lord_trigger = yes
+                scope:cq_person.liege_or_court_owner ?= root
+            }
+        }
+    }
+    immediate = {
+        scope:cq_person = {
+            cq_rn_record = yes
+            if = {
+                limit = { exists = liege_or_court_owner }
+                liege_or_court_owner = { save_temporary_scope_as = cq_view_lord }
+                if = {
+                    limit = { cq_service_referred_trigger = { LORD = scope:cq_view_lord } }
+                    var:cq_service_sponsor = { save_scope_as = cq_view_sponsor }
+                }
+            }
+        }
+    }
+    desc = {
+        desc = cq_service.0001.record
+        triggered_desc = { trigger = { scope:cq_rn_job ?= flag:minister } desc = cq_rn.minister }
+        triggered_desc = { trigger = { scope:cq_rn_job ?= flag:court } desc = cq_rn.court }
+        triggered_desc = { trigger = { scope:cq_rn_job ?= flag:none } desc = cq_rn.none }
+        triggered_desc = { trigger = { scope:cq_rn_base ?= flag:land } desc = cq_rn.land }
+        triggered_desc = { trigger = { scope:cq_rn_base ?= flag:patent } desc = cq_rn.patent }
+        triggered_desc = { trigger = { scope:cq_rn_base ?= flag:estate } desc = cq_rn.estate }
+        triggered_desc = { trigger = { scope:cq_rn_base ?= flag:person } desc = cq_rn.person }
+        triggered_desc = { trigger = { scope:cq_rn_access ?= flag:represented } desc = cq_rn.represented }
+        triggered_desc = { trigger = { scope:cq_rn_access ?= flag:unseated } desc = cq_rn.unseated }
+        triggered_desc = {
+            trigger = { exists = scope:cq_view_sponsor }
+            desc = cq_service.0001.backer
+        }
+        triggered_desc = {
+            trigger = { scope:cq_person = { exists = liege_or_court_owner dm_council_assembly_member_trigger = yes } }
+            desc = cq_service.vote
+        }
+        triggered_desc = {
+            trigger = { scope:cq_person = { exists = liege_or_court_owner NOT = { dm_council_assembly_member_trigger = yes } } }
+            desc = cq_service.no_vote
+        }
+        triggered_desc = {
+            trigger = { scope:cq_person = { var:cq_service_last ?= flag:cq_service_battle } }
+            desc = cq_service.0001.battle
+        }
+        triggered_desc = {
+            trigger = { scope:cq_person = { var:cq_service_last ?= flag:cq_service_siege } }
+            desc = cq_service.0001.siege
+        }
+        triggered_desc = {
+            trigger = { scope:cq_person = { var:cq_service_last ?= flag:cq_service_control } }
+            desc = cq_service.0001.control
+        }
+        triggered_desc = {
+            trigger = { scope:cq_person = { var:cq_service_last ?= flag:cq_service_develop } }
+            desc = cq_service.0001.develop
+        }
+        triggered_desc = {
+            trigger = { scope:cq_person = { var:cq_service_last ?= flag:cq_service_term } }
+            desc = cq_service.0001.term
+        }
+        triggered_desc = {
+            trigger = { scope:cq_person = { var:cq_service_last ?= flag:cq_service_referral } }
+            desc = cq_service.0001.referral
+        }
+        triggered_desc = {
+            trigger = { scope:cq_person = { is_councillor = yes } }
+            desc = cq_service.0001.serving
+        }
+        triggered_desc = {
+            trigger = { this != scope:cq_person scope:cq_person = { is_councillor = no } }
+            desc = cq_service.0001.conditions
+        }
+    }
+    option = {
+        name = cq_service.0001.marshal
+        trigger = { cq_service_offer_marshal_trigger = yes }
+        custom_tooltip = cq_service_install_tt
+        hidden_effect = {
+            if = {
+                limit = { cq_service_offer_marshal_trigger = yes }
+                assign_councillor_type = { type = councillor_marshal target = scope:cq_person }
+            }
+            if = {
+                limit = { NOT = { cp:councillor_marshal ?= scope:cq_person } }
+                send_interface_message = { type = event_generic_neutral title = cq_service_no_longer_free }
+            }
+        }
+        ai_chance = {
+            base = 10
+            modifier = { add = 20 scope:cq_person = { martial >= 12 } }
+            modifier = { add = 30 scope:cq_person = { martial >= 16 } }
+            modifier = { add = 15 scope:cq_person = { merit >= 60 } }
+            modifier = { add = 10 scope:cq_person = { merit >= 120 } }
+        }
+    }
+    option = {
+        name = cq_service.0001.steward
+        trigger = { cq_service_offer_steward_trigger = yes }
+        custom_tooltip = cq_service_install_tt
+        hidden_effect = {
+            if = {
+                limit = { cq_service_offer_steward_trigger = yes }
+                assign_councillor_type = { type = councillor_steward target = scope:cq_person }
+            }
+            if = {
+                limit = { NOT = { cp:councillor_steward ?= scope:cq_person } }
+                send_interface_message = { type = event_generic_neutral title = cq_service_no_longer_free }
+            }
+        }
+        ai_chance = {
+            base = 10
+            modifier = { add = 20 scope:cq_person = { stewardship >= 12 } }
+            modifier = { add = 30 scope:cq_person = { stewardship >= 16 } }
+            modifier = { add = 15 scope:cq_person = { merit >= 60 } }
+            modifier = { add = 10 scope:cq_person = { merit >= 120 } }
+        }
+    }
+    option = {
+        name = cq_service.0001.chancellor
+        trigger = { cq_service_offer_chancellor_trigger = yes }
+        custom_tooltip = cq_service_install_tt
+        hidden_effect = {
+            if = {
+                limit = { cq_service_offer_chancellor_trigger = yes }
+                assign_councillor_type = { type = councillor_chancellor target = scope:cq_person }
+            }
+            if = {
+                limit = { NOT = { cp:councillor_chancellor ?= scope:cq_person } }
+                send_interface_message = { type = event_generic_neutral title = cq_service_no_longer_free }
+            }
+        }
+        ai_chance = {
+            base = 10
+            modifier = { add = 20 scope:cq_person = { diplomacy >= 12 } }
+            modifier = { add = 30 scope:cq_person = { diplomacy >= 16 } }
+            modifier = { add = 15 scope:cq_person = { merit >= 60 } }
+            modifier = { add = 10 scope:cq_person = { merit >= 120 } }
+        }
+    }
+    option = {
+        name = cq_service.0001.spymaster
+        trigger = { cq_service_offer_spymaster_trigger = yes }
+        custom_tooltip = cq_service_install_tt
+        hidden_effect = {
+            if = {
+                limit = { cq_service_offer_spymaster_trigger = yes }
+                assign_councillor_type = { type = councillor_spymaster target = scope:cq_person }
+            }
+            if = {
+                limit = { NOT = { cp:councillor_spymaster ?= scope:cq_person } }
+                send_interface_message = { type = event_generic_neutral title = cq_service_no_longer_free }
+            }
+        }
+        ai_chance = {
+            base = 10
+            modifier = { add = 20 scope:cq_person = { intrigue >= 12 } }
+            modifier = { add = 30 scope:cq_person = { intrigue >= 16 } }
+            modifier = { add = 15 scope:cq_person = { merit >= 60 } }
+            modifier = { add = 10 scope:cq_person = { merit >= 120 } }
+        }
+    }
+    option = { name = cq_service.0001.close ai_chance = { base = 10 } }
+}
+
+cq_service.0002 = {
+    type = character_event
+    theme = realm
+    title = cq_petition_office_title
+    left_portrait = scope:cq_person
+    trigger = { cq_petition_valid_office_trigger = yes }
+    desc = {
+        desc = cq_petition_office_body
+        triggered_desc = {
+            trigger = { scope:cq_person = { exists = liege_or_court_owner dm_council_assembly_member_trigger = yes } }
+            desc = cq_service.vote
+        }
+        triggered_desc = {
+            trigger = { scope:cq_person = { exists = liege_or_court_owner NOT = { dm_council_assembly_member_trigger = yes } } }
+            desc = cq_service.no_vote
+        }
+    }
+    option = {
+        name = cq_service.0001.marshal
+        trigger = { cq_petition_valid_office_trigger = yes cq_service_offer_marshal_trigger = yes }
+        custom_tooltip = cq_petition_office_approve_tt
+        hidden_effect = {
+            if = {
+                limit = { cq_petition_valid_office_trigger = yes cq_service_offer_marshal_trigger = yes }
+                assign_councillor_type = { type = councillor_marshal target = scope:cq_person }
+                if = {
+                    limit = { cp:councillor_marshal ?= scope:cq_person }
+                    cq_petition_approved = yes
+                }
+                else = { cq_petition_lapsed = yes }
+            }
+            else = { cq_petition_lapsed = yes }
+        }
+        ai_chance = {
+            base = 20 modifier = { add = 30 scope:cq_person = { martial >= 12 } }
+            modifier = { factor = 1.5 opinion = { target = scope:cq_person value >= 50 } }
+            modifier = { factor = 0.25 opinion = { target = scope:cq_person value < 0 } }
+        }
+    }
+    option = {
+        name = cq_service.0001.steward
+        trigger = { cq_petition_valid_office_trigger = yes cq_service_offer_steward_trigger = yes }
+        custom_tooltip = cq_petition_office_approve_tt
+        hidden_effect = {
+            if = {
+                limit = { cq_petition_valid_office_trigger = yes cq_service_offer_steward_trigger = yes }
+                assign_councillor_type = { type = councillor_steward target = scope:cq_person }
+                if = {
+                    limit = { cp:councillor_steward ?= scope:cq_person }
+                    cq_petition_approved = yes
+                }
+                else = { cq_petition_lapsed = yes }
+            }
+            else = { cq_petition_lapsed = yes }
+        }
+        ai_chance = {
+            base = 20 modifier = { add = 30 scope:cq_person = { stewardship >= 12 } }
+            modifier = { factor = 1.5 opinion = { target = scope:cq_person value >= 50 } }
+            modifier = { factor = 0.25 opinion = { target = scope:cq_person value < 0 } }
+        }
+    }
+    option = {
+        name = cq_service.0001.chancellor
+        trigger = { cq_petition_valid_office_trigger = yes cq_service_offer_chancellor_trigger = yes }
+        custom_tooltip = cq_petition_office_approve_tt
+        hidden_effect = {
+            if = {
+                limit = { cq_petition_valid_office_trigger = yes cq_service_offer_chancellor_trigger = yes }
+                assign_councillor_type = { type = councillor_chancellor target = scope:cq_person }
+                if = {
+                    limit = { cp:councillor_chancellor ?= scope:cq_person }
+                    cq_petition_approved = yes
+                }
+                else = { cq_petition_lapsed = yes }
+            }
+            else = { cq_petition_lapsed = yes }
+        }
+        ai_chance = {
+            base = 20 modifier = { add = 30 scope:cq_person = { diplomacy >= 12 } }
+            modifier = { factor = 1.5 opinion = { target = scope:cq_person value >= 50 } }
+            modifier = { factor = 0.25 opinion = { target = scope:cq_person value < 0 } }
+        }
+    }
+    option = {
+        name = cq_service.0001.spymaster
+        trigger = { cq_petition_valid_office_trigger = yes cq_service_offer_spymaster_trigger = yes }
+        custom_tooltip = cq_petition_office_approve_tt
+        hidden_effect = {
+            if = {
+                limit = { cq_petition_valid_office_trigger = yes cq_service_offer_spymaster_trigger = yes }
+                assign_councillor_type = { type = councillor_spymaster target = scope:cq_person }
+                if = {
+                    limit = { cp:councillor_spymaster ?= scope:cq_person }
+                    cq_petition_approved = yes
+                }
+                else = { cq_petition_lapsed = yes }
+            }
+            else = { cq_petition_lapsed = yes }
+        }
+        ai_chance = {
+            base = 20 modifier = { add = 30 scope:cq_person = { intrigue >= 12 } }
+            modifier = { factor = 1.5 opinion = { target = scope:cq_person value >= 50 } }
+            modifier = { factor = 0.25 opinion = { target = scope:cq_person value < 0 } }
+        }
+    }
+    option = {
+        name = cq_petition_no
+        trigger = { cq_petition_valid_office_trigger = yes }
+        custom_tooltip = cq_petition_refuse_tt
+        hidden_effect = {
+            if = {
+                limit = { cq_petition_valid_office_trigger = yes }
+                cq_petition_declined = yes
+            }
+            else = { cq_petition_lapsed = yes }
+        }
+        ai_chance = { base = 40 }
+    }
+    option = {
+        name = cq_petition_expired
+        trigger = { NOT = { cq_petition_valid_office_trigger = yes } }
+        hidden_effect = { cq_petition_lapsed = yes }
+    }
+}
+
+cq_service.0003 = {
+    type = character_event
+    theme = realm
+    title = cq_petition_house_title
+    left_portrait = scope:cq_person
+    trigger = { cq_petition_valid_house_trigger = yes }
+    desc = {
+        desc = cq_petition_house_body
+        triggered_desc = {
+            trigger = { scope:cq_person = { exists = liege_or_court_owner dm_council_assembly_member_trigger = yes } }
+            desc = cq_service.vote
+        }
+        triggered_desc = {
+            trigger = { scope:cq_person = { exists = liege_or_court_owner NOT = { dm_council_assembly_member_trigger = yes } } }
+            desc = cq_service.no_vote
+        }
+    }
+    option = {
+        name = cq_petition_house_yes
+        trigger = { cq_petition_valid_house_trigger = yes }
+        custom_tooltip = cq_petition_house_approve_tt
+        hidden_effect = {
+            if = {
+                limit = { cq_petition_valid_house_trigger = yes }
+                scope:cq_person = {
+                    if = {
+                        limit = { is_ruler = yes }
+                        give_new_noble_family_title_effect = yes
+                    }
+                    else = {
+                        create_noble_family_with_liege_effect = { GOVERNMENT_GIVER = root LIEGE = root }
+                    }
+                }
+                if = {
+                    limit = { scope:cq_person = { liege ?= root any_held_title = { is_noble_family_title = yes } } }
+                    scope:cq_person = { cq_rn_recognise = { LORD = root } }
+                    cq_petition_approved = yes
+                }
+                else = { cq_petition_lapsed = yes }
+            }
+            else = { cq_petition_lapsed = yes }
+        }
+        ai_chance = {
+            base = 30 modifier = { add = 25 scope:cq_person = { merit >= 120 } }
+            modifier = { factor = 1.5 opinion = { target = scope:cq_person value >= 50 } }
+            modifier = { factor = 0.25 opinion = { target = scope:cq_person value < 0 } }
+        }
+    }
+    option = {
+        name = cq_petition_no
+        trigger = { cq_petition_valid_house_trigger = yes }
+        custom_tooltip = cq_petition_refuse_tt
+        hidden_effect = {
+            if = {
+                limit = { cq_petition_valid_house_trigger = yes }
+                cq_petition_declined = yes
+            }
+            else = { cq_petition_lapsed = yes }
+        }
+        ai_chance = { base = 40 }
+    }
+    option = {
+        name = cq_petition_expired
+        trigger = { NOT = { cq_petition_valid_house_trigger = yes } }
+        hidden_effect = { cq_petition_lapsed = yes }
+    }
+}
+
+cq_service.0004 = {
+    type = character_event
+    theme = realm
+    title = cq_petition_county_title
+    left_portrait = scope:cq_person
+    trigger = { cq_petition_valid_county_trigger = yes }
+    desc = {
+        desc = cq_petition_county_body
+        triggered_desc = {
+            trigger = { scope:cq_person = { exists = liege_or_court_owner dm_council_assembly_member_trigger = yes } }
+            desc = cq_service.vote
+        }
+        triggered_desc = {
+            trigger = { scope:cq_person = { exists = liege_or_court_owner NOT = { dm_council_assembly_member_trigger = yes } } }
+            desc = cq_service.no_vote
+        }
+    }
+    option = {
+        name = cq_petition_county_yes
+        trigger = { cq_petition_valid_county_trigger = yes }
+        custom_tooltip = cq_petition_county_approve_tt
+        hidden_effect = {
+            if = {
+                limit = { cq_petition_valid_county_trigger = yes }
+                create_title_and_vassal_change = {
+                    type = granted
+                    save_scope_as = cq_service_grant
+                    add_claim_on_loss = no
+                }
+                scope:cq_parcel = {
+                    change_title_holder = { holder = scope:cq_person change = scope:cq_service_grant take_baronies = no }
+                }
+                resolve_title_and_vassal_change = scope:cq_service_grant
+                if = {
+                    limit = { scope:cq_parcel.holder ?= scope:cq_person }
+                    cq_petition_approved = yes
+                }
+                else = { cq_petition_lapsed = yes }
+            }
+            else = { cq_petition_lapsed = yes }
+        }
+        ai_chance = {
+            base = 5 modifier = { add = 40 domain_size > domain_limit } modifier = { add = 10 scope:cq_person = { merit >= 240 } }
+            modifier = { factor = 1.5 opinion = { target = scope:cq_person value >= 50 } }
+            modifier = { factor = 0.25 opinion = { target = scope:cq_person value < 0 } }
+        }
+    }
+    option = {
+        name = cq_petition_no
+        trigger = { cq_petition_valid_county_trigger = yes }
+        custom_tooltip = cq_petition_refuse_tt
+        hidden_effect = {
+            if = {
+                limit = { cq_petition_valid_county_trigger = yes }
+                cq_petition_declined = yes
+            }
+            else = { cq_petition_lapsed = yes }
+        }
+        ai_chance = { base = 40 }
+    }
+    option = {
+        name = cq_petition_expired
+        trigger = { NOT = { cq_petition_valid_county_trigger = yes } }
+        hidden_effect = { cq_petition_lapsed = yes }
+    }
+}

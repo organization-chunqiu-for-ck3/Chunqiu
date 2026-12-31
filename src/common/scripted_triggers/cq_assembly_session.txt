@@ -1,0 +1,177 @@
+﻿# The host owns the agenda. Its title owns the ticket and the franchise.
+cq_h_active = {
+    cq_asm_lord_trigger = yes
+    var:cq_h_realm ?= primary_title
+    primary_title ?= { var:cq_h_host ?= prev }
+    has_variable = cq_h_stage
+}
+
+cq_h_collecting = {
+    cq_h_active = yes
+    var:cq_h_stage ?= 0
+    NOT = { primary_title = { has_variable = cq_vote_open } }
+}
+
+# All callbacks are addressed to one host, one realm and one session serial.
+cq_h_current = {
+    cq_h_active = yes
+    this ?= scope:cq_asm_lord
+    primary_title ?= scope:cq_asm_realm
+    primary_title.var:cq_h_serial ?= scope:cq_h_serial
+}
+
+cq_h_floor = {
+    cq_h_current = yes
+    cq_ballot_current = yes
+    scope:cq_h_timed ?= 1
+    var:cq_h_turn ?= scope:cq_h_turn
+}
+
+# Do not let the AI's routine reassignment replace the incumbent while
+# a handover is being heard. Death, invalidity and contract protections
+# are still checked. The actual installation uses cq_power_installing.
+cq_h_seat_pending = {
+    has_variable = cq_h_open
+    is_ai = yes
+    NOT = { has_variable = cq_power_installing }
+    cq_h_active = yes
+    primary_title ?= {
+        var:cq_vote_open ?= prev
+        var:cq_vote_office_role ?= flag:$ROLE$
+        has_variable = cq_vote_office_old
+    }
+    cp:councillor_$ROLE$ ?= primary_title.var:cq_vote_office_old
+}
+
+# A second mandate in the same portfolio would overwrite the first.
+cq_h_open_portfolio = {
+    trigger_if = {
+        limit = { scope:cq_asm_topic ?= flag:expedition }
+        NOR = { cq_war_has_mandate = yes has_character_modifier = cq_asm_mandate_expedition }
+    }
+    trigger_else_if = {
+        limit = { scope:cq_asm_topic ?= flag:command }
+        NOT = { has_character_modifier = cq_asm_mandate_command }
+    }
+    trigger_else = {
+        NOR = { has_variable = cq_land_pending_topic has_character_modifier = cq_asm_mandate_fiefs }
+    }
+}
+
+cq_h_valid_pair = {
+    cq_h_open_portfolio = yes
+    trigger_if = { limit = { scope:cq_asm_topic ?= flag:command } cq_office_valid = yes }
+    trigger_else_if = { limit = { scope:cq_asm_topic ?= flag:expedition } cq_war_pair_valid = yes }
+    trigger_else = {
+        OR = { scope:cq_asm_topic ?= flag:grant_fief scope:cq_asm_topic ?= flag:revoke_fief }
+        cq_land_pair_valid = yes
+    }
+}
+
+# The signature is the subject, including the incumbent or vacancy, never
+# just the portfolio. The petitioner's house is recorded separately.
+cq_h_same = {
+    var:cq_h_$N$_topic ?= scope:cq_asm_topic
+    var:cq_h_$N$_person ?= scope:cq_h_person
+    trigger_if = {
+        limit = { scope:cq_asm_topic ?= flag:command }
+        var:cq_h_$N$_role ?= scope:cq_office_role
+        var:cq_h_$N$_vacant ?= scope:cq_office_vacant
+        trigger_if = { limit = { exists = scope:cq_office_old } var:cq_h_$N$_old ?= scope:cq_office_old }
+        trigger_if = { limit = { exists = scope:cq_office_old_house } var:cq_h_$N$_old_house ?= scope:cq_office_old_house }
+    }
+    trigger_else = { var:cq_h_$N$_title ?= scope:cq_h_title }
+    trigger_if = {
+        limit = { NOT = { scope:cq_asm_topic ?= flag:expedition } }
+        var:cq_h_$N$_house ?= scope:cq_h_house
+    }
+}
+
+cq_h_delegate = {
+    is_imprisoned = no
+    is_incapable = no
+    cq_panel_subject = { LORD = $LORD$ }
+    NOT = { is_at_war_with = $LORD$ }
+    save_temporary_scope_as = cq_war_asker
+    cq_war_is_delegate = 1
+}
+
+# Do not let a second officer of a house use its invitation. Retain the
+# enrollment list even after a ballot so that a player may change it.
+cq_h_participant = {
+    cq_panel_same_realm = yes
+    save_temporary_scope_as = cq_h_user
+    var:cq_panel_lord = {
+        cq_h_active = yes
+        has_variable = cq_h_families
+        has_variable = cq_h_total
+        has_variable = cq_h_yes
+        has_variable = cq_h_no
+        has_variable = cq_h_neutral
+        has_variable = cq_h_author
+        primary_title = { var:cq_vote_open ?= prev var:cq_vote_phase ?= 0 }
+    }
+    OR = {
+        this = var:cq_panel_lord
+        AND = {
+            var:cq_vote_house ?= house
+            var:cq_panel_realm = { is_target_in_variable_list = { name = cq_vote_players target = scope:cq_h_user } }
+        }
+    }
+}
+
+cq_h_can_vote = {
+    cq_h_participant = yes
+    var:cq_panel_lord.var:cq_h_stage ?= 3
+    var:cq_vote_house ?= house
+    var:cq_panel_realm = { is_target_in_variable_list = { name = cq_vote_waiting target = scope:cq_h_user } }
+}
+
+cq_h_spent = {
+    # The GUI also polls this while displaying the minutes. The stage
+    # is cleared on adjournment before the player's record expires.
+    var:cq_panel_lord ?= { has_variable = cq_h_stage }
+    var:cq_panel_realm ?= { has_variable = cq_vote_seq }
+    var:cq_h_action_realm ?= var:cq_panel_realm
+    var:cq_h_action_id ?= var:cq_panel_realm.var:cq_vote_seq
+    var:cq_h_action_week ?= var:cq_panel_lord.var:cq_h_stage
+}
+
+cq_h_can_speak = {
+    cq_h_participant = yes
+    OR = { var:cq_panel_lord.var:cq_h_stage ?= 1 var:cq_panel_lord.var:cq_h_stage ?= 2 }
+    cq_h_spent = no
+    exists = scope:cq_h_listener
+    var:cq_panel_lord = { is_target_in_variable_list = { name = cq_h_reps target = scope:cq_h_listener } }
+    scope:cq_h_listener = {
+        this != scope:cq_h_user
+        is_ai = yes
+        var:cq_h_rep_realm ?= scope:cq_h_user.var:cq_panel_realm
+        var:cq_h_rep_id ?= scope:cq_h_user.var:cq_panel_realm.var:cq_vote_seq
+        var:cq_h_rep_house ?= house
+        has_variable = cq_h_base
+        has_variable = cq_h_native
+        has_variable = cq_h_common
+        has_variable = cq_h_stake
+        cq_panel_subject = { LORD = scope:cq_h_user.var:cq_panel_lord }
+        NOT = { has_variable = cq_h_locked }
+    }
+}
+
+cq_h_same_rep = {
+    var:cq_h_rep_realm ?= scope:cq_asm_realm
+    var:cq_h_rep_id ?= scope:cq_vote_id
+    var:cq_h_rep_house ?= scope:cq_cur_house
+}
+
+cq_h_same_target = {
+    is_ai = yes
+    var:cq_h_rep_realm ?= scope:cq_asm_realm
+    var:cq_h_rep_id ?= scope:cq_vote_id
+    var:cq_h_rep_house ?= house
+    NOT = { has_variable = cq_h_locked }
+    scope:cq_asm_lord = { is_target_in_variable_list = { name = cq_h_reps target = scope:cq_h_to } }
+}
+
+cq_h_accept_plus = { var:cq_h_score >= -10 }
+cq_h_accept_minus = { var:cq_h_score <= 10 }

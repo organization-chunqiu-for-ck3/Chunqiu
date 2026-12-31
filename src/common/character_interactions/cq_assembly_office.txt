@@ -1,0 +1,32 @@
+﻿cq_assembly_office_interaction = {
+    icon = scroll_scales
+    category = interaction_category_vassal
+    desc = cq_assembly_office_interaction_desc
+    send_name = cq_office.choose
+    interface_priority = 46
+    common_interaction = no
+    ignores_pending_interaction_block = yes
+    use_diplomatic_range = no
+    auto_accept = yes
+    is_shown = { game_start_date = 3984.12.1 
+        scope:actor = { is_ai = no cq_asm_lord_trigger = yes cq_service_lord_trigger = yes }
+        scope:recipient = { cq_office_candidate = { LORD = scope:actor } }
+    }
+    is_valid_showing_failures_only = {
+        custom_tooltip = {
+            text = cq_office.eligible
+            scope:actor = {
+                OR = {
+                    cq_office_offer = { ROLE = marshal SKILL = martial PERSON = scope:recipient }
+                    cq_office_offer = { ROLE = steward SKILL = stewardship PERSON = scope:recipient }
+                    cq_office_offer = { ROLE = chancellor SKILL = diplomacy PERSON = scope:recipient }
+                    cq_office_offer = { ROLE = spymaster SKILL = intrigue PERSON = scope:recipient }
+                }
+            }
+        }
+    }
+    on_accept = {
+        scope:recipient = { save_scope_as = cq_office_pick }
+        scope:actor = { trigger_event = cq_assembly.0012 }
+    }
+}

@@ -1,0 +1,100 @@
+﻿cq_stance_decision = {
+    decision_group_type = courtier
+    title = cq_stance_decision
+    desc = cq_stance_decision_desc
+    selection_tooltip = cq_stance_decision_tooltip
+    confirm_text = cq_stance_decision_confirm
+    picture = { reference = "gfx/interface/illustrations/decisions/tgp_scholars.dds" }
+    sort_order = 80
+    ai_check_interval = 0
+    ai_will_do = { base = 0 }
+    is_shown = { game_start_date = 3984.12.1 
+        is_ai = no
+        game_start_date = 3984.12.1
+        cq_can_choose_stance = yes
+    }
+    cooldown = { years = 5 }
+    widget = {
+        gui = "decision_view_widget_generic_multichoice_with_effects"
+        controller = decision_option_list_controller
+        decision_to_second_step_button = "SELECT_ACTION"
+        show_from_start = yes
+        item = {
+            value = cq_stance_pick_loyal
+            is_valid = {
+                custom_tooltip = {
+                    text = cq_stance_already_tt
+                    NOT = { var:cq_stance ?= flag:cq_loyal }
+                }
+            }
+            current_description = cq_stance_pick_loyal_desc
+            localization = cq_stance_pick_loyal
+            icon = "gfx/interface/icons/dynastic_cycle/dynastic_cycle_group_pro.dds"
+            flat = yes
+            ai_chance = { value = 100 }
+        }
+        item = {
+            value = cq_stance_pick_frontier
+            is_valid = {
+                custom_tooltip = {
+                    text = cq_stance_already_tt
+                    NOT = { var:cq_stance ?= flag:cq_frontier }
+                }
+            }
+            current_description = cq_stance_pick_frontier_desc
+            localization = cq_stance_pick_frontier
+            icon = "gfx/interface/icons/dynastic_cycle/dynastic_cycle_group_advance.dds"
+            flat = yes
+            ai_chance = { value = 100 }
+        }
+        item = {
+            value = cq_stance_pick_ambition
+            is_valid = {
+                custom_tooltip = {
+                    text = cq_stance_already_tt
+                    NOT = { var:cq_stance ?= flag:cq_ambition }
+                }
+            }
+            current_description = cq_stance_pick_ambition_desc
+            localization = cq_stance_pick_ambition
+            icon = "gfx/interface/icons/dynastic_cycle/dynastic_cycle_group_expand.dds"
+            flat = yes
+            ai_chance = { value = 100 }
+        }
+        item = {
+            value = cq_stance_pick_neutral
+            is_valid = {
+                custom_tooltip = {
+                    text = cq_stance_already_tt
+                    NOT = { var:cq_stance ?= flag:cq_neutral }
+                }
+            }
+            current_description = cq_stance_pick_neutral_desc
+            localization = cq_stance_pick_neutral
+            icon = "gfx/interface/icons/dynastic_cycle/dynastic_cycle_group_unaligned.dds"
+            flat = yes
+            ai_chance = { value = 100 }
+        }
+    }
+    effect = {
+        switch = {
+            trigger = yes
+            scope:cq_stance_pick_loyal = {
+                custom_tooltip = cq_stance_pick_loyal_desc
+                hidden_effect = { cq_choose_loyal = yes }
+            }
+            scope:cq_stance_pick_frontier = {
+                custom_tooltip = cq_stance_pick_frontier_desc
+                hidden_effect = { cq_choose_frontier = yes }
+            }
+            scope:cq_stance_pick_ambition = {
+                custom_tooltip = cq_stance_pick_ambition_desc
+                hidden_effect = { cq_choose_ambition = yes }
+            }
+            scope:cq_stance_pick_neutral = {
+                custom_tooltip = cq_stance_pick_neutral_desc
+                hidden_effect = { cq_choose_neutral = yes }
+            }
+        }
+    }
+}

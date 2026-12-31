@@ -1,0 +1,31 @@
+﻿cq_admit_request = {
+    scope = character
+    saved_scopes = { recipient }
+    is_shown = { cq_admit_row = yes }
+    is_valid = { cq_admit_row = yes cq_admit_decision_ready = yes }
+    effect = {
+        if = {
+            limit = { cq_admit_row = yes cq_admit_decision_ready = yes }
+            cq_admit_ask = yes
+        }
+    }
+}
+
+cq_admit_history = {
+    scope = character
+    is_shown = { cq_admit_readable = yes }
+    is_valid = { cq_admit_readable = yes }
+    effect = {
+        if = {
+            limit = { cq_admit_readable = yes }
+            var:cq_panel_realm = {
+                var:cq_admit_last_house = { save_scope_as = cq_admit_house }
+                save_scope_value_as = { name = cq_admit_case_id value = var:cq_admit_last_id }
+                save_scope_value_as = { name = cq_admit_yes value = var:cq_admit_last_yes }
+                save_scope_value_as = { name = cq_admit_no value = var:cq_admit_last_no }
+                save_scope_value_as = { name = cq_ruling value = var:cq_admit_last_result }
+            }
+            trigger_event = cq_admission.0003
+        }
+    }
+}

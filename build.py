@@ -1,4 +1,4 @@
-"""Build or verify one 春秋列国志 module from its sources and local CK3 files."""
+"""Build or verify 东周列国-春秋（BC636） against local game and parent files."""
 import argparse
 from hashlib import sha256
 import json
@@ -12,7 +12,8 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).absolute().parent
 PARENT = Path("workshop/content/1158310/3828404105")
 GAME = Path("common/Crusader Kings III/game")
-MODULES = {"cq_scenario", "cq_politics", "cq_situations"}
+MOD = "cq_zhouxia"
+GIT_DIR = ROOT / "git-parent"
 
 
 def checked(path):
@@ -43,7 +44,7 @@ def raw(path):
     return path.read_bytes()
 
 
-def upstream(args, required):
+def upstream(args):
     roots = {}
     libraries = []
     for kind, suffix, explicit in (("parent", PARENT, args.parent), ("game", GAME, args.game)):
@@ -66,16 +67,38 @@ def upstream(args, required):
                 if path.is_dir():
                     roots[kind] = checked(path)
                     break
-        if kind in required and kind not in roots:
+        if kind not in roots:
             raise ValueError(f"Specify --{kind} pointing to your local {suffix.as_posix()}")
+    if args.git_parent:
+        roots["workshop"] = roots["parent"]
+        roots["parent"] = checked(args.git_parent)
+        if not roots["parent"].is_dir() or roots["parent"] == roots["workshop"]:
+            raise ValueError("Supply a separate dmcq checkout for --git-parent")
     return roots
 
 
+def manifest_for(use_git):
+    manifest = json.loads(raw(ROOT/"module.json").decode("utf-8"))
+    overrides = set()
+    if use_git:
+        changes = json.loads(raw(GIT_DIR/"overrides.json").decode("utf-8"))
+        manifest["outputs"].update(changes["outputs"])
+        manifest["patches"].update(changes["patches"])
+        for key in changes["workshop_inputs"]:
+            manifest["patches"][key]["from"] = "workshop"
+        overrides = changes["outputs"].keys() - manifest["patches"].keys()
+        print(f"Git parent: dmcq {changes['revision']}")
+    else:
+        print("Workshop parent: 大梦春秋III 1.21.2.1")
+    return manifest, overrides
+
+
 def restore(path, patch):
-    data = raw(path)
-    if sha256(data).hexdigest() != patch["sha256"]:
+    # Offsets refer to decoded text. A CRLF checkout and a LF checkout
+    # of the same upstream revision should produce identical output.
+    source = raw(path).decode("utf-8-sig").replace("\r\n", "\n").replace("\r", "\n")
+    if sha256(source.encode("utf-8")).hexdigest() != patch["source_sha256"]:
         raise ValueError(f"Upstream version mismatch: {path}")
-    source = data.decode("utf-8-sig").replace("\r\n", "\n").replace("\r", "\n")
     pieces = []
     for op in patch["ops"]:
         if isinstance(op, str):
@@ -91,9 +114,9 @@ def restore(path, patch):
     return text.encode("utf-8-sig" if patch["bom"] else "utf-8")
 
 
-def build(manifest, roots, dev):
+def build(manifest, roots, overrides, dev):
     outputs, patches = manifest["outputs"], manifest["patches"]
-    if (manifest["id"] not in MODULES or "descriptor.mod" not in outputs
+    if (manifest["id"] != MOD or "descriptor.mod" not in outputs
             or "descriptor.mod" in patches or not patches.keys() <= outputs.keys()
             or len({key.casefold() for key in outputs}) != len(outputs)):
         raise ValueError("Invalid module manifest")
@@ -104,7 +127,8 @@ def build(manifest, roots, dev):
             patch = patches[key]
             data = restore(roots[patch["from"]]/rel, patch)
         else:
-            data = raw(ROOT/"src"/rel)
+            base = GIT_DIR if key in overrides else ROOT
+            data = raw(base/"src"/rel)
         if (not dev or key in patches) and sha256(data).hexdigest() != expected:
             raise ValueError(f"Output hash mismatch: {key}")
         files[key] = data
@@ -129,7 +153,7 @@ def verify_tree(folder, files):
 def publish(out, mod, files, descriptor, roots):
     out = checked(out)
     folder, outer = checked(out/mod), checked(out/(mod+".mod"))
-    for source in (ROOT/"src", *roots.values()):
+    for source in (ROOT/"src", GIT_DIR, ROOT/"reference", *roots.values()):
         if out.is_relative_to(source) or source.is_relative_to(folder):
             raise ValueError(f"Output overlaps input: {source}")
     if outer.exists() and raw(outer) != descriptor:
@@ -159,15 +183,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--parent", type=Path, default=os.getenv("CK3_PARENT_DIR"),
                         help="Workshop directory 3828404105")
+    parser.add_argument("--git-parent", type=Path,
+                        help="also use dmcq checkout 3572173 for the Git adaptation")
     parser.add_argument("--game", type=Path, default=os.getenv("CK3_GAME_DIR"),
                         help="Crusader Kings III/game directory")
     parser.add_argument("--out", type=Path, default=ROOT/"dist/mod", help="output mod directory")
     parser.add_argument("--check", action="store_true", help="verify in memory without writing files")
     parser.add_argument("--dev", action="store_true", help="allow local edits to files in src/")
     args = parser.parse_args()
-    manifest = json.loads(raw(ROOT/"module.json").decode("utf-8"))
-    roots = upstream(args, {patch["from"] for patch in manifest["patches"].values()})
-    files = build(manifest, roots, args.dev)
+    roots = upstream(args)
+    manifest, overrides = manifest_for(args.git_parent is not None)
+    files = build(manifest, roots, overrides, args.dev)
     mod = manifest["id"]
     text = files["descriptor.mod"].decode("utf-8-sig").rstrip()
     if re.search(r"(?im)^\s*path\s*=", text):

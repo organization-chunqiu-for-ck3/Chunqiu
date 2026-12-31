@@ -1,0 +1,10 @@
+﻿cq_wt_request = {
+    scope = character
+    is_shown = {
+        is_ai = no
+        cq_asm_lord_trigger = yes
+        any_character_war = { cq_wt_available = { LORD = prev } }
+    }
+    is_valid = { cq_wt_can_open = yes }
+    effect = { cq_wt_begin = yes }
+}

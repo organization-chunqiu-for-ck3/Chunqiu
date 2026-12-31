@@ -1,0 +1,2805 @@
+﻿# All house memory and promises live on primary_title so cross-realm houses
+# keep distinct standings in each kingdom they serve.
+cq_asm_record_grievance = {
+    if = {
+        limit = {
+            game_start_date = 3984.12.1
+            has_game_rule = cq_assembly_on
+            exists = primary_title
+        }
+        primary_title = {
+            remove_list_variable = { name = cq_asm_favor_houses target = $HOUSE$ }
+            add_to_variable_list = { name = cq_asm_grievance_houses target = $HOUSE$ years = 5 }
+        }
+    }
+}
+
+cq_asm_record_favor = {
+    if = {
+        limit = {
+            game_start_date = 3984.12.1
+            has_game_rule = cq_assembly_on
+            exists = primary_title
+        }
+        primary_title = {
+            remove_list_variable = { name = cq_asm_grievance_houses target = $HOUSE$ }
+            add_to_variable_list = { name = cq_asm_favor_houses target = $HOUSE$ years = 5 }
+        }
+    }
+}
+
+# Realm title scope. Keep its monotone serial even when a contract lapses.
+cq_asm_clear_promise = {
+    save_temporary_scope_as = cq_asm_clear_realm
+    var:cq_asm_promise_rep ?= {
+        if = {
+            limit = { var:cq_asm_owed_by ?= scope:cq_asm_clear_realm }
+            remove_variable = cq_asm_owed_by
+        }
+    }
+    var:cq_asm_promise_county ?= {
+        if = {
+            limit = { var:cq_asm_pledged_by ?= scope:cq_asm_clear_realm }
+            remove_variable = cq_asm_pledged_by
+        }
+    }
+    remove_variable = cq_asm_promise_county
+    remove_variable = cq_asm_promise_house
+    remove_variable = cq_asm_promise_rep
+    remove_variable = cq_asm_promise_ticket
+    remove_variable = cq_asm_promise_maker
+}
+
+cq_asm_grant_mandate = {
+    cq_decree_enacted = yes
+    if = {
+        limit = { scope:cq_asm_topic ?= flag:expedition }
+        if = { limit = { NOR = { scope:cq_rescue_request ?= 1 scope:cq_wt_call ?= 1 } } cq_war_grant = yes }
+    }
+    else_if = {
+        limit = { scope:cq_asm_topic ?= flag:command cq_office_resolved = yes }
+        add_character_modifier = { modifier = cq_asm_mandate_command years = 3 }
+    }
+    else_if = {
+        limit = {
+            OR = { scope:cq_asm_topic ?= flag:grant_fief scope:cq_asm_topic ?= flag:revoke_fief }
+            cq_land_vote_valid = yes
+        }
+        cq_land_authorize = yes
+    }
+}
+
+# Realm title scope. One day of grace lets the scheduled day-730 callback
+# run first. Bounded fields release the lock even if its event is lost.
+cq_asm_store_promise = {
+    save_temporary_scope_as = cq_asm_store_realm
+    set_variable = { name = cq_asm_promise_county value = $COUNTY$ days = 731 }
+    set_variable = { name = cq_asm_promise_house value = $HOUSE$ days = 731 }
+    set_variable = { name = cq_asm_promise_rep value = $REP$ days = 731 }
+    set_variable = { name = cq_asm_promise_ticket value = $TICKET$ days = 731 }
+    set_variable = { name = cq_asm_promise_maker value = holder days = 731 }
+    $REP$ = { set_variable = { name = cq_asm_owed_by value = scope:cq_asm_store_realm days = 731 } }
+    $COUNTY$ = { set_variable = { name = cq_asm_pledged_by value = scope:cq_asm_store_realm days = 731 } }
+}
+
+cq_asm_make_promise = {
+    if = {
+        limit = { cq_asm_can_pledge = yes }
+        scope:cq_asm_realm = {
+            if = {
+                limit = { NOT = { has_variable = cq_asm_promise_seq } }
+                set_variable = { name = cq_asm_promise_seq value = 0 }
+            }
+            change_variable = { name = cq_asm_promise_seq add = 1 }
+            save_scope_value_as = { name = cq_asm_ticket value = var:cq_asm_promise_seq }
+            cq_asm_store_promise = {
+                COUNTY = scope:cq_asm_pledge_county HOUSE = scope:cq_asm_pivot_house
+                REP = scope:cq_asm_pivot_rep TICKET = scope:cq_asm_ticket
+            }
+        }
+        trigger_event = { on_action = cq_asm_promise_check days = 730 }
+    }
+}
+
+cq_asm_fulfill_promise = {
+    if = {
+        limit = { cq_asm_can_fulfill = yes }
+        primary_title = {
+            save_scope_as = cq_asm_do_realm
+            save_scope_value_as = { name = cq_asm_do_ticket value = var:cq_asm_promise_ticket }
+            var:cq_asm_promise_county = { save_scope_as = cq_asm_do_county }
+            var:cq_asm_promise_rep = { save_scope_as = cq_asm_do_rep }
+            var:cq_asm_promise_house = { save_scope_as = cq_asm_do_house }
+        }
+        create_title_and_vassal_change = {
+            type = granted
+            save_scope_as = cq_asm_grant
+            add_claim_on_loss = no
+        }
+        scope:cq_asm_do_county = {
+            change_title_holder = {
+                holder = scope:cq_asm_do_rep
+                change = scope:cq_asm_grant
+                take_baronies = no
+            }
+        }
+        resolve_title_and_vassal_change = scope:cq_asm_grant
+        if = {
+            limit = {
+                primary_title ?= scope:cq_asm_do_realm
+                scope:cq_asm_do_realm = { var:cq_asm_promise_ticket ?= scope:cq_asm_do_ticket }
+                scope:cq_asm_do_county.holder ?= scope:cq_asm_do_rep
+            }
+            scope:cq_asm_do_realm = { cq_asm_clear_promise = yes }
+            cq_asm_record_favor = { HOUSE = scope:cq_asm_do_house }
+            scope:cq_asm_do_rep = {
+                add_opinion = { target = root modifier = cq_asm_fulfilled_opinion }
+            }
+            add_prestige = 50
+        }
+    }
+}
+
+# Collect unique active non-royal houses in root's domestic realm (stopping at
+# kingdom borders) and evaluate their weights & stances on scope:cq_asm_topic.
+cq_asm_collect_houses = {
+    every_in_list = { list = cq_motion_yes_reps remove_from_list = cq_motion_yes_reps }
+    every_in_list = { list = cq_asm_houses remove_from_list = cq_asm_houses }
+    every_in_list = { list = cq_asm_sup_houses remove_from_list = cq_asm_sup_houses }
+    every_in_list = { list = cq_asm_opp_houses remove_from_list = cq_asm_opp_houses }
+    every_in_list = { list = cq_asm_opp_reps remove_from_list = cq_asm_opp_reps }
+    every_in_list = { list = cq_asm_neu_houses remove_from_list = cq_asm_neu_houses }
+    save_scope_as = cq_asm_lord
+    primary_title = { save_scope_as = cq_asm_realm }
+    every_courtier = {
+        limit = { cq_asm_local_active_person_trigger = { LORD = scope:cq_asm_lord } }
+        house = {
+            if = {
+                limit = {
+                    cq_asm_house_active_trigger = { LORD = scope:cq_asm_lord }
+                    NOT = { is_in_list = cq_asm_houses }
+                }
+                add_to_temporary_list = cq_asm_houses
+            }
+        }
+    }
+    every_vassal_or_below = {
+        limit = { cq_asm_local_active_person_trigger = { LORD = scope:cq_asm_lord } }
+        house = {
+            if = {
+                limit = {
+                    cq_asm_house_active_trigger = { LORD = scope:cq_asm_lord }
+                    NOT = { is_in_list = cq_asm_houses }
+                }
+                add_to_temporary_list = cq_asm_houses
+            }
+        }
+    }
+}
+
+cq_asm_evaluate = {
+    # Explicit numeric sentinels also cover scopes inherited from an earlier event.
+    clear_saved_scope = cq_asm_top_sup_house
+    clear_saved_scope = cq_asm_top_sup_rep
+    clear_saved_scope = cq_prec_second
+    set_local_variable = { name = cq_second_opp_w value = -1 }
+    set_local_variable = { name = cq_signed_w value = 0 }
+    set_local_variable = { name = cq_sup_weighted value = 0 }
+    clear_saved_scope = cq_asm_opp_pivot_house
+    clear_saved_scope = cq_asm_opp_pivot_rep
+    clear_saved_scope = cq_asm_neu_pivot_house
+    clear_saved_scope = cq_asm_neu_pivot_rep
+    clear_saved_scope = cq_asm_pivot_house
+    clear_saved_scope = cq_asm_pivot_rep
+    clear_saved_scope = cq_asm_pledge_county
+    cq_asm_collect_houses = yes
+    if = { limit = { NOT = { exists = scope:cq_vote_id } } cq_prec_snapshot = yes }
+    if = { limit = { scope:cq_asm_topic ?= flag:command } cq_office_refresh = yes }
+    cq_ballot_prepare = yes
+    cq_h_prepare_tally = yes
+    # GDP approval values expect the proposing/enacting character by these names.
+    save_temporary_scope_as = proposer
+    save_temporary_scope_as = enactor
+    set_local_variable = { name = cq_sup_n value = 0 }
+    set_local_variable = { name = cq_sup_w value = 0 }
+    set_local_variable = { name = cq_opp_n value = 0 }
+    set_local_variable = { name = cq_opp_w value = 0 }
+    set_local_variable = { name = cq_neu_n value = 0 }
+    set_local_variable = { name = cq_neu_w value = 0 }
+    set_local_variable = { name = cq_tot_n value = 0 }
+    set_local_variable = { name = cq_tot_w value = 0 }
+    set_local_variable = { name = cq_top_opp_w value = -1 }
+    set_local_variable = { name = cq_top_neu_w value = -1 }
+    set_local_variable = { name = cq_top_sup_w value = -1 }
+    set_local_variable = { name = cq_has_breach value = 0 }
+    if = {
+        limit = { scope:cq_asm_realm = { has_variable = cq_asm_breach } }
+        set_local_variable = { name = cq_has_breach value = 1 }
+    }
+    every_in_list = {
+        list = cq_asm_houses
+        save_temporary_scope_as = cq_cur_house
+        ordered_house_member = {
+            limit = { cq_asm_local_member_trigger = { LORD = scope:cq_asm_lord } }
+            order_by = cq_decree_rank
+            position = 0
+            save_temporary_scope_as = cq_rep
+        }
+        if = {
+            limit = { exists = scope:cq_rep }
+            set_local_variable = { name = cq_w value = cq_asm_house_weight }
+            change_local_variable = { name = cq_tot_n add = 1 }
+            change_local_variable = { name = cq_tot_w add = local_var:cq_w }
+            # Evaluate native approvals as the voting person. In particular,
+            # their liege need not be the sovereign who made the proposal.
+            scope:cq_rep = {
+                if = {
+                    limit = { scope:cq_asm_topic ?= flag:revoke_fief }
+                    set_local_variable = { name = cq_interest_common value = cq_land_revoke_diplomacy }
+                }
+                else = {
+                    set_local_variable = { name = cq_interest_common value = cq_interest_diplomacy }
+                }
+                set_local_variable = { name = cq_war_tie_score value = 0 }
+                set_local_variable = { name = cq_war_land_score value = 0 }
+                if = {
+                    limit = { scope:cq_asm_topic ?= flag:expedition }
+                    set_local_variable = { name = cq_interest_native value = cq_interest_native_expedition }
+                    set_local_variable = { name = cq_war_tie_score value = cq_war_ties }
+                    set_local_variable = { name = cq_war_land_score value = cq_war_land }
+                    set_local_variable = { name = cq_interest_stake value = cq_war_personal }
+                    change_local_variable = { name = cq_interest_stake add = local_var:cq_war_tie_score }
+                    change_local_variable = { name = cq_interest_stake add = local_var:cq_war_land_score }
+                }
+                else_if = {
+                    limit = { scope:cq_asm_topic ?= flag:grant_fief }
+                    set_local_variable = { name = cq_interest_native value = cq_land_grant_personal }
+                    set_local_variable = { name = cq_interest_stake value = cq_land_grant_stake }
+                }
+                else_if = {
+                    limit = { scope:cq_asm_topic ?= flag:revoke_fief }
+                    set_local_variable = { name = cq_interest_native value = cq_interest_native_fiefs }
+                    change_local_variable = { name = cq_interest_native add = cq_land_revoke_personal }
+                    set_local_variable = { name = cq_interest_stake value = cq_land_revoke_stake }
+                }
+                else_if = {
+                    limit = { scope:cq_asm_topic ?= flag:command }
+                    set_local_variable = { name = cq_interest_native value = cq_interest_native_command }
+                    change_local_variable = { name = cq_interest_native add = cq_office_personal }
+                    set_local_variable = { name = cq_interest_stake value = cq_interest_office_stake }
+                }
+                else_if = {
+                    limit = { scope:cq_asm_topic ?= flag:admit_house }
+                    set_local_variable = { name = cq_interest_native value = 0 }
+                    set_local_variable = { name = cq_interest_stake value = 0 }
+                    if = {
+                        limit = { house ?= scope:cq_admit_house }
+                        set_local_variable = { name = cq_interest_stake value = 25 }
+                    }
+                    else_if = {
+                        limit = { scope:cq_admit_speaker ?= { is_alive = yes } }
+                        if = {
+                            limit = { opinion = { target = scope:cq_admit_speaker value >= 50 } }
+                            set_local_variable = { name = cq_interest_stake value = 15 }
+                        }
+                        else_if = {
+                            limit = { opinion = { target = scope:cq_admit_speaker value <= -50 } }
+                            set_local_variable = { name = cq_interest_stake value = -15 }
+                        }
+                    }
+                }
+                else = {
+                    set_local_variable = { name = cq_interest_native value = 0 }
+                    set_local_variable = { name = cq_interest_stake value = 0 }
+                }
+            }
+            if = {
+                limit = { scope:cq_asm_realm = { is_target_in_variable_list = { name = cq_asm_favor_houses target = scope:cq_cur_house } } }
+                change_local_variable = { name = cq_interest_common add = 20 }
+            }
+            if = {
+                limit = { scope:cq_asm_realm = { is_target_in_variable_list = { name = cq_asm_grievance_houses target = scope:cq_cur_house } } }
+                change_local_variable = { name = cq_interest_common add = -25 }
+            }
+            if = {
+                limit = { local_var:cq_has_breach = 1 }
+                change_local_variable = { name = cq_interest_common add = -25 }
+            }
+            cq_rf_oppose = yes
+            set_local_variable = { name = cq_interest_topic value = local_var:cq_interest_native }
+            change_local_variable = { name = cq_interest_topic add = local_var:cq_interest_stake }
+            set_local_variable = { name = cq_st value = local_var:cq_interest_common }
+            change_local_variable = { name = cq_st add = local_var:cq_interest_topic }
+            set_local_variable = { name = cq_interest_signed value = 0 }
+            set_local_variable = { name = cq_signed_display value = 0 }
+            if = { limit = { local_var:cq_h_live = 1 } scope:cq_rep = { cq_h_intent = yes } }
+            # A signed commitment replaces the one stance, never the weight.
+            # A human must have accepted personally. All other players vote
+            # explicitly and remain neutral until they reply.
+            if = {
+                limit = {
+                    scope:cq_rep = {
+                        cq_decree_pledged = { LORD = scope:cq_asm_lord }
+                        cq_decree_kin_conflict = no
+                    }
+                    OR = {
+                        NOT = { exists = scope:cq_vote_id }
+                        AND = {
+                            scope:cq_rep = { is_ai = yes }
+                            scope:cq_asm_realm = {
+                                NOT = { is_target_in_variable_list = { name = cq_vote_invited target = scope:cq_cur_house } }
+                            }
+                        }
+                        scope:cq_asm_realm = {
+                            is_target_in_variable_list = { name = cq_vote_committed target = scope:cq_rep }
+                        }
+                    }
+                }
+                set_local_variable = { name = cq_st value = 100 }
+                set_local_variable = { name = cq_interest_signed value = 1 }
+                set_local_variable = { name = cq_signed_display value = 1 }
+            }
+            else_if = {
+                limit = {
+                    scope:cq_rep = {
+                        is_ai = yes
+                        cq_decree_pledged = { LORD = scope:cq_asm_lord }
+                        cq_decree_kin_conflict = yes
+                    }
+                    NOT = {
+                        scope:cq_asm_realm = {
+                            is_target_in_variable_list = { name = cq_vote_invited target = scope:cq_cur_house }
+                        }
+                    }
+                }
+                # Only delivered support counts in the precedent ledger.
+                scope:cq_rep = { set_local_variable = { name = cq_st value = cq_land_pledged_revoke } }
+                set_local_variable = { name = cq_signed_display value = 2 }
+            }
+            else_if = {
+                limit = {
+                    exists = scope:cq_vote_id
+                    scope:cq_asm_realm = {
+                        var:cq_vote_open ?= scope:cq_asm_lord
+                        var:cq_vote_seq ?= scope:cq_vote_id
+                        is_target_in_variable_list = { name = cq_vote_invited target = scope:cq_cur_house }
+                    }
+                }
+                set_local_variable = { name = cq_st value = 0 }
+                if = {
+                    limit = {
+                        scope:cq_asm_realm = {
+                            any_in_list = {
+                                variable = cq_vote_players
+                                house ?= scope:cq_cur_house
+                                var:cq_vote_house ?= house
+                                cq_asm_local_member_trigger = { LORD = scope:cq_asm_lord }
+                            }
+                        }
+                    }
+                    if = {
+                        limit = { scope:cq_asm_realm = { is_target_in_variable_list = { name = cq_vote_yes target = scope:cq_cur_house } } }
+                        set_local_variable = { name = cq_st value = 15 }
+                    }
+                    else_if = {
+                        limit = { scope:cq_asm_realm = { is_target_in_variable_list = { name = cq_vote_no target = scope:cq_cur_house } } }
+                        set_local_variable = { name = cq_st value = -15 }
+                    }
+                }
+            }
+            # A forecast cannot speak for a human. No invitation or ticket exists yet.
+            else_if = {
+                limit = {
+                    exists = scope:cq_preview_lord
+                    any_house_member = {
+                        is_ai = no
+                        cq_asm_local_member_trigger = { LORD = scope:cq_asm_lord }
+                    }
+                }
+                set_local_variable = { name = cq_st value = 0 }
+            }
+            if = { limit = { local_var:cq_h_live = 1 } scope:cq_rep = { cq_h_show_seat = yes } }
+            if = {
+                limit = { local_var:cq_st >= 15 }
+                add_to_temporary_list = cq_asm_sup_houses
+                scope:cq_rep = { add_to_temporary_list = cq_motion_yes_reps }
+                if = { limit = { local_var:cq_show_roll = 1 } cq_ballot_face = { FACES = cq_faces_for } }
+                change_local_variable = { name = cq_sup_n add = 1 }
+                if = {
+                    limit = { local_var:cq_w > 0 }
+                    change_local_variable = { name = cq_sup_weighted add = 1 }
+                }
+                change_local_variable = { name = cq_sup_w add = local_var:cq_w }
+                if = {
+                    limit = { local_var:cq_interest_signed = 1 }
+                    change_local_variable = { name = cq_signed_w add = local_var:cq_w }
+                }
+                if = {
+                    limit = { local_var:cq_w > local_var:cq_top_sup_w }
+                    set_local_variable = { name = cq_top_sup_w value = local_var:cq_w }
+                    save_scope_as = cq_asm_top_sup_house
+                    scope:cq_rep = { save_scope_as = cq_asm_top_sup_rep }
+                }
+            }
+            else_if = {
+                limit = { local_var:cq_st <= -15 }
+                add_to_temporary_list = cq_asm_opp_houses
+                if = { limit = { local_var:cq_show_roll = 1 } cq_ballot_face = { FACES = cq_faces_against } }
+                scope:cq_rep = { add_to_list = cq_asm_opp_reps }
+                change_local_variable = { name = cq_opp_n add = 1 }
+                change_local_variable = { name = cq_opp_w add = local_var:cq_w }
+                if = {
+                    limit = { local_var:cq_w > local_var:cq_top_opp_w }
+                    if = {
+                        limit = { exists = scope:cq_asm_opp_pivot_house }
+                        scope:cq_asm_opp_pivot_house = { save_scope_as = cq_prec_second }
+                        set_local_variable = { name = cq_second_opp_w value = local_var:cq_top_opp_w }
+                    }
+                    set_local_variable = { name = cq_top_opp_w value = local_var:cq_w }
+                    save_scope_as = cq_asm_opp_pivot_house
+                    scope:cq_rep = { save_scope_as = cq_asm_opp_pivot_rep }
+                }
+                else_if = {
+                    limit = { local_var:cq_w > local_var:cq_second_opp_w }
+                    set_local_variable = { name = cq_second_opp_w value = local_var:cq_w }
+                    save_scope_as = cq_prec_second
+                }
+            }
+            else = {
+                add_to_temporary_list = cq_asm_neu_houses
+                change_local_variable = { name = cq_neu_n add = 1 }
+                change_local_variable = { name = cq_neu_w add = local_var:cq_w }
+                if = {
+                    limit = { local_var:cq_w > local_var:cq_top_neu_w }
+                    set_local_variable = { name = cq_top_neu_w value = local_var:cq_w }
+                    save_scope_as = cq_asm_neu_pivot_house
+                    scope:cq_rep = { save_scope_as = cq_asm_neu_pivot_rep }
+                }
+            }
+        }
+    }
+    save_scope_value_as = { name = cq_asm_sup_n value = local_var:cq_sup_n }
+    save_scope_value_as = { name = cq_asm_sup_w value = local_var:cq_sup_w }
+    save_scope_value_as = { name = cq_asm_opp_n value = local_var:cq_opp_n }
+    save_scope_value_as = { name = cq_asm_opp_w value = local_var:cq_opp_w }
+    save_scope_value_as = { name = cq_asm_neu_n value = local_var:cq_neu_n }
+    save_scope_value_as = { name = cq_asm_neu_w value = local_var:cq_neu_w }
+    save_scope_value_as = { name = cq_asm_tot_n value = local_var:cq_tot_n }
+    save_scope_value_as = { name = cq_asm_tot_w value = local_var:cq_tot_w }
+    save_scope_value_as = { name = cq_prec_signed value = local_var:cq_signed_w }
+    save_scope_value_as = { name = cq_prec_weighted value = local_var:cq_sup_weighted }
+    save_scope_value_as = { name = cq_prec_largest value = local_var:cq_top_sup_w }
+    if = { limit = { local_var:cq_h_live = 1 } cq_h_tally = yes }
+    # Pick pivotal house: highest-weight opposing house, else highest-weight neutral house.
+    if = {
+        limit = { local_var:cq_top_opp_w >= 0 }
+        scope:cq_asm_opp_pivot_house = { save_scope_as = cq_asm_pivot_house }
+        scope:cq_asm_opp_pivot_rep = { save_scope_as = cq_asm_pivot_rep }
+        save_scope_value_as = { name = cq_asm_pivot_w value = local_var:cq_top_opp_w }
+    }
+    else_if = {
+        limit = { local_var:cq_top_neu_w >= 0 }
+        scope:cq_asm_neu_pivot_house = { save_scope_as = cq_asm_pivot_house }
+        scope:cq_asm_neu_pivot_rep = { save_scope_as = cq_asm_pivot_rep }
+        save_scope_value_as = { name = cq_asm_pivot_w value = local_var:cq_top_neu_w }
+    }
+}
+
+# Legacy fixture for cq_assembly_probe. No voting path selects or promises a county.
+cq_ballot_choose_county = {
+    if = {
+        limit = {
+            any_held_county = { count >= 2 }
+            NAND = {
+                exists = scope:cq_asm_pivot_house
+                scope:cq_asm_realm = {
+                    has_variable = cq_vote_open
+                    is_target_in_variable_list = { name = cq_vote_invited target = scope:cq_asm_pivot_house }
+                }
+            }
+        }
+        random_held_county = {
+            limit = { cq_petition_county_safe_trigger = { LORD = scope:cq_asm_lord } }
+            save_scope_as = cq_asm_pledge_county
+        }
+    }
+}
+
+cq_asm_census = {
+    cq_asm_collect_houses = yes
+    set_local_variable = { name = cq_tot_n value = 0 }
+    set_local_variable = { name = cq_tot_w value = 0 }
+    every_in_list = {
+        list = cq_asm_houses
+        change_local_variable = { name = cq_tot_n add = 1 }
+        change_local_variable = { name = cq_tot_w add = cq_asm_house_weight }
+    }
+    save_scope_value_as = { name = cq_asm_tot_n value = local_var:cq_tot_n }
+    save_scope_value_as = { name = cq_asm_tot_w value = local_var:cq_tot_w }
+    ordered_in_list = {
+        list = cq_asm_houses
+        order_by = cq_asm_house_weight
+        position = 0
+        save_scope_as = cq_asm_top1_h
+        save_scope_value_as = { name = cq_asm_top1_w value = cq_asm_house_weight }
+        ordered_house_member = {
+            limit = { cq_asm_local_member_trigger = { LORD = scope:cq_asm_lord } }
+            order_by = cq_asm_rep_rank
+            position = 0
+            save_scope_as = cq_asm_top1_r
+        }
+    }
+}
+
+# Every invitation is scoped to the kingdom and the opening ruler. Only the
+# selected player of an active local house casts a ballot for that house.
+cq_ballot_enroll = {
+    save_scope_as = cq_asm_lord
+    primary_title = { save_scope_as = cq_asm_realm }
+    every_player = {
+        limit = {
+            cq_asm_local_member_trigger = { LORD = scope:cq_asm_lord }
+            house = { cq_asm_house_active_trigger = { LORD = scope:cq_asm_lord } }
+        }
+        house = {
+            ordered_house_member = {
+                limit = { is_ai = no cq_asm_local_member_trigger = { LORD = scope:cq_asm_lord } }
+                order_by = cq_asm_rep_rank
+                position = 0
+                save_temporary_scope_as = cq_pick
+            }
+        }
+        if = {
+            limit = { this ?= scope:cq_pick }
+            add_to_temporary_list = cq_nominees
+        }
+    }
+    cq_prec_snapshot = yes
+    # Phase 0 collects ballots. Keep phase 3 for final rulings across versions.
+    primary_title = {
+        cq_ballot_reset = yes
+        if = {
+            limit = { NOT = { has_variable = cq_vote_seq } }
+            set_variable = { name = cq_vote_seq value = 0 }
+        }
+        change_variable = { name = cq_vote_seq add = 1 }
+        save_scope_value_as = { name = cq_vote_id value = var:cq_vote_seq }
+        set_variable = { name = cq_vote_open value = scope:cq_asm_lord days = 150 }
+        set_variable = { name = cq_vote_topic value = scope:cq_asm_topic days = 150 }
+        if = {
+            limit = { scope:cq_asm_topic ?= flag:admit_house }
+            set_variable = { name = cq_vote_admit_house value = scope:cq_admit_house days = 150 }
+            remove_variable = cq_rf_waiting
+            set_variable = { name = cq_rf_ballot_serial value = scope:cq_rf_id days = 150 }
+        }
+        if = {
+            limit = { scope:cq_asm_topic ?= flag:expedition }
+            set_variable = { name = cq_vote_target value = scope:cq_war_target days = 150 }
+            set_variable = { name = cq_vote_war_title value = scope:cq_war_title days = 150 }
+            if = {
+                limit = { scope:cq_rescue_request ?= 1 }
+                scope:dm_war_call_war = { set_variable = { name = cq_rescue_serial value = scope:cq_vote_id } }
+            }
+        }
+        else_if = {
+            limit = { scope:cq_asm_topic ?= flag:grant_fief }
+            set_variable = { name = cq_vote_land_county value = scope:cq_grant_county days = 150 }
+            set_variable = { name = cq_vote_land_person value = scope:cq_grant_person days = 150 }
+            set_variable = { name = cq_vote_land_house value = scope:cq_grant_house days = 150 }
+        }
+        else_if = {
+            limit = { scope:cq_asm_topic ?= flag:revoke_fief }
+            set_variable = { name = cq_vote_land_county value = scope:cq_revoke_county days = 150 }
+            set_variable = { name = cq_vote_land_person value = scope:cq_revoke_person days = 150 }
+            set_variable = { name = cq_vote_land_house value = scope:cq_revoke_house days = 150 }
+        }
+        else_if = {
+            limit = { scope:cq_asm_topic ?= flag:command }
+            set_variable = { name = cq_vote_office_role value = scope:cq_office_role days = 150 }
+            set_variable = { name = cq_vote_office_person value = scope:cq_office_person days = 150 }
+            set_variable = { name = cq_vote_office_house value = scope:cq_office_house days = 150 }
+            set_variable = { name = cq_vote_office_vacant value = scope:cq_office_vacant days = 150 }
+            if = {
+                limit = { exists = scope:cq_office_old }
+                set_variable = { name = cq_vote_office_old value = scope:cq_office_old days = 150 }
+            }
+            if = {
+                limit = { exists = scope:cq_office_old_house }
+                set_variable = { name = cq_vote_office_old_house value = scope:cq_office_old_house days = 150 }
+            }
+        }
+        set_variable = { name = cq_vote_phase value = 0 days = 150 }
+    }
+    every_in_list = {
+        list = cq_nominees
+        save_temporary_scope_as = cq_voter
+        set_variable = { name = cq_vote_house value = house days = 150 }
+        scope:cq_asm_realm = {
+            # A personal or immediate-family recall restores the human ballot.
+            if = {
+                limit = {
+                    scope:cq_voter = {
+                        cq_decree_pledged = { LORD = scope:cq_asm_lord }
+                        cq_decree_kin_conflict = no
+                    }
+                }
+                add_to_variable_list = { name = cq_vote_committed target = scope:cq_voter days = 150 }
+            }
+            else = {
+                add_to_variable_list = { name = cq_vote_waiting target = scope:cq_voter days = 150 }
+            }
+            add_to_variable_list = { name = cq_vote_players target = scope:cq_voter days = 150 }
+            add_to_variable_list = { name = cq_vote_invited target = scope:cq_voter.house days = 150 }
+        }
+    }
+}
+
+# Title scope. The monotone sequence deliberately survives cleanup.
+cq_ballot_reset = {
+    remove_variable = cq_vote_admit_house
+    remove_variable = cq_rf_ballot_serial
+    remove_variable = cq_motion_author
+    remove_variable = cq_motion_paid_id
+    remove_variable = cq_motion_settled_id
+    remove_variable = cq_vote_open
+    remove_variable = cq_vote_topic
+    remove_variable = cq_vote_target
+    remove_variable = cq_vote_war_title
+    remove_variable = cq_vote_land_county
+    remove_variable = cq_vote_land_person
+    remove_variable = cq_vote_land_house
+    remove_variable = cq_vote_office_role
+    remove_variable = cq_vote_office_person
+    remove_variable = cq_vote_office_house
+    remove_variable = cq_vote_office_vacant
+    remove_variable = cq_vote_office_old
+    remove_variable = cq_vote_office_old_house
+    remove_variable = cq_vote_phase
+    remove_variable = cq_quote_valid
+    remove_variable = cq_accept_vote
+    clear_variable_list = cq_vote_waiting
+    clear_variable_list = cq_vote_committed
+    clear_variable_list = cq_vote_invited
+    clear_variable_list = cq_vote_players
+    clear_variable_list = cq_vote_yes
+    clear_variable_list = cq_vote_no
+}
+
+# Render one local portrait per family. Foreign heads do not stand for their
+# relatives in another kingdom. A non-local head is replaced by the local delegate.
+cq_ballot_face = {
+    # Before convening, show the actual delegate whose opinion enters the tally.
+    if = {
+        limit = { exists = scope:cq_preview_lord }
+        scope:cq_rep = { save_temporary_scope_as = cq_face }
+    }
+    else_if = {
+        limit = { house_head ?= { cq_asm_local_member_trigger = { LORD = scope:cq_asm_lord } } }
+        house_head = { save_temporary_scope_as = cq_face }
+    }
+    else = {
+        scope:cq_rep = { save_temporary_scope_as = cq_face }
+    }
+    scope:cq_face = {
+        set_variable = { name = cq_ballot_weight value = local_var:cq_w days = 150 }
+        # Display the calculation taken at the same instant as these portraits.
+        set_variable = { name = cq_ballot_common value = local_var:cq_interest_common days = 150 }
+        set_variable = { name = cq_ballot_native value = local_var:cq_interest_native days = 150 }
+        set_variable = { name = cq_ballot_stake value = local_var:cq_interest_stake days = 150 }
+        set_variable = { name = cq_ballot_signed value = local_var:cq_signed_display days = 150 }
+        set_variable = { name = cq_ballot_ties value = local_var:cq_war_tie_score days = 150 }
+        set_variable = { name = cq_ballot_land value = local_var:cq_war_land_score days = 150 }
+        add_to_temporary_list = $FACES$
+    }
+}
+
+cq_ballot_display = {
+    save_temporary_scope_as = cq_reader
+    clear_variable_list = cq_ballot_for
+    clear_variable_list = cq_ballot_against
+    every_in_list = {
+        list = cq_faces_for
+        limit = { has_variable = cq_ballot_weight }
+        save_temporary_scope_as = cq_person
+        scope:cq_reader = { add_to_variable_list = { name = cq_ballot_for target = scope:cq_person days = 150 } }
+    }
+    every_in_list = {
+        list = cq_faces_against
+        limit = { has_variable = cq_ballot_weight }
+        save_temporary_scope_as = cq_person
+        scope:cq_reader = { add_to_variable_list = { name = cq_ballot_against target = scope:cq_person days = 150 } }
+    }
+}
+
+cq_ballot_prepare = {
+    every_in_list = { list = cq_faces_for remove_from_list = cq_faces_for }
+    every_in_list = { list = cq_faces_against remove_from_list = cq_faces_against }
+    if = {
+        limit = {
+            # The four forecasts use the same tally but never repaint a live ballot.
+            NOT = { exists = scope:cq_panel_reader }
+            OR = {
+                is_ai = no
+                scope:cq_war_presenter ?= { is_ai = no }
+                primary_title = { any_in_list = { variable = cq_vote_players always = yes } }
+            }
+        }
+        set_local_variable = { name = cq_show_roll value = 1 }
+    }
+    else = { set_local_variable = { name = cq_show_roll value = 0 } }
+}
+
+cq_ballot_open = {
+    cq_ballot_enroll = yes
+    cq_motion_start = yes
+    if = {
+        limit = { scope:cq_h_timed ?= 1 cq_h_floor = yes }
+        cq_h_week = { NUMBER = 1 TEXT = debate NEXT = 0005 }
+    }
+    else_if = {
+        limit = { primary_title = { any_in_list = { variable = cq_vote_waiting always = yes } } }
+        cq_asm_evaluate = yes
+        primary_title = { set_variable = { name = cq_accept_vote value = scope:cq_vote_id days = 30 } }
+        trigger_event = { id = cq_assembly.0098 days = 30 }
+        every_in_list = {
+            list = cq_nominees
+            limit = {
+                save_temporary_scope_as = cq_waiting_player
+                scope:cq_asm_realm = {
+                    is_target_in_variable_list = { name = cq_vote_waiting target = scope:cq_waiting_player }
+                }
+            }
+            cq_ballot_display = yes
+            house = {
+                save_scope_as = cq_voting_house
+                save_scope_value_as = { name = cq_my_weight value = cq_asm_house_weight }
+            }
+            trigger_event = cq_assembly.0004
+        }
+    }
+    else = {
+        trigger_event = cq_assembly.0095
+    }
+}
+
+cq_ballot_record = {
+    if = {
+        limit = { cq_ballot_can_vote = yes }
+        save_temporary_scope_as = cq_sender
+        scope:cq_asm_realm = {
+            remove_list_variable = { name = cq_vote_waiting target = scope:cq_sender }
+            if = {
+                limit = { scope:cq_choice ?= flag:vote_yes }
+                add_to_variable_list = { name = cq_vote_yes target = scope:cq_voting_house days = 150 }
+            }
+            else_if = {
+                limit = { scope:cq_choice ?= flag:vote_no }
+                add_to_variable_list = { name = cq_vote_no target = scope:cq_voting_house days = 150 }
+            }
+            if = {
+                limit = { NOT = { any_in_list = { variable = cq_vote_waiting always = yes } } }
+                scope:cq_asm_lord = { trigger_event = cq_assembly.0095 }
+            }
+        }
+    }
+}
+
+cq_ballot_close = {
+    if = {
+        limit = { scope:cq_asm_topic ?= flag:admit_house cq_admit_vote_valid = no }
+        cq_admit_cancel = yes
+    }
+    else_if = {
+        limit = { cq_war_vote_valid = yes cq_land_vote_valid = yes cq_office_vote_valid = yes }
+        cq_asm_evaluate = yes
+        cq_motion_opinions = yes
+        cq_ballot_publish = yes
+        primary_title = { set_variable = { name = cq_vote_phase value = 3 days = 150 } }
+        if = { limit = { scope:cq_asm_topic ?= flag:admit_house } cq_admit_resolve = yes }
+        else = { trigger_event = cq_assembly.0003 }
+    }
+    else_if = { limit = { scope:cq_asm_topic ?= flag:expedition } cq_war_cancel = yes }
+    else_if = { limit = { scope:cq_asm_topic ?= flag:command } cq_office_cancel = yes }
+    else = { cq_land_cancel = yes }
+}
+
+cq_ballot_publish = {
+    if = { limit = { is_ai = no } cq_ballot_display = yes }
+    primary_title = {
+        every_in_list = {
+            variable = cq_vote_players
+            limit = { is_ai = no cq_asm_local_member_trigger = { LORD = scope:cq_asm_lord } }
+            cq_ballot_display = yes
+        }
+    }
+}
+
+cq_ballot_report = {
+    if = {
+        limit = {
+            this ?= scope:cq_asm_lord
+            cq_ballot_current = yes
+            primary_title = { var:cq_vote_phase ?= 3 }
+        }
+        if = {
+            limit = { NOT = { exists = scope:cq_ruling } }
+            save_scope_value_as = { name = cq_ruling value = flag:deferred }
+        }
+        if = {
+            limit = { scope:cq_rescue_request ?= 1 }
+            if = { limit = { scope:cq_ruling ?= flag:passed } debug_log = "CQ_RESCUE passed" }
+            else_if = { limit = { scope:cq_ruling ?= flag:forced } debug_log = "CQ_RESCUE forced" }
+            else = { debug_log = "CQ_RESCUE deferred" }
+        }
+        cq_asm_record_case = yes
+        cq_prec_report = yes
+        scope:cq_asm_realm = {
+            every_in_list = {
+                variable = cq_vote_players
+                limit = {
+                    is_ai = no
+                    cq_asm_local_member_trigger = { LORD = scope:cq_asm_lord }
+                    house ?= var:cq_vote_house
+                }
+                trigger_event = cq_assembly.0005
+            }
+            cq_ballot_reset = yes
+        }
+        cq_land_follow_up = yes
+        cq_mandate_follow_up = yes
+        if = {
+            limit = {
+                scope:cq_h_timed ?= 1 cq_h_current = yes
+                var:cq_h_turn ?= scope:cq_h_turn var:cq_h_stage ?= 4
+                primary_title.var:cq_vote_seq ?= scope:cq_vote_id
+            }
+            cq_h_record = yes
+            cq_h_advance = yes
+        }
+    }
+}
+
+# A bounded record, one per topic per primary title. A favourable vote is
+# not evidence of a transfer of power. The receipt is evaluated separately.
+cq_asm_record_case = {
+    if = {
+        limit = { exists = scope:cq_ruling }
+        primary_title = {
+            if = {
+                limit = { scope:cq_asm_topic ?= flag:expedition }
+                cq_asm_write_case = { TOPIC = expedition }
+                remove_variable = cq_campaign_record
+                if = {
+                    limit = { scope:cq_rescue_request ?= 1 }
+                    set_variable = { name = cq_campaign_record value = flag:rescue }
+                }
+                if = {
+                    limit = {
+                        OR = { scope:cq_wt_call ?= 1 scope:cq_asm_lord ?= { has_variable = cq_war_active } }
+                        NOT = { scope:cq_ruling ?= flag:deferred }
+                    }
+                    set_variable = { name = cq_campaign_record value = flag:existing }
+                }
+                set_variable = { name = cq_asm_last_expedition_target value = scope:cq_war_target }
+                set_variable = { name = cq_asm_last_expedition_title value = scope:cq_war_title }
+            }
+            else_if = {
+                limit = { scope:cq_asm_topic ?= flag:command }
+                cq_asm_write_case = { TOPIC = command }
+                remove_variable = cq_asm_last_command_role
+                remove_variable = cq_asm_last_command_person
+                remove_variable = cq_asm_last_command_old
+                remove_variable = cq_asm_last_command_done
+                if = {
+                    limit = { exists = scope:cq_office_role exists = scope:cq_office_person }
+                    set_variable = { name = cq_asm_last_command_role value = scope:cq_office_role }
+                    set_variable = { name = cq_asm_last_command_person value = scope:cq_office_person }
+                    if = {
+                        limit = { exists = scope:cq_office_old }
+                        set_variable = { name = cq_asm_last_command_old value = scope:cq_office_old }
+                    }
+                    if = {
+                        limit = { scope:cq_office_installed ?= 1 }
+                        set_variable = { name = cq_asm_last_command_done value = 1 }
+                    }
+                }
+            }
+            # A pre-split vote already at phase 3 may only be deferred.
+            else_if = {
+                limit = { scope:cq_asm_topic ?= flag:fiefs scope:cq_ruling ?= flag:deferred }
+                cq_asm_write_case = { TOPIC = fiefs }
+            }
+            else_if = {
+                limit = { scope:cq_asm_topic ?= flag:grant_fief }
+                cq_asm_write_case = { TOPIC = grant_fief }
+                set_variable = { name = cq_asm_last_grant_fief_person value = scope:cq_grant_person }
+                set_variable = { name = cq_asm_last_grant_fief_county value = scope:cq_grant_county }
+                remove_variable = cq_asm_last_grant_fief_done
+            }
+            else_if = {
+                limit = { scope:cq_asm_topic ?= flag:revoke_fief }
+                cq_asm_write_case = { TOPIC = revoke_fief }
+                set_variable = { name = cq_asm_last_revoke_fief_person value = scope:cq_revoke_person }
+                set_variable = { name = cq_asm_last_revoke_fief_county value = scope:cq_revoke_county }
+                remove_variable = cq_asm_last_revoke_fief_done
+                remove_variable = cq_recall_sent
+                remove_variable = cq_recall_refused
+            }
+        }
+    }
+}
+
+cq_asm_write_case = {
+    set_variable = { name = cq_asm_last_$TOPIC$_id value = scope:cq_vote_id }
+    set_variable = { name = cq_asm_last_$TOPIC$_lord value = scope:cq_asm_lord }
+    set_variable = { name = cq_asm_last_$TOPIC$_ruling value = scope:cq_ruling }
+    set_variable = { name = cq_asm_last_$TOPIC$_sup value = scope:cq_asm_sup_w }
+    set_variable = { name = cq_asm_last_$TOPIC$_opp value = scope:cq_asm_opp_w }
+    set_variable = { name = cq_asm_last_$TOPIC$_cost value = 0 }
+    remove_variable = cq_asm_last_$TOPIC$_recipient
+    # An ordinary passage already records favour for the leading supporter.
+    # Name that house's delegate in the record, preserving old paid receipts.
+    if = {
+        limit = {
+            scope:cq_ruling ?= flag:passed
+            exists = scope:cq_asm_top_sup_rep
+            exists = scope:cq_asm_top_sup_house
+        }
+        set_variable = { name = cq_asm_last_$TOPIC$_recipient value = scope:cq_asm_top_sup_rep }
+    }
+}
+
+cq_asm_read_case = {
+    clear_saved_scope = cq_case_pledges
+    clear_saved_scope = cq_case_asker
+    clear_saved_scope = cq_case_reason
+    clear_saved_scope = cq_case_unsettled
+    clear_saved_scope = cq_case_lord
+    clear_saved_scope = cq_case_recipient
+    clear_saved_scope = cq_case_foe
+    clear_saved_scope = cq_case_role
+    clear_saved_scope = cq_case_nominee
+    clear_saved_scope = cq_case_predecessor
+    clear_saved_scope = cq_case_installed
+    clear_saved_scope = cq_case_foe_title
+    clear_saved_scope = cq_case_land_person
+    clear_saved_scope = cq_case_land_county
+    clear_saved_scope = cq_case_land_done
+    clear_saved_scope = cq_case_recall
+    clear_saved_scope = cq_case_campaign
+    primary_title = {
+        if = {
+            limit = { scope:cq_case_topic ?= flag:expedition }
+            var:cq_asm_last_expedition_target ?= { save_scope_as = cq_case_foe }
+            if = {
+                limit = { has_variable = cq_campaign_record }
+                save_scope_value_as = { name = cq_case_campaign value = var:cq_campaign_record }
+            }
+            var:cq_asm_last_expedition_title ?= { save_scope_as = cq_case_foe_title }
+        }
+        if = {
+            limit = { scope:cq_case_topic ?= flag:grant_fief }
+            var:cq_asm_last_grant_fief_person ?= { save_scope_as = cq_case_land_person }
+            var:cq_asm_last_grant_fief_county ?= { save_scope_as = cq_case_land_county }
+            if = {
+                limit = { has_variable = cq_asm_last_grant_fief_done }
+                save_scope_value_as = { name = cq_case_land_done value = 1 }
+            }
+        }
+        if = {
+            limit = { scope:cq_case_topic ?= flag:revoke_fief }
+            var:cq_asm_last_revoke_fief_person ?= { save_scope_as = cq_case_land_person }
+            var:cq_asm_last_revoke_fief_county ?= { save_scope_as = cq_case_land_county }
+            if = {
+                limit = { has_variable = cq_asm_last_revoke_fief_done }
+                save_scope_value_as = { name = cq_case_land_done value = 1 }
+            }
+            else_if = {
+                limit = { var:cq_recall_refused ?= var:cq_asm_last_revoke_fief_id }
+                save_scope_value_as = { name = cq_case_recall value = flag:refused }
+            }
+            else_if = {
+                limit = { var:cq_recall_sent ?= var:cq_asm_last_revoke_fief_id }
+                save_scope_value_as = { name = cq_case_recall value = flag:sent }
+            }
+        }
+        if = {
+            limit = { scope:cq_case_topic ?= flag:command }
+            var:cq_asm_last_command_person ?= { save_scope_as = cq_case_nominee }
+            var:cq_asm_last_command_old ?= { save_scope_as = cq_case_predecessor }
+            if = {
+                limit = { has_variable = cq_asm_last_command_done }
+                save_scope_value_as = { name = cq_case_installed value = 1 }
+            }
+            if = {
+                limit = { var:cq_asm_last_command_role ?= flag:marshal }
+                save_scope_value_as = { name = cq_case_role value = flag:marshal }
+            }
+            if = {
+                limit = { var:cq_asm_last_command_role ?= flag:steward }
+                save_scope_value_as = { name = cq_case_role value = flag:steward }
+            }
+            if = {
+                limit = { var:cq_asm_last_command_role ?= flag:chancellor }
+                save_scope_value_as = { name = cq_case_role value = flag:chancellor }
+            }
+            if = {
+                limit = { var:cq_asm_last_command_role ?= flag:spymaster }
+                save_scope_value_as = { name = cq_case_role value = flag:spymaster }
+            }
+        }
+        var:cq_asm_last_$TOPIC$_lord ?= { save_scope_as = cq_case_lord }
+        var:cq_asm_last_$TOPIC$_recipient ?= { save_scope_as = cq_case_recipient }
+        if = { limit = { scope:cq_case_topic ?= flag:command }
+            var:cq_prec_command_asker ?= { save_scope_as = cq_case_asker }
+            cq_prec_read = { TOPIC = command }
+        }
+        else_if = { limit = { scope:cq_case_topic ?= flag:expedition } cq_prec_read = { TOPIC = expedition } }
+        else_if = { limit = { scope:cq_case_topic ?= flag:revoke_fief } cq_prec_read = { TOPIC = revoke_fief } }
+        save_scope_value_as = { name = cq_case_id value = var:cq_asm_last_$TOPIC$_id }
+        save_scope_value_as = { name = cq_case_sup value = var:cq_asm_last_$TOPIC$_sup }
+        save_scope_value_as = { name = cq_case_opp value = var:cq_asm_last_$TOPIC$_opp }
+        save_scope_value_as = { name = cq_case_cost value = var:cq_asm_last_$TOPIC$_cost }
+        # A flag fetched through var: is evaluated as a number in a value
+        # expression. Test the saved flag directly and pass a literal onward.
+        if = {
+            limit = { var:cq_asm_last_$TOPIC$_ruling ?= flag:passed }
+            save_scope_value_as = { name = cq_case_ruling value = flag:passed }
+        }
+        else_if = {
+            limit = { var:cq_asm_last_$TOPIC$_ruling ?= flag:pledged }
+            save_scope_value_as = { name = cq_case_ruling value = flag:pledged }
+        }
+        else_if = {
+            limit = { var:cq_asm_last_$TOPIC$_ruling ?= flag:forced }
+            save_scope_value_as = { name = cq_case_ruling value = flag:forced }
+        }
+        else_if = {
+            limit = { var:cq_asm_last_$TOPIC$_ruling ?= flag:deferred }
+            save_scope_value_as = { name = cq_case_ruling value = flag:deferred }
+        }
+    }
+}
+
+# Character scope. Gather only the four principal posts and direct landholders.
+cq_asm_chief_nominate = {
+    save_scope_as = cq_asm_lord
+    primary_title = { save_scope_as = cq_asm_chief_seat }
+    every_in_list = { list = cq_asm_chief_houses remove_from_list = cq_asm_chief_houses }
+    every_councillor = {
+        limit = { cq_asm_chief_candidate = { LORD = scope:cq_asm_lord } }
+        house = {
+            if = {
+                limit = { NOT = { is_in_list = cq_asm_chief_houses } }
+                add_to_temporary_list = cq_asm_chief_houses
+            }
+        }
+    }
+    every_vassal = {
+        limit = { cq_asm_chief_candidate = { LORD = scope:cq_asm_lord } }
+        house = {
+            if = {
+                limit = { NOT = { is_in_list = cq_asm_chief_houses } }
+                add_to_temporary_list = cq_asm_chief_houses
+            }
+        }
+    }
+    cq_asm_chief_rank = yes
+}
+
+cq_asm_chief_rank = {
+    clear_saved_scope = cq_asm_chief_one
+    clear_saved_scope = cq_asm_chief_two
+    clear_saved_scope = cq_asm_chief_three
+    ordered_in_list = {
+        list = cq_asm_chief_houses
+        order_by = cq_decree_nomination_rank
+        max = 3
+        check_range_bounds = no
+        ordered_house_member = {
+            limit = { cq_asm_chief_candidate = { LORD = scope:cq_asm_lord } }
+            order_by = cq_asm_rep_rank
+            position = 0
+            check_range_bounds = no
+            if = {
+                limit = { NOT = { exists = scope:cq_asm_chief_one } }
+                save_scope_as = cq_asm_chief_one
+                house = { save_scope_value_as = { name = cq_asm_chief_one_w value = cq_asm_house_weight } }
+            }
+            else_if = {
+                limit = { NOT = { exists = scope:cq_asm_chief_two } }
+                save_scope_as = cq_asm_chief_two
+                house = { save_scope_value_as = { name = cq_asm_chief_two_w value = cq_asm_house_weight } }
+            }
+            else = {
+                save_scope_as = cq_asm_chief_three
+                house = { save_scope_value_as = { name = cq_asm_chief_three_w value = cq_asm_house_weight } }
+            }
+        }
+    }
+}
+
+# Title scope. Never remove the benefits of a later term in another realm.
+cq_asm_chief_clear = {
+    save_temporary_scope_as = cq_asm_chief_old_seat
+    var:cq_asm_chief_minister ?= {
+        if = {
+            limit = { var:cq_asm_chief_home ?= scope:cq_asm_chief_old_seat }
+            remove_character_modifier = cq_asm_chief_office
+            remove_variable = cq_asm_chief_home
+        }
+    }
+    var:cq_asm_chief_patron ?= {
+        if = {
+            limit = { var:cq_asm_chief_court_title ?= scope:cq_asm_chief_old_seat }
+            remove_character_modifier = cq_asm_chief_court
+            remove_variable = cq_asm_chief_court_title
+        }
+    }
+    remove_variable = cq_asm_chief_minister
+    remove_variable = cq_asm_chief_house
+    remove_variable = cq_asm_chief_patron
+    remove_variable = cq_asm_chief_ticket
+}
+
+# Appointment does not alter council seats, family titles or fiefs.
+cq_asm_chief_grant = {
+    if = {
+        limit = {
+            this ?= scope:cq_asm_lord
+            primary_title ?= scope:cq_asm_chief_seat
+            NOT = { primary_title = { cq_asm_chief_occupied = yes } }
+            $PERSON$ ?= { cq_asm_chief_candidate = { LORD = scope:cq_asm_lord } }
+        }
+        primary_title = {
+            cq_asm_chief_clear = yes
+            if = {
+                limit = { NOT = { has_variable = cq_asm_chief_seq } }
+                set_variable = { name = cq_asm_chief_seq value = 0 }
+            }
+            change_variable = { name = cq_asm_chief_seq add = 1 }
+            save_scope_value_as = { name = cq_asm_chief_serial value = var:cq_asm_chief_seq }
+            set_variable = { name = cq_asm_chief_ticket value = scope:cq_asm_chief_serial years = 5 }
+            set_variable = { name = cq_asm_chief_minister value = $PERSON$ years = 5 }
+            set_variable = { name = cq_asm_chief_house value = $PERSON$.house years = 5 }
+            set_variable = { name = cq_asm_chief_patron value = scope:cq_asm_lord years = 5 }
+        }
+        set_variable = { name = cq_asm_chief_court_title value = scope:cq_asm_chief_seat years = 5 }
+        add_character_modifier = { modifier = cq_asm_chief_court years = 5 }
+        $PERSON$ = {
+            set_variable = { name = cq_asm_chief_home value = scope:cq_asm_chief_seat years = 5 }
+            add_character_modifier = { modifier = cq_asm_chief_office years = 5 }
+        }
+    }
+}
+
+# Triggered only from the public decision. Both parties monitor the same term
+# so the surviving party can clear the record if either character dies.
+cq_asm_chief_install = {
+    if = {
+        limit = { cq_asm_chief_available = yes }
+        cq_asm_chief_grant = { PERSON = $PERSON$ }
+        if = {
+            limit = { exists = scope:cq_asm_chief_serial }
+            trigger_event = { id = cq_assembly.0023 months = 1 }
+            $PERSON$ = { trigger_event = { id = cq_assembly.0023 months = 1 } }
+        }
+    }
+}
+
+cq_asm_chief_review = {
+    if = {
+        limit = {
+            scope:cq_asm_chief_seat ?= {
+                var:cq_asm_chief_ticket ?= scope:cq_asm_chief_serial
+            }
+        }
+        if = {
+            limit = { scope:cq_asm_chief_seat = { cq_asm_chief_occupied = yes } }
+            trigger_event = { id = cq_assembly.0023 months = 1 }
+        }
+        else = { scope:cq_asm_chief_seat = { cq_asm_chief_clear = yes } }
+    }
+}
+
+# Only cancel the proposal of this sender. An unanswered receipt also expires.
+cq_decree_clear_receipt = {
+    if = {
+        limit = { var:cq_decree_sender ?= scope:actor }
+        remove_variable = cq_decree_sender
+        remove_variable = cq_decree_sent_realm
+        remove_variable = cq_decree_sent_house
+        remove_variable = cq_decree_sent_seq
+    }
+}
+
+# Accepted undertakings remain with the signatories. The game handles payment,
+# hooks and reciprocal house support inside the adapted interaction.
+cq_assembly_support_effect = {
+    scope:recipient = {
+        # Dead former signatories can still resolve but cannot own writable lists.
+        var:cq_pledge_lord ?= {
+            if = {
+                limit = {
+                    is_alive = yes
+                    has_variable_list = cq_decree_approvers
+                    is_target_in_variable_list = { name = cq_decree_approvers target = scope:recipient }
+                }
+                remove_list_variable = { name = cq_decree_approvers target = scope:recipient }
+            }
+        }
+        set_variable = { name = cq_pledge_lord value = scope:actor }
+        set_variable = { name = cq_pledge_realm value = scope:actor.primary_title }
+        set_variable = { name = cq_pledge_house value = house }
+    }
+    scope:actor = {
+        add_to_variable_list = { name = cq_decree_approvers target = scope:recipient }
+    }
+}
+
+# Like gdp_enacted_decree_effect, consume the ruler's promises on enactment.
+# Never clear another ruler's list or the vanilla law/decree lists.
+cq_decree_enacted = {
+    save_temporary_scope_as = cq_decree_enactor
+    every_in_list = {
+        variable = cq_decree_approvers
+        limit = { var:cq_pledge_lord ?= scope:cq_decree_enactor }
+        remove_variable = cq_pledge_realm
+        remove_variable = cq_pledge_house
+        remove_variable = cq_pledge_lord
+    }
+    clear_variable_list = cq_decree_approvers
+}
+
+# Manual designation is replaced by right-clicking another eligible lord.
+cq_war_nominate = {
+    set_variable = { name = cq_war_choice value = $FOE$ years = 1 }
+    set_variable = { name = cq_war_choice_title value = $FOE$.primary_title years = 1 }
+    set_variable = { name = cq_war_choice_home value = primary_title years = 1 }
+}
+
+# Called from the normal topic picker and from the preview, never on the
+# delayed settlement path. Do not silently replace an ineligible nomination.
+cq_war_suggest = {
+    clear_saved_scope = cq_war_target
+    clear_saved_scope = cq_war_title
+    save_temporary_scope_as = cq_war_proposer
+    if = {
+        # Only the manual interaction can create a nomination. Preserve it if
+        # control changes hands while the ruler and realm are still the same.
+        limit = { has_variable = cq_war_choice_home }
+        if = {
+            limit = {
+                primary_title ?= var:cq_war_choice_home
+                var:cq_war_choice ?= {
+                    is_alive = yes
+                    primary_title ?= scope:cq_war_proposer.var:cq_war_choice_title
+                    save_temporary_scope_as = cq_proposed
+                }
+                cq_war_can_propose = { FOE = scope:cq_proposed }
+            }
+            var:cq_war_choice = { save_scope_as = cq_war_target }
+        }
+    }
+    # Human rulers choose the actual country before seeing a forecast.
+    # Automated rulers retain their original CB and campaign preferences.
+    else_if = {
+        limit = {
+            is_ai = yes
+            NOT = { exists = scope:cq_panel_reader }
+        }
+        random_character_war = {
+            limit = {
+                primary_attacker ?= scope:cq_war_proposer
+                primary_defender ?= { cq_war_country = { LORD = scope:cq_war_proposer } }
+            }
+            primary_defender = { save_scope_as = cq_war_target }
+        }
+        if = {
+            limit = { NOT = { exists = scope:cq_war_target } }
+            ordered_neighboring_and_across_water_realm_owner = {
+                limit = {
+                    cq_war_country = { LORD = scope:cq_war_proposer }
+                    save_temporary_scope_as = cq_proposed
+                    scope:cq_war_proposer = {
+                        cq_campaign_feasible = { FOE = scope:cq_proposed }
+                        cq_war_can_propose = { FOE = scope:cq_proposed }
+                    }
+                }
+                order_by = cq_war_priority
+                position = 0
+                save_scope_as = cq_war_target
+            }
+        }
+    }
+    scope:cq_war_target ?= { primary_title = { save_scope_as = cq_war_title } }
+}
+
+# Entry point shared by the council panel and the two local interactions.
+# Bind both character and title before any evaluation. A delegate's draft
+# lives only in its event chain, never in the sovereign's personal choices.
+cq_war_choice_preview = {
+    if = {
+        limit = { cq_war_choice_available = yes }
+        clear_saved_scope = cq_panel_reader
+        save_scope_value_as = { name = cq_asm_topic value = flag:expedition }
+        scope:recipient = {
+            save_scope_as = cq_war_target
+            primary_title = { save_scope_as = cq_war_title }
+        }
+        scope:actor = {
+            if = {
+                limit = { cq_asm_lord_trigger = yes }
+                cq_war_nominate = { FOE = scope:recipient }
+                trigger_event = cq_assembly.0090
+            }
+            else = {
+                save_scope_as = cq_war_presenter
+                house = { save_scope_as = cq_war_house }
+                if = {
+                    limit = { cq_war_petition_path = { LORD = scope:actor.liege } }
+                    liege = { save_scope_as = cq_asm_lord }
+                }
+                else_if = {
+                    limit = { cq_war_petition_path = { LORD = scope:actor.employer } }
+                    employer = { save_scope_as = cq_asm_lord }
+                }
+                else_if = {
+                    limit = { cq_war_petition_path = { LORD = scope:actor.liege.liege } }
+                    liege.liege = { save_scope_as = cq_asm_lord }
+                }
+                else_if = {
+                    limit = { cq_war_petition_path = { LORD = scope:actor.liege.liege.liege } }
+                    liege.liege.liege = { save_scope_as = cq_asm_lord }
+                }
+                scope:cq_asm_lord ?= {
+                    save_scope_as = cq_preview_lord
+                    primary_title = { save_scope_value_as = { name = cq_war_round value = cq_decree_openings } }
+                    cq_asm_evaluate = yes
+                }
+                cq_ballot_display = yes
+                trigger_event = cq_war_petition.0001
+            }
+        }
+    }
+}
+
+cq_war_petition_lapse = {
+    scope:cq_war_presenter ?= {
+        if = {
+            limit = { is_alive = yes is_ai = no }
+            send_interface_message = { type = event_generic_neutral title = cq_war.lapsed }
+        }
+    }
+}
+
+# A one-call bridge across execute_decision, like the existing appointment
+# petition. Never touch cq_war_choice*, even when a second proposal is filed.
+cq_war_petition_clear = {
+    remove_character_flag = cq_war_table_now
+    remove_variable = cq_war_requester
+    remove_variable = cq_war_request_house
+    remove_variable = cq_war_request_realm
+    remove_variable = cq_war_request_enemy
+    remove_variable = cq_war_request_title
+    remove_variable = cq_war_request_round
+}
+
+cq_war_petition_accept = {
+    if = {
+        limit = { cq_war_petition_ready = yes }
+        set_variable = { name = cq_war_requester value = scope:cq_war_presenter days = 1 }
+        set_variable = { name = cq_war_request_house value = scope:cq_war_house days = 1 }
+        set_variable = { name = cq_war_request_realm value = scope:cq_asm_realm days = 1 }
+        set_variable = { name = cq_war_request_enemy value = scope:cq_war_target days = 1 }
+        set_variable = { name = cq_war_request_title value = scope:cq_war_title days = 1 }
+        set_variable = { name = cq_war_request_round value = scope:cq_war_round days = 1 }
+        add_character_flag = { flag = cq_war_table_now days = 1 }
+        if = {
+            limit = { can_execute_decision = cq_assembly_convene_decision }
+            execute_decision = cq_assembly_convene_decision
+        }
+        if = {
+            limit = { has_character_flag = cq_war_table_now }
+            cq_war_petition_clear = yes
+            cq_war_petition_lapse = yes
+        }
+    }
+    else = { cq_war_petition_lapse = yes }
+}
+
+# Called exclusively by the original decision effect, once the ruler has
+# agreed. The normal ballot entry owns payment, invitations and settlement.
+cq_war_petition_table = {
+    save_scope_as = cq_asm_lord
+    clear_saved_scope = cq_preview_lord
+    var:cq_war_requester ?= {
+        save_scope_as = cq_war_presenter
+        save_scope_as = cq_prec_presenter
+    }
+    var:cq_war_request_house ?= { save_scope_as = cq_war_house }
+    var:cq_war_request_realm ?= { save_scope_as = cq_asm_realm }
+    var:cq_war_request_enemy ?= { save_scope_as = cq_war_target }
+    var:cq_war_request_title ?= { save_scope_as = cq_war_title }
+    save_scope_value_as = { name = cq_war_round value = var:cq_war_request_round }
+    save_scope_value_as = { name = cq_asm_topic value = flag:expedition }
+    cq_war_petition_clear = yes
+    if = {
+        limit = { cq_war_petition_current = yes }
+        trigger_event = cq_assembly.0092
+    }
+    else = { cq_war_petition_lapse = yes }
+}
+
+cq_war_cancel = {
+    primary_title = { cq_ballot_reset = yes }
+    if = {
+        limit = { is_ai = no }
+        send_interface_message = { type = event_generic_neutral title = cq_war.cancelled }
+    }
+}
+
+# All effects here run on the ruler. A mandate can be pending, bound to
+# one war, or temporarily suspended while the ruler fights on two fronts.
+cq_war_pause = {
+    if = {
+        limit = { has_character_modifier = cq_asm_mandate_expedition }
+        remove_character_modifier = cq_asm_mandate_expedition
+    }
+}
+
+cq_war_forget = {
+    cq_war_pause = yes
+    remove_variable = cq_prec_war_id
+    remove_variable = cq_war_active
+    remove_variable = cq_war_approved
+    remove_variable = cq_war_approved_title
+    remove_variable = cq_war_approved_realm
+    remove_variable = cq_war_until
+}
+
+cq_war_release = {
+    var:cq_war_approved ?= {
+        remove_list_variable = { name = cq_war_against target = prev }
+    }
+    cq_war_forget = yes
+}
+
+# A character modifier would benefit every war. Only apply it on a single
+# front, ignoring the war currently being destroyed by an end callback.
+cq_war_refresh = {
+    save_temporary_scope_as = cq_war_leader
+    if = {
+        limit = {
+            cq_war_has_mandate = yes
+            var:cq_war_active ?= {
+                primary_attacker ?= scope:cq_war_leader
+                primary_defender ?= scope:cq_war_leader.var:cq_war_approved
+            }
+        }
+        if = {
+            limit = {
+                any_character_war = {
+                    this != scope:cq_war_leader.var:cq_war_active
+                    trigger_if = {
+                        limit = { exists = scope:cq_war_closing }
+                        this != scope:cq_war_closing
+                    }
+                }
+            }
+            cq_war_pause = yes
+        }
+        else_if = {
+            limit = { NOT = { has_character_modifier = cq_asm_mandate_expedition } }
+            add_character_modifier = { modifier = cq_asm_mandate_expedition days = cq_war_days_left }
+        }
+    }
+    else = { cq_war_release = yes }
+}
+
+cq_war_bind = {
+    $WAR$ = { if = { limit = { has_variable = cq_power_king } cq_power_clear = yes } }
+    set_variable = { name = cq_war_active value = $WAR$ days = cq_war_days_left }
+    cq_war_refresh = yes
+    cq_prec_war = yes
+}
+
+cq_war_grant = {
+    cq_war_release = yes
+    set_variable = { name = cq_war_approved value = scope:cq_war_target years = 3 }
+    set_variable = { name = cq_war_approved_title value = scope:cq_war_title years = 3 }
+    set_variable = { name = cq_war_approved_realm value = scope:cq_asm_realm years = 3 }
+    set_variable = { name = cq_war_until value = { value = current_date add = 1095 } years = 3 }
+    scope:cq_war_target = {
+        add_to_variable_list = { name = cq_war_against target = scope:cq_asm_lord years = 3 }
+    }
+    # An assembly may have met during an expedition already in progress.
+    random_character_war = {
+        limit = {
+            primary_attacker ?= scope:cq_asm_lord
+            primary_defender ?= scope:cq_war_target
+        }
+        save_temporary_scope_as = cq_war_existing
+        scope:cq_asm_lord = { cq_war_bind = { WAR = scope:cq_war_existing } }
+    }
+}
+
+# Right-click choices are independent and last one year on this ruler.
+cq_land_pin_grant = {
+    set_variable = { name = cq_grant_choice_home value = primary_title years = 1 }
+    set_variable = { name = cq_grant_choice_person value = $PERSON$ years = 1 }
+    set_variable = { name = cq_grant_choice_house value = $PERSON$.house years = 1 }
+    set_variable = { name = cq_grant_choice_county value = $COUNTY$ years = 1 }
+}
+
+cq_land_clear_grant = {
+    clear_saved_scope = cq_grant_county
+    clear_saved_scope = cq_grant_person
+    clear_saved_scope = cq_grant_house
+}
+
+cq_land_pin_revoke = {
+    set_variable = { name = cq_revoke_choice_home value = primary_title years = 1 }
+    set_variable = { name = cq_revoke_choice_person value = $PERSON$ years = 1 }
+    set_variable = { name = cq_revoke_choice_house value = $PERSON$.house years = 1 }
+    set_variable = { name = cq_revoke_choice_county value = $COUNTY$ years = 1 }
+}
+
+cq_land_clear_revoke = {
+    clear_saved_scope = cq_revoke_county
+    clear_saved_scope = cq_revoke_person
+    clear_saved_scope = cq_revoke_house
+}
+
+# Ordered, reproducible suggestions. Never substitute for a stale nomination.
+cq_land_suggest = {
+    save_temporary_scope_as = cq_land_lord
+    every_in_list = { list = cq_prospects remove_from_list = cq_prospects }
+    every_in_list = { list = cq_reclaimable remove_from_list = cq_reclaimable }
+    cq_land_clear_grant = yes
+    if = {
+        limit = { has_variable = cq_grant_choice_home }
+        if = {
+            limit = { primary_title ?= var:cq_grant_choice_home }
+            var:cq_grant_choice_person ?= { save_scope_as = cq_grant_person }
+            var:cq_grant_choice_county ?= { save_scope_as = cq_grant_county }
+            var:cq_grant_choice_house ?= { save_scope_as = cq_grant_house }
+        }
+    }
+    else_if = {
+        limit = { is_ai = yes }
+        ordered_held_county = {
+            limit = { cq_land_grantable = { LORD = scope:cq_land_lord } }
+            order_by = cq_land_parcel_rank
+            position = 0
+            check_range_bounds = no
+            save_scope_as = cq_grant_county
+        }
+        if = {
+            limit = { exists = scope:cq_grant_county }
+            every_courtier = {
+                limit = {
+                    cq_rn_prospect = { LORD = scope:cq_land_lord }
+                    cq_land_grantee = { LORD = scope:cq_land_lord }
+                    save_temporary_scope_as = cq_land_candidate
+                    scope:cq_grant_county = {
+                        cq_land_grant_pair = { LORD = scope:cq_land_lord PERSON = scope:cq_land_candidate }
+                    }
+                }
+                add_to_temporary_list = cq_prospects
+            }
+            every_vassal = {
+                limit = {
+                    cq_rn_prospect = { LORD = scope:cq_land_lord }
+                    cq_land_grantee = { LORD = scope:cq_land_lord }
+                    save_temporary_scope_as = cq_land_candidate
+                    scope:cq_grant_county = {
+                        cq_land_grant_pair = { LORD = scope:cq_land_lord PERSON = scope:cq_land_candidate }
+                    }
+                }
+                add_to_temporary_list = cq_prospects
+            }
+            ordered_in_list = {
+                list = cq_prospects
+                order_by = cq_land_nominee_rank
+                position = 0
+                check_range_bounds = no
+                save_scope_as = cq_grant_person
+                house = { save_scope_as = cq_grant_house }
+            }
+        }
+    }
+    if = { limit = { NOT = { cq_land_grant_valid = yes } } cq_land_clear_grant = yes }
+    cq_land_clear_revoke = yes
+    if = {
+        limit = { has_variable = cq_revoke_choice_home }
+        if = {
+            limit = { primary_title ?= var:cq_revoke_choice_home }
+            var:cq_revoke_choice_person ?= { save_scope_as = cq_revoke_person }
+            var:cq_revoke_choice_county ?= { save_scope_as = cq_revoke_county }
+            var:cq_revoke_choice_house ?= { save_scope_as = cq_revoke_house }
+        }
+    }
+    else_if = {
+        limit = { is_ai = yes }
+        if = {
+            limit = { has_realm_law_flag = title_revocation_allowed }
+            every_vassal = {
+                limit = { cq_land_vassal = { LORD = scope:cq_land_lord } }
+                save_temporary_scope_as = cq_land_owner
+                every_held_county = {
+                    limit = {
+                        cq_land_revocable = { PERSON = scope:cq_land_owner }
+                        trigger_if = {
+                            limit = { scope:cq_land_lord = { is_ai = yes } }
+                            NOT = { cq_land_tyranny = { LORD = scope:cq_land_lord PERSON = scope:cq_land_owner } }
+                        }
+                    }
+                    add_to_temporary_list = cq_reclaimable
+                }
+            }
+            ordered_in_list = {
+                list = cq_reclaimable
+                order_by = cq_land_reclaim_rank
+                position = 0
+                check_range_bounds = no
+                save_scope_as = cq_revoke_county
+                holder = {
+                    save_scope_as = cq_revoke_person
+                    house = { save_scope_as = cq_revoke_house }
+                }
+            }
+        }
+    }
+    if = { limit = { NOT = { cq_land_revoke_valid = yes } } cq_land_clear_revoke = yes }
+}
+
+# Save only the precise subject. No bonus until the title actually changes hands.
+cq_land_authorize = {
+    cq_land_release = yes
+    set_variable = { name = cq_land_pending_topic value = scope:cq_asm_topic years = 1 }
+    set_variable = { name = cq_land_pending_realm value = primary_title years = 1 }
+    if = {
+        limit = { scope:cq_asm_topic ?= flag:grant_fief }
+        set_variable = { name = cq_land_pending_county value = scope:cq_grant_county years = 1 }
+        set_variable = { name = cq_land_pending_person value = scope:cq_grant_person years = 1 }
+        set_variable = { name = cq_land_pending_house value = scope:cq_grant_house years = 1 }
+        scope:cq_grant_county = { set_variable = { name = cq_land_issuer value = scope:cq_asm_lord years = 1 } }
+        if = {
+            limit = { NOT = { exists = scope:cq_land_presenter } }
+            remove_variable = cq_grant_choice_home
+            remove_variable = cq_grant_choice_person
+            remove_variable = cq_grant_choice_house
+            remove_variable = cq_grant_choice_county
+        }
+    }
+    if = {
+        limit = { scope:cq_asm_topic ?= flag:revoke_fief }
+        set_variable = { name = cq_land_pending_county value = scope:cq_revoke_county years = 1 }
+        set_variable = { name = cq_land_pending_person value = scope:cq_revoke_person years = 1 }
+        set_variable = { name = cq_land_pending_house value = scope:cq_revoke_house years = 1 }
+        scope:cq_revoke_county = { set_variable = { name = cq_land_issuer value = scope:cq_asm_lord years = 1 } }
+        if = {
+            limit = { NOT = { exists = scope:cq_land_presenter } }
+            remove_variable = cq_revoke_choice_home
+            remove_variable = cq_revoke_choice_person
+            remove_variable = cq_revoke_choice_house
+            remove_variable = cq_revoke_choice_county
+        }
+    }
+}
+
+cq_land_release = {
+    save_temporary_scope_as = cq_land_source
+    var:cq_land_pending_county ?= {
+        if = {
+            limit = { var:cq_land_issuer ?= scope:cq_land_source }
+            remove_variable = cq_land_issuer
+        }
+    }
+    remove_variable = cq_recall_order
+    remove_variable = cq_prec_recall_id
+    remove_variable = cq_land_pending_person
+    remove_variable = cq_land_pending_house
+    remove_variable = cq_land_pending_county
+    remove_variable = cq_land_pending_topic
+    remove_variable = cq_land_pending_realm
+}
+
+cq_land_cancel = {
+    primary_title = { cq_ballot_reset = yes }
+    if = {
+        limit = { is_ai = no }
+        send_interface_message = { type = event_generic_neutral title = cq_land.cancelled }
+    }
+}
+
+# Only after the ruling has been recorded and the roll closed. Human rulers
+# may edit or cancel the native interaction. Such edits never change the vote.
+cq_land_follow_up = {
+    if = {
+        limit = {
+            OR = { scope:cq_ruling ?= flag:passed scope:cq_ruling ?= flag:forced }
+            var:cq_land_pending_topic ?= scope:cq_asm_topic
+            cq_land_pair_valid = yes
+        }
+        if = {
+            limit = { scope:cq_asm_topic ?= flag:grant_fief }
+            if = {
+                limit = { is_ai = no }
+                open_interaction_window = {
+                    interaction = grant_titles_interaction
+                    actor = scope:cq_asm_lord
+                    recipient = scope:cq_grant_person
+                    target_title = scope:cq_grant_county
+                }
+            }
+            else_if = {
+                # As in the vanilla coronation event, grant exactly one title.
+                # Recheck the same grounds as at nomination.
+                limit = { cq_land_ai_grant = yes }
+                create_title_and_vassal_change = {
+                    type = granted
+                    save_scope_as = cq_land_change
+                    add_claim_on_loss = no
+                }
+                scope:cq_grant_county = {
+                    change_title_holder = {
+                        holder = scope:cq_grant_person
+                        change = scope:cq_land_change
+                        take_baronies = no
+                    }
+                }
+                resolve_title_and_vassal_change = scope:cq_land_change
+            }
+        }
+        else_if = {
+            limit = { is_ai = no scope:cq_asm_topic ?= flag:revoke_fief }
+            open_interaction_window = {
+                interaction = revoke_title_interaction
+                actor = scope:cq_asm_lord
+                recipient = scope:cq_revoke_person
+                target_title = scope:cq_revoke_county
+            }
+        }
+    }
+}
+
+# After recording and closing the vote. Only authorizations with the same
+# issuer and exact subject can cause an action.
+cq_mandate_follow_up = {
+    if = {
+        limit = {
+            this ?= scope:cq_asm_lord
+            primary_title ?= scope:cq_asm_realm
+            OR = { scope:cq_ruling ?= flag:passed scope:cq_ruling ?= flag:forced }
+        }
+        if = { limit = { scope:cq_rescue_request ?= 1 } cq_rescue_execute = yes }
+        else_if = { limit = { scope:cq_wt_call ?= 1 } cq_wt_execute = yes }
+        else_if = {
+            limit = {
+                scope:cq_asm_topic ?= flag:revoke_fief
+                is_ai = yes
+                var:cq_prec_recall_id ?= scope:cq_vote_id
+                var:cq_land_pending_person ?= scope:cq_revoke_person
+                var:cq_land_pending_county ?= scope:cq_revoke_county
+                cq_recall_ready = yes
+            }
+            cq_recall_dispatch = yes
+        }
+        else_if = {
+            limit = { scope:cq_asm_topic ?= flag:expedition cq_campaign_current = yes }
+            if = {
+                limit = { is_ai = yes cq_campaign_feasible = { FOE = scope:cq_war_target } }
+                cq_campaign_dispatch = yes
+            }
+            else_if = {
+                # suggestion_declare_war opens the same native player dialog.
+                limit = { is_ai = no }
+                open_interaction_window = {
+                    interaction = declare_war_interaction
+                    actor = scope:cq_asm_lord
+                    recipient = scope:cq_war_target
+                }
+            }
+        }
+    }
+}
+
+cq_recall_dispatch = {
+    set_variable = { name = cq_recall_order value = scope:cq_vote_id years = 1 }
+}
+
+# Ask the engine to score a fresh list, including native availability and costs.
+# No substitute opponent, resource grants, scripted CB or direct receipt.
+cq_campaign_dispatch = {
+    ai_start_best_war = {
+        recalculate_cb_targets = yes
+        is_valid = {
+            scope:target_character ?= root.var:cq_war_approved
+            scope:target_character.primary_title ?= root.var:cq_war_approved_title
+        }
+    }
+}
+
+# Snapshot both sides of the proposed change. A genuinely vacant seat is
+# distinct from an incumbent who died after the nomination.
+cq_office_forget = {
+    remove_variable = cq_prec_petitioner
+    remove_variable = cq_office_choice_home
+    remove_variable = cq_office_choice_role
+    remove_variable = cq_office_choice_person
+    remove_variable = cq_office_choice_house
+    remove_variable = cq_office_choice_vacant
+    remove_variable = cq_office_choice_old
+    remove_variable = cq_office_choice_old_house
+}
+
+cq_office_pin = {
+    cq_office_forget = yes
+    set_variable = { name = cq_office_choice_home value = primary_title years = 1 }
+    set_variable = { name = cq_office_choice_person value = $PERSON$ years = 1 }
+    set_variable = { name = cq_office_choice_house value = $PERSON$.house years = 1 }
+    set_variable = { name = cq_office_choice_role value = flag:$ROLE$ years = 1 }
+    if = {
+        limit = { exists = cp:councillor_$ROLE$ }
+        set_variable = { name = cq_office_choice_vacant value = 0 years = 1 }
+        set_variable = { name = cq_office_choice_old value = cp:councillor_$ROLE$ years = 1 }
+        if = {
+            limit = { exists = cp:councillor_$ROLE$.house }
+            set_variable = { name = cq_office_choice_old_house value = cp:councillor_$ROLE$.house years = 1 }
+        }
+    }
+    else = { set_variable = { name = cq_office_choice_vacant value = 1 years = 1 } }
+}
+
+cq_office_clear = {
+    clear_saved_scope = cq_office_role
+    clear_saved_scope = cq_office_person
+    clear_saved_scope = cq_office_house
+    clear_saved_scope = cq_office_vacant
+    clear_saved_scope = cq_office_old
+    clear_saved_scope = cq_office_old_house
+    clear_saved_scope = cq_office_ranked
+}
+
+cq_office_read_choice = {
+    if = {
+        limit = { var:cq_office_choice_home ?= primary_title }
+        if = {
+            limit = { var:cq_office_choice_role ?= flag:marshal }
+            save_scope_value_as = { name = cq_office_role value = flag:marshal }
+        }
+        if = {
+            limit = { var:cq_office_choice_role ?= flag:steward }
+            save_scope_value_as = { name = cq_office_role value = flag:steward }
+        }
+        if = {
+            limit = { var:cq_office_choice_role ?= flag:chancellor }
+            save_scope_value_as = { name = cq_office_role value = flag:chancellor }
+        }
+        if = {
+            limit = { var:cq_office_choice_role ?= flag:spymaster }
+            save_scope_value_as = { name = cq_office_role value = flag:spymaster }
+        }
+        var:cq_office_choice_person ?= { save_scope_as = cq_office_person }
+        var:cq_office_choice_house ?= { save_scope_as = cq_office_house }
+        var:cq_office_choice_old ?= { save_scope_as = cq_office_old }
+        var:cq_office_choice_old_house ?= { save_scope_as = cq_office_old_house }
+        save_scope_value_as = { name = cq_office_vacant value = var:cq_office_choice_vacant }
+    }
+}
+
+# Compare the best eligible nominee with this particular minister. Vacancies
+# take priority. A replacement suggested by the court may not lose job skill.
+cq_office_try_seat = {
+    if = {
+        limit = { cq_office_replaceable = { ROLE = $ROLE$ } }
+        save_scope_value_as = { name = cq_office_role value = flag:$ROLE$ }
+        ordered_in_list = {
+            list = cq_office_shortlist
+            limit = {
+                cq_office_fit = { ROLE = $ROLE$ SKILL = $SKILL$ LORD = scope:cq_asm_lord }
+                trigger_if = {
+                    limit = { exists = scope:cq_asm_lord.cp:councillor_$ROLE$ }
+                    $SKILL$ >= scope:cq_asm_lord.cp:councillor_$ROLE$.$SKILL$
+                }
+            }
+            order_by = cq_office_rank
+            position = 0
+            check_range_bounds = no
+            set_local_variable = { name = cq_margin value = cq_office_rank }
+            if = {
+                limit = { exists = scope:cq_asm_lord.cp:councillor_$ROLE$ }
+                scope:cq_asm_lord.cp:councillor_$ROLE$ = {
+                    change_local_variable = { name = cq_margin subtract = cq_office_rank }
+                }
+            }
+            else = { change_local_variable = { name = cq_margin add = 1000 } }
+            if = {
+                limit = { local_var:cq_margin > local_var:cq_best_margin }
+                set_local_variable = { name = cq_best_margin value = local_var:cq_margin }
+                save_scope_as = cq_office_person
+                save_scope_value_as = { name = cq_best_role value = flag:$ROLE$ }
+            }
+        }
+    }
+}
+
+cq_office_search = {
+    every_in_list = { list = cq_office_shortlist remove_from_list = cq_office_shortlist }
+    every_courtier = {
+        limit = { cq_office_candidate = { LORD = scope:cq_asm_lord } }
+        add_to_temporary_list = cq_office_shortlist
+    }
+    every_vassal = {
+        limit = { cq_office_candidate = { LORD = scope:cq_asm_lord } }
+        add_to_temporary_list = cq_office_shortlist
+    }
+    clear_saved_scope = cq_best_role
+    set_local_variable = { name = cq_best_margin value = 0 }
+    cq_office_try_seat = { ROLE = marshal SKILL = martial }
+    cq_office_try_seat = { ROLE = steward SKILL = stewardship }
+    cq_office_try_seat = { ROLE = chancellor SKILL = diplomacy }
+    cq_office_try_seat = { ROLE = spymaster SKILL = intrigue }
+    if = {
+        limit = { exists = scope:cq_office_person }
+        scope:cq_office_person.house = { save_scope_as = cq_office_house }
+        if = {
+            limit = { scope:cq_best_role ?= flag:marshal }
+            save_scope_value_as = { name = cq_office_role value = flag:marshal }
+            cp:councillor_marshal ?= { save_scope_as = cq_office_old }
+        }
+        if = {
+            limit = { scope:cq_best_role ?= flag:steward }
+            save_scope_value_as = { name = cq_office_role value = flag:steward }
+            cp:councillor_steward ?= { save_scope_as = cq_office_old }
+        }
+        if = {
+            limit = { scope:cq_best_role ?= flag:chancellor }
+            save_scope_value_as = { name = cq_office_role value = flag:chancellor }
+            cp:councillor_chancellor ?= { save_scope_as = cq_office_old }
+        }
+        if = {
+            limit = { scope:cq_best_role ?= flag:spymaster }
+            save_scope_value_as = { name = cq_office_role value = flag:spymaster }
+            cp:councillor_spymaster ?= { save_scope_as = cq_office_old }
+        }
+        if = {
+            limit = { exists = scope:cq_office_old }
+            save_scope_value_as = { name = cq_office_vacant value = 0 }
+            scope:cq_office_old.house ?= { save_scope_as = cq_office_old_house }
+        }
+        else = { save_scope_value_as = { name = cq_office_vacant value = 1 } }
+    }
+}
+
+cq_office_refresh = {
+    scope:cq_office_person = { save_scope_value_as = { name = cq_office_ranked value = cq_office_rank } }
+}
+
+cq_office_suggest = {
+    cq_office_clear = yes
+    save_scope_as = cq_asm_lord
+    primary_title = { save_scope_as = cq_asm_realm }
+    if = {
+        limit = { cq_service_lord_trigger = yes }
+        if = { limit = { has_variable = cq_office_choice_home } cq_office_read_choice = yes }
+        else_if = { limit = { is_ai = yes } cq_office_search = yes }
+        if = { limit = { cq_office_valid = yes } cq_office_refresh = yes }
+        else = { cq_office_clear = yes }
+    }
+}
+
+# No prior dismissal and no fallback to some other portfolio. Only a
+# confirmed appointment may confer a benefit or consume prior pledges.
+cq_office_install = {
+    if = {
+        limit = { cq_ballot_live = { PHASE = 3 } this ?= scope:cq_asm_lord }
+        if = {
+            limit = { scope:cq_office_role ?= flag:marshal }
+            assign_councillor_type = {
+                type = councillor_marshal
+                target = scope:cq_office_person
+                remove_existing_councillor = yes
+            }
+            if = {
+                limit = { cp:councillor_marshal ?= scope:cq_office_person }
+                save_scope_value_as = { name = cq_office_installed value = 1 }
+                cq_office_forget = yes
+            }
+        }
+        if = {
+            limit = { scope:cq_office_role ?= flag:steward }
+            assign_councillor_type = {
+                type = councillor_steward
+                target = scope:cq_office_person
+                remove_existing_councillor = yes
+            }
+            if = {
+                limit = { cp:councillor_steward ?= scope:cq_office_person }
+                save_scope_value_as = { name = cq_office_installed value = 1 }
+                cq_office_forget = yes
+            }
+        }
+        if = {
+            limit = { scope:cq_office_role ?= flag:chancellor }
+            assign_councillor_type = {
+                type = councillor_chancellor
+                target = scope:cq_office_person
+                remove_existing_councillor = yes
+            }
+            if = {
+                limit = { cp:councillor_chancellor ?= scope:cq_office_person }
+                save_scope_value_as = { name = cq_office_installed value = 1 }
+                cq_office_forget = yes
+            }
+        }
+        if = {
+            limit = { scope:cq_office_role ?= flag:spymaster }
+            assign_councillor_type = {
+                type = councillor_spymaster
+                target = scope:cq_office_person
+                remove_existing_councillor = yes
+            }
+            if = {
+                limit = { cp:councillor_spymaster ?= scope:cq_office_person }
+                save_scope_value_as = { name = cq_office_installed value = 1 }
+                cq_office_forget = yes
+            }
+        }
+    }
+}
+
+cq_office_cancel = {
+    primary_title = { cq_ballot_reset = yes }
+    if = {
+        limit = { is_ai = no }
+        send_interface_message = { type = event_generic_neutral title = cq_office.changed }
+    }
+}
+
+cq_office_resolve = {
+    clear_saved_scope = cq_office_installed
+    if = {
+        limit = { scope:cq_asm_topic ?= flag:command }
+        set_variable = { name = cq_power_installing value = 1 days = 1 }
+        cq_office_install = yes
+        remove_variable = cq_power_installing
+        if = {
+            limit = { cq_office_resolved = no is_ai = no }
+            send_interface_message = { type = event_generic_neutral title = cq_office.changed }
+        }
+    }
+}
+
+# Sender, subject and incumbent are saved event scopes. Neither an unanswered
+# draft nor a declined request creates a standing nomination or a promise.
+cq_canvass_init = {
+    save_scope_as = cq_asm_lord
+    primary_title = { save_scope_as = cq_asm_realm }
+    save_scope_value_as = { name = cq_ask_round value = 0 }
+    if = {
+        limit = { primary_title = { has_variable = cq_vote_seq } }
+        save_scope_value_as = { name = cq_ask_round value = primary_title.var:cq_vote_seq }
+    }
+    clear_saved_scope = cq_ask_started
+    clear_saved_scope = cq_asker
+    cq_office_clear = yes
+}
+
+cq_canvass_capture = {
+    scope:cq_asker = { save_scope_as = cq_ask_presenter }
+    scope:cq_office_person = {
+        save_scope_as = cq_ask_subject
+        house = { save_scope_as = cq_office_house }
+    }
+    save_scope_value_as = { name = cq_office_role value = flag:$ROLE$ }
+    save_scope_value_as = { name = cq_ask_role value = flag:$ROLE$ }
+    clear_saved_scope = cq_office_old
+    clear_saved_scope = cq_office_old_house
+    if = {
+        limit = { exists = cp:councillor_$ROLE$ }
+        save_scope_value_as = { name = cq_office_vacant value = 0 }
+        cp:councillor_$ROLE$ = {
+            save_scope_as = cq_office_old
+            house ?= { save_scope_as = cq_office_old_house }
+        }
+    }
+    else = { save_scope_value_as = { name = cq_office_vacant value = 1 } }
+}
+
+# Reuse the service layer's checked referral. Do not open its vacancy-only
+# hearing, which would otherwise allow a second appointment before the ballot.
+cq_canvass_refer = {
+    if = {
+        limit = {
+            $LORD$ = { cq_service_lord_trigger = yes }
+            $SPONSOR$ = { cq_service_can_recommend_trigger = { LORD = $LORD$ } }
+            this != $SPONSOR$
+            cq_service_can_be_recommended_trigger = { LORD = $LORD$ }
+        }
+        cq_service_forget_referral = yes
+        set_variable = { name = cq_service_sponsor value = $SPONSOR$ years = 1 }
+        set_variable = { name = cq_service_court value = $LORD$ years = 1 }
+        $SPONSOR$ = { add_character_flag = { flag = cq_service_has_recommended years = 1 } }
+        save_scope_as = cq_person
+        
+    }
+}
+
+cq_canvass_resume = {
+    if = {
+        limit = {
+            scope:cq_ask_started ?= 1
+            cq_asm_lord_trigger = yes
+            primary_title ?= scope:cq_asm_realm
+            NOT = { primary_title = { has_variable = cq_vote_open } }
+            OR = {
+                AND = { scope:cq_ask_round ?= 0 NOT = { primary_title = { has_variable = cq_vote_seq } } }
+                primary_title = { var:cq_vote_seq ?= scope:cq_ask_round }
+            }
+        }
+        clear_saved_scope = cq_ask_started
+        trigger_event = cq_assembly.0002
+    }
+}
+
+cq_canvass_lapse = {
+    if = {
+        limit = { scope:cq_asker ?= { is_alive = yes is_ai = no } }
+        scope:cq_asker = { send_interface_message = { type = event_generic_neutral title = cq_canvass.expired } }
+    }
+    cq_canvass_resume = yes
+}
+
+cq_canvass_heard = {
+    scope:cq_asker = {
+        cq_petition_close = yes
+        if = {
+            limit = { is_ai = no }
+            send_interface_message = { type = event_generic_neutral title = cq_canvass.heard left_icon = scope:cq_asm_lord }
+        }
+    }
+}
+
+cq_canvass_denied = {
+    scope:cq_asker = { save_scope_as = cq_person }
+    cq_petition_declined = yes
+}
+
+cq_canvass_reject = {
+    if = {
+        limit = { cq_canvass_valid = yes }
+        cq_canvass_denied = yes
+        cq_canvass_resume = yes
+    }
+    else = { cq_canvass_lapse = yes }
+}
+
+cq_canvass_table = {
+    cq_office_suggest = yes
+    var:cq_prec_petitioner ?= { save_scope_as = cq_prec_presenter }
+    cq_office_forget = yes
+    if = {
+        limit = { cq_office_valid = yes exists = scope:cq_prec_presenter }
+        # Only this accepted petition path may name a presenter. Carry the
+        # person across execute_decision before queuing the next event.
+        save_scope_value_as = { name = cq_asm_topic value = flag:command }
+        trigger_event = cq_assembly.0092
+    }
+}
+
+cq_canvass_accept = {
+    # An AI household may speak within an already opened decision. A new
+    # petition must instead pass the full decision before a referral is made.
+    if = {
+        limit = { NOT = { scope:cq_ask_started ?= 1 } }
+        add_character_flag = { flag = cq_ask_table_now days = 1 }
+    }
+    if = {
+        limit = {
+            cq_canvass_valid = yes
+            OR = { scope:cq_ask_started ?= 1 can_execute_decision = cq_assembly_convene_decision }
+        }
+        if = {
+            limit = { NOT = { scope:cq_office_person = scope:cq_asker } }
+            scope:cq_office_person = {
+                cq_canvass_refer = { LORD = scope:cq_asm_lord SPONSOR = scope:cq_asker }
+            }
+        }
+        if = {
+            limit = { cq_office_valid = yes }
+            if = {
+                limit = { scope:cq_office_role ?= flag:marshal }
+                cq_office_pin = { ROLE = marshal PERSON = scope:cq_office_person }
+            }
+            if = {
+                limit = { scope:cq_office_role ?= flag:steward }
+                cq_office_pin = { ROLE = steward PERSON = scope:cq_office_person }
+            }
+            if = {
+                limit = { scope:cq_office_role ?= flag:chancellor }
+                cq_office_pin = { ROLE = chancellor PERSON = scope:cq_office_person }
+            }
+            if = {
+                limit = { scope:cq_office_role ?= flag:spymaster }
+                cq_office_pin = { ROLE = spymaster PERSON = scope:cq_office_person }
+            }
+            set_variable = { name = cq_prec_petitioner value = scope:cq_asker days = 1 }
+            cq_canvass_heard = yes
+            if = {
+                limit = { scope:cq_ask_started ?= 1 }
+                cq_canvass_table = yes
+            }
+            else = {
+                # Player petition before convening. Spend the normal decision cooldown once.
+                execute_decision = cq_assembly_convene_decision
+            }
+        }
+        else = { cq_canvass_lapse = yes }
+    }
+    else = { cq_canvass_lapse = yes }
+    if = { limit = { has_character_flag = cq_ask_table_now } remove_character_flag = cq_ask_table_now }
+}
+
+# Each AI presenter volunteers at most one name. Use TGP career preferences
+# to pick that name, GDP petition willingness to decide whether to speak.
+cq_canvass_volunteer = {
+    save_scope_as = cq_asker
+    clear_saved_scope = cq_office_person
+    house = {
+        ordered_house_member = {
+            limit = { cq_canvass_listed = { LORD = scope:cq_asm_lord ASKER = scope:cq_asker } }
+            order_by = cq_canvass_family_preference
+            position = 0
+            check_range_bounds = no
+            save_scope_as = cq_office_person
+        }
+    }
+    if = {
+        limit = { exists = scope:cq_office_person }
+        random = {
+            chance = cq_canvass_willingness
+            add_to_temporary_list = cq_ask_pool
+        }
+    }
+}
+
+# Use the ruler's original decision, at most one hearing, never a new yearly pulse.
+cq_canvass_convene = {
+    if = { limit = { has_character_flag = cq_war_table_now } cq_war_petition_table = yes }
+    else_if = { limit = { has_character_flag = cq_peer_land_table_now } cq_peer_land_table = yes }
+    else_if = {
+        limit = { has_character_flag = cq_ask_table_now }
+        remove_character_flag = cq_ask_table_now
+        cq_canvass_table = yes
+    }
+    else_if = {
+        limit = { cq_canvass_window = yes }
+        cq_canvass_init = yes
+        save_scope_value_as = { name = cq_ask_started value = 1 }
+        every_courtier = {
+            limit = { is_ai = yes cq_canvass_presenter = { LORD = scope:cq_asm_lord } }
+            cq_canvass_volunteer = yes
+        }
+        every_vassal = {
+            limit = { is_ai = yes cq_canvass_presenter = { LORD = scope:cq_asm_lord } }
+            cq_canvass_volunteer = yes
+        }
+        clear_saved_scope = cq_asker
+        clear_saved_scope = cq_office_person
+        random_in_list = {
+            list = cq_ask_pool
+            save_scope_as = cq_asker
+            house = {
+                ordered_house_member = {
+                    limit = { cq_canvass_listed = { LORD = scope:cq_asm_lord ASKER = scope:cq_asker } }
+                    order_by = cq_canvass_family_preference
+                    position = 0
+                    check_range_bounds = no
+                    save_scope_as = cq_office_person
+                }
+            }
+        }
+        if = {
+            limit = { exists = scope:cq_asker exists = scope:cq_office_person cq_canvass_current = yes }
+            scope:cq_asker = { trigger_event = cq_assembly.0013 }
+        }
+        else = { cq_canvass_resume = yes }
+    }
+    else = { trigger_event = cq_assembly.0002 }
+}
+
+# Freeze the rule at enrollment. A preview reads it without writing state.
+cq_prec_snapshot = {
+    save_scope_value_as = { name = cq_prec_level value = 1 }
+    save_scope_value_as = { name = cq_prec_renown value = 0 }
+    if = {
+        limit = { prestige_level >= 4 NOT = { primary_title = { has_variable = cq_asm_breach } } }
+        save_scope_value_as = { name = cq_prec_renown value = 1 }
+    }
+    primary_title = {
+        if = {
+            limit = { scope:cq_asm_topic ?= flag:command has_variable = cq_prec_command_level }
+            save_scope_value_as = { name = cq_prec_level value = var:cq_prec_command_level }
+        }
+        if = {
+            limit = { scope:cq_asm_topic ?= flag:expedition has_variable = cq_prec_expedition_level }
+            save_scope_value_as = { name = cq_prec_level value = var:cq_prec_expedition_level }
+        }
+        if = {
+            limit = { scope:cq_asm_topic ?= flag:revoke_fief has_variable = cq_prec_revoke_fief_level }
+            save_scope_value_as = { name = cq_prec_level value = var:cq_prec_revoke_fief_level }
+        }
+    }
+}
+
+cq_prec_cost = {
+    if = {
+        limit = { scope:cq_prec_level ?= 0 }
+        add_prestige = -25
+        every_in_list = {
+            list = cq_asm_opp_reps
+            add_opinion = { target = scope:cq_asm_lord modifier = cq_prec_self_opinion }
+        }
+    }
+    else_if = {
+        limit = { scope:cq_prec_level ?= 2 }
+        add_prestige = -100
+        every_in_list = {
+            list = cq_asm_opp_reps
+            add_opinion = { target = scope:cq_asm_lord modifier = cq_prec_joint_opinion }
+        }
+        if = {
+            limit = { exists = scope:cq_prec_second }
+            cq_asm_record_grievance = { HOUSE = scope:cq_prec_second }
+        }
+    }
+    else = {
+        add_prestige = -50
+        every_in_list = {
+            list = cq_asm_opp_reps
+            add_opinion = { target = scope:cq_asm_lord modifier = cq_asm_overruled_opinion }
+        }
+    }
+    if = {
+        limit = { NOT = { scope:cq_prec_level ?= 0 } exists = scope:cq_asm_opp_pivot_house }
+        cq_asm_record_grievance = { HOUSE = scope:cq_asm_opp_pivot_house }
+    }
+}
+
+# A single reason per case. A negative value favours the ruler.
+cq_prec_judge = {
+    save_scope_value_as = { name = cq_prec_delta value = 0 }
+    save_scope_value_as = { name = cq_prec_reason value = 0 }
+    if = {
+        limit = {
+            scope:cq_ruling ?= flag:deferred
+            scope:cq_asm_opp_w > 0
+            cq_prec_pass = no
+            cq_ballot_live = { PHASE = 3 }
+        }
+        save_scope_value_as = { name = cq_prec_delta value = 1 }
+        save_scope_value_as = { name = cq_prec_reason value = 1 }
+    }
+    else_if = {
+        limit = {
+            OR = { scope:cq_ruling ?= flag:forced scope:cq_ruling ?= flag:passed }
+            scope:cq_asm_tot_w > 0
+            trigger_if = { limit = { scope:cq_asm_topic ?= flag:command } scope:cq_office_installed ?= 1 }
+        }
+        if = {
+            limit = { scope:cq_asm_topic ?= flag:command exists = scope:cq_prec_presenter }
+            save_scope_value_as = { name = cq_prec_delta value = 1 }
+            save_scope_value_as = { name = cq_prec_reason value = 2 }
+        }
+        else_if = {
+            limit = {
+                scope:cq_asm_opp_w > 0
+                scope:cq_ruling ?= flag:forced
+                cq_prec_can_force = yes
+                scope:cq_prec_signed ?= 0
+            }
+            save_scope_value_as = { name = cq_prec_delta value = -1 }
+            save_scope_value_as = { name = cq_prec_reason value = 3 }
+        }
+        else_if = {
+            limit = { scope:cq_ruling ?= flag:passed cq_prec_pass = yes }
+            if = {
+                limit = { scope:cq_prec_signed > 0 scope:cq_asm_opp_w > 0 }
+                save_scope_value_as = { name = cq_prec_exclude value = scope:cq_prec_signed }
+                if = {
+                    limit = { cq_prec_independent = no }
+                    save_scope_value_as = { name = cq_prec_delta value = 1 }
+                    save_scope_value_as = { name = cq_prec_reason value = 4 }
+                }
+            }
+            # Unanimity can otherwise lock courts with fewer than three
+            # houses forever. No size or country check, no new currency.
+            else_if = {
+                limit = {
+                    OR = { scope:cq_prec_level ?= 2 scope:cq_prec_level ?= 3 }
+                    scope:cq_prec_renown ?= 1
+                    scope:cq_prec_signed ?= 0
+                    scope:cq_asm_sup_n = scope:cq_asm_tot_n
+                    NOT = {
+                        AND = { scope:cq_asm_topic ?= flag:command scope:cq_office_house ?= scope:cq_asm_top_sup_house }
+                    }
+                }
+                save_scope_value_as = { name = cq_prec_delta value = -1 }
+                save_scope_value_as = { name = cq_prec_reason value = 6 }
+            }
+            else_if = {
+                limit = {
+                    scope:cq_prec_signed ?= 0
+                    scope:cq_prec_largest > 0
+                    OR = {
+                        scope:cq_asm_opp_w > 0
+                        AND = { scope:cq_prec_level ?= 3 scope:cq_prec_weighted >= 3 cq_prec_yes >= cq_prec_broad }
+                    }
+                    # Do not count an appointment benefiting the leading sponsor.
+                    NOT = {
+                        AND = { scope:cq_asm_topic ?= flag:command scope:cq_office_house ?= scope:cq_asm_top_sup_house }
+                    }
+                }
+                save_scope_value_as = { name = cq_prec_exclude value = scope:cq_prec_largest }
+                if = {
+                    limit = { cq_prec_independent = yes }
+                    save_scope_value_as = { name = cq_prec_delta value = -1 }
+                    save_scope_value_as = { name = cq_prec_reason value = 5 }
+                }
+            }
+        }
+    }
+}
+
+# Title scope. Three net decisions change just one authority. Opposing
+# evidence first cancels drift, even at the upper/lower boundary.
+cq_prec_step = {
+    set_local_variable = { name = cq_prec_move value = var:cq_prec_$TOPIC$_intent }
+    if = {
+        limit = { NOT = { has_variable = cq_prec_$TOPIC$_level } }
+        set_variable = { name = cq_prec_$TOPIC$_level value = 1 }
+        set_variable = { name = cq_prec_$TOPIC$_drift value = 0 }
+    }
+    change_variable = { name = cq_prec_$TOPIC$_drift add = local_var:cq_prec_move }
+    if = {
+        limit = { var:cq_prec_$TOPIC$_drift >= 3 var:cq_prec_$TOPIC$_level < 3 }
+        change_variable = { name = cq_prec_$TOPIC$_level add = 1 }
+        set_variable = { name = cq_prec_$TOPIC$_drift value = 0 }
+    }
+    else_if = {
+        limit = { var:cq_prec_$TOPIC$_drift <= -3 var:cq_prec_$TOPIC$_level > 0 }
+        change_variable = { name = cq_prec_$TOPIC$_level add = -1 }
+        set_variable = { name = cq_prec_$TOPIC$_drift value = 0 }
+    }
+    else_if = {
+        limit = {
+            OR = {
+                AND = { var:cq_prec_$TOPIC$_level = 0 var:cq_prec_$TOPIC$_drift < 0 }
+                AND = { var:cq_prec_$TOPIC$_level = 3 var:cq_prec_$TOPIC$_drift > 0 }
+            }
+        }
+        set_variable = { name = cq_prec_$TOPIC$_drift value = 0 }
+    }
+    if = {
+        limit = { NOT = { var:cq_prec_$TOPIC$_level = var:cq_prec_$TOPIC$_rule } }
+        holder ?= {
+            if = {
+                limit = { is_ai = no }
+                send_interface_message = { type = event_generic_neutral title = cq_prec.shift_$TOPIC$ }
+            }
+        }
+    }
+}
+
+# The last case owns one receipt. Close it before changing state so that a
+# repeated callback or a refreshed war mandate cannot count a second time.
+cq_prec_commit = {
+    if = {
+        limit = {
+            has_variable = cq_prec_$TOPIC$_intent
+            NOT = { has_variable = cq_prec_$TOPIC$_settled }
+            holder ?= var:cq_asm_last_$TOPIC$_lord
+        }
+        set_variable = { name = cq_prec_$TOPIC$_settled value = 1 }
+        if = {
+            limit = { NOT = { var:cq_prec_$TOPIC$_intent = 0 } }
+            cq_prec_step = { TOPIC = $TOPIC$ }
+        }
+    }
+}
+
+cq_prec_note = {
+    remove_variable = cq_prec_$TOPIC$_settled
+    set_variable = { name = cq_prec_$TOPIC$_rule value = scope:cq_prec_level }
+    set_variable = { name = cq_prec_$TOPIC$_intent value = scope:cq_prec_delta }
+    set_variable = { name = cq_prec_$TOPIC$_cause value = scope:cq_prec_reason }
+    set_variable = { name = cq_prec_$TOPIC$_pledges value = scope:cq_prec_signed }
+    if = {
+        limit = { scope:cq_ruling ?= flag:deferred }
+        cq_prec_commit = { TOPIC = $TOPIC$ }
+    }
+}
+
+# Matching war can start after the vote or already be in progress.
+cq_prec_war = {
+    if = {
+        limit = {
+            has_variable = cq_prec_war_id
+            cq_war_has_mandate = yes
+            var:cq_war_active ?= {
+                primary_attacker ?= prev
+                primary_defender ?= prev.var:cq_war_approved
+            }
+            primary_title ?= {
+                var:cq_asm_last_expedition_id ?= prev.var:cq_prec_war_id
+                var:cq_asm_last_expedition_target ?= prev.var:cq_war_approved
+                var:cq_asm_last_expedition_title ?= prev.var:cq_war_approved_title
+            }
+        }
+        if = {
+            limit = { primary_title = { NOT = { has_variable = cq_campaign_record } } }
+            primary_title = { set_variable = { name = cq_campaign_record value = flag:declared } }
+        }
+        primary_title = { cq_prec_commit = { TOPIC = expedition } }
+        cq_muster_dispatch = yes
+        remove_variable = cq_prec_war_id
+    }
+}
+
+# Called once, between writing the case and releasing the ballot. A grant
+# has its own case and mandate but no authority over revocation.
+cq_prec_report = {
+    save_scope_value_as = { name = cq_prec_delta value = 0 }
+    if = {
+        limit = {
+            exists = scope:cq_prec_level
+            exists = scope:cq_prec_signed
+            primary_title ?= scope:cq_asm_realm
+            this ?= scope:cq_asm_lord
+            OR = {
+                scope:cq_asm_topic ?= flag:command
+                scope:cq_asm_topic ?= flag:expedition
+                scope:cq_asm_topic ?= flag:revoke_fief
+            }
+        }
+        cq_prec_judge = yes
+        primary_title = {
+            if = {
+                limit = { scope:cq_asm_topic ?= flag:command }
+                cq_prec_note = { TOPIC = command }
+            }
+            if = {
+                limit = { scope:cq_asm_topic ?= flag:expedition }
+                cq_prec_note = { TOPIC = expedition }
+            }
+            if = {
+                limit = { scope:cq_asm_topic ?= flag:revoke_fief }
+                cq_prec_note = { TOPIC = revoke_fief }
+            }
+        }
+        if = {
+            limit = { scope:cq_asm_topic ?= flag:command }
+            primary_title = {
+                remove_variable = cq_prec_command_asker
+                if = {
+                    limit = { exists = scope:cq_prec_presenter }
+                    set_variable = { name = cq_prec_command_asker value = scope:cq_prec_presenter }
+                }
+                if = {
+                    limit = { scope:cq_office_installed ?= 1 has_variable = cq_asm_last_command_done }
+                    cq_prec_commit = { TOPIC = command }
+                }
+            }
+        }
+        else_if = {
+            limit = {
+                scope:cq_asm_topic ?= flag:expedition
+                NOR = { scope:cq_ruling ?= flag:deferred scope:cq_wt_call ?= 1 }
+                var:cq_war_approved ?= scope:cq_war_target
+                var:cq_war_approved_title ?= scope:cq_war_title
+            }
+            set_variable = { name = cq_prec_war_id value = scope:cq_vote_id years = 3 }
+            cq_prec_war = yes
+        }
+        else_if = {
+            limit = {
+                scope:cq_asm_topic ?= flag:revoke_fief
+                NOT = { scope:cq_ruling ?= flag:deferred }
+                var:cq_land_pending_topic ?= flag:revoke_fief
+                var:cq_land_pending_person ?= scope:cq_revoke_person
+                var:cq_land_pending_county ?= scope:cq_revoke_county
+            }
+            set_variable = { name = cq_prec_recall_id value = scope:cq_vote_id years = 1 }
+        }
+    }
+}
+
+cq_prec_ledger = {
+    primary_title = {
+        save_scope_value_as = { name = cq_book_command value = 1 }
+        save_scope_value_as = { name = cq_net_command value = 0 }
+        if = {
+            limit = { has_variable = cq_prec_command_level }
+            save_scope_value_as = { name = cq_book_command value = var:cq_prec_command_level }
+            save_scope_value_as = { name = cq_net_command value = var:cq_prec_command_drift }
+        }
+        save_scope_value_as = { name = cq_book_expedition value = 1 }
+        save_scope_value_as = { name = cq_net_expedition value = 0 }
+        if = {
+            limit = { has_variable = cq_prec_expedition_level }
+            save_scope_value_as = { name = cq_book_expedition value = var:cq_prec_expedition_level }
+            save_scope_value_as = { name = cq_net_expedition value = var:cq_prec_expedition_drift }
+        }
+        save_scope_value_as = { name = cq_book_revoke_fief value = 1 }
+        save_scope_value_as = { name = cq_net_revoke_fief value = 0 }
+        if = {
+            limit = { has_variable = cq_prec_revoke_fief_level }
+            save_scope_value_as = { name = cq_book_revoke_fief value = var:cq_prec_revoke_fief_level }
+            save_scope_value_as = { name = cq_net_revoke_fief value = var:cq_prec_revoke_fief_drift }
+        }
+    }
+}
+
+# Read only defined fields. Grants and legacy unsplit land cases have none.
+cq_prec_read = {
+    if = {
+        limit = { has_variable = cq_prec_$TOPIC$_cause }
+        save_scope_value_as = { name = cq_case_pledges value = var:cq_prec_$TOPIC$_pledges }
+        if = {
+            limit = { has_variable = cq_prec_$TOPIC$_settled }
+            save_scope_value_as = { name = cq_case_reason value = var:cq_prec_$TOPIC$_cause }
+        }
+        else = { save_scope_value_as = { name = cq_case_unsettled value = 1 } }
+    }
+}
+
+# Lord scope. Carry one actual war through the parent letter, never "the last war".
+cq_relief_bind = {
+    save_scope_as = cq_relief_lord
+    primary_title = { save_scope_as = cq_relief_realm }
+    save_scope_value_as = { name = cq_relief_defense value = $DEFENSE$ }
+    scope:dm_war_call_war = { $ENEMY$ = { save_scope_as = cq_relief_enemy } }
+}
+
+# Direct vassal scope. War-local lists expire with the campaign.
+cq_relief_invite = {
+    if = {
+        limit = {
+            cq_relief_eligible = yes
+            scope:dm_war_call_war = {
+                NOT = { is_target_in_variable_list = { name = cq_relief_sent target = prev } }
+            }
+        }
+        save_scope_as = cq_relief_member
+        house = { save_scope_as = cq_relief_house }
+        save_scope_value_as = { name = cq_relief_summoned value = $SUMMONED$ }
+        scope:dm_war_call_war = {
+            add_to_variable_list = { name = cq_relief_sent target = scope:cq_relief_member }
+        }
+        cq_power_request = yes
+        trigger_event = cq_assembly.0060
+    }
+}
+
+cq_relief_reply = {
+    if = {
+        limit = { cq_relief_reply_valid = yes }
+        scope:dm_war_call_war = {
+            add_to_variable_list = { name = cq_relief_answered target = scope:cq_relief_member }
+        }
+        if = {
+            limit = { always = $JOIN$ }
+            scope:dm_war_call_war = {
+                hidden_effect = { set_called_to = scope:cq_relief_member }
+                if = {
+                    limit = { primary_attacker ?= scope:cq_relief_lord }
+                    add_attacker = scope:cq_relief_member
+                }
+                else = { add_defender = scope:cq_relief_member cq_rescue_record_join = yes }
+            }
+            if = {
+                limit = {
+                    is_participant_in_war = scope:dm_war_call_war
+                    scope:cq_relief_lord = { is_ai = no }
+                }
+                scope:cq_relief_lord = {
+                    send_interface_message = { type = event_generic_good title = cq_relief.joined left_icon = scope:cq_relief_member }
+                }
+            }
+        }
+        else_if = {
+            limit = { scope:cq_power_free ?= 1 }
+            scope:cq_relief_lord = {
+                if = {
+                    limit = { is_ai = no }
+                    send_interface_message = { type = event_generic_neutral title = cq_power.stayed left_icon = scope:cq_relief_member }
+                }
+            }
+        }
+        else_if = {
+            limit = { scope:cq_relief_summoned = 1 }
+            scope:cq_relief_lord = {
+                if = {
+                    limit = { scope:cq_relief_defense = 1 }
+                    add_opinion = { target = scope:cq_relief_member modifier = rejected_call_to_defensive_war }
+                }
+                else = { add_opinion = { target = scope:cq_relief_member modifier = rejected_call_to_offensive_war } }
+                if = {
+                    limit = { is_ai = no }
+                    send_interface_message = { type = event_generic_bad title = cq_relief.refused left_icon = scope:cq_relief_member }
+                }
+            }
+        }
+    }
+}
+
+# Own-land response is available even below the letters' threshold.
+# No refusal opinion when there was no actual call.
+cq_relief_unasked = {
+    if = {
+        limit = {
+            cq_asm_lord_trigger = yes
+            scope:dm_war_call_war ?= { primary_defender ?= prev }
+        }
+        cq_relief_bind = { DEFENSE = 1 ENEMY = primary_attacker }
+        every_vassal = {
+            limit = {
+                OR = { always = $ALL$ max_military_strength < $BELOW$ }
+                cq_relief_local = yes
+                cq_relief_threatened = yes
+            }
+            cq_relief_invite = { SUMMONED = 0 }
+        }
+    }
+}
+
+# Called only inside cq_prec_war, once the case number, realm, current
+# attacker, defender and target title have matched. This includes a vote
+# ratifying a war already in progress. An imposed order is not consent.
+cq_muster_dispatch = {
+    if = {
+        limit = {
+            cq_asm_lord_trigger = yes
+            primary_title = {
+                var:cq_asm_last_expedition_lord ?= prev
+                var:cq_asm_last_expedition_ruling ?= flag:passed
+            }
+            var:cq_war_active ?= {
+                cq_muster_offensive = yes
+                NOT = { has_variable = cq_muster_case }
+                cq_wt_conquest = no
+                NOT = { var:cq_wt_offense ?= prev.primary_title }
+            }
+        }
+        # Seal the war before any reply can enter another on_action.
+        save_scope_value_as = { name = cq_muster_id value = var:cq_prec_war_id }
+        var:cq_war_active = {
+            set_variable = { name = cq_muster_case value = scope:cq_muster_id }
+            save_scope_as = dm_war_call_war
+        }
+        cq_relief_bind = { DEFENSE = 0 ENEMY = primary_defender }
+        set_local_variable = { name = cq_muster_sent value = 0 }
+        every_vassal_or_below = {
+            limit = {
+                cq_relief_eligible = yes
+                scope:dm_war_call_war = {
+                    NOT = { is_target_in_variable_list = { name = cq_relief_sent target = prev } }
+                }
+            }
+            cq_relief_invite = { SUMMONED = 1 }
+            change_local_variable = { name = cq_muster_sent add = 1 }
+        }
+        if = {
+            limit = { is_ai = no }
+            save_scope_value_as = { name = cq_muster_count value = local_var:cq_muster_sent }
+            send_interface_message = {
+                type = event_generic_neutral
+                title = cq_muster.sent
+                right_icon = scope:cq_relief_enemy
+            }
+        }
+    }
+}

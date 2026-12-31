@@ -1,0 +1,50 @@
+﻿namespace = cq_admission
+
+cq_admission.0001 = {
+    type = character_event
+    theme = realm
+    title = cq_admit.hearing
+    trigger = { is_ai = no cq_admit_can_submit = yes }
+    left_portrait = scope:cq_asm_lord
+    right_portrait = scope:cq_admit_speaker
+    desc = {
+        desc = cq_admit.issue
+        desc = cq_admit.preview
+    }
+    option = {
+        name = cq_admit.submit
+        trigger = { cq_admit_can_submit = yes }
+        custom_tooltip = cq_admit.fee
+        hidden_effect = { cq_admit_submit = yes }
+    }
+    option = {
+        name = cq_admit.cancel
+        hidden_effect = { cq_admit_withdraw = yes }
+    }
+}
+
+cq_admission.0002 = {
+    type = character_event
+    window = cq_ballot_window
+    theme = realm
+    title = cq_admit.result
+    desc = {
+        desc = cq_admit.issue
+        desc = cq_assembly.0003.tally
+        triggered_desc = { trigger = { scope:cq_ruling ?= flag:passed } desc = cq_admit.passed }
+        triggered_desc = { trigger = { scope:cq_ruling ?= flag:deferred } desc = cq_admit.failed }
+    }
+    option = { name = cq_assembly.0005.close }
+}
+
+cq_admission.0003 = {
+    type = character_event
+    theme = realm
+    title = cq_admit.history
+    desc = {
+        desc = cq_admit.ledger
+        triggered_desc = { trigger = { scope:cq_ruling ?= flag:passed } desc = cq_admit.history_pass }
+        triggered_desc = { trigger = { scope:cq_ruling ?= flag:deferred } desc = cq_admit.history_fail }
+    }
+    option = { name = cq_assembly.0005.close }
+}

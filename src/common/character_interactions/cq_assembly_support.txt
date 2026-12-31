@@ -1,0 +1,425 @@
+﻿cq_assembly_support_interaction = {
+	icon = scroll_scales
+	category = interaction_category_diplomacy
+	desc = cq_assembly_support_interaction_desc
+	common_interaction = no
+
+	greeting = positive
+	notification_text = cq_assembly_support_interaction_notification
+
+	interface_priority = 45
+
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 60
+		empire = 60
+		hegemony = 60
+	}
+
+	is_available = {
+        cq_asm_lord_trigger = yes
+        has_gdp_dlc_trigger = yes
+        exists = house
+        primary_title = { NOT = { has_variable = cq_vote_open } }
+    }
+
+	is_shown = { game_start_date = 3984.12.1 
+        scope:recipient = { cq_decree_representative = yes }
+    }
+
+	is_valid = {
+	}
+
+	is_valid_showing_failures_only = {
+        custom_tooltip = {
+            text = cq_decree_already_tt
+            scope:recipient = { NOT = { cq_decree_pledged = { LORD = scope:actor } } }
+        }
+        scope:actor = { NOT = { is_at_war_with = scope:recipient } }
+        scope:recipient = { is_imprisoned = no is_incapable = no }
+    }
+
+	send_option = {
+		is_valid = {
+			scope:actor = {
+				short_term_gold >= scope:recipient.major_gold_value
+			}
+		}
+		flag = offer_gold
+		localization = GENERIC_OFFER_GOLD
+	}
+
+	send_option = {
+		is_valid = {
+			scope:recipient = {
+				can_add_hook = {
+					target = scope:actor
+					type = favor_hook
+				}
+			}
+		}
+		flag = offer_hook
+		localization = GENERIC_OFFER_A_HOOK
+	}
+
+	send_option = {
+		is_valid = {
+			scope:actor = {
+				has_usable_hook = scope:recipient
+			}
+		}
+		flag = hook
+		localization = GENERIC_SPEND_A_HOOK
+	}
+
+	send_option = {
+		is_valid = {
+			# Only house heads can provide each other support
+			scope:actor = {
+				is_house_head = yes
+			}
+			scope:recipient = {
+				is_house_head = yes
+				# Recipient's house does not have actor's support already
+				gdp_can_get_patrician_house_support_trigger = { TARGET_CHAR = scope:actor }
+			}
+		}
+		flag = offer_patrician_house_support
+		localization = cq_decree_house_offer
+	}
+
+	send_options_exclusive = no
+	should_use_extra_icon = {
+		scope:actor = { has_usable_hook = scope:recipient }
+	}
+	extra_icon = "gfx/interface/icons/character_interactions/hook_icon.dds"
+
+	auto_accept = {
+		custom_description = {
+			text = "spending_hook"
+			subject = scope:actor
+			object = scope:recipient
+			scope:hook = yes
+			scope:recipient = { is_ai = yes }
+		}
+	}
+
+	on_auto_accept = {
+	}
+
+	on_send = {
+        # CK3 creates a fresh effect scope for the answer. Keep this receipt
+        # with the delegate, never in a shared variable on the ruler.
+        scope:recipient = {
+            set_variable = { name = cq_decree_sender value = scope:actor days = 180 }
+            set_variable = { name = cq_decree_sent_realm value = scope:actor.primary_title days = 180 }
+            set_variable = { name = cq_decree_sent_house value = house days = 180 }
+            set_variable = { name = cq_decree_sent_seq value = scope:actor.primary_title.cq_decree_openings days = 180 }
+        }
+    }
+    on_accept = {
+        if = {
+            limit = { scope:recipient = { NOT = { has_variable = cq_decree_sender } } }
+            show_as_tooltip = {
+                scope:actor = {
+                    if = { limit = { scope:offer_gold = yes } pay_short_term_gold = {
+						target = scope:recipient
+						gold = scope:recipient.major_gold_value
+					} }
+                    if = { limit = { scope:hook = yes } use_hook = scope:recipient }
+                    if = { limit = { scope:offer_patrician_house_support = yes } custom_tooltip = cq_decree_house_tt }
+                }
+                scope:recipient = {
+                    if = { limit = { scope:offer_hook = yes } add_hook = {
+							target = scope:actor
+							type = favor_hook
+						} }
+                    custom_tooltip = cq_decree_pledged_tt
+                }
+            }
+        }
+        else_if = {
+            limit = { cq_decree_reply_valid = yes }
+            scope:actor = {
+			cq_assembly_support_effect = yes
+
+			# Provide promised support (we place this outside the message for formatting reasons)
+			if = {
+				limit = {
+					scope:offer_patrician_house_support = yes
+				}
+				hidden_effect = { gdp_provide_patrician_house_support_effect = {
+					SUPPORT_PROVIDER = scope:actor
+					SUPPORT_GAINEE = scope:recipient
+				} }
+				custom_tooltip = cq_decree_house_tt
+				save_temporary_scope_as = msg_summary
+			}
+
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = cq_assembly_support_interaction_toast
+				left_icon = scope:recipient
+
+				# Pay promised gold
+				if = {
+					limit = {
+						scope:offer_gold = yes
+					}
+					pay_short_term_gold = {
+						target = scope:recipient
+						gold = scope:recipient.major_gold_value
+					}
+				}
+
+				# Spend hook if used
+				if = {
+					limit = {
+						scope:hook = yes
+					}
+					use_hook = scope:recipient
+				}
+
+				scope:recipient = {
+					# Give recipient a hook if selected
+					if = {
+						limit = {
+							scope:offer_hook = yes
+						}
+						add_hook = {
+							target = scope:actor
+							type = favor_hook
+						}
+					}
+					custom_tooltip = cq_decree_pledged_tt
+				}
+			}
+		}
+        }
+        else = {
+            hidden_effect = {
+                scope:actor = {
+                    send_interface_toast = { type = event_toast_effect_bad title = cq_decree_lapsed left_icon = scope:recipient }
+                }
+                scope:recipient = {
+                    send_interface_toast = { type = event_toast_effect_bad title = cq_decree_lapsed left_icon = scope:actor }
+                }
+            }
+        }
+        scope:recipient = { cq_decree_clear_receipt = yes }
+    }
+
+	on_decline = {
+        scope:recipient = { cq_decree_clear_receipt = yes }
+    }
+
+	ai_targets = {
+        ai_recipients = vassals
+        ai_recipients = courtiers
+    }
+
+	ai_will_do = {
+		base = 0
+
+		# Opinion
+		opinion_modifier = {
+			opinion_target = scope:recipient
+			multiplier = 0.25
+		}
+
+		# Personality
+		modifier = {
+			factor = 1.1
+			has_trait = just
+		}
+		modifier = {
+			factor = 1.1
+			has_trait = trusting
+		}
+	}
+
+	ai_accept = {
+		base = -25 # Base reluctance
+
+		# Opinion of actor
+		opinion_modifier = {
+			opinion_target = scope:actor
+			multiplier = 0.5
+		}
+
+		# Relations
+		modifier = {
+			has_relation_friend = scope:actor
+			add = 15
+			desc = AI_YOUR_FRIEND
+		}
+		modifier = {
+			has_relation_lover = scope:actor
+			add = 15
+			desc = AI_YOUR_LOVER
+		}
+		modifier = {
+			has_relation_rival = scope:actor
+			add = -100
+			desc = AI_YOUR_RIVAL
+		}
+
+		# Personality
+		modifier = {
+			add = -20
+			has_trait = paranoid
+			desc = INTERACTION_PARANOID
+		}
+		modifier = {
+			add = -10
+			has_trait = arrogant
+			desc = INTERACTION_ARROGANT
+		}
+		modifier = {
+			add = -10
+			has_trait = stubborn
+			desc = INTERACTION_STUBBORN
+		}
+		modifier = {
+			add = 20
+			has_trait = trusting
+			desc = INTERACTION_TRUSTING
+		}
+		
+		# House relation
+		house_relation_ai_accept_modifiers = {
+ 			HOUSE_1_MEMBER = scope:actor
+ 			HOUSE_2_MEMBER = scope:recipient
+ 			MULTIPLIER = 0.5
+ 		}
+
+		# We have the same house ambition
+		modifier = {
+			add = 10
+			exists = scope:actor.house
+			house ?= {
+				has_same_house_aspiration_as = scope:actor.house
+			}
+			desc = cq_decree_ambition_reason
+		}
+
+		# Patrician rating
+		modifier = {
+		add = {
+			value = 0
+			if = {
+				limit = {
+					scope:actor.house = {
+						patrician_house_score_value >= gdp_patrician_house_score_threshold_3_value
+					}
+				}
+				add = 30
+			}
+			else_if = {
+				limit = {
+					scope:actor.house = {
+						patrician_house_score_value >= gdp_patrician_house_score_threshold_2_value
+					}
+				}
+				add = 20
+			}
+			else = {
+				add = 10
+			}
+		}
+		scope:actor.house ?= {
+			patrician_house_score_value >= gdp_patrician_house_score_threshold_1_value
+		}
+		desc = cq_decree_rating_reason
+	}
+
+		# Dynasty legacy bonus
+		modifier = {
+			add = 10
+			scope:actor.dynasty ?= {
+				has_dynasty_perk = gdp_republic_legacy_4
+			}
+			desc = gdp_republic_legacy_4_perk_value_desc
+		}
+
+		# Hooks are useful
+		modifier = {
+			add = {
+				value = 20
+				if = {
+					limit = {
+						has_trait = deceitful
+					}
+					add = 10
+				}
+			}
+			scope:offer_hook = yes
+			desc = FAVOR_POSITIVE_REASON
+		}
+
+		# Some characters prefer gold
+		modifier = {
+			add = {
+				value = 10
+				if = {
+					limit = {
+						debt_level > 0
+					}
+					add = {
+						value = 5
+						multiply = debt_level
+					}
+				}
+				if = {
+					limit = {
+						has_trait = greedy
+					}
+					multiply = 2
+				}
+			}
+			scope:offer_gold = yes
+			desc = GOLD_POSITIVE_REASON
+		}
+
+		# House support can be great
+		modifier = {
+			add = {
+				value = 10
+				if = {
+					limit = {
+						house ?= { has_house_aspiration_parameter = republic_aggrandizement }
+					}
+					add = 10
+				}
+				if = {
+					limit = {
+						has_trait = arrogant
+					}
+					add = 5
+				}
+				if = {
+					limit = {
+						has_trait = ambitious
+					}
+					add = 5
+				}
+				if = {
+					limit = {
+						has_trait = humble
+					}
+					subtract = 5
+				}
+				if = {
+					limit = {
+						has_trait = content
+					}
+					subtract = 5
+				}
+			}
+			scope:offer_patrician_house_support = yes
+			desc = cq_decree_house_reason
+		}
+	}
+}

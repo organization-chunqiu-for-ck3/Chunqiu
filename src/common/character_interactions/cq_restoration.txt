@@ -1,0 +1,32 @@
+﻿cq_rf_ask_interaction = {
+    category = interaction_category_vassal
+    icon = vassal_claim_liege_title_interaction
+    interface_priority = 54
+    use_diplomatic_range = no
+    desc = cq_rf_ask_interaction_desc
+    send_name = cq_admit_decision_confirm
+    auto_accept = yes
+    is_available = { cq_admit_available = yes }
+    is_shown = {
+        scope:actor = {
+            is_ai = no
+            cq_admit_origin = { LORD = scope:recipient }
+        }
+    }
+    is_valid_showing_failures_only = {
+        custom_tooltip = {
+            text = cq_admit.ready
+            scope:actor = { cq_admit_ready = { LORD = scope:recipient } }
+        }
+    }
+    on_accept = {
+        scope:actor = {
+            if = {
+                limit = { cq_admit_ready = { LORD = scope:recipient } }
+                save_scope_as = cq_admit_speaker
+                scope:recipient = { save_scope_as = cq_asm_lord }
+                cq_admit_seal = yes
+            }
+        }
+    }
+}

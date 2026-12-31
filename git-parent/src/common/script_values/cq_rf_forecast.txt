@@ -1,0 +1,80 @@
+﻿# Ruler scope. Use this value both before declaration and at enrollment.
+# Only the latter has a new war to exclude.
+cq_rf_wartime_rate = {
+    value = 50
+    save_temporary_scope_as = cq_rf_assessed_ruler
+    if = {
+        limit = {
+            any_character_war = {
+                trigger_if = { limit = { exists = scope:cq_rf_rising_war } this != scope:cq_rf_rising_war }
+                cq_rf_long_loss = { RULER = scope:cq_rf_assessed_ruler }
+            }
+        }
+        add = 25
+    }
+    else_if = {
+        limit = {
+            any_character_war = {
+                trigger_if = { limit = { exists = scope:cq_rf_rising_war } this != scope:cq_rf_rising_war }
+            }
+        }
+        add = 10
+    }
+}
+
+# Everything below is evaluated from the prospective initiator.
+cq_rf_offer = {
+    value = 0
+    liege ?= { add = cq_rf_wartime_rate }
+}
+
+cq_rf_lord_strength = {
+    value = 0
+    liege ?= { add = current_military_strength }
+}
+
+cq_rf_own_strength = { value = current_military_strength }
+
+cq_rf_compatriots = {
+    value = 0
+    save_temporary_scope_as = cq_rf_planner
+    liege ?= {
+        every_vassal = {
+            limit = {
+                is_ai = yes
+                exists = house.var:cq_rf_home
+                house.var:cq_rf_home ?= scope:cq_rf_planner.house.var:cq_rf_home
+                cq_rf_can_support = { CAPTAIN = scope:cq_rf_planner }
+            }
+            add = current_military_strength
+        }
+    }
+}
+
+cq_rf_foreign = {
+    value = 0
+    save_temporary_scope_as = cq_rf_planner
+    liege ?= {
+        every_vassal = {
+            limit = {
+                is_ai = yes
+                exists = house.var:cq_rf_home
+                NOT = { house.var:cq_rf_home ?= scope:cq_rf_planner.house.var:cq_rf_home }
+                house.var:cq_rf_home = { NOT = { has_variable = cq_rf_rearming } }
+                cq_rf_can_support = { CAPTAIN = scope:cq_rf_planner }
+            }
+            add = current_military_strength
+        }
+    }
+}
+
+# No random rolls in the UI or AI. All branches of each other nation
+# share a roll at war start, so their expected contribution is additive.
+cq_rf_forecast = {
+    value = cq_rf_foreign
+    multiply = cq_rf_offer
+    divide = 100
+    add = cq_rf_own_strength
+    add = cq_rf_compatriots
+    round = yes
+}

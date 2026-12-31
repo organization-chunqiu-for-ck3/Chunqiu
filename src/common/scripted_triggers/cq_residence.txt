@@ -1,0 +1,49 @@
+﻿# The active-member test still checks age, the closest court and the ruler's own house.
+# A patent is attached to the real family title. A new ruler is not a new state.
+cq_rn_admitted = {
+    liege ?= $LORD$
+    exists = house
+    save_temporary_scope_as = cq_rn_head
+    any_held_title = {
+        is_noble_family_title = yes
+        var:cq_rn_patent ?= $LORD$.primary_title
+        var:cq_rn_branch ?= scope:cq_rn_head.house
+    }
+}
+
+cq_rn_has_land = {
+    any_held_title = {
+        tier >= tier_county
+        is_titular = no
+        is_landless_type_title = no
+        is_noble_family_title = no
+    }
+}
+
+# Being able to petition for an office or receive a fief is independent of voting.
+cq_rn_prospect = {
+    OR = {
+        cq_asm_local_active_person_trigger = { LORD = $LORD$ }
+        AND = {
+            cq_asm_local_member_trigger = { LORD = $LORD$ }
+            liege ?= $LORD$
+            any_held_title = { is_noble_family_title = yes }
+        }
+    }
+}
+
+cq_rn_lord = {
+    is_alive = yes
+    is_landed = yes
+    primary_title.tier = tier_kingdom
+    has_government = feudal_admin_government
+    government_allows = noble_families
+}
+
+cq_rn_only_family = {
+    is_alive = yes
+    has_government = feudal_admin_government
+    exists = house
+    primary_title ?= { is_noble_family_title = yes }
+    NOT = { any_held_title = { is_noble_family_title = no } }
+}

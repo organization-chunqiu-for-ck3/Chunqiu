@@ -1,0 +1,478 @@
+﻿cq_appoint_j25 = {
+    if = {
+        limit = { exists = character:cq_p_j25
+        character:cq_p_j25 = {
+            is_alive = yes
+            liege_or_court_owner = root
+            exists = root
+		dm_talent_council_eligibility_trigger = { OWNER = root SKILL = diplomacy }
+		trigger_if = { # 保留执政卿制下令尹原有的门第要求
+			limit = { root = { has_realm_law = dm_officialdom_chu } }
+			dm_chu_council_lineage_trigger = { OWNER = root }
+		}
+		can_be_chancellor_trigger = { COURT_OWNER = root }
+            NOT = { has_council_position = councillor_chancellor }
+            trigger_if = {
+                limit = { is_councillor_of = root }
+                can_be_fired_from_council_trigger = { COURT_OWNER = root }
+            }
+        }
+        trigger_if = {
+            limit = { exists = cp:councillor_chancellor }
+            cp:councillor_chancellor = { can_be_fired_from_council_trigger = { COURT_OWNER = root } }
+        } }
+        if = { limit = { exists = cp:councillor_chancellor } fire_councillor = cp:councillor_chancellor }
+        assign_councillor_type = { type = councillor_chancellor target = character:cq_p_j25 }
+    }
+    if = {
+        limit = { cp:councillor_chancellor ?= character:cq_p_j25 }
+        debug_log = "CQ_POST j25 chancellor PASS"
+    }
+    else = { debug_log = "CQ_POST j25 chancellor SKIP" }
+}
+
+cq_appoint_j28 = {
+    if = {
+        limit = { exists = character:cq_p_j28
+        character:cq_p_j28 = {
+            is_alive = yes
+            liege_or_court_owner = root
+            exists = root
+		dm_talent_council_eligibility_trigger = { OWNER = root SKILL = stewardship }
+		can_be_steward_trigger = { COURT_OWNER = root }
+		tgp_is_ceremonial_liege_trigger = no
+            NOT = { has_council_position = councillor_steward }
+            trigger_if = {
+                limit = { is_councillor_of = root }
+                can_be_fired_from_council_trigger = { COURT_OWNER = root }
+            }
+        }
+        trigger_if = {
+            limit = { exists = cp:councillor_steward }
+            cp:councillor_steward = { can_be_fired_from_council_trigger = { COURT_OWNER = root } }
+        } }
+        if = { limit = { exists = cp:councillor_steward } fire_councillor = cp:councillor_steward }
+        assign_councillor_type = { type = councillor_steward target = character:cq_p_j28 }
+    }
+    if = {
+        limit = { cp:councillor_steward ?= character:cq_p_j28 }
+        debug_log = "CQ_POST j28 steward PASS"
+    }
+    else = { debug_log = "CQ_POST j28 steward SKIP" }
+}
+
+cq_appoint_j24 = {
+    if = {
+        limit = { exists = character:cq_p_j24
+        character:cq_p_j24 = {
+            is_alive = yes
+            liege_or_court_owner = root
+            exists = root
+		dm_talent_council_eligibility_trigger = { OWNER = root SKILL = martial }
+		can_be_marshal_trigger = { COURT_OWNER = root }
+		tgp_is_ceremonial_liege_trigger = no
+            NOT = { has_council_position = councillor_marshal }
+            trigger_if = {
+                limit = { is_councillor_of = root }
+                can_be_fired_from_council_trigger = { COURT_OWNER = root }
+            }
+        }
+        trigger_if = {
+            limit = { exists = cp:councillor_marshal }
+            cp:councillor_marshal = { can_be_fired_from_council_trigger = { COURT_OWNER = root } }
+        } }
+        if = { limit = { exists = cp:councillor_marshal } fire_councillor = cp:councillor_marshal }
+        assign_councillor_type = { type = councillor_marshal target = character:cq_p_j24 }
+    }
+    if = {
+        limit = { cp:councillor_marshal ?= character:cq_p_j24 }
+        debug_log = "CQ_POST j24 marshal PASS"
+    }
+    else = { debug_log = "CQ_POST j24 marshal SKIP" }
+}
+
+cq_appoint_j37 = {
+    if = {
+        limit = { exists = character:cq_p_j37
+        character:cq_p_j37 = {
+            is_alive = yes
+            liege_or_court_owner = root
+            exists = root
+		dm_talent_council_eligibility_trigger = { OWNER = root SKILL = martial }
+		can_be_marshal_trigger = { COURT_OWNER = root }
+		tgp_is_ceremonial_liege_trigger = no
+            NOT = { has_council_position = councillor_marshal }
+            trigger_if = {
+                limit = { is_councillor_of = root }
+                can_be_fired_from_council_trigger = { COURT_OWNER = root }
+            }
+        }
+        trigger_if = {
+            limit = { exists = cp:councillor_marshal }
+            cp:councillor_marshal = { can_be_fired_from_council_trigger = { COURT_OWNER = root } }
+        } }
+        if = { limit = { exists = cp:councillor_marshal } fire_councillor = cp:councillor_marshal }
+        assign_councillor_type = { type = councillor_marshal target = character:cq_p_j37 }
+    }
+    if = {
+        limit = { cp:councillor_marshal ?= character:cq_p_j37 }
+        debug_log = "CQ_POST j37 marshal PASS"
+    }
+    else = { debug_log = "CQ_POST j37 marshal SKIP" }
+}
+
+cq_appoint_j38 = {
+    if = {
+        limit = { exists = character:cq_p_j38
+        character:cq_p_j38 = {
+            is_alive = yes
+            liege_or_court_owner = root
+            exists = root
+		dm_talent_council_eligibility_trigger = { OWNER = root SKILL = martial }
+		can_be_marshal_trigger = { COURT_OWNER = root }
+		tgp_is_ceremonial_liege_trigger = no
+            NOT = { has_council_position = councillor_marshal }
+            trigger_if = {
+                limit = { is_councillor_of = root }
+                can_be_fired_from_council_trigger = { COURT_OWNER = root }
+            }
+        }
+        trigger_if = {
+            limit = { exists = cp:councillor_marshal }
+            cp:councillor_marshal = { can_be_fired_from_council_trigger = { COURT_OWNER = root } }
+        } }
+        if = { limit = { exists = cp:councillor_marshal } fire_councillor = cp:councillor_marshal }
+        assign_councillor_type = { type = councillor_marshal target = character:cq_p_j38 }
+    }
+    if = {
+        limit = { cp:councillor_marshal ?= character:cq_p_j38 }
+        debug_log = "CQ_POST j38 marshal PASS"
+    }
+    else = { debug_log = "CQ_POST j38 marshal SKIP" }
+}
+
+cq_appoint_r10 = {
+    if = {
+        limit = { exists = character:cq_p_r10
+        character:cq_p_r10 = {
+            is_alive = yes
+            liege_or_court_owner = root
+            exists = root
+		dm_talent_council_eligibility_trigger = { OWNER = root SKILL = diplomacy }
+		trigger_if = { # 保留执政卿制下令尹原有的门第要求
+			limit = { root = { has_realm_law = dm_officialdom_chu } }
+			dm_chu_council_lineage_trigger = { OWNER = root }
+		}
+		can_be_chancellor_trigger = { COURT_OWNER = root }
+            NOT = { has_council_position = councillor_chancellor }
+            trigger_if = {
+                limit = { is_councillor_of = root }
+                can_be_fired_from_council_trigger = { COURT_OWNER = root }
+            }
+        }
+        trigger_if = {
+            limit = { exists = cp:councillor_chancellor }
+            cp:councillor_chancellor = { can_be_fired_from_council_trigger = { COURT_OWNER = root } }
+        } }
+        if = { limit = { exists = cp:councillor_chancellor } fire_councillor = cp:councillor_chancellor }
+        assign_councillor_type = { type = councillor_chancellor target = character:cq_p_r10 }
+    }
+    if = {
+        limit = { cp:councillor_chancellor ?= character:cq_p_r10 }
+        debug_log = "CQ_POST r10 chancellor PASS"
+    }
+    else = { debug_log = "CQ_POST r10 chancellor SKIP" }
+}
+
+cq_appoint_r9 = {
+    if = {
+        limit = { exists = character:han4143
+        character:han4143 = {
+            is_alive = yes
+            liege_or_court_owner = root
+            exists = root
+		dm_talent_council_eligibility_trigger = { OWNER = root SKILL = diplomacy }
+		trigger_if = { # 保留执政卿制下令尹原有的门第要求
+			limit = { root = { has_realm_law = dm_officialdom_chu } }
+			dm_chu_council_lineage_trigger = { OWNER = root }
+		}
+		can_be_chancellor_trigger = { COURT_OWNER = root }
+            NOT = { has_council_position = councillor_chancellor }
+            trigger_if = {
+                limit = { is_councillor_of = root }
+                can_be_fired_from_council_trigger = { COURT_OWNER = root }
+            }
+        }
+        trigger_if = {
+            limit = { exists = cp:councillor_chancellor }
+            cp:councillor_chancellor = { can_be_fired_from_council_trigger = { COURT_OWNER = root } }
+        } }
+        if = { limit = { exists = cp:councillor_chancellor } fire_councillor = cp:councillor_chancellor }
+        assign_councillor_type = { type = councillor_chancellor target = character:han4143 }
+    }
+    if = {
+        limit = { cp:councillor_chancellor ?= character:han4143 }
+        debug_log = "CQ_POST r9 chancellor PASS"
+    }
+    else = { debug_log = "CQ_POST r9 chancellor SKIP" }
+}
+
+cq_appoint_r11 = {
+    if = {
+        limit = { exists = character:cq_p_r11
+        character:cq_p_r11 = {
+            is_alive = yes
+            liege_or_court_owner = root
+            exists = root
+		dm_talent_council_eligibility_trigger = { OWNER = root SKILL = diplomacy }
+		trigger_if = { # 保留执政卿制下令尹原有的门第要求
+			limit = { root = { has_realm_law = dm_officialdom_chu } }
+			dm_chu_council_lineage_trigger = { OWNER = root }
+		}
+		can_be_chancellor_trigger = { COURT_OWNER = root }
+            NOT = { has_council_position = councillor_chancellor }
+            trigger_if = {
+                limit = { is_councillor_of = root }
+                can_be_fired_from_council_trigger = { COURT_OWNER = root }
+            }
+        }
+        trigger_if = {
+            limit = { exists = cp:councillor_chancellor }
+            cp:councillor_chancellor = { can_be_fired_from_council_trigger = { COURT_OWNER = root } }
+        } }
+        if = { limit = { exists = cp:councillor_chancellor } fire_councillor = cp:councillor_chancellor }
+        assign_councillor_type = { type = councillor_chancellor target = character:cq_p_r11 }
+    }
+    if = {
+        limit = { cp:councillor_chancellor ?= character:cq_p_r11 }
+        debug_log = "CQ_POST r11 chancellor PASS"
+    }
+    else = { debug_log = "CQ_POST r11 chancellor SKIP" }
+}
+
+cq_appoint_z7 = {
+    if = {
+        limit = { exists = character:cq_p_z7
+        character:cq_p_z7 = {
+            is_alive = yes
+            liege_or_court_owner = root
+            exists = root
+		dm_talent_council_eligibility_trigger = { OWNER = root SKILL = diplomacy }
+		trigger_if = { # 保留执政卿制下令尹原有的门第要求
+			limit = { root = { has_realm_law = dm_officialdom_chu } }
+			dm_chu_council_lineage_trigger = { OWNER = root }
+		}
+		can_be_chancellor_trigger = { COURT_OWNER = root }
+            NOT = { has_council_position = councillor_chancellor }
+            trigger_if = {
+                limit = { is_councillor_of = root }
+                can_be_fired_from_council_trigger = { COURT_OWNER = root }
+            }
+        }
+        trigger_if = {
+            limit = { exists = cp:councillor_chancellor }
+            cp:councillor_chancellor = { can_be_fired_from_council_trigger = { COURT_OWNER = root } }
+        } }
+        if = { limit = { exists = cp:councillor_chancellor } fire_councillor = cp:councillor_chancellor }
+        assign_councillor_type = { type = councillor_chancellor target = character:cq_p_z7 }
+    }
+    if = {
+        limit = { cp:councillor_chancellor ?= character:cq_p_z7 }
+        debug_log = "CQ_POST z7 chancellor PASS"
+    }
+    else = { debug_log = "CQ_POST z7 chancellor SKIP" }
+}
+
+cq_appoint_n7 = {
+    if = {
+        limit = { exists = character:cq_p_n7
+        character:cq_p_n7 = {
+            is_alive = yes
+            liege_or_court_owner = root
+            exists = root
+		dm_talent_council_eligibility_trigger = { OWNER = root SKILL = diplomacy }
+		trigger_if = { # 保留执政卿制下令尹原有的门第要求
+			limit = { root = { has_realm_law = dm_officialdom_chu } }
+			dm_chu_council_lineage_trigger = { OWNER = root }
+		}
+		can_be_chancellor_trigger = { COURT_OWNER = root }
+            NOT = { has_council_position = councillor_chancellor }
+            trigger_if = {
+                limit = { is_councillor_of = root }
+                can_be_fired_from_council_trigger = { COURT_OWNER = root }
+            }
+        }
+        trigger_if = {
+            limit = { exists = cp:councillor_chancellor }
+            cp:councillor_chancellor = { can_be_fired_from_council_trigger = { COURT_OWNER = root } }
+        } }
+        if = { limit = { exists = cp:councillor_chancellor } fire_councillor = cp:councillor_chancellor }
+        assign_councillor_type = { type = councillor_chancellor target = character:cq_p_n7 }
+    }
+    if = {
+        limit = { cp:councillor_chancellor ?= character:cq_p_n7 }
+        debug_log = "CQ_POST n7 chancellor PASS"
+    }
+    else = { debug_log = "CQ_POST n7 chancellor SKIP" }
+}
+
+cq_appoint_l13 = {
+    if = {
+        limit = { exists = character:cq_p_l13
+        character:cq_p_l13 = {
+            is_alive = yes
+            liege_or_court_owner = root
+            exists = root
+		dm_talent_council_eligibility_trigger = { OWNER = root SKILL = diplomacy }
+		trigger_if = { # 保留执政卿制下令尹原有的门第要求
+			limit = { root = { has_realm_law = dm_officialdom_chu } }
+			dm_chu_council_lineage_trigger = { OWNER = root }
+		}
+		can_be_chancellor_trigger = { COURT_OWNER = root }
+            NOT = { has_council_position = councillor_chancellor }
+            trigger_if = {
+                limit = { is_councillor_of = root }
+                can_be_fired_from_council_trigger = { COURT_OWNER = root }
+            }
+        }
+        trigger_if = {
+            limit = { exists = cp:councillor_chancellor }
+            cp:councillor_chancellor = { can_be_fired_from_council_trigger = { COURT_OWNER = root } }
+        } }
+        if = { limit = { exists = cp:councillor_chancellor } fire_councillor = cp:councillor_chancellor }
+        assign_councillor_type = { type = councillor_chancellor target = character:cq_p_l13 }
+    }
+    if = {
+        limit = { cp:councillor_chancellor ?= character:cq_p_l13 }
+        debug_log = "CQ_POST l13 chancellor PASS"
+    }
+    else = { debug_log = "CQ_POST l13 chancellor SKIP" }
+}
+
+cq_appoint_q14 = {
+    if = {
+        limit = { exists = character:cq_p_q14
+        character:cq_p_q14 = {
+            is_alive = yes
+            liege_or_court_owner = root
+            exists = root
+		dm_talent_council_eligibility_trigger = { OWNER = root SKILL = diplomacy }
+		trigger_if = { # 保留执政卿制下令尹原有的门第要求
+			limit = { root = { has_realm_law = dm_officialdom_chu } }
+			dm_chu_council_lineage_trigger = { OWNER = root }
+		}
+		can_be_chancellor_trigger = { COURT_OWNER = root }
+            NOT = { has_council_position = councillor_chancellor }
+            trigger_if = {
+                limit = { is_councillor_of = root }
+                can_be_fired_from_council_trigger = { COURT_OWNER = root }
+            }
+        }
+        trigger_if = {
+            limit = { exists = cp:councillor_chancellor }
+            cp:councillor_chancellor = { can_be_fired_from_council_trigger = { COURT_OWNER = root } }
+        } }
+        if = { limit = { exists = cp:councillor_chancellor } fire_councillor = cp:councillor_chancellor }
+        assign_councillor_type = { type = councillor_chancellor target = character:cq_p_q14 }
+    }
+    if = {
+        limit = { cp:councillor_chancellor ?= character:cq_p_q14 }
+        debug_log = "CQ_POST q14 chancellor PASS"
+    }
+    else = { debug_log = "CQ_POST q14 chancellor SKIP" }
+}
+
+cq_appoint_q15 = {
+    if = {
+        limit = { exists = character:cq_p_q15
+        character:cq_p_q15 = {
+            is_alive = yes
+            liege_or_court_owner = root
+            exists = root
+		dm_talent_council_eligibility_trigger = { OWNER = root SKILL = diplomacy }
+		trigger_if = { # 保留执政卿制下令尹原有的门第要求
+			limit = { root = { has_realm_law = dm_officialdom_chu } }
+			dm_chu_council_lineage_trigger = { OWNER = root }
+		}
+		can_be_chancellor_trigger = { COURT_OWNER = root }
+            NOT = { has_council_position = councillor_chancellor }
+            trigger_if = {
+                limit = { is_councillor_of = root }
+                can_be_fired_from_council_trigger = { COURT_OWNER = root }
+            }
+        }
+        trigger_if = {
+            limit = { exists = cp:councillor_chancellor }
+            cp:councillor_chancellor = { can_be_fired_from_council_trigger = { COURT_OWNER = root } }
+        } }
+        if = { limit = { exists = cp:councillor_chancellor } fire_councillor = cp:councillor_chancellor }
+        assign_councillor_type = { type = councillor_chancellor target = character:cq_p_q15 }
+    }
+    if = {
+        limit = { cp:councillor_chancellor ?= character:cq_p_q15 }
+        debug_log = "CQ_POST q15 chancellor PASS"
+    }
+    else = { debug_log = "CQ_POST q15 chancellor SKIP" }
+}
+
+cq_appoint_q16 = {
+    if = {
+        limit = { exists = character:cq_p_q16
+        character:cq_p_q16 = {
+            is_alive = yes
+            liege_or_court_owner = root
+            exists = root
+		dm_talent_council_eligibility_trigger = { OWNER = root SKILL = diplomacy }
+		trigger_if = { # 保留执政卿制下令尹原有的门第要求
+			limit = { root = { has_realm_law = dm_officialdom_chu } }
+			dm_chu_council_lineage_trigger = { OWNER = root }
+		}
+		can_be_chancellor_trigger = { COURT_OWNER = root }
+            NOT = { has_council_position = councillor_chancellor }
+            trigger_if = {
+                limit = { is_councillor_of = root }
+                can_be_fired_from_council_trigger = { COURT_OWNER = root }
+            }
+        }
+        trigger_if = {
+            limit = { exists = cp:councillor_chancellor }
+            cp:councillor_chancellor = { can_be_fired_from_council_trigger = { COURT_OWNER = root } }
+        } }
+        if = { limit = { exists = cp:councillor_chancellor } fire_councillor = cp:councillor_chancellor }
+        assign_councillor_type = { type = councillor_chancellor target = character:cq_p_q16 }
+    }
+    if = {
+        limit = { cp:councillor_chancellor ?= character:cq_p_q16 }
+        debug_log = "CQ_POST q16 chancellor PASS"
+    }
+    else = { debug_log = "CQ_POST q16 chancellor SKIP" }
+}
+
+cq_check_houses = {
+    
+        save_scope_as = cq_lord
+        if = { limit = { has_character_modifier = cq_court_bloc } remove_character_modifier = cq_court_bloc }
+        if = { limit = { has_character_modifier = cq_roao } remove_character_modifier = cq_roao }
+        if = {
+            limit = {
+                has_title = title:k_chuguo1
+                exists = cp:councillor_chancellor
+                OR = { AND = { cp:councillor_chancellor = character:han4143 OR = { character:cq_p_r10 ?= { is_alive = yes OR = { is_councillor_of = scope:cq_lord AND = { is_landed = yes liege = scope:cq_lord } } } character:cq_p_r11 ?= { is_alive = yes OR = { is_councillor_of = scope:cq_lord AND = { is_landed = yes liege = scope:cq_lord } } } } } AND = { cp:councillor_chancellor = character:cq_p_r10 OR = { character:han4143 ?= { is_alive = yes OR = { is_councillor_of = scope:cq_lord AND = { is_landed = yes liege = scope:cq_lord } } } character:cq_p_r11 ?= { is_alive = yes OR = { is_councillor_of = scope:cq_lord AND = { is_landed = yes liege = scope:cq_lord } } } } } AND = { cp:councillor_chancellor = character:cq_p_r11 OR = { character:han4143 ?= { is_alive = yes OR = { is_councillor_of = scope:cq_lord AND = { is_landed = yes liege = scope:cq_lord } } } character:cq_p_r10 ?= { is_alive = yes OR = { is_councillor_of = scope:cq_lord AND = { is_landed = yes liege = scope:cq_lord } } } } } }
+            }
+            add_character_modifier = { modifier = cq_roao months = 12 }
+            debug_log = "CQ_COURT ruoao"
+        }
+        else_if = {
+            limit = {
+                exists = cp:councillor_chancellor
+                exists = cp:councillor_chancellor.house
+                any_councillor = {
+                    count >= 2
+                    NOT = { has_council_position = councillor_spouse }
+                    house = scope:cq_lord.cp:councillor_chancellor.house
+                }
+            }
+            add_character_modifier = { modifier = cq_court_bloc months = 12 }
+            debug_log = "CQ_COURT grouped"
+        }
+}

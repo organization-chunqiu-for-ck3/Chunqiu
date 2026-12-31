@@ -1,0 +1,83 @@
+﻿cq_rf_ask_interaction = {
+    category = interaction_category_vassal
+    icon = vassal_claim_liege_title_interaction
+    interface_priority = 54
+    use_diplomatic_range = no
+    desc = cq_rf_ask_interaction_desc
+    send_name = cq_admit_decision_confirm
+    auto_accept = yes
+    is_available = { cq_admit_available = yes }
+    is_shown = {
+        scope:actor = {
+            is_ai = no
+            cq_admit_origin = { LORD = scope:recipient }
+        }
+    }
+    is_valid_showing_failures_only = {
+        custom_tooltip = {
+            text = cq_admit.ready
+            scope:actor = { cq_admit_ready = { LORD = scope:recipient } }
+        }
+    }
+    on_accept = {
+        scope:actor = {
+            if = {
+                limit = { cq_admit_ready = { LORD = scope:recipient } }
+                save_scope_as = cq_admit_speaker
+                scope:recipient = { save_scope_as = cq_asm_lord }
+                cq_admit_seal = yes
+            }
+        }
+    }
+}
+
+cq_rf_join_interaction = {
+    category = interaction_category_diplomacy
+    icon = join_faction_war_interaction
+    interface_priority = 62
+    use_diplomatic_range = no
+    desc = cq_rf_join_interaction_desc
+    auto_accept = yes
+    is_shown = {
+        scope:actor = { is_ai = no cq_rf_has_cause = yes liege ?= scope:recipient.liege }
+        scope:recipient = { cq_rf_leading = yes }
+    }
+    is_valid_showing_failures_only = {
+        custom_tooltip = {
+            text = cq_rf.join_ready
+            scope:recipient = { cq_rf_leading = yes }
+            scope:actor = { cq_rf_volunteer = { CAPTAIN = scope:recipient BATTLE = scope:cq_rf_battle } }
+        }
+    }
+    on_accept = {
+        if = {
+            limit = { scope:recipient = { cq_rf_leading = yes } }
+            scope:actor = { cq_rf_join_banner = { CAPTAIN = scope:recipient BATTLE = scope:cq_rf_battle } }
+        }
+    }
+}
+
+cq_rf_subsidy_interaction = {
+    category = interaction_category_diplomacy
+    icon = sponsor_war_interaction
+    interface_priority = 61
+    desc = cq_rf_subsidy_interaction_desc
+    auto_accept = yes
+    is_shown = {
+        scope:actor = { is_ai = no is_independent_ruler = yes highest_held_title_tier >= tier_kingdom this != scope:recipient.liege }
+        scope:recipient = { cq_rf_leading = yes }
+    }
+    is_valid_showing_failures_only = {
+        custom_tooltip = {
+            text = cq_rf.aid_ready
+            scope:recipient = { cq_rf_leading = yes }
+            scope:actor = { cq_rf_can_pay = { CAPTAIN = scope:recipient BATTLE = scope:cq_rf_battle } }
+        }
+    }
+    on_accept = {
+        if = {
+            limit = { scope:recipient = { cq_rf_leading = yes } }
+            scope:actor = { cq_rf_pay = { CAPTAIN = scope:recipient BATTLE = scope:cq_rf_battle } }
+        }
+    }
+}

@@ -1,0 +1,306 @@
+﻿pick_accolade_type_effect = {
+    if = {
+        limit = {
+            game_start_date = 3984.12.1
+            NOR = {
+                has_accolade_type = marauder_attribute
+                has_accolade_type = idealist_attribute
+                has_accolade_type = charmer_attribute
+                has_accolade_type = thug_attribute
+                has_accolade_type = disciplinarian_attribute
+                has_accolade_type = fanatic_attribute
+                has_accolade_type = valiant_attribute
+                has_accolade_type = stalwart_attribute
+                has_accolade_type = scoundrel_attribute
+                has_accolade_type = politicker_attribute
+                has_accolade_type = tactician_attribute
+                has_accolade_type = reeve_attribute
+                has_accolade_type = manipulator_attribute
+                has_accolade_type = mentor_attribute
+                has_accolade_type = contender_attribute
+                has_accolade_type = archer_attribute
+                has_accolade_type = skirmisher_attribute
+                has_accolade_type = pike_attribute
+                has_accolade_type = outrider_attribute
+                has_accolade_type = vanguard_attribute
+                has_accolade_type = lancer_attribute
+                has_accolade_type = crossbowmen_attribute
+                has_accolade_type = besieger_attribute
+                has_accolade_type = camelry_attribute
+                has_accolade_type = elephantry_attribute
+                has_accolade_type = horse_archer_attribute
+                has_accolade_type = gunpowder_attribute
+                has_accolade_type = huntsmaster_attribute
+                has_accolade_type = blademaster_attribute
+                has_accolade_type = master_of_revels_attribute
+                has_accolade_type = house_knight_attribute
+            }
+            OR = {
+                has_accolade_type = dmqbz_accolade_tamer
+                has_accolade_type = dmqbz_accolade_zhanche
+            }
+        }
+        if = {
+            limit = { has_accolade_type = dmqbz_accolade_tamer }
+            accolade_type:dmqbz_accolade_tamer = { save_scope_as = type }
+            debug_log = "CQ_ACCOLADE picked dmqbz_accolade_tamer"
+        }
+        else_if = {
+            limit = { has_accolade_type = dmqbz_accolade_zhanche }
+            accolade_type:dmqbz_accolade_zhanche = { save_scope_as = type }
+            debug_log = "CQ_ACCOLADE picked dmqbz_accolade_zhanche"
+        }
+    }
+    else = {
+        random_list = {
+		1 = {
+			trigger = {
+				has_accolade_type = marauder_attribute
+			}
+			accolade_type:marauder_attribute = {
+				save_scope_as = type
+			}
+		}
+		1 = {
+			trigger = {
+				has_accolade_type = idealist_attribute
+			}
+			accolade_type:idealist_attribute = {
+				save_scope_as = type
+			}
+		}
+		1 = {
+			trigger = {
+				has_accolade_type = charmer_attribute
+			}
+			accolade_type:charmer_attribute = {
+				save_scope_as = type
+			}
+		}
+		1 = {
+			trigger = {
+				has_accolade_type = thug_attribute
+			}
+			accolade_type:thug_attribute = {
+				save_scope_as = type
+			}
+		}
+		1 = {
+			trigger = {
+				has_accolade_type = disciplinarian_attribute
+			}
+			accolade_type:disciplinarian_attribute = {
+				save_scope_as = type
+			}
+		}
+		1 = {
+			trigger = {
+				has_accolade_type = fanatic_attribute
+			}
+			accolade_type:fanatic_attribute = {
+				save_scope_as = type
+			}
+		}
+		1 = {
+			trigger = {
+				has_accolade_type = valiant_attribute
+			}
+			accolade_type:valiant_attribute = {
+				save_scope_as = type
+			}
+		}
+		1 = {
+			trigger = {
+				has_accolade_type = stalwart_attribute
+			}
+			accolade_type:stalwart_attribute = {
+				save_scope_as = type
+			}
+		}
+		1 = {
+			trigger = {
+				has_accolade_type = scoundrel_attribute
+			}
+			accolade_type:scoundrel_attribute = {
+				save_scope_as = type
+			}
+		}
+		1 = {
+			trigger = {
+				has_accolade_type = politicker_attribute
+			}
+			accolade_type:politicker_attribute = {
+				save_scope_as = type
+			}
+		}
+		1 = {
+			trigger = {
+				has_accolade_type = tactician_attribute
+			}
+			accolade_type:tactician_attribute = {
+				save_scope_as = type
+			}
+		}
+		1 = {
+			trigger = {
+				has_accolade_type = reeve_attribute
+			}
+			accolade_type:reeve_attribute = {
+				save_scope_as = type
+			}
+		}
+		1 = {
+			trigger = {
+				has_accolade_type = manipulator_attribute
+			}
+			accolade_type:manipulator_attribute = {
+				save_scope_as = type
+			}
+		}
+		1 = {
+			trigger = {
+				has_accolade_type = mentor_attribute
+			}
+			accolade_type:mentor_attribute = {
+				save_scope_as = type
+			}
+		}
+		1 = {
+			trigger = {
+				has_accolade_type = contender_attribute
+			}
+			accolade_type:contender_attribute = {
+				save_scope_as = type
+			}
+		}
+		1 = {
+			trigger = {
+				has_accolade_type = archer_attribute
+			}
+			accolade_type:archer_attribute = {
+				save_scope_as = type
+			}
+		}
+		1 = {
+			trigger = {
+				has_accolade_type = skirmisher_attribute
+			}
+			accolade_type:skirmisher_attribute = {
+				save_scope_as = type
+			}
+		}
+		1 = {
+			trigger = {
+				has_accolade_type = pike_attribute
+			}
+			accolade_type:pike_attribute = {
+				save_scope_as = type
+			}
+		}
+		1 = {
+			trigger = {
+				has_accolade_type = outrider_attribute
+			}
+			accolade_type:outrider_attribute = {
+				save_scope_as = type
+			}
+		}
+		1 = {
+			trigger = {
+				has_accolade_type = vanguard_attribute
+			}
+			accolade_type:vanguard_attribute = {
+				save_scope_as = type
+			}
+		}
+		1 = {
+			trigger = {
+				has_accolade_type = lancer_attribute
+			}
+			accolade_type:lancer_attribute = {
+				save_scope_as = type
+			}
+		}
+		1 = {
+			trigger = {
+				has_accolade_type = crossbowmen_attribute
+			}
+			accolade_type:crossbowmen_attribute = {
+				save_scope_as = type
+			}
+		}
+		1 = {
+			trigger = {
+				has_accolade_type = besieger_attribute
+			}
+			accolade_type:besieger_attribute = {
+				save_scope_as = type
+			}
+		}
+		1 = {
+			trigger = {
+				has_accolade_type = camelry_attribute
+			}
+			accolade_type:camelry_attribute = {
+				save_scope_as = type
+			}
+		}
+		1 = {
+			trigger = {
+				has_accolade_type = elephantry_attribute
+			}
+			accolade_type:elephantry_attribute = {
+				save_scope_as = type
+			}
+		}
+		1 = {
+			trigger = {
+				has_accolade_type = horse_archer_attribute
+			}
+			accolade_type:horse_archer_attribute = {
+				save_scope_as = type
+			}
+		}
+		1 = {
+			trigger = {
+				has_accolade_type = gunpowder_attribute
+			}
+			accolade_type:gunpowder_attribute = {
+				save_scope_as = type
+			}
+		}
+		1 = {
+			trigger = {
+				has_accolade_type = huntsmaster_attribute
+			}
+			accolade_type:huntsmaster_attribute = {
+				save_scope_as = type
+			}
+		}
+		1 = {
+			trigger = {
+				has_accolade_type = blademaster_attribute
+			}
+			accolade_type:blademaster_attribute = {
+				save_scope_as = type
+			}
+		}
+		1 = {
+			trigger = {
+				has_accolade_type = master_of_revels_attribute
+			}
+			accolade_type:master_of_revels_attribute = {
+				save_scope_as = type
+			}
+		}
+		1 = {
+			trigger = {
+				has_accolade_type = house_knight_attribute
+			}
+			accolade_type:house_knight_attribute = {
+				save_scope_as = type
+			}
+		}
+	}
+    }
+}

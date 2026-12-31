@@ -1,0 +1,15 @@
+state|office|actor|post|init|refs|basis
+晋|chancellor|j25|卿|yes|S39 LX.24|狐偃为从亡重臣。内阁分掌外交是模拟
+晋|steward|j28|卿|yes|S39 LX.24|赵衰从亡有功。以司徒席模拟理财，不预赐原
+晋|marshal|j24|司马|no|LX.27|狐毛从亡。前636可议用人，三军编制延后
+晋|marshal|j37|司马|no|LX.27|先轸可选统兵，未提前按后来的中军官次任命
+晋|marshal|j38|司马|no|LX.27|郤縠为另一人选，议用不代表已经置三军
+楚|chancellor|r10|令尹|yes|LX.23|子玉已为令尹，借用首席外交官槽，不使令尹自动领兵或得邑
+楚|chancellor|r9|令尹|no|LX.23|子文前任令尹，可再用。既有采邑另算
+楚|chancellor|r11|令尹|no|LX.28|子西在楚任事，是否代子玉交由玩家决定
+周|chancellor|z7|卿士|yes|LX.24|简师父奉命告难，代入外事席
+郑|chancellor|n7|卿|yes|S42 LX.23|叔詹参议，代入外事席
+鲁|chancellor|l13|卿|yes|LX.24|臧文仲为国卿，代入外事席
+齐|chancellor|q14|卿|no|S32|公子潘为候选，模拟齐桓公诸子在国内任事的可能
+齐|chancellor|q15|卿|no|S32|公子商人为候选，不预置继位
+齐|chancellor|q16|卿|no|LX.17 LX.26|公子雍为候选，不预置继位

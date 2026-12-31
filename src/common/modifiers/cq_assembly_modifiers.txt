@@ -1,0 +1,24 @@
+﻿cq_asm_mandate_expedition = {
+    levy_size = 0.08
+    army_maintenance_mult = -0.05
+}
+
+cq_asm_mandate_command = {
+    monthly_prestige_gain_mult = 0.10
+    direct_vassal_opinion = 5
+}
+
+cq_asm_mandate_fiefs = {
+    domain_tax_mult = 0.06
+    direct_vassal_opinion = 4
+}
+
+# There is no defined assembly stability score. Do not change political weight.
+cq_asm_chief_office = {
+    monthly_prestige = 0.25
+    vassal_opinion = 5
+}
+
+cq_asm_chief_court = {
+    direct_vassal_opinion = 5
+}

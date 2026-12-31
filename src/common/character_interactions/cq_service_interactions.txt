@@ -1,0 +1,74 @@
+﻿# The recipient is the ruler, the secondary recipient is the proposed officer.
+cq_service_nominate_interaction = {
+    category = interaction_category_vassal
+    icon = find_elder_interaction
+    interface_priority = 55
+    desc = cq_service_nominate_interaction_desc
+    send_name = cq_service_nominate_send
+    use_diplomatic_range = no
+    custom_character_sort = { merit }
+    auto_accept = yes
+    is_available = { cq_service_person_trigger = yes }
+    is_shown = { game_start_date = 3984.12.1 
+        scope:recipient = { cq_service_lord_trigger = yes }
+        scope:actor = { cq_service_presenter_trigger = { LORD = scope:recipient } }
+    }
+    is_valid_showing_failures_only = {
+        custom_tooltip = {
+            text = cq_service_ready_tt
+            scope:actor = { NOT = { has_character_flag = cq_service_has_recommended } }
+        }
+        custom_tooltip = {
+            text = cq_service_nominees_tt
+            scope:recipient = {
+                OR = {
+                    any_courtier = { this != scope:actor cq_service_can_be_recommended_trigger = { LORD = scope:recipient } }
+                    any_vassal = { this != scope:actor cq_service_can_be_recommended_trigger = { LORD = scope:recipient } }
+                }
+            }
+        }
+    }
+    populate_recipient_list = {
+        scope:recipient = {
+            every_courtier = {
+                limit = { this != scope:actor cq_service_can_be_recommended_trigger = { LORD = scope:recipient } }
+                add_to_list = characters
+            }
+            every_vassal = {
+                limit = { this != scope:actor cq_service_can_be_recommended_trigger = { LORD = scope:recipient } }
+                add_to_list = characters
+            }
+        }
+    }
+    can_send = {
+        exists = scope:secondary_recipient
+        scope:secondary_recipient = {
+            this != scope:actor
+            cq_service_can_be_recommended_trigger = { LORD = scope:recipient }
+        }
+    }
+    on_accept = {
+        scope:secondary_recipient = {
+            cq_service_recommend = { LORD = scope:recipient SPONSOR = scope:actor }
+        }
+    }
+}
+
+# Self-directed review. The recipient never gains an office by accepting a message.
+cq_service_review_interaction = {
+    category = interaction_category_vassal
+    icon = find_elder_interaction
+    interface_priority = 54
+    use_diplomatic_range = no
+    desc = cq_service_review_interaction_desc
+    send_name = cq_service_review_send
+    auto_accept = yes
+    is_available = { cq_service_lord_trigger = yes }
+    is_shown = { game_start_date = 3984.12.1 
+        scope:recipient = { cq_service_person_trigger = yes liege_or_court_owner ?= scope:actor }
+    }
+    on_accept = {
+        scope:recipient = { save_scope_as = cq_person }
+        scope:actor = { trigger_event = cq_service.0001 }
+    }
+}

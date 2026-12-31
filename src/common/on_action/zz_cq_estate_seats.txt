@@ -1,0 +1,21 @@
+﻿on_game_start_after_lobby = { on_actions = { cq_set_seats } }
+cq_set_seats = {
+    trigger = { game_start_date = 3984.12.1 current_date = 3984.12.1 }
+    effect = {
+        every_ruler = {
+            limit = {
+                is_landed = yes
+                exists = capital_province
+                has_domicile = yes
+                domicile = { is_domicile_type = dm_autumn_manor }
+            }
+            save_scope_as = cq_estate_head
+            domicile = {
+                if = {
+                    limit = { NOT = { domicile_location = scope:cq_estate_head.capital_province } }
+                    move_domicile = scope:cq_estate_head.capital_province
+                }
+            }
+        }
+    }
+}

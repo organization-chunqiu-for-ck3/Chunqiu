@@ -1,0 +1,289 @@
+﻿namespace = cq_court
+
+cq_court.0001 = {
+    type = character_event
+    title = cq_court.0001.t
+    desc = cq_court.0001.desc
+    theme = realm
+    left_portrait = root
+    trigger = { game_start_date = 3984.12.1 has_title = title:k_jinguo1 }
+    option = {
+        name = cq_court.0001.j24
+        trigger = { exists = character:cq_p_j24
+        character:cq_p_j24 = {
+            is_alive = yes
+            liege_or_court_owner = root
+            exists = root
+		dm_talent_council_eligibility_trigger = { OWNER = root SKILL = martial }
+		can_be_marshal_trigger = { COURT_OWNER = root }
+		is_ceremonial_liege = no
+            NOT = { has_council_position = councillor_marshal }
+            trigger_if = {
+                limit = { is_councillor_of = root }
+                can_be_fired_from_council_trigger = { COURT_OWNER = root }
+            }
+        }
+        trigger_if = {
+            limit = { exists = cp:councillor_marshal }
+            cp:councillor_marshal = { can_be_fired_from_council_trigger = { COURT_OWNER = root } }
+        } }
+        custom_tooltip = cq_post_tt
+        cq_appoint_j24 = yes
+        ai_chance = { base = 45 }
+    }
+    option = {
+        name = cq_court.0001.j37
+        trigger = { exists = character:cq_p_j37
+        character:cq_p_j37 = {
+            is_alive = yes
+            liege_or_court_owner = root
+            exists = root
+		dm_talent_council_eligibility_trigger = { OWNER = root SKILL = martial }
+		can_be_marshal_trigger = { COURT_OWNER = root }
+		is_ceremonial_liege = no
+            NOT = { has_council_position = councillor_marshal }
+            trigger_if = {
+                limit = { is_councillor_of = root }
+                can_be_fired_from_council_trigger = { COURT_OWNER = root }
+            }
+        }
+        trigger_if = {
+            limit = { exists = cp:councillor_marshal }
+            cp:councillor_marshal = { can_be_fired_from_council_trigger = { COURT_OWNER = root } }
+        } }
+        custom_tooltip = cq_post_tt
+        cq_appoint_j37 = yes
+        ai_chance = { base = 35 }
+    }
+    option = {
+        name = cq_court.0001.j38
+        trigger = { exists = character:cq_p_j38
+        character:cq_p_j38 = {
+            is_alive = yes
+            liege_or_court_owner = root
+            exists = root
+		dm_talent_council_eligibility_trigger = { OWNER = root SKILL = martial }
+		can_be_marshal_trigger = { COURT_OWNER = root }
+		is_ceremonial_liege = no
+            NOT = { has_council_position = councillor_marshal }
+            trigger_if = {
+                limit = { is_councillor_of = root }
+                can_be_fired_from_council_trigger = { COURT_OWNER = root }
+            }
+        }
+        trigger_if = {
+            limit = { exists = cp:councillor_marshal }
+            cp:councillor_marshal = { can_be_fired_from_council_trigger = { COURT_OWNER = root } }
+        } }
+        custom_tooltip = cq_post_tt
+        cq_appoint_j38 = yes
+        ai_chance = { base = 20 }
+    }
+    option = {
+        name = cq_dismissal
+        trigger = { exists = cp:councillor_marshal cp:councillor_marshal = { can_be_fired_from_council_trigger = { COURT_OWNER = root } } }
+        fire_councillor = cp:councillor_marshal
+        ai_chance = { base = 0 }
+    }
+    option = { name = cq_keep_post ai_chance = { base = 10 } }
+}
+
+cq_court.0002 = {
+    type = character_event
+    title = cq_court.0002.t
+    desc = cq_court.0002.desc
+    theme = realm
+    left_portrait = root
+    trigger = { game_start_date = 3984.12.1 has_title = title:k_chuguo1 }
+    option = {
+        name = cq_court.0002.r10
+        trigger = { exists = character:cq_p_r10
+        character:cq_p_r10 = {
+            is_alive = yes
+            liege_or_court_owner = root
+            exists = root
+		dm_talent_council_eligibility_trigger = { OWNER = root SKILL = diplomacy }
+		trigger_if = { # 保留执政卿制下令尹原有的门第要求
+			limit = { root = { has_realm_law = dm_officialdom_chu } }
+			dm_chu_council_lineage_trigger = { OWNER = root }
+		}
+		can_be_chancellor_trigger = { COURT_OWNER = root }
+		is_ceremonial_liege = no
+            NOT = { has_council_position = councillor_chancellor }
+            trigger_if = {
+                limit = { is_councillor_of = root }
+                can_be_fired_from_council_trigger = { COURT_OWNER = root }
+            }
+        }
+        trigger_if = {
+            limit = { exists = cp:councillor_chancellor }
+            cp:councillor_chancellor = { can_be_fired_from_council_trigger = { COURT_OWNER = root } }
+        } }
+        custom_tooltip = cq_post_tt
+        cq_appoint_r10 = yes
+        ai_chance = { base = 55 }
+    }
+    option = {
+        name = cq_court.0002.r9
+        trigger = { exists = character:han4143
+        character:han4143 = {
+            is_alive = yes
+            liege_or_court_owner = root
+            exists = root
+		dm_talent_council_eligibility_trigger = { OWNER = root SKILL = diplomacy }
+		trigger_if = { # 保留执政卿制下令尹原有的门第要求
+			limit = { root = { has_realm_law = dm_officialdom_chu } }
+			dm_chu_council_lineage_trigger = { OWNER = root }
+		}
+		can_be_chancellor_trigger = { COURT_OWNER = root }
+		is_ceremonial_liege = no
+            NOT = { has_council_position = councillor_chancellor }
+            trigger_if = {
+                limit = { is_councillor_of = root }
+                can_be_fired_from_council_trigger = { COURT_OWNER = root }
+            }
+        }
+        trigger_if = {
+            limit = { exists = cp:councillor_chancellor }
+            cp:councillor_chancellor = { can_be_fired_from_council_trigger = { COURT_OWNER = root } }
+        } }
+        custom_tooltip = cq_post_tt
+        cq_appoint_r9 = yes
+        ai_chance = { base = 25 }
+    }
+    option = {
+        name = cq_court.0002.r11
+        trigger = { exists = character:cq_p_r11
+        character:cq_p_r11 = {
+            is_alive = yes
+            liege_or_court_owner = root
+            exists = root
+		dm_talent_council_eligibility_trigger = { OWNER = root SKILL = diplomacy }
+		trigger_if = { # 保留执政卿制下令尹原有的门第要求
+			limit = { root = { has_realm_law = dm_officialdom_chu } }
+			dm_chu_council_lineage_trigger = { OWNER = root }
+		}
+		can_be_chancellor_trigger = { COURT_OWNER = root }
+		is_ceremonial_liege = no
+            NOT = { has_council_position = councillor_chancellor }
+            trigger_if = {
+                limit = { is_councillor_of = root }
+                can_be_fired_from_council_trigger = { COURT_OWNER = root }
+            }
+        }
+        trigger_if = {
+            limit = { exists = cp:councillor_chancellor }
+            cp:councillor_chancellor = { can_be_fired_from_council_trigger = { COURT_OWNER = root } }
+        } }
+        custom_tooltip = cq_post_tt
+        cq_appoint_r11 = yes
+        ai_chance = { base = 20 }
+    }
+    option = {
+        name = cq_dismissal
+        trigger = { exists = cp:councillor_chancellor cp:councillor_chancellor = { can_be_fired_from_council_trigger = { COURT_OWNER = root } } }
+        fire_councillor = cp:councillor_chancellor
+        ai_chance = { base = 0 }
+    }
+    option = { name = cq_keep_post ai_chance = { base = 10 } }
+}
+
+cq_court.0003 = {
+    type = character_event
+    title = cq_court.0003.t
+    desc = cq_court.0003.desc
+    theme = realm
+    left_portrait = root
+    trigger = { game_start_date = 3984.12.1 has_title = title:k_qiguo }
+    option = {
+        name = cq_court.0003.q14
+        trigger = { exists = character:cq_p_q14
+        character:cq_p_q14 = {
+            is_alive = yes
+            liege_or_court_owner = root
+            exists = root
+		dm_talent_council_eligibility_trigger = { OWNER = root SKILL = diplomacy }
+		trigger_if = { # 保留执政卿制下令尹原有的门第要求
+			limit = { root = { has_realm_law = dm_officialdom_chu } }
+			dm_chu_council_lineage_trigger = { OWNER = root }
+		}
+		can_be_chancellor_trigger = { COURT_OWNER = root }
+		is_ceremonial_liege = no
+            NOT = { has_council_position = councillor_chancellor }
+            trigger_if = {
+                limit = { is_councillor_of = root }
+                can_be_fired_from_council_trigger = { COURT_OWNER = root }
+            }
+        }
+        trigger_if = {
+            limit = { exists = cp:councillor_chancellor }
+            cp:councillor_chancellor = { can_be_fired_from_council_trigger = { COURT_OWNER = root } }
+        } }
+        custom_tooltip = cq_post_tt
+        cq_appoint_q14 = yes
+        ai_chance = { base = 35 }
+    }
+    option = {
+        name = cq_court.0003.q15
+        trigger = { exists = character:cq_p_q15
+        character:cq_p_q15 = {
+            is_alive = yes
+            liege_or_court_owner = root
+            exists = root
+		dm_talent_council_eligibility_trigger = { OWNER = root SKILL = diplomacy }
+		trigger_if = { # 保留执政卿制下令尹原有的门第要求
+			limit = { root = { has_realm_law = dm_officialdom_chu } }
+			dm_chu_council_lineage_trigger = { OWNER = root }
+		}
+		can_be_chancellor_trigger = { COURT_OWNER = root }
+		is_ceremonial_liege = no
+            NOT = { has_council_position = councillor_chancellor }
+            trigger_if = {
+                limit = { is_councillor_of = root }
+                can_be_fired_from_council_trigger = { COURT_OWNER = root }
+            }
+        }
+        trigger_if = {
+            limit = { exists = cp:councillor_chancellor }
+            cp:councillor_chancellor = { can_be_fired_from_council_trigger = { COURT_OWNER = root } }
+        } }
+        custom_tooltip = cq_post_tt
+        cq_appoint_q15 = yes
+        ai_chance = { base = 30 }
+    }
+    option = {
+        name = cq_court.0003.q16
+        trigger = { exists = character:cq_p_q16
+        character:cq_p_q16 = {
+            is_alive = yes
+            liege_or_court_owner = root
+            exists = root
+		dm_talent_council_eligibility_trigger = { OWNER = root SKILL = diplomacy }
+		trigger_if = { # 保留执政卿制下令尹原有的门第要求
+			limit = { root = { has_realm_law = dm_officialdom_chu } }
+			dm_chu_council_lineage_trigger = { OWNER = root }
+		}
+		can_be_chancellor_trigger = { COURT_OWNER = root }
+		is_ceremonial_liege = no
+            NOT = { has_council_position = councillor_chancellor }
+            trigger_if = {
+                limit = { is_councillor_of = root }
+                can_be_fired_from_council_trigger = { COURT_OWNER = root }
+            }
+        }
+        trigger_if = {
+            limit = { exists = cp:councillor_chancellor }
+            cp:councillor_chancellor = { can_be_fired_from_council_trigger = { COURT_OWNER = root } }
+        } }
+        custom_tooltip = cq_post_tt
+        cq_appoint_q16 = yes
+        ai_chance = { base = 35 }
+    }
+    option = {
+        name = cq_dismissal
+        trigger = { exists = cp:councillor_chancellor cp:councillor_chancellor = { can_be_fired_from_council_trigger = { COURT_OWNER = root } } }
+        fire_councillor = cp:councillor_chancellor
+        ai_chance = { base = 0 }
+    }
+    option = { name = cq_keep_post ai_chance = { base = 10 } }
+}

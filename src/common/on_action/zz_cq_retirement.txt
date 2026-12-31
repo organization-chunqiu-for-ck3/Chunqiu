@@ -1,0 +1,35 @@
+﻿on_title_lost = { on_actions = { cq_check_league_seat } }
+cq_check_league_seat = {
+    trigger = {
+        game_start_date = 3984.12.1
+        is_alive = yes
+        OR = { has_variable = cq_attendee has_variable = cq_signatory
+               has_variable = cq_bound has_variable = cq_leader
+               has_variable = cq_peace_joined }
+        scope:title ?= { tier >= tier_kingdom }
+    }
+    effect = { trigger_event = { on_action = cq_review_league_seat days = 1 } }
+}
+cq_review_league_seat = {
+    trigger = { game_start_date = 3984.12.1 
+        is_alive = yes
+        OR = { has_variable = cq_attendee has_variable = cq_signatory
+               has_variable = cq_bound has_variable = cq_leader
+               has_variable = cq_peace_joined }
+        OR = { is_landed = no cq_world_seat = no AND = { global_var:cq_world_royal_chair ?= this NOT = { has_title = title:e_zhoutianzi } } }
+    }
+    effect = {
+        if = { limit = { has_variable = cq_peace_pending } remove_variable = cq_peace_pending }
+if = { limit = { has_variable = cq_peace_invitation } remove_variable = cq_peace_invitation }
+if = { limit = { has_variable = cq_peace_vote } remove_variable = cq_peace_vote }
+        if = {
+            limit = { has_variable = cq_leader global_var:cq_speaker ?= this }
+            debug_log = "CQ_PACT speaker_unseated"
+            cq_close_meeting = yes
+        }
+        else = {
+            debug_log = "CQ_PACT participant_unseated"
+            cq_clear_league_marks = yes
+        }
+    }
+}

@@ -1,0 +1,13 @@
+branch|tier|name|gold|days|monthly_gold|benefits|desc
+fields|1|族田|45|180|0.30||各房合出牛种，秋收后将余粟交给家宰。田边空出一处屋舍，可供家祭、家臣或粮车使用。
+fields|2|田畔园圃|70|360|0.20||沟洫通到园圃，果蔬也有余货可售。添置一院后，可同时经营两项家务。
+fields|3|连畴田庐|100|600|0.15||远田有了就近歇宿的庐舍，农忙时少误往返。三处院落可分别供奉宗祀、供养家臣和整备粮车。
+rites|1|祭田|20|90|-0.03|domicile_monthly_piety_add=0.05 dynasty_house_opinion=2|划出一份收成备粢盛，祭日由各房共荐。供品从家廪支取。
+rites|2|宗祏|40|150|-0.04|domicile_monthly_piety_add=0.05 dynasty_house_opinion=1|安放先人神主，派族人按时洒扫。各房依次拜祭，共担日常供奉。
+rites|3|宗庙祭器|65|270|-0.05|domicile_monthly_piety_add=0.05 domicile_monthly_prestige_add=0.1 dynasty_house_opinion=2|铸造礼器，岁时合祭。宗子以礼待族人，家中须常备牲醴。
+retainers|1|家臣之舍|30|120|-0.05|courtier_opinion=2 knight_effectiveness_mult=0.02|在门内留宿舍，为家臣按月给粮。值宿之士得以轮番习射。
+retainers|2|门士之庐|50|210|-0.07|courtier_opinion=1 knight_limit=1|添设门庐，再养一名可随主出战的士。衣粮从家中支给。
+retainers|3|家甲之庭|85|330|-0.09|knight_limit=1 knight_effectiveness_mult=0.03|整辟校场，增养一士，定期操练家甲。日常给养和甲具修缮都由本家负担。
+wagons|1|行粮廪|25|90|-0.03|supply_capacity_mult=0.08|另储行粮，平日轮换陈粟，出行时就地装车。守廪与防潮都要耗费谷物。
+wagons|2|牛车棚|45|180|-0.04|supply_capacity_mult=0.07 movement_speed=0.02|牛车聚于一处，车轴、绳索按时检修。出发时可多携粮秣，平日要备刍料。
+wagons|3|辎车作坊|75|300|-0.05|supply_capacity_mult=0.10 movement_speed=0.02|轮人与舆人分工，坏车可随队修整。行军少误，工食和木料仍须常备。

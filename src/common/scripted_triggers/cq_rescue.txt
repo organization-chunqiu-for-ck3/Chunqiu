@@ -1,2 +1,113 @@
-﻿cq_rescue_enabled = { always = no }
-cq_rescue_external = { always = no }
+﻿# Character scope, prospective guarantor. Before the vote and again after
+# the ruling, use the same war, term, opponents and crowns.
+cq_rescue_ready = {
+    this ?= scope:cq_asm_lord
+    global_var:cq_speaker ?= this
+    global_var:cq_rescue_term ?= scope:cq_rescue_session
+    OR = { global_var:cq_world_congress ?= 3 global_var:cq_world_congress ?= 4 }
+    cq_asm_lord_trigger = yes
+    cq_world_chair_live = yes
+    primary_title ?= scope:cq_asm_realm
+    has_variable = cq_leader
+    has_variable = cq_overlord
+    NOT = { has_title = title:e_zhoutianzi }
+    scope:cq_rescue_defender ?= {
+        cq_world_seat = yes
+        has_variable = cq_bound
+        primary_title ?= scope:cq_rescue_crown
+        NOT = { this ?= scope:cq_asm_lord }
+    }
+    scope:dm_war_call_war ?= {
+        primary_attacker ?= scope:cq_war_target
+        primary_defender ?= scope:cq_rescue_defender
+        is_civil_war = no
+        NOR = {
+            has_variable = cq_rescue_host
+            has_variable = cq_rescue_settled
+            is_participant = scope:cq_asm_lord
+            was_called = scope:cq_asm_lord
+            any_war_attacker = { is_allied_to = scope:cq_asm_lord }
+        }
+        trigger_if = {
+            limit = { exists = scope:cq_vote_id }
+            var:cq_rescue_serial ?= scope:cq_vote_id
+        }
+    }
+    cq_relief_parallel_conflicts_clear = { WARRIOR = scope:cq_rescue_defender JOINER = scope:cq_asm_lord }
+    cq_relief_hierarchy_clear = { WARRIOR = scope:cq_rescue_defender JOINER = scope:cq_asm_lord }
+}
+
+cq_rescue_busy = {
+    OR = { cq_h_active = yes primary_title = { has_variable = cq_vote_open } has_variable = cq_war_approved }
+}
+
+# Only sovereign states with actual land can be a party.
+cq_rescue_external = {
+    is_civil_war = no
+    NOT = { has_variable = cq_rescue_asked }
+    primary_attacker ?= {
+        cq_world_country = yes
+        NOT = { global_var:cq_speaker ?= this }
+    }
+    primary_defender ?= {
+        cq_world_country = yes
+        cq_world_seat = yes
+        has_variable = cq_bound
+        NOT = { global_var:cq_speaker ?= this }
+    }
+}
+
+# War scope. The original signatories, crowns and term must all survive.
+# A second meeting by the same host cannot inherit an earlier commission.
+cq_rescue_live = {
+    has_global_variable = cq_rescue_term
+    var:cq_rescue_term ?= global_var:cq_rescue_term
+    OR = { global_var:cq_world_congress ?= 3 global_var:cq_world_congress ?= 4 }
+    is_civil_war = no
+    primary_attacker ?= var:cq_rescue_enemy
+    primary_defender ?= var:cq_rescue_client
+    primary_defender ?= {
+        is_alive = yes
+        has_variable = cq_bound
+        primary_title ?= prev.var:cq_rescue_seat
+    }
+    var:cq_rescue_host ?= {
+        global_var:cq_speaker ?= this
+        has_variable = cq_overlord
+        has_variable = cq_leader
+        cq_world_chair_live = yes
+        primary_title ?= prev.var:cq_rescue_chair
+    }
+    is_defender = var:cq_rescue_host
+    NOT = { primary_defender ?= var:cq_rescue_host }
+}
+
+# War scope, only the additional defensive branch in cq_relief_eligible.
+# cq_relief_threatened remains exclusive to the actual primary defender.
+cq_rescue_secondary = {
+    var:cq_rescue_host ?= scope:cq_relief_lord
+    primary_attacker ?= scope:cq_relief_enemy
+    NOT = { has_variable = cq_rescue_settled }
+    cq_rescue_live = yes
+    NOT = { any_war_attacker = { is_allied_to = scope:cq_relief_lord } }
+}
+
+# The military letter keeps the war in its event scopes. Never borrow the
+# character's pending primary-war menu or replace it with another campaign.
+cq_rescue_call_open = {
+    this ?= scope:cq_relief_lord
+    cq_asm_lord_trigger = yes
+    scope:dm_war_call_war ?= {
+        cq_rescue_secondary = yes
+        NOT = { has_variable = cq_rescue_dispatched }
+    }
+}
+
+cq_rescue_addressee = {
+    max_military_strength >= $THRESHOLD$
+    NOT = { any_war_enemy = { is_attacker_in_war = scope:dm_war_call_war } }
+    cq_relief_eligible = yes
+    scope:dm_war_call_war = {
+        NOT = { is_target_in_variable_list = { name = cq_relief_sent target = prev } }
+    }
+}

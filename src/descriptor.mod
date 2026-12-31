@@ -1,6 +1,7 @@
-name="春秋列国志 · 前636年冬"
+name="东周列国-春秋（BC636）"
 version="1.1"
 supported_version="1.21.2"
 dependencies={ "大梦春秋III" }
-tags={ "Map" "Historical" }
+tags={ "Map" "Historical" "Gameplay" }
 replace_path="history/characters/han"
+picture="thumbnail.png"

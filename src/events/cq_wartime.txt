@@ -1,0 +1,33 @@
+﻿namespace = cq_wartime
+
+cq_wartime.0001 = {
+    type = character_event
+    theme = war
+    title = cq_wt_call_decision
+    desc = {
+        desc = cq_wt.issue
+        triggered_desc = { trigger = { scope:cq_wt_side ?= 0 } desc = cq_wt.attack }
+        triggered_desc = { trigger = { scope:cq_wt_side ?= 1 } desc = cq_wt.defense }
+        desc = cq_wt.explain
+    }
+    left_portrait = scope:cq_asm_lord
+    right_portrait = scope:cq_war_target
+    trigger = { is_ai = no cq_wt_same_war = yes }
+    option = {
+        name = cq_wt.submit
+        trigger = { cq_wt_can_open = yes cq_wt_same_war = yes }
+        custom_tooltip = cq_motion.fee_lord
+        hidden_effect = { cq_wt_submit = yes }
+    }
+    option = {
+        name = cq_wt.next
+        trigger = {
+            any_character_war = {
+                cq_wt_available = { LORD = scope:cq_asm_lord }
+                NOT = { this ?= scope:cq_wt_war }
+            }
+        }
+        hidden_effect = { cq_wt_select_next = yes }
+    }
+    option = { name = cq_wt.cancel }
+}

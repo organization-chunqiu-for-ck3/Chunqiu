@@ -1,0 +1,145 @@
+﻿# King scope. A minor can inherit but cannot appoint another prince.
+cq_tz_realm = {
+    game_start_date = 3984.12.1
+    has_government = feudal_admin_government
+    primary_title.tier >= tier_kingdom
+    is_landed = yes
+}
+
+cq_tz_free = {
+    cq_tz_realm = yes
+    is_adult = yes
+    is_alive = yes
+    is_incapable = no
+    is_imprisoned = no
+    is_available_at_peace = yes
+    has_active_diarchy = no
+    NOR = {
+        has_realm_law = japanese_regency_succession_law
+        has_realm_law = meritocratic_regency_succession_law
+        primary_title = { has_title_law_flag = elective_succession_law }
+    }
+}
+
+# Character scope. is_valid_designated_heir can match a secondary title.
+# Require the line of succession of the actual crown as well. The parent's
+# temporary birth modifier is distinct from its absolute inheritance blocker.
+cq_tz_crown_right = {
+    cq_tz_lineage_right = { KING = $KING$ }
+    # An incumbent priest may still lead every title queue while the engine
+    # refuses designation. Do not displace them or charge for an invalid offer.
+    NOT = { AND = { is_clergy = yes has_council_position = councillor_court_chaplain } }
+}
+
+# A temporary priesthood must not change birth precedence for a younger son.
+cq_tz_lineage_right = {
+    is_alive = yes
+    NOR = {
+        has_trait = disinherited
+        has_trait = devoted
+        has_trait = order_member
+        has_trait = bastard
+        has_trait = bastard_founder
+        has_trait = adopted_no_inheritance
+        has_trait = gallivanter
+        has_trait = DM_ShuZhangzi
+        has_trait = DM_mmortal
+    }
+    $KING$ = { is_valid_designated_heir = prev }
+    $KING$.primary_title ?= { has_character_in_line_of_succession = prev }
+}
+
+# Only for the AI interaction confirming a natural heir. A household title
+# can have a different successor from the crown or the last physical county.
+# The player's deliberate change of succession must remain possible.
+cq_tz_natural_successor = {
+    primary_heir ?= $CHILD$
+    primary_title.current_heir ?= $CHILD$
+    any_held_county = {
+        is_noble_family_title = no
+        is_landless_type_title = no
+        current_heir ?= $CHILD$
+    }
+}
+
+# Child scope. Do not guess succession from gender or family alone.
+cq_tz_eligible = {
+    cq_tz_crown_right = { KING = $KING$ }
+    is_child_of = $KING$
+    house ?= $KING$.house
+    is_imprisoned = no
+    is_incapable = no
+    is_eunuch_trigger = no
+    NOR = {
+        government_has_flag = government_is_republic
+        government_has_flag = government_is_theocracy
+        government_has_flag = government_is_merchant
+        government_has_flag = government_is_landless_adventurer
+    }
+    OR = { is_courtier_of = $KING$ is_vassal_of = $KING$ }
+    trigger_if = {
+        limit = { is_adult = yes }
+        valid_co_monarch_candidate_trigger = { LIEGE = $KING$ }
+        is_diarch_valid_trigger = yes
+        is_diarch_able_trigger = yes
+    }
+}
+
+# Child scope. Birth status from the parent mod beats current marriages.
+# Historical children may predate its on_birth_father handler.
+cq_tz_shu = {
+    OR = { has_character_modifier = dm_shuzi_modifier has_trait = DM_ShuZhangzi }
+}
+cq_tz_di = {
+    cq_tz_shu = no
+    OR = {
+        has_character_modifier = dm_dizi_modifier
+        AND = { exists = mother mother ?= father.primary_spouse }
+    }
+}
+
+# A prior designation changes primary_heir, never seniority. Compare dates
+# among living eligible sons. A definite legitimate son precedes unknowns.
+# Do not infer illegitimacy just because a historical mother is missing.
+cq_tz_departure = {
+    OR = {
+        is_female = yes
+        cq_tz_shu = yes
+        $KING$ = {
+            any_child = {
+                is_alive = yes
+                is_male = yes
+                this != $CHILD$
+                house ?= $KING$.house
+                cq_tz_shu = no
+                is_eunuch_trigger = no
+                cq_tz_lineage_right = { KING = $KING$ }
+                OR = {
+                    AND = {
+                        cq_tz_di = yes
+                        OR = {
+                            $CHILD$ = { cq_tz_di = no }
+                            birth_date < $CHILD$.birth_date
+                        }
+                    }
+                    AND = {
+                        $CHILD$ = { cq_tz_di = no }
+                        birth_date < $CHILD$.birth_date
+                    }
+                }
+            }
+        }
+    }
+}
+
+# Ruler scope. A temporary regent is not a co-monarch. Check the actual
+# incumbent and successor instead of trusting a cached list of princes.
+cq_tz_shares = {
+    cq_tz_realm = yes
+    has_active_diarchy = yes
+    has_diarchy_active_parameter = diarchy_type_is_co_monarchy
+    exists = designated_heir
+    diarch ?= designated_heir
+    primary_heir ?= designated_heir
+    diarch ?= { is_alive = yes is_adult = yes is_child_of = prev house ?= prev.house }
+}

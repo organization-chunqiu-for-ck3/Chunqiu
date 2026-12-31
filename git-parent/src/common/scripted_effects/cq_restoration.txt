@@ -1,0 +1,698 @@
+﻿# The crown stores the list for a particular loss. Copy it per house, so a
+# later change of map or second war does not rewrite an earlier generation.
+cq_rf_begin = {
+    if = {
+        limit = { has_variable = cq_rf_restored cq_rf_memory = no }
+        every_in_list = {
+            variable = cq_rf_enemies
+            remove_list_variable = { name = cq_rf_victims target = prev }
+        }
+        clear_variable_list = cq_rf_enemies
+    }
+    set_variable = { name = cq_rf_home value = $HOME$ }
+    set_variable = { name = cq_rf_host value = $HOST$ }
+    cq_rf_register_host = yes
+    set_variable = { name = cq_rf_heat value = 20 }
+    set_variable = { name = cq_rf_fresh years = 20 }
+    set_variable = { name = cq_rf_new }
+    remove_variable = cq_rf_restored
+    remove_variable = cq_rf_normalized
+    remove_variable = cq_rf_fading
+    save_scope_as = cq_rf_group
+    clear_variable_list = cq_rf_claims
+    $HOME$ = {
+        every_in_list = {
+            variable = cq_rf_territory
+            scope:cq_rf_group = { add_to_variable_list = { name = cq_rf_claims target = prev } }
+        }
+    }
+    cq_rf_enemy = { FOE = $HOST$.holder.house }
+    if = {
+        limit = {
+            title:e_zhoutianzi = {
+                NOT = { is_target_in_variable_list = { name = cq_rf_register target = scope:cq_rf_group } }
+            }
+        }
+        title:e_zhoutianzi = { add_to_variable_list = { name = cq_rf_register target = scope:cq_rf_group } }
+    }
+    set_house_aspiration = { type = cq_rf_restore }
+    cq_rf_sync_exile = yes
+    every_house_member = {
+        limit = { is_alive = yes }
+        cq_rf_inherit = yes
+    }
+}
+
+# Houses are recorded at the time of the defeat. The reverse link is needed
+# for later births in a victorious court, even after a change of ruler.
+cq_rf_enemy = {
+    if = {
+        limit = {
+            exists = $FOE$
+            NOT = { this = $FOE$ }
+            NOT = { is_target_in_variable_list = { name = cq_rf_enemies target = $FOE$ } }
+        }
+        add_to_variable_list = { name = cq_rf_enemies target = $FOE$ }
+        $FOE$ = { add_to_variable_list = { name = cq_rf_victims target = prev } }
+    }
+}
+
+cq_rf_inherit = {
+    save_scope_as = cq_rf_heir
+    set_variable = { name = cq_rf_recorded_family value = house }
+    house = {
+        every_in_list = {
+            variable = cq_rf_claims
+            limit = {
+                # CK3 represents a county capital only by its county claim.
+                OR = { tier != tier_barony is_capital_barony = no }
+                NOT = { holder ?= scope:cq_rf_heir }
+                scope:cq_rf_heir = { NOT = { has_strong_claim_on = prev } }
+            }
+            scope:cq_rf_heir = { add_pressed_claim = prev }
+        }
+    }
+}
+
+# Character scope. Reconcile each direction independently of the personal
+# relationships from the base game. War enemies override mutual sympathy.
+cq_rf_apply_one = {
+    if = {
+        limit = { has_opinion_modifier = { target = scope:cq_rf_to modifier = cq_rf_loss } }
+        remove_opinion = { target = scope:cq_rf_to modifier = cq_rf_loss }
+    }
+    if = {
+        limit = { has_opinion_modifier = { target = scope:cq_rf_to modifier = cq_rf_kin } }
+        remove_opinion = { target = scope:cq_rf_to modifier = cq_rf_kin }
+    }
+    if = {
+        limit = { has_opinion_modifier = { target = scope:cq_rf_to modifier = cq_rf_loss_fade } }
+        remove_opinion = { target = scope:cq_rf_to modifier = cq_rf_loss_fade }
+    }
+    if = {
+        limit = { has_opinion_modifier = { target = scope:cq_rf_to modifier = cq_rf_kin_fade } }
+        remove_opinion = { target = scope:cq_rf_to modifier = cq_rf_kin_fade }
+    }
+    if = {
+        limit = { local_var:cq_rf_bond < -95 }
+        add_opinion = { target = scope:cq_rf_to modifier = cq_rf_loss opinion = local_var:cq_rf_bond }
+    }
+    else_if = {
+        limit = { local_var:cq_rf_bond > 95 }
+        add_opinion = { target = scope:cq_rf_to modifier = cq_rf_kin opinion = local_var:cq_rf_bond }
+    }
+    else_if = {
+        limit = { local_var:cq_rf_bond < 0 }
+        cq_rf_fade = { KIND = cq_rf_loss_fade }
+    }
+    else_if = {
+        limit = { local_var:cq_rf_bond > 0 }
+        cq_rf_fade = { KIND = cq_rf_kin_fade }
+    }
+}
+
+# add_opinion accepts a literal duration. Never extend a late arrival's
+# memory past the end of the corresponding house's countdown.
+cq_rf_fade = {
+    set_local_variable = { name = cq_rf_steps value = local_var:cq_rf_bond }
+    if = { limit = { local_var:cq_rf_steps < 0 } change_local_variable = { name = cq_rf_steps multiply = -1 } }
+    if = { limit = { local_var:cq_rf_steps = 95 } add_opinion = { target = scope:cq_rf_to modifier = $KIND$ opinion = local_var:cq_rf_bond years = 19 } }
+    else_if = { limit = { local_var:cq_rf_steps = 90 } add_opinion = { target = scope:cq_rf_to modifier = $KIND$ opinion = local_var:cq_rf_bond years = 18 } }
+    else_if = { limit = { local_var:cq_rf_steps = 85 } add_opinion = { target = scope:cq_rf_to modifier = $KIND$ opinion = local_var:cq_rf_bond years = 17 } }
+    else_if = { limit = { local_var:cq_rf_steps = 80 } add_opinion = { target = scope:cq_rf_to modifier = $KIND$ opinion = local_var:cq_rf_bond years = 16 } }
+    else_if = { limit = { local_var:cq_rf_steps = 75 } add_opinion = { target = scope:cq_rf_to modifier = $KIND$ opinion = local_var:cq_rf_bond years = 15 } }
+    else_if = { limit = { local_var:cq_rf_steps = 70 } add_opinion = { target = scope:cq_rf_to modifier = $KIND$ opinion = local_var:cq_rf_bond years = 14 } }
+    else_if = { limit = { local_var:cq_rf_steps = 65 } add_opinion = { target = scope:cq_rf_to modifier = $KIND$ opinion = local_var:cq_rf_bond years = 13 } }
+    else_if = { limit = { local_var:cq_rf_steps = 60 } add_opinion = { target = scope:cq_rf_to modifier = $KIND$ opinion = local_var:cq_rf_bond years = 12 } }
+    else_if = { limit = { local_var:cq_rf_steps = 55 } add_opinion = { target = scope:cq_rf_to modifier = $KIND$ opinion = local_var:cq_rf_bond years = 11 } }
+    else_if = { limit = { local_var:cq_rf_steps = 50 } add_opinion = { target = scope:cq_rf_to modifier = $KIND$ opinion = local_var:cq_rf_bond years = 10 } }
+    else_if = { limit = { local_var:cq_rf_steps = 45 } add_opinion = { target = scope:cq_rf_to modifier = $KIND$ opinion = local_var:cq_rf_bond years = 9 } }
+    else_if = { limit = { local_var:cq_rf_steps = 40 } add_opinion = { target = scope:cq_rf_to modifier = $KIND$ opinion = local_var:cq_rf_bond years = 8 } }
+    else_if = { limit = { local_var:cq_rf_steps = 35 } add_opinion = { target = scope:cq_rf_to modifier = $KIND$ opinion = local_var:cq_rf_bond years = 7 } }
+    else_if = { limit = { local_var:cq_rf_steps = 30 } add_opinion = { target = scope:cq_rf_to modifier = $KIND$ opinion = local_var:cq_rf_bond years = 6 } }
+    else_if = { limit = { local_var:cq_rf_steps = 25 } add_opinion = { target = scope:cq_rf_to modifier = $KIND$ opinion = local_var:cq_rf_bond years = 5 } }
+    else_if = { limit = { local_var:cq_rf_steps = 20 } add_opinion = { target = scope:cq_rf_to modifier = $KIND$ opinion = local_var:cq_rf_bond years = 4 } }
+    else_if = { limit = { local_var:cq_rf_steps = 15 } add_opinion = { target = scope:cq_rf_to modifier = $KIND$ opinion = local_var:cq_rf_bond years = 3 } }
+    else_if = { limit = { local_var:cq_rf_steps = 10 } add_opinion = { target = scope:cq_rf_to modifier = $KIND$ opinion = local_var:cq_rf_bond years = 2 } }
+    else_if = { limit = { local_var:cq_rf_steps = 5 } add_opinion = { target = scope:cq_rf_to modifier = $KIND$ opinion = local_var:cq_rf_bond years = 1 } }
+}
+
+cq_rf_both = {
+    save_scope_as = cq_rf_right
+    save_scope_as = cq_rf_to
+    scope:cq_rf_left = {
+        cq_rf_apply_one = yes
+        save_scope_as = cq_rf_to
+    }
+    scope:cq_rf_right = {
+        if = {
+            limit = { NOT = { var:cq_rf_recorded_family ?= house } }
+            set_variable = { name = cq_rf_recorded_family value = house }
+        }
+        cq_rf_apply_one = yes
+    }
+}
+
+# Current scope and cq_rf_first are houses. Keep the older (weaker) positive
+# memory and the stronger direct grievance. Never transfer enmity to an heir
+# to the territory of the attacker who did not take part in the earlier war.
+cq_rf_intensity = {
+    save_scope_as = cq_rf_second
+    set_local_variable = { name = cq_rf_bond value = 0 }
+    if = {
+        limit = {
+            cq_rf_active = yes
+            scope:cq_rf_first = { cq_rf_active = yes }
+        }
+        set_local_variable = { name = cq_rf_bond value = var:cq_rf_heat }
+        if = {
+            limit = { local_var:cq_rf_bond > scope:cq_rf_first.var:cq_rf_heat }
+            set_local_variable = { name = cq_rf_bond value = scope:cq_rf_first.var:cq_rf_heat }
+        }
+    }
+    if = {
+        limit = {
+            cq_rf_memory = yes
+            is_target_in_variable_list = { name = cq_rf_enemies target = scope:cq_rf_first }
+        }
+        set_local_variable = { name = cq_rf_bond value = var:cq_rf_heat }
+        change_local_variable = { name = cq_rf_bond multiply = -1 }
+    }
+    if = {
+        limit = {
+            scope:cq_rf_first = {
+                cq_rf_memory = yes
+                is_target_in_variable_list = { name = cq_rf_enemies target = scope:cq_rf_second }
+            }
+        }
+        set_local_variable = { name = cq_rf_own_anger value = scope:cq_rf_first.var:cq_rf_heat }
+        change_local_variable = { name = cq_rf_own_anger multiply = -1 }
+        if = {
+            limit = { local_var:cq_rf_bond > local_var:cq_rf_own_anger }
+            set_local_variable = { name = cq_rf_bond value = local_var:cq_rf_own_anger }
+        }
+    }
+    # During the first twenty years the combined attitude must hit the
+    # engine cap even in the presence of other friendships or grudges.
+    if = {
+        limit = { OR = { local_var:cq_rf_bond = 20 local_var:cq_rf_bond = -20 } }
+        change_local_variable = { name = cq_rf_bond multiply = 50 }
+    }
+    else = { change_local_variable = { name = cq_rf_bond multiply = 5 } }
+}
+
+cq_rf_link_group = {
+    cq_rf_intensity = yes
+    scope:cq_rf_first = {
+        every_house_member = {
+            limit = { is_alive = yes }
+            save_scope_as = cq_rf_left
+            scope:cq_rf_second = {
+                every_house_member = {
+                    limit = { is_alive = yes this != scope:cq_rf_left }
+                    cq_rf_both = yes
+                }
+            }
+        }
+    }
+}
+
+# All currently marked houses refresh once. Paired updates never stack.
+cq_rf_connect_new = {
+    every_in_list = {
+        variable = cq_rf_register
+        limit = { has_variable = cq_rf_new }
+        save_scope_as = cq_rf_first
+        remove_variable = cq_rf_new
+        title:e_zhoutianzi = {
+            every_in_list = {
+                variable = cq_rf_register
+                limit = { NOT = { has_variable = cq_rf_new } }
+                cq_rf_link_group = yes
+            }
+        }
+        every_in_list = {
+            variable = cq_rf_enemies
+            limit = { NOT = { exists = var:cq_rf_home } }
+            cq_rf_link_group = yes
+        }
+    }
+}
+
+# Newborns on either side, including children born away from either court.
+cq_rf_new_member = {
+    set_variable = { name = cq_rf_recorded_family value = house }
+    save_scope_as = cq_rf_left
+    house = {
+        save_scope_as = cq_rf_first
+        if = {
+            limit = { exists = var:cq_rf_home }
+            scope:cq_rf_left = { cq_rf_inherit = yes }
+            title:e_zhoutianzi = {
+                every_in_list = {
+                    variable = cq_rf_register
+                    limit = { cq_rf_memory = yes }
+                    cq_rf_link_child = yes
+                }
+            }
+            every_in_list = {
+                variable = cq_rf_enemies
+                limit = { NOT = { cq_rf_memory = yes } }
+                cq_rf_link_child = yes
+            }
+        }
+        else = {
+            every_in_list = {
+                variable = cq_rf_victims
+                limit = { cq_rf_memory = yes }
+                cq_rf_link_child = yes
+            }
+        }
+    }
+}
+
+cq_rf_link_child = {
+    cq_rf_intensity = yes
+    every_house_member = {
+        limit = { is_alive = yes this != scope:cq_rf_left }
+        cq_rf_both = yes
+    }
+}
+
+# Cover grants, adoption, scripted arrivals and heirs generated by another
+# mod without a birth. Annual work for established members is a membership
+# check, not a quadratic rewrite of all their personal opinions.
+cq_rf_check_arrivals = {
+    every_house_member = {
+        limit = { is_alive = yes NOT = { var:cq_rf_recorded_family ?= house } }
+        cq_rf_new_member = yes
+    }
+}
+cq_rf_tick = {
+    clear_variable_list = cq_rf_hosts
+    every_in_list = {
+        variable = cq_rf_register
+        if = { limit = { cq_rf_active = yes } cq_rf_register_host = yes }
+        cq_rf_sync_exile = yes
+        cq_rf_check_arrivals = yes
+        if = {
+            limit = { cq_rf_memory = yes }
+            every_in_list = {
+                variable = cq_rf_enemies
+                limit = { NOT = { is_in_list = cq_rf_checked_houses } }
+                add_to_list = cq_rf_checked_houses
+                cq_rf_check_arrivals = yes
+            }
+        }
+    }
+    every_in_list = {
+        variable = cq_rf_register
+        limit = { cq_rf_memory = yes NOT = { has_variable = cq_rf_fresh } }
+        change_variable = { name = cq_rf_heat subtract = 1 }
+        # Switch once to engine decay. The political vote still uses annual
+        # heat. Newborns use the remaining term, never a new 19-year term.
+        if = {
+            limit = { NOT = { has_variable = cq_rf_fading } }
+            set_variable = { name = cq_rf_fading }
+            set_variable = { name = cq_rf_new }
+        }
+        if = {
+            limit = { var:cq_rf_heat = 0 has_house_aspiration_parameter = cq_rf_restore }
+            cq_rf_release = yes
+        }
+    }
+    cq_rf_connect_new = yes
+}
+
+# Take an actual snapshot in the war scope. No global record is changed on a
+# white peace, a payment of tribute, a lost border county, or a retained crown.
+cq_rf_capture = {
+    # on_war_transferred can re-run this hook for a new defender. Keep the
+    # original land snapshot for the same crown and all previous attackers.
+    if = {
+        limit = { NOT = { var:cq_rf_original_crown ?= var:cq_conquest_crown } }
+        set_variable = { name = cq_rf_original_crown value = var:cq_conquest_crown }
+        clear_variable_list = cq_rf_before
+        add_to_variable_list = { name = cq_rf_before target = var:cq_conquest_crown }
+        var:cq_conquest_ruler = {
+            every_sub_realm_title = {
+                limit = { tier < tier_kingdom cq_rf_territorial = yes }
+                scope:war = { add_to_variable_list = { name = cq_rf_before target = prev } }
+            }
+        }
+    }
+    cq_rf_roll = yes
+}
+
+cq_rf_roll = {
+    every_war_attacker = {
+        limit = { exists = house }
+        cq_rf_record_attacker = yes
+    }
+}
+cq_rf_record_attacker = {
+    save_scope_as = cq_rf_fighter
+    scope:war = {
+        if = {
+            limit = {
+                NOT = { is_target_in_variable_list = { name = cq_rf_attacking target = scope:cq_rf_fighter.house } }
+            }
+            add_to_variable_list = { name = cq_rf_attacking target = scope:cq_rf_fighter.house }
+        }
+    }
+}
+
+# Clear the political aim without imposing no_aspiration's five-year cooldown.
+# Keep a freely chosen ordinary aspiration, and never replace the old claims.
+cq_rf_release = {
+    if = {
+        limit = { has_house_aspiration_parameter = cq_rf_restore }
+        set_house_aspiration = { type = no_aspect }
+    }
+    cq_rf_sync_exile = yes
+}
+
+# CK3 can clear the native slot when a head loses land. Keep the bonuses
+# on the house only while the slot is missing and the loss clock is live.
+cq_rf_sync_exile = {
+    if = {
+        limit = { exists = var:cq_rf_exile_leader }
+        if = {
+            limit = { OR = { cq_rf_exile_locked = no NOT = { house_head ?= var:cq_rf_exile_leader } } }
+            var:cq_rf_exile_leader ?= { remove_character_modifier = cq_rf_exile_head }
+            remove_variable = cq_rf_exile_leader
+        }
+    }
+    if = {
+        limit = { cq_rf_exile_locked = yes }
+        if = {
+            limit = { NOT = { has_house_modifier = cq_rf_exile } }
+            add_house_modifier = { modifier = cq_rf_exile }
+        }
+        if = {
+            limit = { house_head ?= { is_alive = yes NOT = { has_character_modifier = cq_rf_exile_head } } }
+            set_variable = { name = cq_rf_exile_leader value = house_head }
+            house_head = { add_character_modifier = { modifier = cq_rf_exile_head } }
+        }
+    }
+    else_if = {
+        limit = { has_house_modifier = cq_rf_exile }
+        remove_house_modifier = cq_rf_exile
+    }
+}
+
+# A conquered C, then B destroys A. The old grievance remains personal to A
+# and its allies. A's demise releases even landless branches of C immediately.
+# This runs only after the real crown-loss checks in cq_conquest_settle.
+cq_rf_end_host = {
+    title:e_zhoutianzi = {
+        every_in_list = {
+            variable = cq_rf_register
+            limit = {
+                var:cq_rf_host ?= scope:war.var:cq_conquest_crown
+                NOT = { var:cq_rf_home ?= scope:war.var:cq_conquest_crown }
+                NOR = { has_variable = cq_rf_restored has_variable = cq_rf_normalized }
+            }
+            set_variable = { name = cq_rf_normalized }
+            set_variable = { name = cq_rf_new }
+            cq_rf_release = yes
+        }
+    }
+}
+
+# Snapshot the pre-war titles exactly once, even when several families survive.
+cq_rf_commit_map = {
+    cq_rf_end_host = yes
+    cq_rf_roll = yes
+    var:cq_conquest_crown = { clear_variable_list = cq_rf_territory }
+    every_in_list = {
+        variable = cq_rf_before
+        scope:war.var:cq_conquest_crown = {
+            add_to_variable_list = { name = cq_rf_territory target = prev }
+        }
+    }
+}
+
+cq_rf_displaced = {
+    if = {
+        limit = {
+            cq_rf_can_lose = { HOME = scope:war.var:cq_conquest_crown }
+            NOT = { has_variable = cq_rf_new }
+        }
+        cq_rf_begin = { HOME = scope:war.var:cq_conquest_crown HOST = scope:war.var:cq_conquest_victor }
+        scope:war = {
+            every_in_list = {
+                variable = cq_rf_attacking
+                save_scope_as = cq_rf_invader
+                scope:cq_rf_group = { cq_rf_enemy = { FOE = scope:cq_rf_invader } }
+            }
+        }
+    }
+}
+
+# Resolve only in the office that bears the grievance. The family's own
+# petition does not receive a penalty. Signed and human votes still take priority.
+cq_rf_oppose = {
+    if = {
+        limit = {
+            cq_rf_against = { CROWN = scope:cq_asm_realm }
+            NOT = { AND = { scope:cq_asm_topic ?= flag:admit_house this ?= scope:cq_admit_house } }
+        }
+        change_local_variable = {
+            name = cq_interest_common
+            add = { value = var:cq_rf_heat multiply = -2 }
+        }
+    }
+}
+
+cq_rf_raise = {
+    if = {
+        limit = { cq_rf_can_rise = yes }
+        save_scope_as = cq_rf_chief
+        liege = { save_scope_as = cq_rf_oppressor }
+        add_character_flag = { flag = cq_rf_calling days = 1 }
+        start_war = { casus_belli = cq_rf_uprising target = scope:cq_rf_oppressor }
+        remove_character_flag = cq_rf_calling
+        if = {
+            limit = { any_character_war = { using_cb = cq_rf_uprising primary_attacker = scope:cq_rf_chief } }
+            house.var:cq_rf_home = { set_variable = { name = cq_rf_rearming years = 5 } }
+        }
+    }
+}
+
+# Marker and title list are private to this war. Recheck at settlement.
+cq_rf_enrol = {
+    if = {
+        limit = { $BATTLE$ = { NOT = { is_target_in_variable_list = { name = cq_rf_banners target = prev.house.var:cq_rf_home } } } }
+        $BATTLE$ = { add_to_variable_list = { name = cq_rf_banners target = prev.house.var:cq_rf_home } }
+        house.var:cq_rf_home = { set_variable = { name = cq_rf_rearming years = 5 } }
+    }
+    $BATTLE$ = { add_to_variable_list = { name = cq_rf_signers target = prev.house } }
+}
+
+cq_rf_join_banner = {
+    if = {
+        limit = { cq_rf_volunteer = { CAPTAIN = $CAPTAIN$ BATTLE = $BATTLE$ } }
+        $BATTLE$ = { add_attacker = prev }
+        if = {
+            limit = { $BATTLE$ = { is_attacker = prev } }
+            cq_rf_enrol = { BATTLE = $BATTLE$ }
+        }
+    }
+}
+
+# Only the few crowns with displaced houses need daily sampling.
+cq_rf_register_host = {
+    if = {
+        limit = {
+            exists = var:cq_rf_host
+            title:e_zhoutianzi = { NOT = { is_target_in_variable_list = { name = cq_rf_hosts target = prev.var:cq_rf_host } } }
+        }
+        title:e_zhoutianzi = { add_to_variable_list = { name = cq_rf_hosts target = prev.var:cq_rf_host } }
+    }
+}
+
+# War scope, keyed by crown. Ended wars take their timers with them.
+cq_rf_reset_streak = {
+    remove_list_variable = { name = cq_rf_low target = $CROWN$ }
+    remove_list_variable = { name = cq_rf_quarter target = $CROWN$ }
+}
+
+cq_rf_sample_war = {
+    if = {
+        limit = { cq_rf_losing = { RULER = $RULER$ } }
+        if = {
+            limit = { NOT = { is_target_in_variable_list = { name = cq_rf_low target = $RULER$.primary_title } } }
+            add_to_variable_list = { name = cq_rf_low target = $RULER$.primary_title }
+            add_to_variable_list = { name = cq_rf_quarter target = $RULER$.primary_title months = 3 }
+        }
+    }
+    else_if = {
+        limit = { is_target_in_variable_list = { name = cq_rf_low target = $RULER$.primary_title } }
+        cq_rf_reset_streak = { CROWN = $RULER$.primary_title }
+    }
+}
+
+# The new uprising already counts toward is_at_war. Omit exactly this war,
+# then freeze the result before the first household joins.
+cq_rf_set_response = {
+    save_scope_as = cq_rf_rising_war
+    primary_defender = {
+        save_scope_value_as = { name = cq_rf_rise_rate value = cq_rf_wartime_rate }
+    }
+    set_variable = { name = cq_rf_response value = scope:cq_rf_rise_rate }
+}
+
+cq_rf_call_own = {
+    cq_rf_set_response = yes
+    set_variable = { name = cq_rf_joint }
+    primary_attacker = {
+        save_scope_as = cq_rf_chief
+        cq_rf_enrol = { BATTLE = scope:war }
+        trigger_event = { id = cq_rf_aid.0001 days = 30 }
+    }
+    primary_defender = {
+        every_vassal = {
+            limit = { is_ai = yes this != scope:cq_rf_chief exists = house.var:cq_rf_home }
+            if = {
+                limit = {
+                    cq_rf_volunteer = { CAPTAIN = scope:cq_rf_chief BATTLE = scope:war }
+                    scope:war = {
+                        NOR = {
+                            is_target_in_variable_list = { name = cq_rf_banners target = prev.house.var:cq_rf_home }
+                            is_target_in_variable_list = { name = cq_rf_consulted target = prev.house.var:cq_rf_home }
+                        }
+                    }
+                }
+                # Decide once per foreign crown, not once per branch. A
+                # large clan must not get extra rolls merely for its size.
+                scope:war = {
+                    add_to_variable_list = { name = cq_rf_consulted target = prev.house.var:cq_rf_home }
+                    random = {
+                        chance = var:cq_rf_response
+                        add_to_variable_list = { name = cq_rf_willing target = prev.house.var:cq_rf_home }
+                    }
+                }
+            }
+            if = {
+                limit = {
+                    scope:war = {
+                        OR = {
+                            is_target_in_variable_list = { name = cq_rf_banners target = prev.house.var:cq_rf_home }
+                            is_target_in_variable_list = { name = cq_rf_willing target = prev.house.var:cq_rf_home }
+                        }
+                    }
+                }
+                cq_rf_join_banner = { CAPTAIN = scope:cq_rf_chief BATTLE = scope:war }
+            }
+        }
+    }
+}
+
+# No public alliance, notification to the enemy, or intervening army.
+cq_rf_pay = {
+    if = {
+        limit = { cq_rf_can_pay = { CAPTAIN = $CAPTAIN$ BATTLE = $BATTLE$ } }
+        $BATTLE$ = { set_variable = { name = cq_rf_subsidised } }
+        add_character_flag = { flag = cq_rf_subsidy_sent years = 5 }
+        pay_short_term_gold = { target = $CAPTAIN$ gold = 50 }
+        if = {
+            limit = { $CAPTAIN$ = { is_ai = no } }
+            $CAPTAIN$ = { send_interface_message = { type = event_generic_good title = cq_rf.arrived } }
+        }
+    }
+}
+
+cq_rf_seek_aid = {
+    if = {
+        limit = { cq_rf_leading = yes scope:cq_rf_battle = { NOT = { has_variable = cq_rf_subsidised } } }
+        save_scope_as = cq_rf_beneficiary
+        scope:cq_rf_battle = { save_scope_as = cq_rf_aid_war }
+        liege = {
+            random_neighboring_top_liege_realm_owner = {
+                limit = {
+                    is_ai = yes
+                    gold >= 100
+                    cq_rf_can_pay = { CAPTAIN = scope:cq_rf_beneficiary BATTLE = scope:cq_rf_aid_war }
+                    OR = {
+                        opinion = { target = scope:cq_rf_beneficiary.liege value < 0 }
+                        is_at_war_with = scope:cq_rf_beneficiary.liege
+                    }
+                }
+                cq_rf_pay = { CAPTAIN = scope:cq_rf_beneficiary BATTLE = scope:cq_rf_aid_war }
+            }
+        }
+    }
+}
+
+# Snapshot the actual surviving signatories before title changes remove
+# anyone from the war. The original initiator takes precedence at home.
+cq_rf_rebuild = {
+    if = {
+        limit = { cq_rf_has_cause = yes liege ?= scope:defender }
+        save_scope_as = cq_rf_originator
+        add_to_list = cq_rf_captains
+        house.var:cq_rf_home = { add_to_list = cq_rf_crowns }
+        root.war ?= {
+            save_scope_as = cq_rf_settling
+            every_war_attacker = {
+                limit = {
+                    this != scope:cq_rf_originator
+                    liege ?= scope:defender
+                    cq_rf_has_cause = yes
+                    scope:cq_rf_settling = { is_target_in_variable_list = { name = cq_rf_signers target = prev.house } }
+                }
+                add_to_list = cq_rf_returning
+                if = {
+                    limit = { house.var:cq_rf_home = { NOT = { is_in_list = cq_rf_crowns } } }
+                    house.var:cq_rf_home = { add_to_list = cq_rf_crowns }
+                    add_to_list = cq_rf_captains
+                }
+            }
+        }
+        every_in_list = {
+            list = cq_rf_captains
+            limit = { liege ?= scope:defender cq_rf_has_cause = yes }
+            cq_rf_restore_one = yes
+        }
+    }
+}
+
+cq_rf_restore_one = {
+    save_scope_as = cq_rf_chief
+    house.var:cq_rf_home = { save_scope_as = cq_rf_throne }
+    # Leave the former court's house bloc as a house before vanilla attempts
+    # to remove the new king as an individual confederation member.
+    if = {
+        limit = { exists = house.house_confederation }
+        house = { tgp_leave_house_bloc_effect = { OPINION = flag:no TRUCE = flag:no } }
+    }
+    create_title_and_vassal_change = { type = independency save_scope_as = cq_rf_independent }
+    becomes_independent = { change = scope:cq_rf_independent }
+    resolve_title_and_vassal_change = scope:cq_rf_independent
+    if = {
+        limit = { exists = scope:cq_rf_throne.holder }
+        create_title_and_vassal_change = { type = conquest_claim save_scope_as = cq_rf_crown_transfer }
+    }
+    else = { create_title_and_vassal_change = { type = created save_scope_as = cq_rf_crown_transfer } }
+    scope:cq_rf_throne = {
+        change_title_holder = { holder = scope:cq_rf_chief change = scope:cq_rf_crown_transfer }
+    }
+    resolve_title_and_vassal_change = scope:cq_rf_crown_transfer
+    if = {
+        limit = { has_title = scope:cq_rf_throne }
+        set_primary_title_to = scope:cq_rf_throne
+        trigger_event = { id = cq_rf_aid.0002 days = 3 }
+        if = {
+            limit = { any_in_list = { list = cq_rf_returning liege ?= scope:defender house.var:cq_rf_home ?= scope:cq_rf_throne } }
+            create_title_and_vassal_change = { type = swear_fealty save_scope_as = cq_rf_rejoin }
+            every_in_list = {
+                list = cq_rf_returning
+                limit = { liege ?= scope:defender house.var:cq_rf_home ?= scope:cq_rf_throne }
+                change_liege = { liege = scope:cq_rf_chief change = scope:cq_rf_rejoin }
+            }
+            resolve_title_and_vassal_change = scope:cq_rf_rejoin
+        }
+        add_truce_both_ways = { character = scope:defender days = 1825 war = root.war result = victory }
+    }
+}

@@ -1,0 +1,132 @@
+﻿yearly_global_pulse = { on_actions = { cq_rf_calendar } }
+# The starting cohort expires in December, before the next global pulse.
+on_game_start_after_lobby = { on_actions = { delay = { years = 20 } cq_rf_expiry } }
+cq_rf_expiry = {
+    trigger = { game_start_date = 3984.12.1 has_game_rule = cq_assembly_on }
+    effect = {
+        title:e_zhoutianzi = {
+            every_in_list = {
+                variable = cq_rf_register
+                limit = { has_house_modifier = cq_rf_exile }
+                cq_rf_sync_exile = yes
+            }
+        }
+    }
+}
+on_house_aspiration_changed = { on_actions = { cq_rf_sync_slot } }
+on_became_house_head = { on_actions = { cq_rf_sync_slot } }
+cq_rf_sync_slot = {
+    trigger = { scope:house ?= { has_variable = cq_rf_home } }
+    effect = { scope:house = { cq_rf_sync_exile = yes } }
+}
+cq_rf_calendar = {
+    trigger = { game_start_date = 3984.12.1 has_game_rule = cq_assembly_on }
+    effect = { title:e_zhoutianzi = { cq_rf_tick = yes } }
+}
+on_birth_child = { on_actions = { cq_rf_after_birth } }
+on_character_created = { on_actions = { cq_rf_after_birth } }
+on_adoptee_arrive_at_adopter = { on_actions = { cq_rf_after_birth } }
+cq_rf_after_birth = {
+    trigger = {
+        game_start_date = 3984.12.1
+        has_game_rule = cq_assembly_on
+        house ?= { OR = { exists = var:cq_rf_home has_variable_list = cq_rf_victims } }
+    }
+    effect = { cq_rf_new_member = yes }
+}
+on_title_lost = { on_actions = { cq_rf_keep_claim } }
+cq_rf_keep_claim = {
+    trigger = {
+        game_start_date = 3984.12.1
+        has_game_rule = cq_assembly_on
+        is_alive = yes
+        exists = scope:title
+        house ?= { is_target_in_variable_list = { name = cq_rf_claims target = scope:title } }
+        NOT = { has_strong_claim_on = scope:title }
+    }
+    effect = { add_pressed_claim = scope:title }
+}
+
+# Restoring one's own crown ends the political aim. Personal grievances
+# still run their minimum term. This also makes a future genuine loss valid.
+on_title_gain = { on_actions = { cq_rf_home_again } }
+cq_rf_home_again = {
+    trigger = {
+        game_start_date = 3984.12.1
+        has_game_rule = cq_assembly_on
+        scope:title ?= { tier = tier_kingdom }
+        house ?= { var:cq_rf_home ?= scope:title }
+    }
+    effect = {
+        title:e_zhoutianzi = {
+            every_in_list = {
+                variable = cq_rf_register
+                limit = { var:cq_rf_home ?= scope:title }
+                set_variable = { name = cq_rf_restored }
+                cq_rf_release = yes
+                set_variable = { name = cq_rf_new }
+            }
+            cq_rf_connect_new = yes
+        }
+    }
+}
+
+# Also remember late co-belligerents who die, leave or make a separate peace.
+on_join_war_as_secondary = { on_actions = { cq_rf_reinforcement } }
+cq_rf_reinforcement = {
+    trigger = {
+        game_start_date = 3984.12.1
+        has_game_rule = cq_assembly_on
+        exists = house
+        scope:war ?= { has_variable = cq_conquest_crown is_attacker = root }
+    }
+    effect = { cq_rf_record_attacker = yes }
+}
+
+on_war_started = { on_actions = { cq_rf_banner } }
+cq_rf_banner = {
+    trigger = {
+        game_start_date = 3984.12.1
+        scope:war ?= { using_cb = cq_rf_uprising }
+    }
+    effect = { scope:war = { cq_rf_call_own = yes } }
+}
+
+# One daily job shared by all displaced houses, with a yearly bootstrap
+# for saves predating the clock. The root does not depend on a living king.
+on_game_start_after_lobby = { on_actions = { cq_rf_start_watch } }
+yearly_global_pulse = { on_actions = { cq_rf_start_watch } }
+cq_rf_start_watch = {
+    trigger = {
+        game_start_date = 3984.12.1
+        has_game_rule = cq_assembly_on
+        title:e_zhoutianzi = { NOT = { has_variable = cq_rf_watch_live } }
+    }
+    on_actions = { delay = { days = 1 } cq_rf_watch }
+}
+cq_rf_watch = {
+    trigger = { game_start_date = 3984.12.1 has_game_rule = cq_assembly_on }
+    effect = {
+        title:e_zhoutianzi = {
+            set_variable = { name = cq_rf_watch_live days = 2 }
+            every_in_list = {
+                variable = cq_rf_hosts
+                limit = { holder ?= { is_at_war = yes primary_title ?= prev } }
+                holder = {
+                    save_scope_as = cq_rf_monarch
+                    every_character_war = { cq_rf_sample_war = { RULER = scope:cq_rf_monarch } }
+                }
+            }
+        }
+        trigger_event = { on_action = cq_rf_watch days = 1 }
+    }
+}
+
+on_join_war_as_secondary = { on_actions = { cq_rf_clear_rejoining } }
+cq_rf_clear_rejoining = {
+    trigger = {
+        exists = primary_title
+        scope:war ?= { is_target_in_variable_list = { name = cq_rf_low target = root.primary_title } }
+    }
+    effect = { scope:war = { cq_rf_reset_streak = { CROWN = root.primary_title } } }
+}

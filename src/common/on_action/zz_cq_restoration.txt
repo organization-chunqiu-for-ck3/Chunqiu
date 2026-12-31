@@ -1,0 +1,76 @@
+﻿yearly_global_pulse = { on_actions = { cq_rf_calendar } }
+cq_rf_calendar = {
+    trigger = { game_start_date = 3984.12.1 has_game_rule = cq_assembly_on }
+    effect = { title:e_zhoutianzi = { cq_rf_tick = yes } }
+}
+on_birth_child = { on_actions = { cq_rf_after_birth } }
+on_character_created = { on_actions = { cq_rf_after_birth } }
+on_adoptee_arrive_at_adopter = { on_actions = { cq_rf_after_birth } }
+cq_rf_after_birth = {
+    trigger = {
+        game_start_date = 3984.12.1
+        has_game_rule = cq_assembly_on
+        house ?= { OR = { exists = var:cq_rf_home has_variable_list = cq_rf_victims } }
+    }
+    effect = { cq_rf_new_member = yes }
+}
+on_title_lost = { on_actions = { cq_rf_keep_claim } }
+cq_rf_keep_claim = {
+    trigger = {
+        game_start_date = 3984.12.1
+        has_game_rule = cq_assembly_on
+        is_alive = yes
+        exists = scope:title
+        house ?= { is_target_in_variable_list = { name = cq_rf_claims target = scope:title } }
+        NOT = { has_strong_claim_on = scope:title }
+    }
+    effect = { add_pressed_claim = scope:title }
+}
+
+# Restoring one's own crown ends the political aim. Personal grievances
+# still run their minimum term. This also makes a future genuine loss valid.
+on_title_gain = { on_actions = { cq_rf_home_again } }
+cq_rf_home_again = {
+    trigger = {
+        game_start_date = 3984.12.1
+        has_game_rule = cq_assembly_on
+        scope:title ?= { tier = tier_kingdom }
+        house ?= { var:cq_rf_home ?= scope:title }
+    }
+    effect = {
+        title:e_zhoutianzi = {
+            every_in_list = {
+                variable = cq_rf_register
+                limit = { var:cq_rf_home ?= scope:title }
+                set_variable = { name = cq_rf_restored }
+                if = {
+                    limit = { has_house_aspiration_parameter = cq_rf_restore }
+                    set_house_aspiration = { type = no_aspiration }
+                }
+                set_variable = { name = cq_rf_new }
+            }
+            cq_rf_connect_new = yes
+        }
+    }
+}
+
+# Also remember late co-belligerents who die, leave or make a separate peace.
+on_join_war_as_secondary = { on_actions = { cq_rf_reinforcement } }
+cq_rf_reinforcement = {
+    trigger = {
+        game_start_date = 3984.12.1
+        has_game_rule = cq_assembly_on
+        exists = house
+        scope:war ?= { has_variable = cq_conquest_crown is_attacker = root }
+    }
+    effect = { cq_rf_record_attacker = yes }
+}
+
+on_war_started = { on_actions = { cq_rf_banner } }
+cq_rf_banner = {
+    trigger = {
+        game_start_date = 3984.12.1
+        scope:war ?= { using_cb = cq_rf_uprising }
+    }
+    effect = { scope:war = { cq_rf_call_own = yes } }
+}

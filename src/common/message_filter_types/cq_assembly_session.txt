@@ -1,0 +1,11 @@
+﻿# The player may turn on auto-pause for their own deadlines separately.
+cq_h_progress = {
+    group = council
+    display = feed
+    auto_pause = no
+}
+cq_h_call = {
+    group = council
+    display = toast
+    auto_pause = no
+}

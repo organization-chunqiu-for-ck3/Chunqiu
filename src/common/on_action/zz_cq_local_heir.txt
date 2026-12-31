@@ -827,7 +827,7 @@ cq_local_bond = {
     }
 }
 cq_local_review = {
-    trigger = { game_start_date = 3984.12.1
+    trigger = { game_start_date = 3984.12.1 
         has_character_flag = cq_local_pending
         game_start_date = 3984.12.1 has_game_rule = cq_local_branch
         is_alive = yes is_landed = yes

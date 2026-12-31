@@ -1,0 +1,25 @@
+﻿# Same personal terms as a domestic removal, extracted from the GDP decree vote.
+cq_royal_stance = {
+    value = cq_land_revoke_personal
+    add = { value = "opinion(scope:actor)" multiply = 0.5 }
+}
+
+cq_royal_margin = {
+    value = 0
+    scope:recipient = { save_temporary_scope_as = cq_revoke_person }
+    situation:cq_league ?= {
+        every_situation_participant = {
+            limit = {
+                this != scope:actor
+                this != scope:recipient
+                cq_world_country = yes
+                cq_world_seat = yes
+                is_adult = yes
+                is_incapable = no
+                is_imprisoned = no
+            }
+            if = { limit = { cq_royal_stance >= 15 } add = 1 }
+            else_if = { limit = { cq_royal_stance <= -15 } subtract = 1 }
+        }
+    }
+}

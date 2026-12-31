@@ -1,0 +1,58 @@
+﻿cq_huayi = {
+    is_unique = yes
+    window = situation
+    gui_window_name = "window_situation"
+    gui_participation_window_name = "window_situation_participation"
+    situation_group_type = major
+    map_mode = participant_groups
+    illustration = "gfx/interface/illustrations/event_story/tgp_dynastic_cycle_stability.dds"
+    icon = { reference = "gfx/interface/icons/situation_types/dynastic_cycle.dds" }
+    sub_regions = {
+        cq_huayi_domain = {
+            geographical_regions = { cq_domain }
+            center_province = 793
+            icon = "gfx/interface/icons/situation_types/dynastic_cycle.dds"
+        }
+    }
+    participant_groups = {
+        cq_zhuxia = {
+            icon = "gfx/interface/icons/dynastic_cycle/dynastic_cycle_group_pro.dds"
+            map_color = { 52 142 124 }
+            auto_add_rulers = yes
+            auto_add_landless_rulers = no
+            require_capital_in_sub_region = yes
+            is_character_valid = {
+                is_alive = yes
+                is_landed = yes
+                primary_title.tier >= tier_kingdom
+                primary_title = { has_variable = cq_huayi_recognized }
+            }
+        }
+        cq_abroad = {
+            icon = "gfx/interface/icons/dynastic_cycle/dynastic_cycle_group_unaligned.dds"
+            map_color = { 155 107 67 }
+            auto_add_rulers = yes
+            auto_add_landless_rulers = no
+            require_capital_in_sub_region = yes
+            is_character_valid = {
+                is_alive = yes
+                is_landed = yes
+                primary_title.tier >= tier_kingdom
+                
+            }
+        }
+    }
+    start_phase = cq_rites_contact
+    phases = {
+        cq_rites_contact = {
+            icon = "gfx/interface/icons/dynastic_cycle/dynastic_cycle_phase_expansion.dds"
+            illustration = "gfx/interface/illustrations/event_story/tgp_dynastic_cycle_consolidation.dds"
+            future_phases = { cq_rites_open = { } }
+        }
+        cq_rites_open = {
+            icon = "gfx/interface/icons/dynastic_cycle/dynastic_cycle_phase_advancement.dds"
+            illustration = "gfx/interface/illustrations/event_story/tgp_dynastic_cycle_stability.dds"
+            future_phases = { cq_rites_contact = { } }
+        }
+    }
+}
