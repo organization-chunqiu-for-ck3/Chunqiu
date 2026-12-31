@@ -1,4 +1,4 @@
-# 东周列国-春秋（BC636）
+# 东周列国-春秋-bc636
 
 <img src="preview.jpg" alt="东周列国-春秋（BC636）封面" width="220" align="right">
 
